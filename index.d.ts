@@ -1,6 +1,7 @@
 export * from './WebSpeech/index.js';
 export * from './SpeechServer/index.js';
 export * from './Fallback/index.js';
+export * from './Routing/index.js';
 export * from '@readium/decorator';
 export * from './decorator/index.js';
 export { Locator, LocatorLocations, LocatorText } from '@readium/shared';

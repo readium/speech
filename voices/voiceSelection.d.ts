@@ -25,7 +25,8 @@ export declare class VoiceSelection {
     unpicked(): string[];
     pick(): Promise<void>;
     private regionalOf;
-    private needsBoundary;
+    private voiceMatch;
+    private preferredVoices;
     private pickKey;
     private pickedVoice;
     private pickVoice;

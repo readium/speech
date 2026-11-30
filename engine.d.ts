@@ -3,7 +3,7 @@ import { ReadiumSpeechUtterance } from './utterance.js';
 import { ReadiumSpeechVoice } from './voices/types.js';
 export interface ReadiumSpeechPlaybackEngine {
     initialize?(): Promise<unknown>;
-    loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number): void;
+    loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number, isContextual?: (index: number) => boolean): void;
     setVoice(voice: ReadiumSpeechVoice | string): void;
     getCurrentVoice(): ReadiumSpeechVoice | null;
     getAvailableVoices(languages?: string[], voiceIds?: string[]): Promise<ReadiumSpeechVoice[]>;

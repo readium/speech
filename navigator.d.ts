@@ -51,6 +51,7 @@ export interface ReadiumSpeechNavigatorEventDetails extends ReadiumSpeechPlaybac
     contentchange: {
         content: ReadiumSpeechUtterance[];
     };
+    waiting: undefined;
 }
 type EventOf<Details, T extends keyof Details> = {
     [K in T]: Details[K] extends undefined ? {

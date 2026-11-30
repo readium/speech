@@ -51,7 +51,7 @@ export declare class WebSpeechEngine implements ReadiumSpeechPlaybackEngine {
     private voiceForUtterance;
     getCurrentVoice(): ReadiumSpeechVoice | null;
     private toPlainText;
-    loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number): void;
+    loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number, isContextual?: (index: number) => boolean): void;
     setVoice(voice: ReadiumSpeechVoice | string): Promise<void>;
     private get voices();
     getAvailableVoices(languages?: string[], voiceIds?: string[]): Promise<ReadiumSpeechVoice[]>;

@@ -16,6 +16,7 @@ export interface SpeechServerEngineOptions {
     overLengthText?: "split" | "error";
     format?: SpeechServerFormatOptions;
     timeoutMs?: number;
+    voiceProviders?: string[];
 }
 export declare class SpeechServerEngine implements ReadiumSpeechPlaybackEngine {
     private endpoints;
@@ -28,6 +29,7 @@ export declare class SpeechServerEngine implements ReadiumSpeechPlaybackEngine {
     private serviceInfo;
     private serviceInfoPromise;
     private currentUtterances;
+    private isContextual;
     private currentUtteranceIndex;
     private playbackState;
     private readonly events;
@@ -38,14 +40,19 @@ export declare class SpeechServerEngine implements ReadiumSpeechPlaybackEngine {
     private readonly overLengthText;
     private readonly timeoutMs;
     private readonly formatOptions;
+    private readonly voiceProviders;
     private readonly canPlayType;
     private prefetchCache;
     private prefetchChainTail;
+    private prefetchGeneration;
     private activeControllers;
     private liveControllers;
     private isSpeakingInternal;
     private restartPending;
     private restartOnResume;
+    private heldStart;
+    private pausedFor;
+    private pausedSince;
     private audioContext;
     private masterGain;
     private scheduledChunks;
@@ -57,9 +64,10 @@ export declare class SpeechServerEngine implements ReadiumSpeechPlaybackEngine {
     setAvailableVoices(voices: ReadiumSpeechVoice[]): void;
     initialize(): Promise<boolean>;
     private fetchNetwork;
-    loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number): void;
+    loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number, isContextual?: (index: number) => boolean): void;
     private bufferUntilReady;
     private indexCoveringChars;
+    private ownIndexAfter;
     private voiceFor;
     setVoice(voice: ReadiumSpeechVoice | string): void;
     getCurrentVoice(): ReadiumSpeechVoice | null;
@@ -78,6 +86,7 @@ export declare class SpeechServerEngine implements ReadiumSpeechPlaybackEngine {
     private synthesizeChunk;
     private ensureAudioContext;
     private awaitWithStallDeadline;
+    private unpausedTime;
     private scheduleChunksStreaming;
     private handleUtteranceEnded;
     private startBoundaryPolling;
@@ -97,6 +106,7 @@ export declare class SpeechServerEngine implements ReadiumSpeechPlaybackEngine {
     getState(): ReadiumSpeechPlaybackState;
     getCurrentUtteranceIndex(): number;
     setCurrentUtteranceIndex(index: number, onComplete?: (success: boolean) => void): void;
+    private moveTo;
     getUtteranceCount(): number;
     on<T extends ReadiumSpeechPlaybackEvent["type"]>(event: T, callback: (event: ReadiumSpeechPlaybackEvent<T>) => void): () => void;
     private emitEvent;

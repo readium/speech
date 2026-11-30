@@ -14,10 +14,12 @@ export type { SourceTrace } from './walkContext.js';
 export declare function extractUtterances(nodes: GuidedNavigationObject[], options?: ExtractUtterancesOptions): Promise<ReadiumSpeechUtterance[]>;
 /**
  * Same as `extractUtterances()`, plus `sources[i]`: the node that produced `utterances[i]`,
- * and `blockStarts[i]`: whether `utterances[i]` begins a new block-level element.
+ * `blockStarts[i]`: whether `utterances[i]` begins a new block-level element,
+ * and `continuations[i]`: whether `utterances[i]` continues the sentence of `utterances[i - 1]`.
  */
 export declare function extractUtterancesWithSources(nodes: GuidedNavigationObject[], options?: ExtractUtterancesOptions): Promise<{
     utterances: ReadiumSpeechUtterance[];
     sources: SourceTrace;
     blockStarts: boolean[];
+    continuations: boolean[];
 }>;

@@ -47,6 +47,7 @@ export declare class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorCon
     private contentLanguage;
     private contentSources;
     private contentBlockStarts;
+    private contentContinuations;
     private pendingResumeIndex;
     private pendingResumeState;
     private pendingAutoPauseIndex;
@@ -54,12 +55,12 @@ export declare class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorCon
     private reportedLanguageFallbacks;
     private notifiedVoice;
     private loadGeneration;
+    private waiting;
     constructor(engine: ReadiumSpeechPlaybackEngine, configuration?: ReadiumSpeechNavigatorConfiguration);
     private applyEngineParameters;
     private initializeEngine;
     private spokenLanguages;
     private refreshVoices;
-    private refreshVoicesForEngine;
     private notifyVoicesChanged;
     private spokenVoice;
     private setupEngineListeners;

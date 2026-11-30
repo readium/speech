@@ -20,7 +20,10 @@ export declare class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine
     private healthCheckTimer;
     private primaryReachable;
     private currentUtterances;
+    private currentIsContextual;
     private lastVoiceRequest;
+    private replacedVoices;
+    private replacedEngine;
     private desiredIndex;
     private desiredPlaying;
     private engineStarted;
@@ -32,7 +35,7 @@ export declare class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine
     private unbindActiveEngine;
     constructor(options: FallbackSpeechEngineOptions);
     initialize(): Promise<unknown>;
-    loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number): void;
+    loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number, isContextual?: (index: number) => boolean): void;
     setVoice(voice: ReadiumSpeechVoice | string): void;
     getCurrentVoice(): ReadiumSpeechVoice | null;
     getAvailableVoices(languages?: string[], voiceIds?: string[]): Promise<ReadiumSpeechVoice[]>;
@@ -60,14 +63,17 @@ export declare class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine
     private startHealthCheck;
     private maybeRecoverNow;
     private swapToFallback;
-    private utteranceVoice;
+    private fallbackVoicesFor;
+    private unmetVoices;
+    private replacementFor;
+    private loadReplacingVoices;
+    private setFallbackVoice;
     private recoverToPrimary;
     private performSwap;
     private reachableVoices;
     private recordListedVoices;
     private listedVoice;
     private listUtteranceVoices;
-    private withReachableVoices;
-    private pickBestFallbackVoice;
+    private withEngineVoices;
     destroy(): Promise<void>;
 }

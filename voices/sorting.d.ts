@@ -1,4 +1,4 @@
-import { ReadiumSpeechVoice } from './types.js';
+import { ReadiumSpeechVoice, TSource } from './types.js';
 import { LanguageWithRegions } from './languages.js';
 /**
  * Create a map of language codes to their respective voice order maps
@@ -54,6 +54,13 @@ export declare const sortVoicesByRegions: (preferredLanguages: string[], voices:
  * ranking sortAlphabetically would produce over the rest.
  */
 export declare const pickBestVoiceByRegion: (language: string, voices: ReadiumSpeechVoice[]) => Promise<ReadiumSpeechVoice | null>;
+export declare const voiceSourceKind: (source: TSource) => TSource;
+/**
+ * Narrows to voices of the same kind of `source` (see `voiceSourceKind`), so switching voice by language
+ * doesn't silently move speech to another engine, e.g. from the browser to a server.
+ * Falls back to the full list when nothing matches, rather than returning no candidates at all.
+ */
+export declare const filterBySource: (voices: ReadiumSpeechVoice[], source: TSource) => ReadiumSpeechVoice[];
 /**
  * Narrows to voices whose boundary-event support matches `needsBoundary`, so switching voice
  * (by language, by fallback, ...) doesn't silently drop or gain word-boundary highlighting.
