@@ -34,14 +34,32 @@ navigator.on("enginerecovered", (event) => {
 
 ## When it falls back
 
-- `getVoices()`/`createEngine()`: the primary is unreachable before anything even starts (e.g. no speech-server configured, DNS failure). The fallback provider's voices/engine are used instead, immediately.
+- `getVoices()`/`createEngine()`: the primary is unreachable before anything even starts (e.g. no speech-server configured, DNS failure). The fallback provider's voices/engine are used instead, immediately. A voice object passed to `createEngine()` is swapped for the fallback's closest one, as mid-playback. A voice id is passed to the fallback as is, so a fallback that doesn't have it uses its default voice. If the fallback can't list its voices, its engine is created with its default voice.
 - Mid-playback: the primary engine reports a **recoverable** failure — the server never answered at all (network failure) or a `SpeechServerStallError` (see [SpeechServerEngine.md](SpeechServerEngine.md#stall-detection)). A structured error the server actually returned (bad request, unsupported voice, unsupported format, etc.) is **not** recoverable — that's surfaced as a normal `"error"` event instead, since a different engine can't fix a request the server rejected.
 
-On a mid-playback swap, the new engine resumes at the same utterance — immediately, or only once `resume()` is called if the caller paused before the swap finished — with the fallback provider's best matching reachable voice for the language of the voice that failed (the failing utterance's own `voice` when the primary has it, else the engine's), gender, and boundary-event support (each falling back to the wider match if none satisfies it — language-only if no matching-gender voice exists, then dropping the boundary requirement if no matching-gender voice also supports/lacks boundary events the same way), and `rate`/`pitch`/`volume` carried over. A `"enginefallback"` event always fires before any playback from the new engine, with `detail: { reason, voice }`.
+On a mid-playback swap:
 
-A voice is reachable when it has `offlineAvailability`, or any voice once `navigator.onLine` is `true`. On either engine, `getAvailableVoices()` lists only reachable voices, and an utterance's own `voice` the engine lists as unreachable is dropped, so the engine speaks it with its own voice.
+- The fallback resumes at the same utterance. If the caller paused before the swap finished, it waits for `resume()`.
+- `rate`, `pitch` and `volume` carry over.
+- `"enginefallback"` fires before the fallback plays anything, with `detail: { reason, voice }`. `voice` replaces the voice that failed.
+
+The failed voice is the failing utterance's own `voice` when the primary has it, else the engine's voice. Its replacement is the fallback's closest reachable voice, by language, then gender, then boundary-event support. A criterion no voice meets is dropped.
 
 With `onFailure: "fallback"` (the default), it only ever falls back once per session — a further failure on the fallback engine itself surfaces as a plain `"error"` event, since there's nothing left to fall back to.
+
+### Voices on the fallback
+
+Until it switches back, the fallback speaks each voice of the content, or set with `setVoice()`, as follows:
+
+| Voice | Spoken with |
+|---|---|
+| A fallback voice | That voice |
+| A primary voice listed before the switch | The closest fallback voice, as above |
+| Any other voice | The closest fallback voice in the same language, else the current voice |
+
+Each voice keeps its replacement until the switch back. `getAvailableVoices()` keeps listing the primary voices it replaces.
+
+A voice is reachable when it has `offlineAvailability`, or any voice once `navigator.onLine` is `true`. On either engine, `getAvailableVoices()` lists only reachable voices. An utterance's own `voice` the engine lists as unreachable is dropped, so the engine speaks it with its own voice.
 
 ## Custom primary engines
 

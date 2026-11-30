@@ -15,7 +15,10 @@ export interface FakeEngineOptions {
 export class FakeEngine {
   loadUtterancesCalls: any[][] = [];
   loadUtterancesStartIndexCalls: (number | undefined)[] = [];
+  // Whether each utterance was context, per load
+  loadUtterancesContextualCalls: boolean[][] = [];
   speakCalls: (number | undefined)[] = [];
+  setVoiceCalls: any[] = [];
   destroyCalls = 0;
 
   private readonly synchronous: boolean;
@@ -47,9 +50,10 @@ export class FakeEngine {
     return undefined;
   }
 
-  loadUtterances(contents: any[], startIndex?: number): void {
+  loadUtterances(contents: any[], startIndex?: number, isContextual?: (index: number) => boolean): void {
     this.loadUtterancesCalls.push(contents);
     this.loadUtterancesStartIndexCalls.push(startIndex);
+    this.loadUtterancesContextualCalls.push(contents.map((_, index) => isContextual?.(index) ?? false));
     this.currentUtteranceIndex = startIndex ?? 0;
     if (this.synchronous) {
       this.state = "ready";
@@ -57,7 +61,9 @@ export class FakeEngine {
     }
   }
 
-  setVoice(_voice: any): void {}
+  setVoice(voice: any): void {
+    this.setVoiceCalls.push(voice);
+  }
 
   getCurrentVoice(): any {
     return this.currentVoice;
