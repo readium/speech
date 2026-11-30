@@ -1484,6 +1484,32 @@ test.serial("content in a new language loaded after an engine fallback keeps the
   t.is(fallbackProvider.engine!.loadUtterancesCalls.at(-1)?.[0]?.voice, "French Male");
 });
 
+test.serial("when the speech-server fails in a French chapter, the next English chapter is read with the fallback's English voice, not its French one", async (t) => {
+  t.teardown(stubOnLine(true));
+  const primary = new FakeEngine({ synchronous: true });
+  primary.availableVoices = [listedVoice("Server", "fr-FR"), listedVoice("Server", "en-US")];
+  const fallbackProvider = new FakeFallbackProvider();
+  fallbackProvider.engineOptions = { synchronous: true };
+  const createEngine = fallbackProvider.createEngine.bind(fallbackProvider);
+  fallbackProvider.createEngine = async (voice?: any) => {
+    const engine = await createEngine(voice);
+    engine.availableVoices = fallbackProvider.voices;
+    return engine;
+  };
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  const navigator = new ReadiumSpeechNavigator(wrapper, { languages: ["fr", "en"], preferences: { voice: { fr: "Server-fr-FR", en: "Server-en-US" } } });
+  navigator.loadContent([{ plain: "Bonjour.", language: "fr" }]);
+  await settled();
+  navigator.play();
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await settled();
+
+  navigator.loadContent([{ plain: "Hello.", language: "en" }]);
+  await settled();
+
+  t.is(fallbackProvider.engine!.loadUtterancesCalls.at(-1)?.[0]?.voice, "English Female");
+});
+
 test.serial("after an engine fallback, a queue with nothing to stamp again plays on", async (t) => {
   t.teardown(stubOnLine(true));
   const primary = new FakeEngine({ synchronous: true });

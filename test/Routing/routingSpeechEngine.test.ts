@@ -564,3 +564,25 @@ test.serial("after a Fallback engine swaps, a reload still gives it the server v
   t.deepEqual(spokenBy(fallbackProvider.engine!), ["Un.", "Deux."]);
   t.deepEqual(fallbackProvider.engine!.loadUtterancesCalls.at(-1)!.map((u: any) => u.voice), ["com.apple.voice.Samantha", "French Female", "com.apple.voice.Samantha", "French Female"]);
 });
+
+test.serial("after a Fallback engine switches to its fallback, the router sends it utterances in a primary voice that wasn't in its queue", async (t) => {
+  t.teardown(stubOnLine(true));
+  const web = new FakeEngine({ synchronous: true });
+  web.availableVoices = [english];
+  const primary = new FakeEngine({ synchronous: true });
+  primary.availableVoices = [french, makeReadiumVoice({ source: "server", name: "Emma", identifier: "urn:voice:emma", language: "en-GB", gender: "female" })];
+  const fallbackProvider = new FakeFallbackProvider();
+  fallbackProvider.engineOptions = { synchronous: true };
+  const fallback = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  const router = new RoutingSpeechEngine({ engines: [web as any, fallback as any] });
+  await router.getAvailableVoices();
+  router.loadUtterances([{ plain: "Un.", voice: "urn:voice:lea" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  router.loadUtterances([{ plain: "Hello.", voice: "urn:voice:emma" }]);
+  await tick();
+
+  t.deepEqual(spokenBy(fallbackProvider.engine!), ["Hello."]);
+  t.is(fallbackProvider.engine!.loadUtterancesCalls.at(-1)![0].voice, "English Female");
+});

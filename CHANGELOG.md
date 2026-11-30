@@ -14,7 +14,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Changed
 
-- `ReadiumSpeechNavigator` no longer picks voices again when `FallbackSpeechEngine` swaps engines, and `FallbackSpeechEngine` replaces each voice of the queue the primary has with its own closest fallback voice (language, gender, boundary events), not only the failed one, until it swaps back. It lists those primary voices meanwhile, so a navigator keeps them for content loaded later, and `RoutingSpeechEngine` keeps giving their utterances to it. The voice in `"enginefallback"` is the one speaking the failed voice's utterances.
+- `ReadiumSpeechNavigator` no longer picks voices again when `FallbackSpeechEngine` switches engines. Instead, the fallback engine replaces each voice it doesn't have with its closest own voice, and `"enginefallback"` gives the failed voice's replacement. See [Voices on the fallback](docs/FallbackEngine.md#voices-on-the-fallback).
 
 ### Fixed
 

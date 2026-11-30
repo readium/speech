@@ -18,6 +18,7 @@ export class FakeEngine {
   // Whether each utterance was context, per load
   loadUtterancesContextualCalls: boolean[][] = [];
   speakCalls: (number | undefined)[] = [];
+  setVoiceCalls: any[] = [];
   destroyCalls = 0;
 
   private readonly synchronous: boolean;
@@ -60,7 +61,9 @@ export class FakeEngine {
     }
   }
 
-  setVoice(_voice: any): void {}
+  setVoice(voice: any): void {
+    this.setVoiceCalls.push(voice);
+  }
 
   getCurrentVoice(): any {
     return this.currentVoice;

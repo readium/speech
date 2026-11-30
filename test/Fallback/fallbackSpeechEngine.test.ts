@@ -1049,3 +1049,272 @@ test.serial("while offline, an utterance's network voice is given neither to the
   t.deepEqual(primaryProvider.engine!.loadUtterancesCalls.at(-1), [{ plain: "Bonjour." }], "on the recovered primary");
   await wrapper.destroy();
 });
+
+test.serial("on the fallback engine, a primary voice that wasn't in the queue at the switch is replaced by the closest fallback voice", async (t) => {
+  const primary = new FakeEngine();
+  primary.availableVoices = [
+    makeReadiumVoice({ name: "Server French Male", voiceURI: "server-fr-male", language: "fr-FR", gender: "male" }),
+    makeReadiumVoice({ name: "Server English Female", voiceURI: "server-en-female", language: "en-US", gender: "female" })
+  ];
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  await wrapper.getAvailableVoices();
+  wrapper.loadUtterances([{ plain: "Bonjour.", voice: "server-fr-male" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.loadUtterances([{ plain: "Hello.", voice: "server-en-female" }]);
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.loadUtterancesCalls.at(-1), [{ plain: "Hello.", voice: "English Female" }]);
+});
+
+test.serial("content loaded while switching to the fallback engine has its primary voices replaced by the closest fallback voices", async (t) => {
+  const primary = new FakeEngine();
+  primary.availableVoices = [
+    makeReadiumVoice({ name: "Server French Male", voiceURI: "server-fr-male", language: "fr-FR", gender: "male" }),
+    makeReadiumVoice({ name: "Server English Female", voiceURI: "server-en-female", language: "en-US", gender: "female" })
+  ];
+  const fallbackProvider = new FakeFallbackProvider();
+  const gate = deferred();
+  fallbackProvider.createEngineGate = gate.promise;
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  await wrapper.getAvailableVoices();
+  wrapper.loadUtterances([{ plain: "Bonjour.", voice: "server-fr-male" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.loadUtterances([{ plain: "Hello.", voice: "server-en-female" }]);
+  gate.resolve();
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.loadUtterancesCalls.at(-1), [{ plain: "Hello.", voice: "English Female" }]);
+});
+
+test.serial("on the fallback engine, a voice id neither engine lists is replaced by a fallback voice in the utterance's language", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.loadUtterances([{ plain: "Hello.", language: "en-US", voice: "other-en" }]);
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.loadUtterancesCalls.at(-1), [{ plain: "Hello.", language: "en-US", voice: "English Female" }]);
+});
+
+test.serial("on the fallback engine, a voice id neither engine lists is removed from an utterance without a language", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.loadUtterances([{ plain: "Hello.", voice: "other-en" }]);
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.loadUtterancesCalls.at(-1), [{ plain: "Hello." }]);
+});
+
+test.serial("on the fallback engine, a voice id neither engine lists is removed from an utterance in a language the fallback has no voice for", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.loadUtterances([{ plain: "Hallo.", language: "de-DE", voice: "other-de" }]);
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.loadUtterancesCalls.at(-1), [{ plain: "Hallo.", language: "de-DE" }]);
+});
+
+test.serial("setVoice() with a primary voice sets the closest fallback voice on the fallback engine, and the primary voice again after recovery", async (t) => {
+  const primary = new FakeEngine();
+  primary.availableVoices = [makeReadiumVoice({ name: "Server English Female", voiceURI: "server-en-female", language: "en-US", gender: "female" })];
+  const fallbackProvider = new FakeFallbackProvider();
+  const primaryProvider = new FakePrimaryProvider();
+  const wrapper = new FallbackSpeechEngine({
+    primaryEngine: primary as any,
+    primaryProvider: primaryProvider as any,
+    fallbackProvider: fallbackProvider as any,
+    onFailure: "fallbackAndRecover",
+    healthCheckIntervalMs: 20
+  });
+  await wrapper.getAvailableVoices();
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.setVoice("server-en-female");
+  await tick();
+  t.deepEqual(fallbackProvider.engine!.setVoiceCalls, ["English Female"], "on the fallback");
+
+  await wait(60);
+  await tick();
+  t.is(primaryProvider.receivedVoice, "server-en-female", "on the recovered primary");
+  await wrapper.destroy();
+});
+
+test.serial("on the fallback engine, content in a voice it hasn't used yet is spoken once when speak() is called on its \"ready\" event", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  fallbackProvider.engineOptions = { synchronous: true };
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.on("ready", () => wrapper.speak(0));
+  wrapper.loadUtterances([{ plain: "Hello.", language: "en-US", voice: "other-en" }]);
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.speakCalls, [0]);
+});
+
+test.serial("on the fallback engine, loading content in a voice it hasn't used yet stops what it's speaking", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  fallbackProvider.engineOptions = { synchronous: true };
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  wrapper.speak(0);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+  t.is(fallbackProvider.engine!.getState(), "playing");
+
+  wrapper.loadUtterances([{ plain: "Hello.", language: "en-US", voice: "other-en" }]);
+
+  t.is(fallbackProvider.engine!.getState(), "idle");
+});
+
+test.serial("on the fallback engine, setVoice() with a voice object neither engine lists sets the fallback voice closest to its language", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.setVoice(makeReadiumVoice({ name: "Other English", voiceURI: "other-en", language: "en-US" }));
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.setVoiceCalls, ["English Female"]);
+});
+
+test.serial("on the fallback engine, a voice id neither engine lists uses the language of its first utterance that has one", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.loadUtterances([{ plain: "Chapter 2", voice: "other-en" }, { plain: "Hello.", language: "en-US", voice: "other-en" }]);
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.loadUtterancesCalls.at(-1), [
+    { plain: "Chapter 2", voice: "English Female" },
+    { plain: "Hello.", language: "en-US", voice: "English Female" }
+  ]);
+});
+
+test.serial("setVoice() called while switching to the fallback engine is applied to the fallback engine", async (t) => {
+  const primary = new FakeEngine();
+  primary.availableVoices = [makeReadiumVoice({ name: "Server English Female", voiceURI: "server-en-female", language: "en-US", gender: "female" })];
+  const fallbackProvider = new FakeFallbackProvider();
+  const gate = deferred();
+  fallbackProvider.createEngineGate = gate.promise;
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  await wrapper.getAvailableVoices();
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.setVoice("server-en-female");
+  gate.resolve();
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.setVoiceCalls, ["English Female"]);
+});
+
+test.serial("on the fallback engine, loading content in a voice it hasn't used yet sends no \"stop\" event", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  wrapper.speak(0);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+  fallbackProvider.engine!.emit("ready");
+  t.is(fallbackProvider.engine!.getState(), "loading", "asked to speak, its audio not there yet");
+  const stops: unknown[] = [];
+  wrapper.on("stop", (event) => stops.push(event));
+
+  wrapper.loadUtterances([{ plain: "Hello.", language: "en-US", voice: "other-en" }]);
+  await tick();
+
+  t.deepEqual(stops, []);
+});
+
+test.serial("content an app loads on \"enginefallback\" is loaded into the fallback engine once", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  wrapper.on("enginefallback", () => wrapper.loadUtterances([{ plain: "Hello.", language: "en-US", voice: "other-en" }]));
+
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.loadUtterancesCalls, [[{ plain: "Hello.", language: "en-US", voice: "English Female" }]]);
+});
+
+test.serial("on the fallback engine, getUtteranceCount() counts content in a voice it hasn't used yet as soon as it's loaded", async (t) => {
+  const primary = new FakeEngine();
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR" }]);
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  wrapper.loadUtterances([{ plain: "Hello.", language: "en-US", voice: "other-en" }, { plain: "Goodbye.", language: "en-US", voice: "other-en" }]);
+
+  t.is(wrapper.getUtteranceCount(), 2);
+});
+
+test.serial("when the primary fails on a voice id it doesn't list, \"enginefallback\" names the fallback voice that reads it", async (t) => {
+  const primary = new FakeEngine();
+  primary.setCurrentVoiceForTest({ language: "en-US", gender: "female" });
+  const fallbackProvider = new FakeFallbackProvider();
+  fallbackProvider.voices = [
+    makeReadiumVoice({ name: "English Female", language: "en-GB", gender: "female", offlineAvailability: true }),
+    makeReadiumVoice({ name: "English Male", language: "en-US", gender: "male", offlineAvailability: true })
+  ];
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  const fallbacks: string[] = [];
+  wrapper.on("enginefallback", (event: any) => fallbacks.push(event.detail.voice.name));
+  wrapper.loadUtterances([{ plain: "Hello.", language: "en-US", voice: "my-voice" }]);
+
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  t.deepEqual(fallbacks, [fallbackProvider.engine!.loadUtterancesCalls.at(-1)![0].voice]);
+});
+
+test.serial("when the primary fails on a voice id it doesn't list, the fallback reads it with a voice in the utterance's language", async (t) => {
+  const primary = new FakeEngine();
+  primary.setCurrentVoiceForTest({ language: "en-US", gender: "female" });
+  const fallbackProvider = new FakeFallbackProvider();
+  const wrapper = new FallbackSpeechEngine({ primaryEngine: primary as any, primaryProvider: new FakePrimaryProvider() as any, fallbackProvider: fallbackProvider as any });
+  wrapper.loadUtterances([{ plain: "Bonjour.", language: "fr-FR", voice: "my-voice" }]);
+
+  primary.emit("error", { message: "network failure", recoverable: true });
+  await tick();
+
+  t.deepEqual(fallbackProvider.engine!.loadUtterancesCalls.at(-1), [{ plain: "Bonjour.", language: "fr-FR", voice: "French Female" }]);
+});
