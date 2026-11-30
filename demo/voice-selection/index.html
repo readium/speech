@@ -4,13 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Readium Speech Voice Selection Demo</title>
-  <script type="module" crossorigin src="../../assets/voiceSelection-BfrsC4xC.js"></script>
+  <script type="module" crossorigin src="../../assets/voiceSelection-RvR9N-Qp.js"></script>
   <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="../../assets/GuidedNavigation-BhC7ihR7.js">
-  <link rel="modulepreload" crossorigin href="../../assets/emptyPairs-B6bfFnxB.js">
+  <link rel="modulepreload" crossorigin href="../../assets/text-qDpnj7xi.js">
   <link rel="modulepreload" crossorigin href="../../assets/preload-helper-PPVm8Dsz.js">
-  <link rel="modulepreload" crossorigin href="../../assets/speechNavigator-5oDK49FF.js">
-  <link rel="stylesheet" crossorigin href="../../assets/voiceSelection-75ev4Q5D.css">
+  <link rel="modulepreload" crossorigin href="../../assets/routingEngineProvider-C11rJjlp.js">
+  <link rel="modulepreload" crossorigin href="../../assets/speechEngine-DKQ-Sewi.js">
+  <link rel="modulepreload" crossorigin href="../../assets/toast-BkwA4GvL.js">
+  <link rel="modulepreload" crossorigin href="../../assets/GuidedNavigation-BhC7ihR7.js">
+  <link rel="modulepreload" crossorigin href="../../assets/emptyPairs-B0AWoEvv.js">
+  <link rel="modulepreload" crossorigin href="../../assets/speechNavigator-CTIc_-QZ.js">
+  <link rel="stylesheet" crossorigin href="../../assets/voiceSelection-Do16RTvF.css">
 </head>
 <body>
   <h1>Readium Speech Voice Selection Demo</h1>
@@ -69,6 +73,7 @@
           <option value="all" selected>All</option>
           <option value="json">JSON</option>
           <option value="browser">Browser</option>
+          <option value="server">Server</option>
         </select>
       </div>
 
@@ -109,6 +114,11 @@
         <button id="download-voices-btn" class="download-btn">Download All Browser Voices as JSON</button>
       </div>
     </details>
+  </div>
+
+  <div class="toasts">
+    <div id="toast-status" role="status"></div>
+    <div id="toast-alert" role="alert"></div>
   </div>
 
 </body>

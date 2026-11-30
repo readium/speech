@@ -1,0 +1,1 @@
+const p="\\p{Pe}\\p{Pf}.,;:!?，。、；：！？،؛؟",t=new RegExp(`^[${p}]`,"u");function c(e){return t.test(e)}const a=e=>e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),g=e=>e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");export{g as a,c as p,a as s,p as t};
