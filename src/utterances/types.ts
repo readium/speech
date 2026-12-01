@@ -11,10 +11,11 @@ export type Interruption = "never" | "inline" | "after";
 
 // Synthesized navigational text the extractor adds around a node, keyed by
 // `GndRole` and resolved via i18next (`<role>.inline`, `<role>.block.start`/
-// `.end`, nested variants, `<role>.parts.*_one`/`*_other` plurals).
+// `.end`, nested variants, `<role>.parts.*_one`/`*_other` plurals), plus
+// `description`, read before a contextualized node's description.
 export type ContextualizationEntry = string | { [key: string]: ContextualizationEntry };
 
-export type Contextualizations = Record<GndRole, ContextualizationEntry>;
+export type Contextualizations = Record<GndRole | "description", ContextualizationEntry>;
 
 // The three levers that all shape the same announcement, on top of whatever
 // `contextualizationLocale` catalog they're layered over — grouped together

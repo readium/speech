@@ -57,6 +57,7 @@
             },
             "dedication": { "inline": "Dedication." },
             "definition": { "inline": "Definition." },
+            "description": "Description: {{ description }}",
             "details": {
                 "block": { "start": "Start of the disclosure.", "end": "End of the disclosure." }
             },

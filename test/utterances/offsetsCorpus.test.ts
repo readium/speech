@@ -4,7 +4,7 @@ import { parseMarkup } from "@readium/guided-navigation";
 import type { GuidedNavigationObject } from "@readium/shared";
 import { loadFixtureInput, loadManifest } from "../testUtils.js";
 import { extractUtterances } from "../../src/utterances/extractUtterances.js";
-import { nameOf } from "../../src/utterances/nodeFields.js";
+import { descriptionOf, nameOf } from "../../src/utterances/nodeFields.js";
 import { plainTextOf } from "../../src/utterances/tableStructure.js";
 import type { ExtractUtterancesOptions } from "../../src/utterances/types.js";
 
@@ -17,12 +17,14 @@ const optionSets: Record<string, ExtractUtterancesOptions> = {
   contextualized: { contextualize: ["table", "figure", "footnote", "pagebreak", "list", "cell", "rowheader"], segmentation: { mode: "sentence" } },
 };
 
-// Every text an offset can be in: each node's own text, and its name.
+// Every text an offset can be in: each node's own text, its name and its description.
 function sourceTexts(nodes: GuidedNavigationObject[], out: string[] = []): string[] {
   for (const node of nodes) {
     out.push(plainTextOf(node));
     const name = nameOf(node);
     if (name !== undefined) out.push(name);
+    const description = descriptionOf(node);
+    if (description !== undefined) out.push(description);
     if (node.children) sourceTexts(node.children, out);
   }
   return out;

@@ -6,7 +6,7 @@ import { nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan } from "./sourceSpans.js";
 import { computeTableStructure, plainTextOf, spokenNameOf } from "./tableStructure.js";
-import { formatEntryText, push } from "./utteranceOutput.js";
+import { formatDescription, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
 
@@ -119,6 +119,22 @@ function entryUtterances(
   const utterance = formatEntryText(text, ctx);
   scopeToOwnValue(utterance, { base, variantKey }, node, ctx, role, params);
   return [utterance];
+}
+
+// A node's description, through the catalog's `description` entry when its node is contextualized.
+export function descriptionUtterance(
+  description: string,
+  node: GuidedNavigationObject,
+  roles: GndRole[],
+  contextualized: boolean,
+  ctx: WalkContext,
+): Piece {
+  const params = { description };
+  const text = contextualized ? resolveEntryText(ctx, "description", undefined, params) : undefined;
+  const utterance = text === undefined ? formatDescription(description, ctx) : formatEntryText(text, ctx);
+  const at = text === undefined ? 0 : paramAt(ctx, { base: "description" }, params, "description");
+  if (roles.includes("figure") || roles.includes("table")) scopeToQuote(utterance, at, description, node, ctx);
+  return utterance;
 }
 
 // Falls back to the bare number when the catalog has no `parts` entry.

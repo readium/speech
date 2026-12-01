@@ -2,7 +2,7 @@ import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import type { Interruption } from "./types.js";
 import { languageFor, overrideLangTags, stripLangTags } from "./language.js";
-import { nodeRoles, nodeText, spokenText } from "./nodeFields.js";
+import { descriptionOf, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
 import {
   enclosedPlaceholders,
   hasLangTag,
@@ -18,6 +18,7 @@ import { stripSsmlTags } from "./plainText.js";
 import { closeTags, openTags } from "./ssml.js";
 import {
   contextualizationParamsFor,
+  descriptionUtterance,
   isDroppedByAnotherRole,
   isRoleContextualized,
   pushRoleContextualization,
@@ -457,6 +458,11 @@ function walkNode(
     // Only a figure's or table's name is located, as a quote within it.
     if (roles.includes("figure") || roles.includes("table")) scopeToQuote(utterance, 0, name, node, ctx);
     push(out, node, [utterance]);
+  }
+  const description = descriptionOf(node);
+  if (description !== undefined) {
+    const contextualized = contextualizedRoles.some((role) => ctx.contextualize.has(role));
+    push(out, node, [descriptionUtterance(description, node, roles, contextualized, ctx)]);
   }
 
   // A noteref's own visible text (e.g. "[1]") is a visual marker only,
