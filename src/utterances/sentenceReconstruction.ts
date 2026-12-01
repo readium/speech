@@ -1,7 +1,7 @@
 import type { GuidedNavigationObject } from "@readium/shared";
-import { isAriaSubstituted, type GndRole } from "@readium/guided-navigation";
+import type { GndRole } from "@readium/guided-navigation";
 import { languageFor, languageRuns, runLanguage, sameLanguage, sharedLanguage, ssmlInLanguage } from "./language.js";
-import { nodeRoles } from "./nodeFields.js";
+import { nodeRoles, readsLabel } from "./nodeFields.js";
 import { keepUnrepeatableWhole, splitSsmlAtSentences } from "./splitSsmlAtSentences.js";
 import {
   isAlias,
@@ -82,7 +82,7 @@ function isSubstitutedEdge(utterance: Piece, edge: "leading" | "trailing", ctx: 
   const locate = utterance.edgeLocates?.[edge];
   if (locate && !ctx.aliasLocates.has(locate)) return true;
   const { source } = utterance;
-  return !!source && !Array.isArray(source) && isAriaSubstituted(source);
+  return !!source && !Array.isArray(source) && readsLabel(source);
 }
 
 function isInserted(piece: Piece): boolean {
@@ -142,7 +142,7 @@ async function pushSplitSingle(utterance: Piece, ctx: WalkContext, newOut: Piece
   const { source } = utterance;
   const node = Array.isArray(source) ? undefined : source;
   const nodeRef = node ? resolveNodeLocate(node, ctx.ancestorChains) : undefined;
-  const nodeOwnSubstitutedLocate = node && isAriaSubstituted(node) ? substitutedBareLocate(node, ctx) : undefined;
+  const nodeOwnSubstitutedLocate = node && readsLabel(node) ? substitutedBareLocate(node, ctx) : undefined;
   const edges = utterance.edgeLocates;
   const spans = spansOf(utterance, ctx);
   fragments.forEach(({ text: fragment, start, end }, k) => {
@@ -350,7 +350,7 @@ async function pushJoinedGroup(pieces: Piece[], ctx: WalkContext, newOut: Piece[
     const firstRef = resolveNodeLocate(pieceSources[firstIdx], ctx.ancestorChains);
     const firstSource = pieceSources[firstIdx];
     const fallback =
-      (isAriaSubstituted(firstSource) ? substitutedBareLocate(firstSource, ctx) : undefined) ?? preciseLocateFor(firstRef, plainOf(text, ctx.format));
+      (readsLabel(firstSource) ? substitutedBareLocate(firstSource, ctx) : undefined) ?? preciseLocateFor(firstRef, plainOf(text, ctx.format));
     const locate =
       firstIdx !== lastIdx ? spanLocate(firstRef, resolveNodeLocate(pieceSources[lastIdx], ctx.ancestorChains), fallback) : fallback;
     if (locate) merged.locate = locate;

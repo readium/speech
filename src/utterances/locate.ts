@@ -1,10 +1,11 @@
 import type { GuidedNavigationObject } from "@readium/shared";
-import { combineDomRangeTextrefs, decodeTextref, isAriaSubstituted, type DecodedTextref } from "@readium/guided-navigation";
+import { combineDomRangeTextrefs, decodeTextref, type DecodedTextref } from "@readium/guided-navigation";
 import type { LocatorOptions } from "../decorator/createLocator.js";
 import type { ReadiumSpeechUtterance } from "../utterance.js";
 import type { WalkContext } from "./walkContext.js";
 import { toUtterance, type Piece } from "./piece.js";
 import { plainOf, substitutedBareLocate } from "./mergeUtterances.js";
+import { readsLabel } from "./nodeFields.js";
 import { buildOffsets } from "./sourceSpans.js";
 
 // Anchors just `quoteText` within the node via a text-quote, since a
@@ -77,7 +78,7 @@ export function attachLocate(pieces: Piece[], ctx: WalkContext): ReadiumSpeechUt
     if (!resolved) return result;
     if (u.synthetic) return { ...result, locate: resolved.ref };
     if (offsets.length === 1) return { ...result, locate: offsets[0].locate };
-    const substituted = source && isAriaSubstituted(source) ? substitutedBareLocate(source, ctx) : undefined;
+    const substituted = source && readsLabel(source) ? substitutedBareLocate(source, ctx) : undefined;
     const quoted = offsets.length > 0 ? subLocateFor(resolved.ref, text) : preciseLocateFor(resolved, text);
     return { ...result, locate: substituted ?? quoted };
   });

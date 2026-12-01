@@ -4,8 +4,8 @@ import { languageFor } from "./language.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
 import { nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
-import { setQuotedSpan } from "./sourceSpans.js";
-import { childPrintingName, computeTableStructure, plainTextOf } from "./tableStructure.js";
+import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
+import { childPrintingName, computeTableStructure } from "./tableStructure.js";
 import { formatDescription, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
@@ -56,7 +56,7 @@ function scopeToOwnValue(
   params?: Record<string, string>,
 ): void {
   const value = params?.value;
-  if (value !== undefined && value === plainTextOf(node)) {
+  if (value !== undefined && value === spokenOwnTextOf(node)) {
     // Language reflects the node's own real text regardless of whether a
     // locate can be computed — a node with no textref still lost its language otherwise.
     const language = languageFor(nodeText(node.text)?.language, ctx);
@@ -146,7 +146,7 @@ function cellOrRowheaderParams(node: GuidedNavigationObject, ctx: WalkContext): 
   const header = ctx.tableCellHeaders.get(node);
   return {
     variantKey: header !== undefined ? "withHeader" : "withoutHeader",
-    params: { header: header ?? "", value: plainTextOf(node) },
+    params: { header: header ?? "", value: spokenOwnTextOf(node) },
   };
 }
 

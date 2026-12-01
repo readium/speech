@@ -1,5 +1,5 @@
 import type { GuidedNavigationObject } from "@readium/shared";
-import { nameOf, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
+import { nameOf, nameReplacesText, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
 import { resolveNodeText } from "./text.js";
 import { stripSsmlTags } from "./plainText.js";
 import { parseSsml, ssmlElements } from "./ssml.js";
@@ -7,6 +7,14 @@ import { embeddedTargetRoleSet, type WalkContext } from "./walkContext.js";
 
 export function plainTextOf(node: GuidedNavigationObject): string {
   const resolved = resolveNodeText(spokenText(node));
+  if (!resolved) return "";
+  return resolved.plain ?? (resolved.ssml ? stripSsmlTags(resolved.ssml) : "");
+}
+
+// A node's own text as printed, also where a name is read in its place.
+export function pageTextOf(node: GuidedNavigationObject): string {
+  if (!nameReplacesText(node)) return plainTextOf(node);
+  const resolved = resolveNodeText(nodeText(node.text));
   if (!resolved) return "";
   return resolved.plain ?? (resolved.ssml ? stripSsmlTags(resolved.ssml) : "");
 }
@@ -47,15 +55,18 @@ function contentHolders(node: GuidedNavigationObject, ctx: WalkContext): GuidedN
 
 const prints = (node: GuidedNavigationObject, text: string): boolean => collapsed(fullTextOf(node)) === collapsed(text);
 
+// Math is only spoken through its name, so its own text is never what reads it.
+const readsPrinting = (node: GuidedNavigationObject, text: string): boolean => !nodeRoles(node).includes("math") && prints(node, text);
+
 // Whether a descendant prints `text`, whitespace aside. A reference's targets are printed elsewhere, so not looked into.
 function printedUnder(node: GuidedNavigationObject, text: string): boolean {
   if (nodeRoles(node).some((role) => embeddedTargetRoleSet.has(role))) return false;
-  return (node.children ?? []).some((child) => prints(child, text) || printedUnder(child, text));
+  return (node.children ?? []).some((child) => readsPrinting(child, text) || printedUnder(child, text));
 }
 
 // Whether the content already reads `text`, a name or description spoken on its own, which is then left out.
 export function contentPrints(text: string, node: GuidedNavigationObject, ctx: WalkContext): boolean {
-  return contentHolders(node, ctx).some((holder) => printedUnder(holder, text));
+  return contentHolders(node, ctx).some((holder) => readsPrinting(holder, text) || printedUnder(holder, text));
 }
 
 // Children or markup, e.g. a noteref or a language change, that a plain name can't say.

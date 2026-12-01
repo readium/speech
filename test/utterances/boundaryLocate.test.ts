@@ -87,7 +87,7 @@ test("resolveBoundaryLocate clips a word whose reported length runs into the nex
     const [utterance] = await extractUtterances(gnd, { format });
     const resolved = resolveBoundaryLocate(utterance, "See ".length, "First Second".length);
     t.is(resolved?.word, "First", format);
-    t.is(resolved?.locate.cssSelector, "#a", format);
+    t.is(resolved?.locate.text?.highlight, "1", format);
   }
 });
 
@@ -142,16 +142,16 @@ test("resolveBoundaryLocate never quote-searches an aria-substituted utterance f
   }
 });
 
-test("each word of consecutive labels resolves to its own labelled element", async (t) => {
+test("each word of consecutive link labels resolves to its own link's text", async (t) => {
   const link = (id: string, label: string) => `<a href="#${id}" id="${id}" aria-label="${label}">${id}</a>`;
   const abbr = '<abbr title="World Health Organization">WHO</abbr>';
   const cases = [
-    { markup: `<p>See ${link("a", "First")} ${link("b", "Second")} now.</p>`, words: { First: "#a", Second: "#b" } },
-    { markup: `<p>See ${link("a", "First")}${link("b", "Second")} now.</p>`, words: { First: "#a", Second: "#b" } },
-    { markup: `<p>See ${link("a", "First")} ${link("b", "Second")} ${link("c", "Third")}</p>`, words: { First: "#a", Second: "#b", Third: "#c" } },
-    { markup: `<p>See ${link("a", "Half 1/2")} ${link("b", "Second")} now.</p>`, words: { Half: "#a", "½": "#a", Second: "#b" } },
-    { markup: `<p>See ${link("a", "First")} ${abbr} now.</p>`, words: { First: "#a" } },
-    { markup: `<p>See ${abbr} ${link("a", "First")} now.</p>`, words: { First: "#a" } },
+    { markup: `<p>See ${link("a", "First")} ${link("b", "Second")} now.</p>`, words: { First: "a", Second: "b" } },
+    { markup: `<p>See ${link("a", "First")}${link("b", "Second")} now.</p>`, words: { First: "a", Second: "b" } },
+    { markup: `<p>See ${link("a", "First")} ${link("b", "Second")} ${link("c", "Third")}</p>`, words: { First: "a", Second: "b", Third: "c" } },
+    { markup: `<p>See ${link("a", "Half 1/2")} ${link("b", "Second")} now.</p>`, words: { Half: "a", "½": "a", Second: "b" } },
+    { markup: `<p>See ${link("a", "First")} ${abbr} now.</p>`, words: { First: "a" } },
+    { markup: `<p>See ${abbr} ${link("a", "First")} now.</p>`, words: { First: "a" } },
   ];
   for (const { markup, words } of cases) {
     const gnd = parseMarkup(markup, undefined, { textrefs: { roles: true } });
@@ -160,9 +160,9 @@ test("each word of consecutive labels resolves to its own labelled element", asy
         for (const format of ["plain", "ssml"] as const) {
           const [utterance] = await extractUtterances(gnd, { format, segmentation: { mode }, interruptions: { abbreviation } });
           const spoken = utterance.plain ?? stripSsmlTags(utterance.ssml!);
-          for (const [word, selector] of Object.entries(words)) {
+          for (const [word, linkText] of Object.entries(words)) {
             const resolved = resolveBoundaryLocate(utterance, spoken.indexOf(word), word.length);
-            t.is(resolved?.locate.cssSelector, selector, `${abbreviation}, ${mode}, ${format}: ${markup} "${word}"`);
+            t.is(resolved?.locate.text?.highlight, linkText, `${abbreviation}, ${mode}, ${format}: ${markup} "${word}"`);
           }
         }
       }
@@ -170,15 +170,15 @@ test("each word of consecutive labels resolves to its own labelled element", asy
   }
 });
 
-test("each word of a table cell's labels resolves to its own labelled element", async (t) => {
+test("each word of a table cell's link labels resolves to its own link's text", async (t) => {
   const link = (id: string, label: string) => `<a href="#${id}" id="${id}" aria-label="${label}">${id}</a>`;
   const abbr = '<abbr title="World Health Organization">WHO</abbr>';
   const cell = (content: string) => `<table><tr><th>Step</th></tr><tr><td>${content}</td></tr></table>`;
   const cases = [
-    { markup: cell(`See ${link("a", "First")} now.`), words: { First: "#a" } },
-    { markup: cell(`See ${link("a", "First")} ${link("b", "Second")} now.`), words: { First: "#a", Second: "#b" } },
-    { markup: cell(`See ${link("a", "First")}${link("b", "Second")} now.`), words: { First: "#a", Second: "#b" } },
-    { markup: cell(`See ${abbr} ${link("a", "First")} now.`), words: { First: "#a" } },
+    { markup: cell(`See ${link("a", "First")} now.`), words: { First: "a" } },
+    { markup: cell(`See ${link("a", "First")} ${link("b", "Second")} now.`), words: { First: "a", Second: "b" } },
+    { markup: cell(`See ${link("a", "First")}${link("b", "Second")} now.`), words: { First: "a", Second: "b" } },
+    { markup: cell(`See ${abbr} ${link("a", "First")} now.`), words: { First: "a" } },
   ];
   for (const { markup, words } of cases) {
     const gnd = parseMarkup(markup, undefined, { textrefs: { roles: true } });
@@ -188,9 +188,9 @@ test("each word of a table cell's labels resolves to its own labelled element", 
           const utterances = await extractUtterances(gnd, { format, segmentation: { mode }, interruptions: { abbreviation } });
           const utterance = utterances.find((u) => (u.plain ?? u.ssml)?.includes("First"))!;
           const spoken = utterance.plain ?? stripSsmlTags(utterance.ssml!);
-          for (const [word, selector] of Object.entries(words)) {
+          for (const [word, linkText] of Object.entries(words)) {
             const resolved = resolveBoundaryLocate(utterance, spoken.indexOf(word), word.length);
-            t.is(resolved?.locate.cssSelector, selector, `${abbreviation}, ${mode}, ${format}: ${markup} "${word}"`);
+            t.is(resolved?.locate.text?.highlight, linkText, `${abbreviation}, ${mode}, ${format}: ${markup} "${word}"`);
           }
         }
       }
@@ -392,7 +392,7 @@ test("page text right after substituted text resolves word by word, even when it
             t.is(resolved?.locate.text?.highlight, abbreviation, label);
           } else {
             t.is(resolved?.word, match[0], label);
-            t.deepEqual(resolved?.locate, { cssSelector: "a" }, label);
+            t.is(resolved?.locate.text?.highlight, "1", label);
           }
         }
       }

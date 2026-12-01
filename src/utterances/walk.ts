@@ -2,7 +2,7 @@ import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import type { Interruption } from "./types.js";
 import { languageFor, overrideLangTags, stripLangTags } from "./language.js";
-import { descriptionOf, nameOf, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
+import { descriptionOf, nameOf, nameReplacesText, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
 import {
   enclosedPlaceholders,
   hasLangTag,
@@ -456,8 +456,8 @@ function walkNode(
     pushRoleContextualization(out, node, ctx, role, "before", variantKey, params);
   }
 
-  // Unless a firing role folded it into its own announcement (e.g. "Table: Team roster. 3 lines..."), or the content reads it.
-  if (name !== undefined && !foldsNameOf(node, ctx) && !contentPrints(name, node, ctx)) {
+  // Unless it replaces the text, a firing role folded it into its own announcement (e.g. "Table: Team roster. 3 lines..."), or the content reads it.
+  if (name !== undefined && !nameReplacesText(node) && !foldsNameOf(node, ctx) && !contentPrints(name, node, ctx)) {
     push(out, node, [formatDescription(name, ctx)]);
   }
   const description = descriptionOf(node);

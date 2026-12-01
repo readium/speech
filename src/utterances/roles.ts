@@ -131,6 +131,9 @@ export const embeddedTargetRoles: GndRole[] = ["biblioref", "glossref", "noteref
 // before its content — see the `foldsName` check in `walkNode()`.
 export const nameFoldingRoles: GndRole[] = ["audio", "video", "image", "figure", "math", "table", "cover", "panel"];
 
+// Roles named from their content (WAI-ARIA 1.2 §5.2.8.6, DPUB-ARIA 1.1 for references): a name the author gives them is read in place of their text.
+export const nameReplacingRoles: GndRole[] = ["heading1", "heading2", "heading3", "heading4", "heading5", "heading6", "cell", "columnheader", "rowheader", "row", "noteref", "biblioref", "glossref", "backlink"];
+
 // cell/rowheader's own contextualization template already embeds the
 // cell's text (`{{ value }}`, with or without a `{{ header }}` prefix) —
 // so once it fires, the node's own text must not also be spoken, or the
