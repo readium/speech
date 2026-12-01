@@ -130,7 +130,7 @@ async function spoken(markup: string, format: "plain" | "ssml", options: Paramet
 const sentenceOptions: ExtractUtterancesOptions = { contextualize: ["footnote", "pagebreak"], segmentation: { mode: "sentence" } };
 
 test("sentence segmentation speaks deferred announcements after their sentence in another language than the catalog's", async (t) => {
-  t.deepEqual(await spoken(inLanguage("fr", sentencesHtml), "plain", sentenceOptions), [
+  t.deepEqual(await spoken(inLanguage("fr", sentencesHtml), "plain", { ...sentenceOptions, language: "always" }), [
     ["First with a note here.", "fr"],
     ["Start of the footnote.", "en"],
     ["The note.", "fr"],
@@ -141,7 +141,7 @@ test("sentence segmentation speaks deferred announcements after their sentence i
 });
 
 test("sentence segmentation splits a sentence around an inline announcement in another language than the catalog's in plain text", async (t) => {
-  t.deepEqual(await spoken(inLanguage("fr", sentencesHtml), "plain", { ...sentenceOptions, interruptions: { noteref: "inline", pagebreak: "inline" } }), [
+  t.deepEqual(await spoken(inLanguage("fr", sentencesHtml), "plain", { ...sentenceOptions, language: "always", interruptions: { noteref: "inline", pagebreak: "inline" } }), [
     ["First with a note", "fr"],
     ["Start of the footnote.", "en"],
     ["The note.", "fr"],
@@ -154,7 +154,7 @@ test("sentence segmentation splits a sentence around an inline announcement in a
 });
 
 test("an inline pagebreak in another language than the catalog's is its own utterance in plain text", async (t) => {
-  t.deepEqual(await spoken(inLanguage("fr", html), "plain", { interruptions: { pagebreak: "inline" } }), [
+  t.deepEqual(await spoken(inLanguage("fr", html), "plain", { language: "always", interruptions: { pagebreak: "inline" } }), [
     ["Before the break", "fr"],
     ["Page 5", "en"],
     ["and before the note end of sentence.", "fr"],
@@ -356,7 +356,7 @@ test("an abbreviation inside an audio element keeps the audio around it and its 
 const enLang = (ssml: string) => `<lang xml:lang="en">${ssml}</lang>`;
 
 test("sentence segmentation wraps a deferred note's announcements in another language than the catalog's in lang tags in SSML", async (t) => {
-  t.deepEqual(await spoken(inLanguage("fr", sentencesHtml), "ssml", sentenceOptions), [
+  t.deepEqual(await spoken(inLanguage("fr", sentencesHtml), "ssml", { ...sentenceOptions, language: "always" }), [
     ["First with a note here.", "fr"],
     [`${enLang("Start of the footnote.")} The note. ${enLang("End of the footnote.")}`, "fr"],
     ["Second breaks.", "fr"],
@@ -364,22 +364,49 @@ test("sentence segmentation wraps a deferred note's announcements in another lan
   ]);
 });
 
+test("an inline announcement in another language than the catalog's is read in its block's language with language: \"block-level\"", async (t) => {
+  for (const format of ["plain", "ssml"] as const) {
+    t.deepEqual(
+      await spoken(inLanguage("fr", sentencesHtml), format, { ...sentenceOptions, interruptions: { noteref: "inline", pagebreak: "inline" } }),
+      [
+        ["First with a note Start of the footnote. The note. End of the footnote. here.", "fr"],
+        ["Second Pagebreak. Page 5. breaks.", "fr"],
+      ],
+      format,
+    );
+  }
+});
+
+test("a deferred note's announcements in another language than the catalog's are read in the note's language with language: \"block-level\"", async (t) => {
+  for (const format of ["plain", "ssml"] as const) {
+    t.deepEqual(
+      await spoken(inLanguage("fr", sentencesHtml), format, sentenceOptions),
+      [
+        ["First with a note here.", "fr"],
+        ["Start of the footnote. The note. End of the footnote.", "fr"],
+        ["Second breaks.", "fr"],
+        ["Pagebreak. Page 5.", "en"],
+      ],
+      format,
+    );
+  }
+});
 test("sentence segmentation keeps a sentence whole around an inline announcement in another language, in lang tags, in SSML", async (t) => {
-  t.deepEqual(await spoken(inLanguage("fr", sentencesHtml), "ssml", { ...sentenceOptions, interruptions: { noteref: "inline", pagebreak: "inline" } }), [
+  t.deepEqual(await spoken(inLanguage("fr", sentencesHtml), "ssml", { ...sentenceOptions, language: "always", interruptions: { noteref: "inline", pagebreak: "inline" } }), [
     [`First with a note ${enLang("Start of the footnote.")} The note. ${enLang("End of the footnote.")} here.`, "fr"],
     [`Second ${enLang("Pagebreak. Page 5.")} breaks.`, "fr"],
   ]);
 });
 
 test("an inline pagebreak in another language than the catalog's is wrapped in a lang tag in SSML", async (t) => {
-  t.deepEqual(await spoken(inLanguage("fr", html), "ssml", { interruptions: { pagebreak: "inline" } }), [
+  t.deepEqual(await spoken(inLanguage("fr", html), "ssml", { language: "always", interruptions: { pagebreak: "inline" } }), [
     [`Before the break ${enLang("Page 5")} and before the note end of sentence.`, "fr"],
     ["The note.", "fr"],
   ]);
 });
 
 test("a lang-wrapped inline announcement keeps the sentence's SSML well-formed", async (t) => {
-  t.deepEqual(await spoken(inLanguage("fr", emphasisHtml), "ssml", { ...sentenceOptions, interruptions: { pagebreak: "inline" } }), [
+  t.deepEqual(await spoken(inLanguage("fr", emphasisHtml), "ssml", { ...sentenceOptions, language: "always", interruptions: { pagebreak: "inline" } }), [
     ["One sentence.", "fr"],
     [`Second <emphasis>bold </emphasis>${enLang("Pagebreak. Page 5.")}<emphasis> word</emphasis> breaks.`, "fr"],
   ]);

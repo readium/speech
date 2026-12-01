@@ -61,13 +61,36 @@ test("announcements are in the contextualization catalog's language, not the con
   ]);
 });
 
-test("announcements follow an unshipped contextualizationLocale's fallback catalog, English", async (t) => {
+test("announcements are in the requested contextualizationLocale, even one with no catalog shipped", async (t) => {
   const html = '<ul><li>One.</li></ul>';
-  const [start] = await extractUtterances(parseMarkup(html), { format: "plain", contextualize: ["list"], contextualizationLocale: "xx" });
-  t.is(start.language, "en");
+  const [start] = await extractUtterances(parseMarkup(html), { format: "plain", contextualize: ["list"], contextualizationLocale: "fr" });
+  t.deepEqual([start.plain, start.language], ["Start of the list.", "fr"]);
 });
 
 test("announcements carry no language under language: \"none\"", async (t) => {
   const [start] = await extractUtterances(parseMarkup("<ul><li>One.</li></ul>"), { format: "plain", contextualize: ["list"], language: "none" });
   t.is(start.language, undefined);
+});
+
+test("an announcement is in contextualizationLocale's language, not its node's", async (t) => {
+  const gnd = parseMarkup('<h1 lang="fr">Titre</h1>');
+  const expected = {
+    none: [["Heading level 1.", "en"], ["Titre", "en"]],
+    "block-level": [["Heading level 1.", "en"], ["Titre", "fr"]],
+    always: [["Heading level 1.", "en"], ["Titre", "fr"]],
+  };
+  for (const language of ["none", "block-level", "always"] as const) {
+    for (const format of ["plain", "ssml"] as const) {
+      const utterances = await extractUtterances(gnd, { format, contentLanguage: "en", language, contextualize: ["heading1"] });
+      t.deepEqual(utterances.map((u) => [u[format], u.language]), expected[language], `${language}, ${format}`);
+    }
+  }
+});
+
+test("an announcement in a language without a region joins content in one of its regions", async (t) => {
+  const gnd = parseMarkup('<p lang="en-US">Before the break <span epub:type="pagebreak" title="5"></span> and before the note end of sentence.</p>');
+  for (const format of ["plain", "ssml"] as const) {
+    const utterances = await extractUtterances(gnd, { format, interruptions: { pagebreak: "inline" } });
+    t.deepEqual(utterances.map((u) => [u[format], u.language]), [["Before the break Page 5 and before the note end of sentence.", "en-US"]], format);
+  }
 });

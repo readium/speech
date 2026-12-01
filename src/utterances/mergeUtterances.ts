@@ -65,7 +65,7 @@ export function mergeUtterances(pieces: Piece[], ctx: WalkContext): Piece | unde
   if (language === null) return undefined;
   const plainParts = used.map((piece) => pieceText(piece, ctx));
   const { joined: plain, ranges } = joinPieceTexts(plainParts, used.map((piece) => piece.spacing));
-  const joined = ctx.format === "ssml" ? joinPieceSsml(used, used.map((piece) => ssmlInLanguage(piece, language, ctx)), plainParts, ranges) : plain;
+  const joined = ctx.format === "ssml" ? joinPieceSsml(used, used.map((piece) => ssmlInLanguage(piece, ctx)), plainParts, ranges) : plain;
   const merged: Piece = ctx.format === "ssml" ? { ssml: joined } : { plain: joined };
   if (language) merged.language = language;
   if (pieces.some((piece) => piece.synthetic)) merged.synthetic = true;

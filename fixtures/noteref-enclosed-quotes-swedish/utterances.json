@@ -6556,43 +6556,6 @@
           "contextualize": [
             "footnote"
           ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -6654,46 +6617,6 @@
             "aside",
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -6777,52 +6700,6 @@
           "contextualize": [
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -6932,7 +6809,7 @@
             "aside",
             "footnote"
           ],
-          "language": "always",
+          "language": "block-level",
           "interruptions": {
             "noteref": "inline"
           }
@@ -6944,6 +6821,144 @@
           ],
           "contextualize": [
             "aside",
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Ordet ”Start of the footnote. Note. End of the footnote.” här.",
+          "language": "sv"
+        },
+        {
+          "plain": "Han sa ”hej” Start of the footnote. Note. End of the footnote. ”nästa”.",
+          "language": "sv"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
             "footnote"
           ],
           "language": "always",
@@ -6960,7 +6975,6 @@
             "aside"
           ],
           "contextualize": [
-            "aside",
             "footnote"
           ],
           "language": "always",
@@ -6981,7 +6995,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           }
@@ -6995,7 +7009,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -7012,7 +7026,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -13943,43 +13957,6 @@
           "contextualize": [
             "footnote"
           ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -14041,46 +14018,6 @@
             "aside",
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -14164,52 +14101,6 @@
           "contextualize": [
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -14319,7 +14210,7 @@
             "aside",
             "footnote"
           ],
-          "language": "always",
+          "language": "block-level",
           "interruptions": {
             "noteref": "inline"
           }
@@ -14331,6 +14222,144 @@
           ],
           "contextualize": [
             "aside",
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Ordet ”Start of the footnote. Note. End of the footnote.” här.",
+          "language": "sv"
+        },
+        {
+          "ssml": "Han sa ”hej” Start of the footnote. Note. End of the footnote. ”nästa”.",
+          "language": "sv"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
             "footnote"
           ],
           "language": "always",
@@ -14347,7 +14376,6 @@
             "aside"
           ],
           "contextualize": [
-            "aside",
             "footnote"
           ],
           "language": "always",
@@ -14368,7 +14396,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           }
@@ -14382,7 +14410,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -14399,7 +14427,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },

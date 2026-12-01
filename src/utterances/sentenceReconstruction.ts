@@ -1,6 +1,6 @@
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
-import { languageFor, languageRuns, runLanguage, sameLanguage, sharedLanguage, ssmlInLanguage } from "./language.js";
+import { languageFor, languageRuns, prefixLanguages, runLanguage, ssmlInLanguage } from "./language.js";
 import { nameReplacesText, nodeRoles } from "./nodeFields.js";
 import { nameLocate } from "./names.js";
 import { keepUnrepeatableWhole, splitSsmlAtSentences } from "./splitSsmlAtSentences.js";
@@ -116,7 +116,7 @@ function canExtendRun(prev: Piece, next: Piece, ctx: WalkContext): boolean {
   const nextText = ctx.format === "ssml" ? next.ssml : next.plain;
   if (!prevText || !nextText) return false;
   if (isSamePlaceholderSentence(prev, next)) return true;
-  if (!sameLanguage(prev.language ?? "en", next.language ?? "en")) return false;
+  if (!prefixLanguages(prev.language ?? "en", next.language ?? "en")) return false;
   if (prev.synthetic || next.synthetic) return false;
   const prevSource = prev.source;
   const nextSource = next.source;
@@ -233,7 +233,7 @@ function partSpans(
 
 // The language a group is segmented in: its shared one, else its first own piece's.
 function segmentationLanguage(pieces: Piece[], ctx: WalkContext): string {
-  const shared = sharedLanguage(pieces, ctx);
+  const shared = runLanguage(pieces, ctx);
   if (shared !== null) return shared ?? "en";
   return pieces.find((piece) => !isInserted(piece))?.language ?? pieces[0].language ?? "en";
 }
@@ -311,9 +311,7 @@ async function pushJoinedGroup(pieces: Piece[], ctx: WalkContext, newOut: Piece[
   let ssmlFragments: string[] | undefined;
   let joinedSsml: string | undefined;
   if (ctx.format === "ssml") {
-    const partLanguages = new Map<number, string | undefined>();
-    for (const part of parts) for (let k = part.startIdx; k <= part.endIdx; k++) partLanguages.set(k, part.language);
-    joinedSsml = joinPieceSsml(pieces, pieces.map((piece, k) => ssmlInLanguage(piece, partLanguages.get(k), ctx)), plainParts, ranges);
+    joinedSsml = joinPieceSsml(pieces, pieces.map((piece) => ssmlInLanguage(piece, ctx)), plainParts, ranges);
     const partBoundaries = parts.map((part) => part.boundary);
     ssmlFragments =
       parts.length > 1 ? await splitSsmlAtSentences(joinedSsml, language, async () => partBoundaries, suppressions) : undefined;

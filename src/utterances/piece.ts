@@ -44,7 +44,7 @@ export interface Piece {
   spacing?: PieceSpacing;
   // Set on an `ssml` slice whose elements open or close outside it.
   tags?: PieceTags;
-  // The language declared around the placeholder it's inserted at.
+  // The language of the text around the placeholder it's inserted at.
   enclosingLanguage?: string;
   // The aria-substituted or alias locate of its leading/trailing text, never quote-searchable.
   edgeLocates?: { leading?: LocatorOptions; trailing?: LocatorOptions };

@@ -62,6 +62,7 @@ const frenchPagebreak = (label: string) =>
 async function spokenPagebreak(format: "plain" | "ssml", inline: boolean) {
   const utterances = await extractUtterances(frenchPagebreak("cinq"), {
     format,
+    language: "always",
     contextualize: ["pagebreak"],
     interruptions: inline ? { pagebreak: "inline" } : {},
   });

@@ -1,5 +1,5 @@
 import { ssmlAttrEscape } from "@readium/helpers";
-import { extractLangRegionFromBCP47, valueForLanguage } from "../utils/language.js";
+import { valueForLanguage } from "../utils/language.js";
 import {
   bindNamespacesInward,
   declaredLanguage,
@@ -38,91 +38,82 @@ export function languageFor(declared: string | undefined, ctx: WalkContext): str
   return overriddenLanguage(ctx.language === "none" ? ctx.contentLanguage : declared ?? ctx.contentLanguage, ctx.languageOverrides);
 }
 
-// The languages of a run of pieces: its content's, its catalog entries' (all in the catalog's), and its wordless ones'.
+// The languages of a run of pieces: its worded pieces' and its wordless ones'.
 interface RunLanguages {
   content?: string;
-  entry?: string;
   wordless?: string;
 }
 
-// BCP 47 tags are case-insensitive: "en-US" and "en-us" are the same language.
-export function sameLanguage(a: string | undefined, b: string | undefined): boolean {
-  return a === b || (a !== undefined && b !== undefined && a.toLowerCase() === b.toLowerCase());
+// Whether one tag is a prefix of the other, subtag by subtag and case-insensitively (RFC 4647 basic filtering):
+// "en" and "en-US", not "en-US" and "en-GB".
+export function prefixLanguages(a: string | undefined, b: string | undefined): boolean {
+  if (a === undefined || b === undefined) return a === b;
+  const [shorter, longer] = [a, b].map((tag) => tag.toLowerCase().split("-")).sort((x, y) => x.length - y.length);
+  return shorter.every((subtag, i) => subtag === longer[i]);
 }
 
-function samePrimaryLanguage(a: string, b: string): boolean {
-  return extractLangRegionFromBCP47(a)[0] === extractLangRegionFromBCP47(b)[0];
+const moreSpecific = (a: string, b: string) => (b.split("-").length > a.split("-").length ? b : a);
+
+// Whether `piece` is read inside a span in another language, honored inline: SSML wraps it in a `<lang>` there.
+function wrappedInline(piece: Piece, ctx: WalkContext): boolean {
+  return ctx.language === "always" && !!piece.enclosingLanguage && !!piece.language && !prefixLanguages(piece.language, piece.enclosingLanguage);
 }
 
-// Adds `piece` to `run`, `false` when its language disagrees. A catalog entry's language yields to
-// content in the same primary language, e.g. "en" to "en-US"; `wrapsEntries` ignores it otherwise.
-function joinsRun(run: RunLanguages, piece: Piece, ctx: WalkContext, wrapsEntries: boolean): boolean {
+// Adds `piece` to `run`, `false` when its language disagrees. A run takes the more specific of two prefix tags.
+function joinsRun(run: RunLanguages, piece: Piece, ctx: WalkContext): boolean {
   const { language } = piece;
-  if (language === undefined) return true;
-  if (isCatalogEntry(piece, ctx)) {
-    if (isWordless(piece)) {
-      run.wordless = language;
-      return true;
-    }
-    if (!wrapsEntries && run.content !== undefined && !samePrimaryLanguage(run.content, language)) return false;
-    run.entry = language;
+  if (language === undefined || (ctx.format === "ssml" && wrappedInline(piece, ctx))) return true;
+  if (isWordless(piece)) {
+    run.wordless = language;
     return true;
   }
-  if (run.content !== undefined && !sameLanguage(run.content, language)) return false;
-  if (!wrapsEntries && run.entry !== undefined && !samePrimaryLanguage(language, run.entry)) return false;
-  run.content = language;
+  if (run.content !== undefined && !prefixLanguages(run.content, language)) return false;
+  run.content = run.content === undefined ? language : moreSpecific(run.content, language);
   return true;
 }
 
-function commonLanguage(pieces: Piece[], ctx: WalkContext, wrapsEntries: boolean): string | undefined | null {
-  const run: RunLanguages = {};
-  for (const piece of pieces) {
-    if (!joinsRun(run, piece, ctx, wrapsEntries)) return null;
-  }
-  return run.content ?? run.entry ?? run.wordless;
-}
-
-// The language `pieces` are spoken in together, `null` if they disagree.
-export function sharedLanguage(pieces: Piece[], ctx: WalkContext): string | undefined | null {
-  return commonLanguage(pieces, ctx, false);
-}
-
-function isCatalogEntry(piece: Piece, ctx: WalkContext): boolean {
-  return !!piece.synthetic && sameLanguage(piece.language, ctx.contextualizationLanguage);
-}
-
-// A catalog entry with no words (e.g. a template's ": ") takes the language of the content around it.
+// A piece with no words (e.g. a template's ": ") takes the language of the text around it.
 function isWordless(piece: Piece): boolean {
   return !/[\p{L}\p{N}]/u.test(piece.plain ?? decodeSsmlEntities(piece.ssml ?? ""));
 }
 
-// The language a run of pieces is spoken in, `null` if they disagree. In SSML, catalog entries
-// in another language don't count, being wrapped in a `<lang>` (see `ssmlInLanguage()`).
+// The language a run of pieces is spoken in, `null` if they disagree.
 export function runLanguage(pieces: Piece[], ctx: WalkContext): string | undefined | null {
-  return commonLanguage(pieces, ctx, ctx.format === "ssml");
+  const run: RunLanguages = {};
+  for (const piece of pieces) {
+    if (!joinsRun(run, piece, ctx)) return null;
+  }
+  return run.content ?? run.wordless;
 }
 
-// A piece's SSML, a catalog entry in another primary language than `language` (or the span it's inserted in) wrapped in a `<lang>`.
-export function ssmlInLanguage(piece: Piece, runLanguage: string | undefined, ctx: WalkContext): string {
+// A piece's SSML, in a `<lang>` when it's read inside a span in another language, honored inline.
+export function ssmlInLanguage(piece: Piece, ctx: WalkContext): string {
   const ssml = piece.ssml ?? "";
-  const language = piece.enclosingLanguage ?? runLanguage;
-  if (!language || !piece.language || !isCatalogEntry(piece, ctx) || isWordless(piece)) return ssml;
-  if (samePrimaryLanguage(piece.language, language)) return ssml;
-  return `<lang xml:lang="${ssmlAttrEscape(piece.language)}">${ssml}</lang>`;
+  if (!wrappedInline(piece, ctx)) return ssml;
+  return `<lang xml:lang="${ssmlAttrEscape(piece.language!)}">${ssml}</lang>`;
+}
+
+// `pieces` read inside text in `language`. Text that extraction writes itself declares no language, so it takes that
+// one, unless inline language changes are honored: then SSML wraps whatever differs in a `<lang>` and plain text splits it off.
+export function readInside(pieces: Piece[], language: string | undefined, ctx: WalkContext): void {
+  if (!language) return;
+  for (const piece of pieces) {
+    piece.enclosingLanguage = language;
+    if (piece.synthetic && ctx.language !== "always") piece.language = language;
+  }
 }
 
 // Splits `pieces` into consecutive `[start, end)` runs that each have a `runLanguage()`.
 export function languageRuns(pieces: Piece[], ctx: WalkContext): [number, number][] {
-  const wrapsEntries = ctx.format === "ssml";
   const runs: [number, number][] = [];
   let start = 0;
   let run: RunLanguages = {};
   pieces.forEach((piece, i) => {
-    if (joinsRun(run, piece, ctx, wrapsEntries)) return;
+    if (joinsRun(run, piece, ctx)) return;
     runs.push([start, i]);
     start = i;
     run = {};
-    joinsRun(run, piece, ctx, wrapsEntries);
+    joinsRun(run, piece, ctx);
   });
   if (pieces.length > 0) runs.push([start, pieces.length]);
   return runs;

@@ -2526,16 +2526,6 @@
           "contextualize": [
             "footnote"
           ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -2547,17 +2537,6 @@
             "aside",
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           }
@@ -2593,19 +2572,6 @@
           "contextualize": [
             "footnote"
           ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -2620,20 +2586,6 @@
             "aside",
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           }
@@ -2655,15 +2607,7 @@
       ],
       "utterances": [
         {
-          "plain": "前“",
-          "language": "zh"
-        },
-        {
-          "plain": "Start of the footnote. Note. End of the footnote.",
-          "language": "en"
-        },
-        {
-          "plain": "”后",
+          "plain": "前“Start of the footnote. Note. End of the footnote.”后",
           "language": "zh"
         },
         {
@@ -2703,33 +2647,6 @@
           "contextualize": [
             "footnote"
           ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -2771,35 +2688,6 @@
             "aside",
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -2860,39 +2748,6 @@
           "contextualize": [
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -2976,7 +2831,7 @@
             "aside",
             "footnote"
           ],
-          "language": "always",
+          "language": "block-level",
           "interruptions": {
             "noteref": "inline"
           },
@@ -2991,6 +2846,181 @@
           ],
           "contextualize": [
             "aside",
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "前“Start of the footnote. Note. End of the footnote.”",
+          "language": "zh"
+        },
+        {
+          "plain": "后",
+          "language": "zh"
+        },
+        {
+          "plain": "Note."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "前“",
+          "language": "zh"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "”后",
+          "language": "zh"
+        },
+        {
+          "plain": "Note."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
             "footnote"
           ],
           "language": "always",
@@ -3011,7 +3041,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -3028,7 +3058,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -10035,16 +10065,6 @@
           "contextualize": [
             "footnote"
           ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -10056,17 +10076,6 @@
             "aside",
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           }
@@ -10102,19 +10111,6 @@
           "contextualize": [
             "footnote"
           ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -10129,20 +10125,6 @@
             "aside",
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           }
@@ -10164,7 +10146,7 @@
       ],
       "utterances": [
         {
-          "ssml": "前“<lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang>”后",
+          "ssml": "前“Start of the footnote. Note. End of the footnote.”后",
           "language": "zh"
         },
         {
@@ -10204,33 +10186,6 @@
           "contextualize": [
             "footnote"
           ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -10272,35 +10227,6 @@
             "aside",
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -10361,39 +10287,6 @@
           "contextualize": [
             "footnote"
           ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -10477,7 +10370,7 @@
             "aside",
             "footnote"
           ],
-          "language": "always",
+          "language": "block-level",
           "interruptions": {
             "noteref": "inline"
           },
@@ -10492,6 +10385,173 @@
           ],
           "contextualize": [
             "aside",
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "前“Start of the footnote. Note. End of the footnote.”",
+          "language": "zh"
+        },
+        {
+          "ssml": "后",
+          "language": "zh"
+        },
+        {
+          "ssml": "Note."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "前“<lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang>”后",
+          "language": "zh"
+        },
+        {
+          "ssml": "Note."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
             "footnote"
           ],
           "language": "always",
@@ -10512,7 +10572,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -10529,7 +10589,7 @@
             "aside",
             "footnote"
           ],
-          "language": "block-level",
+          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },

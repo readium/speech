@@ -1,4 +1,4 @@
-import { sharedLanguage } from "./language.js";
+import { runLanguage } from "./language.js";
 import { pieceIndexAt, pieceText } from "./mergeUtterances.js";
 import { joinPieceTexts, type Piece } from "./piece.js";
 import { callerSuppressions, type SentenceBoundary } from "./sentenceSegmenter.js";
@@ -139,7 +139,7 @@ export async function mergeAliasPieces(out: Piece[], ctx: WalkContext): Promise<
     let j = i;
     while (j + 1 < out.length && out[j + 1].placement?.node === node) j++;
     const pieces = out.slice(i, j + 1);
-    const shared = sharedLanguage(pieces, ctx);
+    const shared = runLanguage(pieces, ctx);
     const language = (shared === null ? pieces[0].language : shared) ?? "en";
     // The text following the node in its block tells whether a sentence ending the node's own text goes on past it.
     const block = blockOf(node, "trailing", ctx);

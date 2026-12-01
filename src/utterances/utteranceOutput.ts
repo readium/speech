@@ -13,7 +13,7 @@ export function formatPlain(text: string, ctx: WalkContext): Piece {
   return piece;
 }
 
-// A catalog entry's text, in the catalog's language.
+// A catalog entry's text, in the language the catalog was asked for.
 export function formatEntryText(text: string, ctx: WalkContext): Piece {
   const piece = formatPlain(text, ctx);
   const language = ctx.language === "none" ? languageFor(undefined, ctx) : ctx.contextualizationLanguage;

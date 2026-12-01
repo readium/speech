@@ -1,7 +1,7 @@
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import type { Interruption } from "./types.js";
-import { languageFor, overrideLangTags, stripLangTags } from "./language.js";
+import { languageFor, overrideLangTags, readInside, runLanguage, stripLangTags } from "./language.js";
 import { descriptionOf, nameOf, nameReplacesText, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
 import {
   enclosedPlaceholders,
@@ -303,7 +303,7 @@ function emitWithPlaceholders(
           // Copied, since a placeholder may recur and each occurrence nests the pieces in its own elements.
           pieces.push(...insertedById.get(segment.placeholderId)!.map((piece) => ({ ...piece, tags: piece.tags && { ...piece.tags } })));
           pieces.slice(before).forEach((piece) => inserted.add(piece));
-          if (segment.language) pieces.slice(before).forEach((piece) => (piece.enclosingLanguage = segment.language));
+          readInside(pieces.slice(before), segment.language ? languageFor(segment.language, ctx) : language, ctx);
           nestTags(pieces.slice(before), segment.open!);
           // Inserted text keeps the source's spacing inside a pair enclosing just it; a quote closing a word before it is spaced from it.
           if (pieces.length > before) {
@@ -493,6 +493,7 @@ function walkNode(
           const endText = resolveEntryText(ctx, "footnote.block.end");
           if (endText !== undefined) push(pieces, child, [formatEntryText(endText, ctx)]);
         }
+        readInside(pieces.filter((piece) => !inner.includes(piece)), runLanguage(inner, ctx) ?? undefined, ctx);
         const merged = hasEntry && pieces.length > 1 ? mergeUtterances(pieces, ctx) : undefined;
         pushPiecesOrMerged(out, child, pieces, merged);
       } else {

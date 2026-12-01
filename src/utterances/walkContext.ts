@@ -4,7 +4,7 @@ import type { GndRole } from "@readium/guided-navigation";
 import type { LocatorOptions } from "../decorator/createLocator.js";
 import { builtInSubstitutions } from "./builtInSubstitutions.js";
 import { nodeRoles } from "./nodeFields.js";
-import { catalogLocale, contextualizationsForLocale } from "./contextualizations.js";
+import { contextualizationsForLocale } from "./contextualizations.js";
 import { segmentSentences, type SentenceSegmenter } from "./sentenceSegmenter.js";
 import type {
   ContextualizationEntry,
@@ -28,7 +28,7 @@ import {
 export interface WalkContext {
   // Backs only `resolvePluralPart()`'s `<role>.parts.<name>` lookups.
   i18n: i18n;
-  // The language of `i18n`'s catalog, which every contextualization is spoken in.
+  // `contextualizationLocale`, which every contextualization is spoken in, shipped or not.
   contextualizationLanguage: string;
   skip: ReadonlySet<GndRole>;
   contextualize: ReadonlySet<GndRole>;
@@ -141,7 +141,7 @@ export async function makeWalkContext(nodes: GuidedNavigationObject[], options: 
   );
   return {
     i18n: makeContextualizer(locale, contextualizations),
-    contextualizationLanguage: catalogLocale(locale),
+    contextualizationLanguage: locale,
     skip: new Set(options.skip ?? []),
     contextualize: new Set(options.contextualize ?? []),
     contextualizationShapes: options.contextualization?.shapes ?? {},
