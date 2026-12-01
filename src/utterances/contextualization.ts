@@ -1,15 +1,12 @@
-import { ssmlAttrEscape, ssmlTextEscape } from "@readium/helpers";
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
-import { extractLangRegionFromBCP47 } from "../utils/language.js";
 import { languageFor } from "./language.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
-import { descriptionLanguageOf, descriptionOf, nodeText } from "./nodeFields.js";
+import { nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan } from "./sourceSpans.js";
-import { splitOnLangTags } from "./text.js";
-import { computeTableStructure, plainTextOf, spokenDescriptionOf } from "./tableStructure.js";
-import { formatDescription, formatEntryText, push } from "./utteranceOutput.js";
+import { computeTableStructure, plainTextOf, spokenNameOf } from "./tableStructure.js";
+import { formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
 
@@ -50,7 +47,7 @@ export function scopeToQuote(utterance: Piece, at: number | undefined, quoteText
   utterance.locate = resolved.own ? resolved.ref : subLocateFor(resolved.ref, quoteText);
 }
 
-// `value` is always real DOM text, scoped to the node's own content. `description` is scoped as a quote within the node only for figure/table.
+// `value` is always real DOM text, scoped to the node's own content. `name` is scoped as a quote within the node only for figure/table.
 function scopeToOwnValue(
   utterance: Piece,
   entry: { base: string; variantKey?: string },
@@ -69,9 +66,9 @@ function scopeToOwnValue(
     scopeToQuote(utterance, paramAt(ctx, entry, params, "value"), value, node, ctx);
     return;
   }
-  const description = params?.description;
-  if (description !== undefined && description === descriptionOf(node) && (role === "figure" || role === "table")) {
-    scopeToQuote(utterance, paramAt(ctx, entry, params, "description"), description, node, ctx);
+  const name = params?.name;
+  if (name !== undefined && name === nameOf(node) && (role === "figure" || role === "table")) {
+    scopeToQuote(utterance, paramAt(ctx, entry, params, "name"), name, node, ctx);
   }
 }
 
@@ -109,8 +106,6 @@ function paramAt(ctx: WalkContext, entry: { base: string; variantKey?: string },
   return at === undefined || at === -1 ? undefined : at;
 }
 
-// An entry holding the node's description in another primary language than the catalog's wraps it in a `<lang>`
-// in SSML, and is split around it in plain text; in the same one, it's a single utterance in the description's tag.
 function entryUtterances(
   base: string,
   variantKey: string | undefined,
@@ -121,39 +116,9 @@ function entryUtterances(
 ): Piece[] {
   const text = resolveEntryText(ctx, base, variantKey, params);
   if (!text) return [];
-  const description = params?.description;
-  const language =
-    ctx.language !== "none" && description !== undefined && description === descriptionOf(node)
-      ? languageFor(descriptionLanguageOf(node), ctx)
-      : undefined;
-  const parts = language ? resolveEntryText(ctx, base, variantKey, { ...params, description: paramMarker })?.split(paramMarker) : undefined;
-  if (!language || !parts || parts.length < 2) {
-    const utterance = formatEntryText(text, ctx);
-    scopeToOwnValue(utterance, { base, variantKey }, node, ctx, role, params);
-    return [utterance];
-  }
-  if (extractLangRegionFromBCP47(language)[0] === extractLangRegionFromBCP47(ctx.contextualizationLanguage)[0]) {
-    const utterance = formatEntryText(text, ctx);
-    utterance.language = language;
-    scopeToOwnValue(utterance, { base, variantKey }, node, ctx, role, params);
-    return [utterance];
-  }
-  const wrapped = `<lang xml:lang="${ssmlAttrEscape(language)}">${ssmlTextEscape(description!)}</lang>`;
-  const ssml = parts.map((part) => ssmlTextEscape(part)).join(wrapped);
-  if (ctx.format === "ssml") {
-    const utterance = formatEntryText(text, ctx);
-    utterance.ssml = ssml;
-    scopeToOwnValue(utterance, { base, variantKey }, node, ctx, role, params);
-    return [utterance];
-  }
-  // Split like inline `<lang>` spans in content, punctuation closing the description staying with it.
-  return splitOnLangTags(ssml, ctx.contextualizationLanguage).map((segment) => {
-    if (segment.language !== language) return formatEntryText(segment.plain, ctx);
-    const own = formatDescription(segment.plain, node, ctx);
-    // The segment holds only the description and the punctuation around it moved in from the entry.
-    if (role === "figure" || role === "table") scopeToQuote(own, segment.plain.indexOf(description!), description!, node, ctx);
-    return own;
-  });
+  const utterance = formatEntryText(text, ctx);
+  scopeToOwnValue(utterance, { base, variantKey }, node, ctx, role, params);
+  return [utterance];
 }
 
 // Falls back to the bare number when the catalog has no `parts` entry.
@@ -165,12 +130,12 @@ export function resolvePluralPart(ctx: WalkContext, role: string, name: string, 
 type ContextualizationParams = { variantKey?: string; params?: Record<string, string> };
 type ContextualizationParamsProvider = (node: GuidedNavigationObject, ctx: WalkContext) => ContextualizationParams;
 
-// Any node with a `description` gets `{{ description }}` interpolated,
+// Any node with a `name` gets `{{ name }}` interpolated,
 // whatever its role, plus a labelled/unlabelled variant a catalog entry can opt into.
-function genericDescriptionParams(node: GuidedNavigationObject): ContextualizationParams {
-  const description = spokenDescriptionOf(node);
-  if (description === undefined) return { variantKey: "unlabelled" };
-  return { variantKey: "labelled", params: { description } };
+function genericNameParams(node: GuidedNavigationObject): ContextualizationParams {
+  const name = spokenNameOf(node);
+  if (name === undefined) return { variantKey: "unlabelled" };
+  return { variantKey: "labelled", params: { name } };
 }
 
 function cellOrRowheaderParams(node: GuidedNavigationObject, ctx: WalkContext): ContextualizationParams {
@@ -200,9 +165,9 @@ const builtInContextualizationParamProviders: Partial<Record<GndRole, Contextual
   rowheader: cellOrRowheaderParams,
 };
 
-// Layers generic description params, then structural params, then the caller's own — later wins per key.
+// Layers generic name params, then structural params, then the caller's own — later wins per key.
 export function contextualizationParamsFor(role: string, node: GuidedNavigationObject, ctx: WalkContext): ContextualizationParams {
-  const generic = genericDescriptionParams(node);
+  const generic = genericNameParams(node);
   let variantKey = generic.variantKey;
   let params = generic.params;
   const structural = builtInContextualizationParamProviders[role]?.(node, ctx);

@@ -2,7 +2,7 @@ import { GuidedNavigationText, type GuidedNavigationObject } from "@readium/shar
 import type { GndRole } from "@readium/guided-navigation";
 import { ssmlAttrEscape } from "@readium/helpers";
 import { bindNamespacesInward, parseSsml, ssmlElements, type SsmlElement } from "./ssml.js";
-import { breakSpaced, layoutSsml, stripSsmlTags, textReader } from "./plainText.js";
+import { breakSpaced, layoutSsml, textReader } from "./plainText.js";
 
 export function nodeRoles(node: GuidedNavigationObject): GndRole[] {
   return node.role ? [...node.role] : [];
@@ -79,18 +79,15 @@ export function nodeText(text: GuidedNavigationText | undefined): GuidedNavigati
   return unwrapped;
 }
 
-// Math markup (MathML or not) can't be voiced reliably, so math is only spoken through its description.
+// Math markup (MathML or not) can't be voiced reliably, so math is only spoken through its name.
 export function spokenText(node: GuidedNavigationObject): GuidedNavigationText | undefined {
   return node.role?.has("math") ? undefined : nodeText(node.text);
 }
 
-// Only a description's text is spoken; its refs, if any, are ignored.
-export function descriptionOf(node: GuidedNavigationObject): string | undefined {
-  const text = nodeText(node.description?.text);
-  if (!text) return undefined;
-  return text.plain ?? (text.ssml !== undefined ? stripSsmlTags(text.ssml) : undefined);
+export function nameOf(node: GuidedNavigationObject): string | undefined {
+  return node.name;
 }
 
-export function descriptionLanguageOf(node: GuidedNavigationObject): string | undefined {
-  return nodeText(node.description?.text)?.language;
+export function descriptionOf(node: GuidedNavigationObject): string | undefined {
+  return node.description;
 }

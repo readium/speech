@@ -18,7 +18,7 @@
             },
             "audio": {
                 "inline": {
-                    "labelled": "Audio with a label: {{ description }}",
+                    "labelled": "Audio with a label: {{ name }}",
                     "unlabelled": "Audio with no label."
                 }
             },
@@ -47,7 +47,7 @@
             },
             "cover": {
                 "inline": {
-                    "labelled": "Cover with a label: {{ description }}",
+                    "labelled": "Cover with a label: {{ name }}",
                     "unlabelled": "Cover with no label."
                 }
             },
@@ -75,7 +75,7 @@
             },
             "figure": {
                 "inline": {
-                    "labelled": "Figure: {{ description }}",
+                    "labelled": "Figure: {{ name }}",
                     "unlabelled": "Figure."
                 }
             },
@@ -97,7 +97,7 @@
             "heading6": { "inline": "Heading level 6." },
             "image": {
                 "inline": {
-                    "labelled": "Image with a label: {{ description }}",
+                    "labelled": "Image with a label: {{ name }}",
                     "unlabelled": "Image with no label."
                 }
             },
@@ -113,7 +113,7 @@
             "listItem": { "inline": "List item." },
             "math": {
                 "inline": {
-                    "labelled": "{{ description }}",
+                    "labelled": "{{ name }}",
                     "unlabelled": "Math formula with no label."
                 }
             },
@@ -124,7 +124,7 @@
             },
             "panel": {
                 "inline": {
-                    "labelled": "{{ description }}",
+                    "labelled": "{{ name }}",
                     "unlabelled": "Panel."
                 }
             },
@@ -155,12 +155,12 @@
                 "block": {
                     "end": "End of the table.",
                     "start": {
-                        "labelled": "Table: {{ description }}. {{ lines }}. {{ columns }}.",
+                        "labelled": "Table: {{ name }}. {{ lines }}. {{ columns }}.",
                         "unlabelled": "Table. {{ lines }}. {{ columns }}."
                     }
                 },
                 "inline": {
-                    "labelled": "Table: {{ description }}. {{ lines }}. {{ columns }}.",
+                    "labelled": "Table: {{ name }}. {{ lines }}. {{ columns }}.",
                     "unlabelled": "Table. {{ lines }}. {{ columns }}."
                 },
                 "parts": {
@@ -174,7 +174,7 @@
             "tip": { "inline": "Tip." },
             "video": {
                 "inline": {
-                    "labelled": "Video with a label: {{ description }}",
+                    "labelled": "Video with a label: {{ name }}",
                     "unlabelled": "Video with no label."
                 }
             }

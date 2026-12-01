@@ -28,14 +28,14 @@ import { applyFormat, mergeUtterances, pieceText } from "./mergeUtterances.js";
 import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, setAliasSpan, setSpans, type Embedding } from "./sourceSpans.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
 import { isPageNumber } from "./pageNumber.js";
-import { plainTextOf, redundantCaptionOf, spokenDescriptionOf } from "./tableStructure.js";
+import { plainTextOf, redundantCaptionOf, spokenNameOf } from "./tableStructure.js";
 import { formatDescription, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
 import { endsWithSentenceTerminator } from "./abbreviationAlias.js";
 import { nestTags, type Piece } from "./piece.js";
 import { isBlockNode } from "./blocks.js";
 import {
   contentlessRoleSet,
-  descriptionFoldingRoleSet,
+  nameFoldingRoleSet,
   interruptionRoleSet,
   textReferenceRoleSet,
   valueFoldingRoleSet,
@@ -415,7 +415,7 @@ function walkNode(
   ownTextInValue = false,
 ): void {
   const roles = nodeRoles(node);
-  const description = spokenDescriptionOf(node);
+  const name = spokenNameOf(node);
   // A text reference read "never" keeps its own text, without its embedded target.
   const never = interruptionOf(roles, ctx) === "never";
   const skipsTarget = never && roles.some((role) => textReferenceRoleSet.has(role));
@@ -451,11 +451,11 @@ function walkNode(
   }
 
   // Unless a firing role folded it into its own announcement (e.g. "Table: Team roster. 3 lines...").
-  const foldsDescription = keptRoles.some((role) => descriptionFoldingRoleSet.has(role) && ctx.contextualize.has(role));
-  if (description !== undefined && !foldsDescription) {
-    const utterance = formatDescription(description, node, ctx);
-    // Only a figure's or table's description is located, as a quote within it.
-    if (roles.includes("figure") || roles.includes("table")) scopeToQuote(utterance, 0, description, node, ctx);
+  const foldsName = keptRoles.some((role) => nameFoldingRoleSet.has(role) && ctx.contextualize.has(role));
+  if (name !== undefined && !foldsName) {
+    const utterance = formatDescription(name, ctx);
+    // Only a figure's or table's name is located, as a quote within it.
+    if (roles.includes("figure") || roles.includes("table")) scopeToQuote(utterance, 0, name, node, ctx);
     push(out, node, [utterance]);
   }
 

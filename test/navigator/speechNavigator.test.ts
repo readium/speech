@@ -987,7 +987,7 @@ test("an utterance in a language without a region gets the voice of the content 
     {
       role: ["paragraph"],
       text: { language: "en", plain: "A said.", ssml: 'A <readium:image id="i" /> said.' },
-      children: [{ role: ["image"], id: "i", imgref: "dot.png", description: { text: { plain: "dot" } } }],
+      children: [{ role: ["image"], id: "i", imgref: "dot.png", name: "dot" }],
     },
   ]));
   await settled();

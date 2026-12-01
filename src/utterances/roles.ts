@@ -125,11 +125,11 @@ export const textReferenceRoles: GndRole[] = ["biblioref", "glossref"];
 // Roles whose children are the targets they point to, printed elsewhere.
 export const embeddedTargetRoles: GndRole[] = ["biblioref", "glossref", "noteref"];
 
-// Roles whose contextualization template folds `node.description` into its
-// own text (a labelled/unlabelled variant, `{{ description }}`, or both)
-// instead of the node's description being spoken as a separate utterance
-// before its content — see the `foldsDescription` check in `walkNode()`.
-export const descriptionFoldingRoles: GndRole[] = ["audio", "video", "image", "figure", "math", "table", "cover", "panel"];
+// Roles whose contextualization template folds `node.name` into its
+// own text (a labelled/unlabelled variant, `{{ name }}`, or both)
+// instead of the node's name being spoken as a separate utterance
+// before its content — see the `foldsName` check in `walkNode()`.
+export const nameFoldingRoles: GndRole[] = ["audio", "video", "image", "figure", "math", "table", "cover", "panel"];
 
 // cell/rowheader's own contextualization template already embeds the
 // cell's text (`{{ value }}`, with or without a `{{ header }}` prefix) —

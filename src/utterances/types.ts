@@ -33,7 +33,7 @@ export interface ContextualizationOptions {
 
   // Computes `{{ placeholder }}` params for a role's catalog entry from its
   // node. Built-in roles (table, row, cell, rowheader, and roles with a
-  // `description`) already get params without this; its return is merged on
+  // a `name`) already get params without this; its return is merged on
   // top of those (this function's keys win), and for any other role — e.g.
   // one only this caller's `contextualizations` catalog defines — it's the
   // only source of params, since nothing else knows what that role's node

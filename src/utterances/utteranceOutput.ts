@@ -3,7 +3,6 @@ import type { GuidedNavigationObject } from "@readium/shared";
 import type { SourceTrace, WalkContext } from "./walkContext.js";
 import { languageFor, languageRuns } from "./language.js";
 import { mergeUtterances } from "./mergeUtterances.js";
-import { descriptionLanguageOf } from "./nodeFields.js";
 import { encloseOwnTags, type Piece } from "./piece.js";
 
 // Contextualization/label text is always plain (no markup) — formats it
@@ -22,10 +21,10 @@ export function formatEntryText(text: string, ctx: WalkContext): Piece {
   return piece;
 }
 
-// A node's description, in the language it's declared in.
-export function formatDescription(text: string, node: GuidedNavigationObject, ctx: WalkContext): Piece {
+// A node's name or description, which declare no language: in the content's.
+export function formatDescription(text: string, ctx: WalkContext): Piece {
   const piece = formatPlain(text, ctx);
-  const language = languageFor(descriptionLanguageOf(node), ctx);
+  const language = languageFor(undefined, ctx);
   if (language) piece.language = language;
   return piece;
 }

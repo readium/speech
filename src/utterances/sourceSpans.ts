@@ -28,7 +28,7 @@ interface TextSpan extends InBlock {
   at: number;
   // The own-text position of each character spoken from `at`, or SPACE/DROPPED.
   map: number[];
-  // Taken from text other than the node's own (a figure's or table's description), so never located bare.
+  // Taken from text other than the node's own (a figure's or table's name), so never located bare.
   quotedOnly?: boolean;
   // Where `ownText` isn't the page's: a label read in place of its element's text, or the point a marker's text is left out at.
   offPage?: Range[];
@@ -349,7 +349,7 @@ function printedWith(node: GuidedNavigationObject, spans: SourceSpan[], ctx: Wal
 }
 
 // Each span's runs as read from the page, in spoken order, placed in their block's text. An alias's abbreviation is on the
-// page; a label's or description's words aren't, nor a target read in place of its reference.
+// page; a label's or name's words aren't, nor a target read in place of its reference.
 function pageRuns(spans: SourceSpan[], runsBySpan: Range[][], ctx: WalkContext): PageRun[] {
   const order = spans.map((_, s) => s).sort((a, b) => spans[a].at - spans[b].at);
   return order.flatMap((s): PageRun[] => {

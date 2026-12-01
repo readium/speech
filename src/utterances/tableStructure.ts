@@ -1,5 +1,5 @@
 import type { GuidedNavigationObject } from "@readium/shared";
-import { descriptionOf, nodeRoles, spokenText } from "./nodeFields.js";
+import { nameOf, nodeRoles, spokenText } from "./nodeFields.js";
 import { resolveNodeText } from "./text.js";
 import { stripSsmlTags } from "./plainText.js";
 
@@ -11,27 +11,27 @@ export function plainTextOf(node: GuidedNavigationObject): string {
 
 const collapsed = (text: string): string => text.replace(/\s+/g, " ").trim();
 
-// A table's caption with the same text as its description, e.g. the one its aria-labelledby points to.
+// A table's caption with the same text as its name, e.g. the one its aria-labelledby points to.
 function namingCaptionOf(node: GuidedNavigationObject): GuidedNavigationObject | undefined {
-  const description = descriptionOf(node);
-  if (description === undefined || !nodeRoles(node).includes("table")) return undefined;
-  return node.children?.find((child) => nodeRoles(child).includes("caption") && collapsed(plainTextOf(child)) === collapsed(description));
+  const name = nameOf(node);
+  if (name === undefined || !nodeRoles(node).includes("table")) return undefined;
+  return node.children?.find((child) => nodeRoles(child).includes("caption") && collapsed(plainTextOf(child)) === collapsed(name));
 }
 
-// Children or markup, e.g. a noteref or a language change, that a plain description can't say.
+// Children or markup, e.g. a noteref or a language change, that a plain name can't say.
 function holdsMoreThanText(caption: GuidedNavigationObject): boolean {
   return !!caption.children?.length || spokenText(caption)?.ssml !== undefined;
 }
 
-// A naming caption holding only its text is skipped, read as the description; one holding more is read instead of it.
+// A naming caption holding only its text is skipped, read as the name; one holding more is read instead of it.
 export function redundantCaptionOf(node: GuidedNavigationObject): GuidedNavigationObject | undefined {
   const caption = namingCaptionOf(node);
   return caption && !holdsMoreThanText(caption) ? caption : undefined;
 }
 
-export function spokenDescriptionOf(node: GuidedNavigationObject): string | undefined {
+export function spokenNameOf(node: GuidedNavigationObject): string | undefined {
   const caption = namingCaptionOf(node);
-  return caption && holdsMoreThanText(caption) ? undefined : descriptionOf(node);
+  return caption && holdsMoreThanText(caption) ? undefined : nameOf(node);
 }
 
 export interface TableStructure {
