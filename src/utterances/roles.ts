@@ -132,7 +132,7 @@ export const embeddedTargetRoles: GndRole[] = ["biblioref", "glossref", "noteref
 export const nameFoldingRoles: GndRole[] = ["audio", "video", "image", "figure", "math", "table", "cover", "panel"];
 
 // Roles named from their content (WAI-ARIA 1.2 §5.2.8.6, DPUB-ARIA 1.1 for references): a name the author gives them is read in place of their text.
-export const nameReplacingRoles: GndRole[] = ["heading1", "heading2", "heading3", "heading4", "heading5", "heading6", "cell", "columnheader", "rowheader", "row", "noteref", "biblioref", "glossref", "backlink"];
+export const nameReplacingRoles: GndRole[] = ["heading1", "heading2", "heading3", "heading4", "heading5", "heading6", "cell", "columnheader", "rowheader", "row", "noteref", "biblioref", "glossref", "backlink", "pagebreak"];
 
 // cell/rowheader's own contextualization template already embeds the
 // cell's text (`{{ value }}`, with or without a `{{ header }}` prefix) —

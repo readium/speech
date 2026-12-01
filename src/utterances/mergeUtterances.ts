@@ -1,13 +1,13 @@
 import { ssmlTextEscape } from "@readium/helpers";
 import type { GuidedNavigationObject } from "@readium/shared";
-import { nameReplacesText, readsLabel } from "./nodeFields.js";
-import { pageTextOf } from "./tableStructure.js";
 import type { LocatorOptions } from "../decorator/createLocator.js";
+import { nameReplacesText } from "./nodeFields.js";
+import { nameLocate } from "./names.js";
 import { languageFor, overrideLangTags, runLanguage, ssmlInLanguage, stripLangTags } from "./language.js";
 import { hasLangTag, splitOnLangTags, type ResolvedNodeText } from "./text.js";
 import { stripSsmlTags, stripSsmlTagsKeepSpacing } from "./plainText.js";
 import type { ExtractionFormat, LanguageMode } from "./types.js";
-import { preciseLocateFor, resolveNodeLocate, spanLocate, subLocateFor } from "./locate.js";
+import { preciseLocateFor, resolveNodeLocate, spanLocate } from "./locate.js";
 import { joinedSpans, placeInOwnText, setSpans } from "./sourceSpans.js";
 import type { WalkContext } from "./walkContext.js";
 import { balancedSsml, joinPieceSsml, joinPieceTexts, type Piece } from "./piece.js";
@@ -20,22 +20,13 @@ export function pieceIndexAt(ranges: { start: number; end: number }[], pos: numb
   return idx;
 }
 
-// A substituted node's own box, else its nearest ancestor's, never searched for the label, which isn't on the page. A name
-// replacing a node's text is located on that text instead, which is.
-export function substitutedBareLocate(node: GuidedNavigationObject, ctx: WalkContext): LocatorOptions | undefined {
-  const resolved = resolveNodeLocate(node, ctx.ancestorChains);
-  if (!resolved || resolved.own || !nameReplacesText(node)) return resolved?.ref;
-  const pageText = pageTextOf(node);
-  return pageText ? subLocateFor(resolved.ref, pageText) : resolved.ref;
-}
-
 // Recurses through a piece that's itself a prior merge, since its edge locate
 // was already recorded when it was built — undefined means real, quotable text.
 function substitutedLocateAt(piece: Piece, edge: "leading" | "trailing", ctx: WalkContext): LocatorOptions | undefined {
   if (piece.edgeLocates) return piece.edgeLocates[edge];
   const { source } = piece;
-  if (!source || Array.isArray(source) || !readsLabel(source)) return undefined;
-  return substitutedBareLocate(source, ctx);
+  if (!source || Array.isArray(source) || !nameReplacesText(source)) return undefined;
+  return nameLocate(source, ctx);
 }
 
 // Top-level `locate` anchor for a merge: the span from its first to last contributing piece.
@@ -47,7 +38,6 @@ function buildMergeLocate(pieces: Piece[], ctx: WalkContext): LocatorOptions | u
     if (!source || Array.isArray(source)) return undefined;
     const text = pieceText(piece, ctx);
     if (!text) return undefined;
-    if (readsLabel(source)) return resolveNodeLocate(source, ctx.ancestorChains) && substitutedBareLocate(source, ctx);
     return preciseLocateFor(resolveNodeLocate(source, ctx.ancestorChains), text);
   });
   const firstIndex = locates.findIndex((locate) => locate !== undefined);

@@ -1,7 +1,8 @@
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import { languageFor, languageRuns, runLanguage, sameLanguage, sharedLanguage, ssmlInLanguage } from "./language.js";
-import { nodeRoles, readsLabel } from "./nodeFields.js";
+import { nameReplacesText, nodeRoles } from "./nodeFields.js";
+import { nameLocate } from "./names.js";
 import { keepUnrepeatableWhole, splitSsmlAtSentences } from "./splitSsmlAtSentences.js";
 import {
   isAlias,
@@ -11,7 +12,7 @@ import {
   segmentAliasText,
   segmentAroundAliases,
 } from "./abbreviationAlias.js";
-import { pieceIndexAt, pieceText, plainOf, substitutedBareLocate } from "./mergeUtterances.js";
+import { pieceIndexAt, pieceText, plainOf } from "./mergeUtterances.js";
 import { joinedSpans, setSpans, sliceSpans, spansOf, type SourceSpan } from "./sourceSpans.js";
 import { preciseLocateFor, resolveNodeLocate, spanLocate } from "./locate.js";
 import { callerSuppressions, segmentSentences, type SentenceBoundary } from "./sentenceSegmenter.js";
@@ -82,7 +83,7 @@ function isSubstitutedEdge(utterance: Piece, edge: "leading" | "trailing", ctx: 
   const locate = utterance.edgeLocates?.[edge];
   if (locate && !ctx.aliasLocates.has(locate)) return true;
   const { source } = utterance;
-  return !!source && !Array.isArray(source) && readsLabel(source);
+  return !!source && !Array.isArray(source) && nameReplacesText(source);
 }
 
 function isInserted(piece: Piece): boolean {
@@ -142,7 +143,7 @@ async function pushSplitSingle(utterance: Piece, ctx: WalkContext, newOut: Piece
   const { source } = utterance;
   const node = Array.isArray(source) ? undefined : source;
   const nodeRef = node ? resolveNodeLocate(node, ctx.ancestorChains) : undefined;
-  const nodeOwnSubstitutedLocate = node && readsLabel(node) ? substitutedBareLocate(node, ctx) : undefined;
+  const nodeOwnSubstitutedLocate = node && nameReplacesText(node) ? nameLocate(node, ctx) : undefined;
   const edges = utterance.edgeLocates;
   const spans = spansOf(utterance, ctx);
   fragments.forEach(({ text: fragment, start, end }, k) => {
@@ -350,7 +351,7 @@ async function pushJoinedGroup(pieces: Piece[], ctx: WalkContext, newOut: Piece[
     const firstRef = resolveNodeLocate(pieceSources[firstIdx], ctx.ancestorChains);
     const firstSource = pieceSources[firstIdx];
     const fallback =
-      (readsLabel(firstSource) ? substitutedBareLocate(firstSource, ctx) : undefined) ?? preciseLocateFor(firstRef, plainOf(text, ctx.format));
+      (nameReplacesText(firstSource) ? nameLocate(firstSource, ctx) : undefined) ?? preciseLocateFor(firstRef, plainOf(text, ctx.format));
     const locate =
       firstIdx !== lastIdx ? spanLocate(firstRef, resolveNodeLocate(pieceSources[lastIdx], ctx.ancestorChains), fallback) : fallback;
     if (locate) merged.locate = locate;

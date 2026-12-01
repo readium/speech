@@ -28,8 +28,8 @@ import { applyFormat, mergeUtterances, pieceText } from "./mergeUtterances.js";
 import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, setAliasSpan, setSpans, type Embedding } from "./sourceSpans.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
 import { isPageNumber } from "./pageNumber.js";
-import { childSaidByAnnouncement, contentPrints, plainTextOf } from "./tableStructure.js";
-import { formatDescription, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
+import { childSaidByAnnouncement, contentPrints, namePieces } from "./names.js";
+import { formatContentText, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
 import { endsWithSentenceTerminator } from "./abbreviationAlias.js";
 import { nestTags, type Piece } from "./piece.js";
 import { isBlockNode } from "./blocks.js";
@@ -66,13 +66,14 @@ function interruptionOf(roles: GndRole[], ctx: WalkContext): Interruption | unde
 // A bare page-number label is always spoken as "Page N", contextualized or not.
 function buildPagebreakLabel(node: GuidedNavigationObject, ctx: WalkContext): Piece[] {
   const resolved = resolveNodeText(nodeText(node.text));
-  if (!resolved) return [];
-  const label = resolved.plain ?? stripSsmlTags(resolved.ssml ?? "");
+  const label = nameOf(node) ?? resolved?.plain ?? stripSsmlTags(resolved?.ssml ?? "");
+  if (!label) return [];
   if (isPageNumber(label)) {
     const text = resolveEntryText(ctx, "pagebreak.number", undefined, { number: label.trim() });
     if (text !== undefined) return [formatEntryText(text, ctx)];
   }
-  return applyFormat(node, resolved, ctx.format, ctx.language, ctx);
+  if (nameReplacesText(node)) return namePieces(node, ctx);
+  return resolved ? applyFormat(node, resolved, ctx.format, ctx.language, ctx) : [];
 }
 
 function appendPeriod(utterance: Piece): void {
@@ -102,6 +103,7 @@ function buildPagebreakUtterance(node: GuidedNavigationObject, ctx: WalkContext)
 
 // A reference's own text, as read in place in its sentence.
 function textReferenceText(ref: GuidedNavigationObject, ctx: WalkContext): Piece[] {
+  if (nameReplacesText(ref)) return namePieces(ref, ctx);
   const resolved = resolveNodeText(spokenText(ref));
   return resolved ? applyFormat(ref, resolved, ctx.format, ctx.language, ctx) : [];
 }
@@ -458,7 +460,7 @@ function walkNode(
 
   // Unless it replaces the text, a firing role folded it into its own announcement (e.g. "Table: Team roster. 3 lines..."), or the content reads it.
   if (name !== undefined && !nameReplacesText(node) && !foldsNameOf(node, ctx) && !contentPrints(name, node, ctx)) {
-    push(out, node, [formatDescription(name, ctx)]);
+    push(out, node, [formatContentText(name, ctx)]);
   }
   const description = descriptionOf(node);
   if (description !== undefined && !contentPrints(description, node, ctx)) {
@@ -503,7 +505,7 @@ function walkNode(
   } else if (roles.some((role) => contentlessRoleSet.has(role))) {
     // Ignored entirely — see `contentlessRoles`.
   } else {
-    const rawSsml = spokenText(node)?.ssml;
+    const rawSsml = nameReplacesText(node) ? undefined : spokenText(node)?.ssml;
     const foldsValue = ownTextInValue || keptRoles.some((role) => valueFoldingRoleSet.has(role) && isRoleContextualized(role, ctx));
     if (rawSsml && hasPlaceholder(rawSsml) && !foldsValue) {
       const deferred = emitWithPlaceholders(node, rawSsml, out, ctx, suppress, isBlockRole);
@@ -520,9 +522,11 @@ function walkNode(
         walk(node.children, out, ctx, childSuppress);
       }
     } else {
-      const resolved = foldsValue ? undefined : resolveNodeText(spokenText(node));
-      if (resolved) {
-        push(out, node, applyFormat(node, resolved, ctx.format, ctx.language, ctx));
+      if (!foldsValue && nameReplacesText(node)) {
+        push(out, node, namePieces(node, ctx));
+      } else {
+        const resolved = foldsValue ? undefined : resolveNodeText(spokenText(node));
+        if (resolved) push(out, node, applyFormat(node, resolved, ctx.format, ctx.language, ctx));
       }
       if (node.children && !skipsTarget) {
         const childSuppress = suppress || (isBlockRole && out.length > beforeLength);

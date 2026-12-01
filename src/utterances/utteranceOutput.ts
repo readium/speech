@@ -21,8 +21,8 @@ export function formatEntryText(text: string, ctx: WalkContext): Piece {
   return piece;
 }
 
-// A node's name or description, which declare no language: in the content's.
-export function formatDescription(text: string, ctx: WalkContext): Piece {
+// Text in the content's language, e.g. a name or description, which declare none.
+export function formatContentText(text: string, ctx: WalkContext): Piece {
   const piece = formatPlain(text, ctx);
   const language = languageFor(undefined, ctx);
   if (language) piece.language = language;

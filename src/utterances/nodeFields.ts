@@ -1,5 +1,5 @@
 import { GuidedNavigationText, type GuidedNavigationObject } from "@readium/shared";
-import { isAriaSubstituted, type GndRole } from "@readium/guided-navigation";
+import type { GndRole } from "@readium/guided-navigation";
 import { ssmlAttrEscape } from "@readium/helpers";
 import { bindNamespacesInward, parseSsml, ssmlElements, type SsmlElement } from "./ssml.js";
 import { breakSpaced, layoutSsml, textReader } from "./plainText.js";
@@ -89,14 +89,8 @@ export function nameReplacesText(node: GuidedNavigationObject): boolean {
   return roles.length === 0 || roles.some((role) => nameReplacingRoleSet.has(role));
 }
 
-// Text read in place of a node's own: a name replacing its text, or a pagebreak's label, which GND substitutes itself.
-export function readsLabel(node: GuidedNavigationObject): boolean {
-  return isAriaSubstituted(node) || nameReplacesText(node);
-}
-
 // Math markup (MathML or not) can't be voiced reliably, so math is only spoken through its name.
 export function spokenText(node: GuidedNavigationObject): GuidedNavigationText | undefined {
-  if (nameReplacesText(node)) return new GuidedNavigationText({ plain: node.name, language: node.text?.language });
   return node.role?.has("math") ? undefined : nodeText(node.text);
 }
 

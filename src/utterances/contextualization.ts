@@ -5,8 +5,9 @@ import { resolveNodeLocate, subLocateFor } from "./locate.js";
 import { nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
-import { childPrintingName, computeTableStructure } from "./tableStructure.js";
-import { formatDescription, formatEntryText, push } from "./utteranceOutput.js";
+import { computeTableStructure } from "./tableStructure.js";
+import { childPrintingName } from "./names.js";
+import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
 
@@ -43,7 +44,7 @@ export function scopeToQuote(utterance: Piece, at: number | undefined, quoteText
   if (at === undefined || at < 0) return;
   const resolved = resolveNodeLocate(node, ctx.ancestorChains);
   if (!resolved) return;
-  setQuotedSpan(utterance, node, quoteText, at);
+  setQuotedSpan(utterance, node, quoteText, at, ctx);
   utterance.locate = resolved.own ? resolved.ref : subLocateFor(resolved.ref, quoteText);
 }
 
@@ -122,7 +123,7 @@ function entryUtterances(
 // A node's description, through the catalog's `description` entry when its node is contextualized.
 export function descriptionUtterance(description: string, contextualized: boolean, ctx: WalkContext): Piece {
   const text = contextualized ? resolveEntryText(ctx, "description", undefined, { description }) : undefined;
-  return text === undefined ? formatDescription(description, ctx) : formatEntryText(text, ctx);
+  return text === undefined ? formatContentText(description, ctx) : formatEntryText(text, ctx);
 }
 
 // Falls back to the bare number when the catalog has no `parts` entry.

@@ -3,13 +3,14 @@ import type { LocatorOptions } from "../decorator/createLocator.js";
 import type { UtteranceOffset } from "../utterance.js";
 import type { Piece } from "./piece.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
-import { pieceText, substitutedBareLocate } from "./mergeUtterances.js";
+import { pieceText } from "./mergeUtterances.js";
 import { recordPage, type PageChar, type PageRun } from "./pageRecord.js";
 import { collapseSpaces, stripSsmlTags } from "./plainText.js";
-import { pageTextOf, plainTextOf } from "./tableStructure.js";
+import { plainTextOf } from "./tableStructure.js";
+import { nameLocate } from "./names.js";
 import { splitOnPlaceholders } from "./text.js";
 import { embeddedTargetRoleSet, interruptionRoleSet, textReferenceRoleSet, type WalkContext } from "./walkContext.js";
-import { nameReplacesText, nodeRoles, nodeText, readsLabel } from "./nodeFields.js";
+import { nameOf, nameReplacesText, nodeRoles, nodeText } from "./nodeFields.js";
 
 // In a span's `map`: a spoken space, and a spoken character its node's own text dropped (e.g. a bracket).
 const SPACE = -1;
@@ -29,7 +30,7 @@ interface TextSpan extends InBlock {
   map: number[];
   // Taken from text other than the node's own (a figure's or table's name), so never located bare.
   quotedOnly?: boolean;
-  // Where `ownText` isn't the page's: a label read in place of its element's text, or the point a marker's text is left out at.
+  // Where `ownText` isn't the page's: the point a marker's text is left out at.
   offPage?: Range[];
 }
 
@@ -63,41 +64,43 @@ export function setAliasSpan(piece: Piece, node: GuidedNavigationObject, range: 
 const positions = (from: number, to: number) => Array.from({ length: to - from }, (_, k) => from + k);
 
 // `ownText` spoken whole from `at` in the utterance: e.g. a cell's value in its header's announcement.
-// In the node's own text, an aria-labelled child's label is that child's, as when read in running text.
-export function setQuotedSpan(utterance: Piece, node: GuidedNavigationObject, ownText: string, at: number): void {
+// In the node's own text, an inline element's name is read in place of its text, as in running text.
+export function setQuotedSpan(utterance: Piece, node: GuidedNavigationObject, ownText: string, at: number, ctx: WalkContext): void {
   if (ownText !== spokenOwnTextOf(node)) {
     setSpans(utterance, [{ node, ownText, at, map: positions(0, ownText.length), quotedOnly: true }]);
     return;
   }
   const page = plainTextOf(node);
   const embedded = embeddedRanges(node);
-  const offPage = embedded.filter(({ child }) => readsOffPage(child)).map(({ start, end }) => ({ start, end }));
-  const labelled = embedded.filter(({ child }) => readsLabel(child));
-  if (labelled.length === 0) {
+  const offPage = embedded.filter(({ child }) => holdsMarker(child)).map(({ start, end }) => ({ start, end }));
+  const named = embedded.filter(({ child }) => nameReplacesText(child));
+  if (named.length === 0) {
     setSpans(utterance, [{ node, ownText, at, map: positions(0, ownText.length), offPage }]);
     return;
   }
-  // Spaces around a label are spoken, not its element's text, as the aligner places running text.
+  // Spaces around a name are spoken, not its element's text, as the aligner places running text.
   const ownMap = (from: number, to: number) => positions(from, to).map((p) => (isSpace(page[p]) ? SPACE : p));
-  const spans: TextSpan[] = [];
+  const spans: SourceSpan[] = [];
   let from = 0;
-  // How much longer the spoken text is than the page's so far, where names were read in place of their elements' text.
-  let shift = 0;
-  for (const { child, start, end } of labelled) {
-    if (start > from) spans.push({ node, ownText: page, at: at + from + shift, map: ownMap(from, start), offPage });
-    const label = nameReplacesText(child) ? child.name! : page.slice(start, end);
-    spans.push({ node: child, ownText: label, at: at + start + shift, map: positions(0, label.length), block: { node, at: start } });
-    shift += label.length - (end - start);
+  // Where the page text at `from` is spoken, names being read in place of their elements' text.
+  let spokenAt = at;
+  for (const { child, start, end } of named) {
+    if (start > from) spans.push({ node, ownText: page, at: spokenAt, map: ownMap(from, start), offPage });
+    spokenAt += start - from;
+    const name = nameOf(child)!;
+    const alias = nameLocate(child, ctx);
+    if (alias) spans.push({ node: child, at: spokenAt, start: 0, end: end - start, alias, length: name.length, block: { node, at: start } });
+    spokenAt += name.length;
     from = end;
   }
-  if (from < page.length) spans.push({ node, ownText: page, at: at + from + shift, map: ownMap(from, page.length), offPage });
+  if (from < page.length) spans.push({ node, ownText: page, at: spokenAt, map: ownMap(from, page.length), offPage });
   setSpans(utterance, spans);
 }
 
 // A node's own text as spoken: as printed, but with a name read in place of an inline element's text.
 export function spokenOwnTextOf(node: GuidedNavigationObject): string {
+  if (nameReplacesText(node)) return nameOf(node)!;
   const page = plainTextOf(node);
-  if (nameReplacesText(node)) return page;
   let spoken = "";
   let from = 0;
   for (const { child, start, end } of embeddedRanges(node)) {
@@ -135,9 +138,6 @@ function embeddedRanges(node: GuidedNavigationObject): { child: GuidedNavigation
 export function holdsMarker(child: GuidedNavigationObject): boolean {
   return nodeRoles(child).some((role) => interruptionRoleSet.has(role) && !textReferenceRoleSet.has(role));
 }
-
-// A label is read in place of its element's text; a marker's is left out of the node's.
-const readsOffPage = (child: GuidedNavigationObject) => readsLabel(child) || holdsMarker(child);
 
 const lengthOf = (span: SourceSpan) => (isText(span) ? span.map.length : span.length!);
 
@@ -215,7 +215,7 @@ export function ownTextAligner(node: GuidedNavigationObject): OwnTextAligner {
         skipped.push({ embedding, range: { start: from, end: from }, end: from });
         continue;
       }
-      const text = pageTextOf(embedding.child);
+      const text = plainTextOf(embedding.child);
       const match = matchFrom(text, from);
       if (!match) continue;
       const first = match.map.findIndex((position) => position >= 0);
@@ -265,7 +265,7 @@ export function placeInBlock(piece: Piece, child: GuidedNavigationObject, block:
 
 // Gives the spans read from `node`'s own text where its `embedded` children make it differ from the page.
 export function markOffPage(pieces: Piece[], node: GuidedNavigationObject, embedded: Embedding[]): void {
-  const offPage = embedded.flatMap(({ child, range }) => (range && readsOffPage(child) ? [range] : []));
+  const offPage = embedded.flatMap(({ child, range }) => (range && holdsMarker(child) ? [range] : []));
   if (offPage.length === 0) return;
   for (const piece of pieces) piece.spans = piece.spans?.map((span) => (span.node === node && isText(span) ? { ...span, offPage } : span));
 }
@@ -324,6 +324,16 @@ function runLocate(span: TextSpan, start: number, end: number, nodeRef: NonNulla
   return locate;
 }
 
+// A name read in place of an inline element's text, quoted in its block with the text around it, which tells it apart
+// from the same text elsewhere there; none when the element has its own box.
+function nameLocateInBlock(span: AliasSpan, ctx: WalkContext): LocatorOptions | undefined {
+  if (!span.block || span.end === span.start || !nameReplacesText(span.node) || resolveNodeLocate(span.node, ctx.ancestorChains)?.own) return undefined;
+  const blockRef = resolveNodeLocate(span.block.node, ctx.ancestorChains);
+  if (!blockRef) return undefined;
+  const block: TextSpan = { node: span.block.node, ownText: plainTextOf(span.block.node), at: 0, map: [] };
+  return runLocate(block, span.block.at + span.start, span.block.at + span.end, blockRef, false);
+}
+
 // An utterance's `offsets`: one per stretch of a node's own text it speaks.
 export function buildOffsets(utterance: Piece, ctx: WalkContext): UtteranceOffset[] {
   type Run = { span: SourceSpan; nodeRef: ReturnType<typeof resolveNodeLocate>; start: number; end: number };
@@ -341,21 +351,12 @@ export function buildOffsets(utterance: Piece, ctx: WalkContext): UtteranceOffse
   const offsets: UtteranceOffset[] = located.map(({ span, nodeRef, start, end }, k) => {
     if (!isText(span)) {
       for (let i = span.at; i < Math.min(span.at + span.length!, text.length); i++) chars[i] = { offset: k, at: -1 };
-      return { start, end, locate: span.alias };
+      return { start, end, locate: nameLocateInBlock(span, ctx) ?? span.alias };
     }
-    const substituted = readsLabel(span.node) ? substitutedBareLocate(span.node, ctx) : undefined;
     span.map.forEach((position, i) => {
-      if (position >= start && position < end && span.at + i < text.length) chars[span.at + i] = { offset: k, at: substituted ? -1 : position - start };
+      if (position >= start && position < end && span.at + i < text.length) chars[span.at + i] = { offset: k, at: position - start };
     });
-    // Like an alias, a name read in place of a node's text spans that text, which is on the page: quoted in its block, in context.
-    if (substituted && nameReplacesText(span.node)) {
-      const length = pageTextOf(span.node).length;
-      const blockRef = span.block && resolveNodeLocate(span.block.node, ctx.ancestorChains);
-      if (!span.block || !blockRef) return { start: 0, end: length, locate: substituted };
-      const block: TextSpan = { node: span.block.node, ownText: plainTextOf(span.block.node), at: 0, map: [] };
-      return { start: 0, end: length, locate: runLocate(block, span.block.at, span.block.at + length, blockRef, false) };
-    }
-    return { start, end, locate: substituted ?? runLocate(span, start, end, nodeRef, speaksAll) };
+    return { start, end, locate: runLocate(span, start, end, nodeRef, speaksAll) };
   });
   if (offsets.length > 0) {
     const texts = located.map(({ span, start, end }) => (isText(span) ? span.ownText.slice(start, end) : ""));
@@ -374,8 +375,8 @@ function printedWith(node: GuidedNavigationObject, spans: SourceSpan[], ctx: Wal
   return refs.every((ref) => spans.every((span) => span.node === ref || ctx.ancestorChains.get(span.node)?.includes(ref)));
 }
 
-// Each span's runs as read from the page, in spoken order, placed in their block's text. An alias's abbreviation is on the
-// page; a label's or name's words aren't, nor a target read in place of its reference.
+// Each span's runs as read from the page, in spoken order, placed in their block's text. An alias's abbreviation, or the
+// text a name is read in place of, is on the page; a target read in place of its reference isn't.
 function pageRuns(spans: SourceSpan[], runsBySpan: Range[][], ctx: WalkContext): PageRun[] {
   const order = spans.map((_, s) => s).sort((a, b) => spans[a].at - spans[b].at);
   return order.flatMap((s): PageRun[] => {
@@ -385,8 +386,6 @@ function pageRuns(spans: SourceSpan[], runsBySpan: Range[][], ctx: WalkContext):
     if (!printedWith(node, spans, ctx) || (isText(span) && span.quotedOnly)) return [{ offPage: true, spokenEnd }];
     const { node: block, at } = span.block ?? { node, at: 0 };
     const blockText = block === node && isText(span) ? span.ownText : plainTextOf(block);
-    // A label is read in place of its element's text, which is cut out of its block's.
-    if (readsLabel(node)) return [{ offPage: true, spokenEnd, ...(span.block && { block, start: at, end: at + pageTextOf(node).length }) }];
     if (!isText(span)) return [{ block, blockText, start: at + span.start, end: at + span.end, spokenStart: span.at, spokenEnd }];
     return runsBySpan[s].flatMap(({ start, end }): PageRun[] => {
       const spoken = span.map.flatMap((position, i) => (position >= start && position < end ? [span.at + i] : []));

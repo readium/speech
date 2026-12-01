@@ -81,9 +81,9 @@ test("resolveUtteranceSourceText gives the page text an utterance reads, in ever
     ),
     {
       markup: '<p>See <a href="#a" aria-label="First">1</a> <a href="#b" aria-label="Second">2</a> now.</p>',
-      texts: ["See now."],
+      texts: ["See 1 2 now."],
     },
-    { markup: '<p>See <a href="#a" aria-label="First">1</a>, then stop.</p>', texts: ["See, then stop."] },
+    { markup: '<p>See <a href="#a" aria-label="First">1</a>, then stop.</p>', texts: ["See 1, then stop."] },
     {
       markup: '<p>Add a cup<span role="doc-pagebreak" aria-label="12"></span>, then stir.</p>',
       options: { interruptions: { pagebreak: "inline" } },
@@ -189,7 +189,7 @@ test("resolveUtteranceSourceText gives a footnote read after its sentence its ow
   t.deepEqual(utterances.map(resolveUtteranceSourceText), ["The plan failed. It was revised.", "See the 1948 report."]);
 });
 
-test("resolveUtteranceSourceText leaves out a label read in place of its element in a table cell, in every format and segmentation", async (t) => {
+test("resolveUtteranceSourceText gives a link label in a table cell its link's text, in every format and segmentation", async (t) => {
   const doc = new DOMParser().parseFromString(
     '<body><table><tr><th>Step</th></tr><tr><td>See <a href="#x" aria-label="First">1</a> now.</td></tr></table></body>',
     "text/html",
@@ -199,7 +199,7 @@ test("resolveUtteranceSourceText leaves out a label read in place of its element
     for (const segmentation of [{ mode: "structure" }, { mode: "sentence" }, { mode: "sentence", reconstruct: true }] as const) {
       const utterances = await extractUtterances(gnd, { format, segmentation });
       const cell = utterances.find((u) => (u.plain ?? u.ssml)?.includes("First"))!;
-      t.is(resolveUtteranceSourceText(cell), "See now.", `${format}, ${JSON.stringify(segmentation)}`);
+      t.is(resolveUtteranceSourceText(cell), "See 1 now.", `${format}, ${JSON.stringify(segmentation)}`);
     }
   }
 });
@@ -267,11 +267,14 @@ test("resolveUtteranceSourceText places each occurrence of a repeated placeholde
   }
 });
 
-test("resolveUtteranceSourceText is undefined for text not on the page", async (t) => {
+test("resolveUtteranceSourceText gives a link label read as its own sentence its link's text", async (t) => {
   const gnd = parseMarkup('<p>Into speech. <a href="#ref" aria-label="Source: Wikipedia, Speech synthesis">[source]</a></p>', undefined, {
     textrefs: { roles: true },
   });
   const utterances = await extractUtterances(gnd, { format: "plain", segmentation: { mode: "sentence" } });
-  t.deepEqual(utterances.map(resolveUtteranceSourceText), ["Into speech.", undefined]);
+  t.deepEqual(utterances.map(resolveUtteranceSourceText), ["Into speech.", "[source]"]);
+});
+
+test("resolveUtteranceSourceText is undefined for text not on the page", (t) => {
   t.is(resolveUtteranceSourceText({ plain: "Some synthesized announcement." }), undefined);
 });
