@@ -42,12 +42,18 @@ test("a name in an announcement is escaped in SSML", async (t) => {
   t.is(utterance.ssml, "Image with a label: Chat &amp; chien");
 });
 
-test("a table's name in its announcement highlights only the name", async (t) => {
-  const gnd = GuidedNavigationObject.deserializeArray([
-    { role: ["table"], textref: "#css(table)", name: "Ventes", children: [{ role: ["row"], children: [{ role: ["cell"], text: { plain: "Mars", language: "fr" } }] }] },
-  ])!;
-  const [utterance] = await extractUtterances(gnd, { contextualize: ["table"] });
-  t.deepEqual(utterance.offsets, [{ start: 0, end: 6, locate: { cssSelector: "table", text: { highlight: "Ventes" } } }]);
+test("a table's name printed by its caption highlights the caption's text in the table's announcement", async (t) => {
+  const nodes = parseMarkup("<table><caption>Ventes</caption><tr><td>Mars</td></tr></table>", undefined, { textrefs: true });
+  const [utterance] = await extractUtterances(nodes, { contextualize: ["table"] });
+  t.is(utterance.plain, "Table: Ventes. 1 line. 1 column.");
+  t.deepEqual(utterance.offsets, [{ start: 0, end: 6, locate: { cssSelector: "caption", text: { highlight: "Ventes" } } }]);
+});
+
+test("a table's name from aria-label, not on the page, highlights nothing in the table's announcement", async (t) => {
+  const nodes = parseMarkup('<table aria-label="Ventes"><tr><td>Mars</td></tr></table>', undefined, { textrefs: true });
+  const [utterance] = await extractUtterances(nodes, { contextualize: ["table"] });
+  t.is(utterance.plain, "Table: Ventes. 1 line. 1 column.");
+  t.is(utterance.offsets, undefined);
 });
 
 test("content declared in languages differing only in case is one language", async (t) => {
@@ -65,7 +71,7 @@ function tableNamedByNotedCaption(): GuidedNavigationObject[] {
   return GuidedNavigationObject.deserializeArray([
     {
       role: ["table"],
-      name: "Results",
+      name: "Results1",
       children: [
         {
           id: "c",

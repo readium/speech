@@ -5,7 +5,7 @@ import { resolveNodeLocate, subLocateFor } from "./locate.js";
 import { nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan } from "./sourceSpans.js";
-import { computeTableStructure, plainTextOf, spokenNameOf } from "./tableStructure.js";
+import { childPrintingName, computeTableStructure, plainTextOf } from "./tableStructure.js";
 import { formatDescription, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
@@ -47,13 +47,12 @@ export function scopeToQuote(utterance: Piece, at: number | undefined, quoteText
   utterance.locate = resolved.own ? resolved.ref : subLocateFor(resolved.ref, quoteText);
 }
 
-// `value` is always real DOM text, scoped to the node's own content. `name` is scoped as a quote within the node only for figure/table.
+// `value` is always real DOM text, scoped to the node's own content. `name` is scoped as a quote within the child printing it, if any.
 function scopeToOwnValue(
   utterance: Piece,
   entry: { base: string; variantKey?: string },
   node: GuidedNavigationObject,
   ctx: WalkContext,
-  role: string,
   params?: Record<string, string>,
 ): void {
   const value = params?.value;
@@ -67,9 +66,9 @@ function scopeToOwnValue(
     return;
   }
   const name = params?.name;
-  if (name !== undefined && name === nameOf(node) && (role === "figure" || role === "table")) {
-    scopeToQuote(utterance, paramAt(ctx, entry, params, "name"), name, node, ctx);
-  }
+  if (name === undefined || name !== nameOf(node)) return;
+  const printing = childPrintingName(name, node, ctx);
+  if (printing) scopeToQuote(utterance, paramAt(ctx, entry, params, "name"), name, printing, ctx);
 }
 
 // Speaks `role`'s catalog entry for this `phase`: `inline` only has
@@ -90,11 +89,11 @@ export function pushRoleContextualization(
   const isBlock = ctx.i18n.exists(`${role}.block.start`) || ctx.i18n.exists(`${role}.block.end`);
   if (isBlock && ctx.contextualizationShapes[role] !== "inline") {
     const base = phase === "before" ? `${role}.block.start` : `${role}.block.end`;
-    push(out, node, entryUtterances(base, variantKey, params, node, role, ctx));
+    push(out, node, entryUtterances(base, variantKey, params, node, ctx));
     return;
   }
   if (phase === "before") {
-    push(out, node, entryUtterances(`${role}.inline`, variantKey, params, node, role, ctx));
+    push(out, node, entryUtterances(`${role}.inline`, variantKey, params, node, ctx));
   }
 }
 
@@ -111,30 +110,19 @@ function entryUtterances(
   variantKey: string | undefined,
   params: Record<string, string> | undefined,
   node: GuidedNavigationObject,
-  role: string,
   ctx: WalkContext,
 ): Piece[] {
   const text = resolveEntryText(ctx, base, variantKey, params);
   if (!text) return [];
   const utterance = formatEntryText(text, ctx);
-  scopeToOwnValue(utterance, { base, variantKey }, node, ctx, role, params);
+  scopeToOwnValue(utterance, { base, variantKey }, node, ctx, params);
   return [utterance];
 }
 
 // A node's description, through the catalog's `description` entry when its node is contextualized.
-export function descriptionUtterance(
-  description: string,
-  node: GuidedNavigationObject,
-  roles: GndRole[],
-  contextualized: boolean,
-  ctx: WalkContext,
-): Piece {
-  const params = { description };
-  const text = contextualized ? resolveEntryText(ctx, "description", undefined, params) : undefined;
-  const utterance = text === undefined ? formatDescription(description, ctx) : formatEntryText(text, ctx);
-  const at = text === undefined ? 0 : paramAt(ctx, { base: "description" }, params, "description");
-  if (roles.includes("figure") || roles.includes("table")) scopeToQuote(utterance, at, description, node, ctx);
-  return utterance;
+export function descriptionUtterance(description: string, contextualized: boolean, ctx: WalkContext): Piece {
+  const text = contextualized ? resolveEntryText(ctx, "description", undefined, { description }) : undefined;
+  return text === undefined ? formatDescription(description, ctx) : formatEntryText(text, ctx);
 }
 
 // Falls back to the bare number when the catalog has no `parts` entry.
@@ -149,7 +137,7 @@ type ContextualizationParamsProvider = (node: GuidedNavigationObject, ctx: WalkC
 // Any node with a `name` gets `{{ name }}` interpolated,
 // whatever its role, plus a labelled/unlabelled variant a catalog entry can opt into.
 function genericNameParams(node: GuidedNavigationObject): ContextualizationParams {
-  const name = spokenNameOf(node);
+  const name = nameOf(node);
   if (name === undefined) return { variantKey: "unlabelled" };
   return { variantKey: "labelled", params: { name } };
 }

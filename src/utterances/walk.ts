@@ -2,7 +2,7 @@ import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import type { Interruption } from "./types.js";
 import { languageFor, overrideLangTags, stripLangTags } from "./language.js";
-import { descriptionOf, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
+import { descriptionOf, nameOf, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
 import {
   enclosedPlaceholders,
   hasLangTag,
@@ -23,13 +23,12 @@ import {
   isRoleContextualized,
   pushRoleContextualization,
   resolveEntryText,
-  scopeToQuote,
 } from "./contextualization.js";
 import { applyFormat, mergeUtterances, pieceText } from "./mergeUtterances.js";
 import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, setAliasSpan, setSpans, type Embedding } from "./sourceSpans.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
 import { isPageNumber } from "./pageNumber.js";
-import { plainTextOf, redundantCaptionOf, spokenNameOf } from "./tableStructure.js";
+import { childSaidByAnnouncement, contentPrints, plainTextOf } from "./tableStructure.js";
 import { formatDescription, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
 import { endsWithSentenceTerminator } from "./abbreviationAlias.js";
 import { nestTags, type Piece } from "./piece.js";
@@ -50,6 +49,12 @@ function isSkipped(roles: GndRole[], ctx: WalkContext): boolean {
     ctx.skip.size > 0 &&
     roles.some((role) => ctx.skip.has(role) && !interruptionRoleSet.has(role) && !isDroppedByAnotherRole(role, roles, ctx))
   );
+}
+
+// Whether a firing role folds the node's name into its own announcement.
+function foldsNameOf(node: GuidedNavigationObject, ctx: WalkContext): boolean {
+  const roles = nodeRoles(node);
+  return roles.some((role) => nameFoldingRoleSet.has(role) && ctx.contextualize.has(role) && !isDroppedByAnotherRole(role, roles, ctx));
 }
 
 // The `interruptions` setting of a node's interruption role, undefined when it has none.
@@ -416,7 +421,7 @@ function walkNode(
   ownTextInValue = false,
 ): void {
   const roles = nodeRoles(node);
-  const name = spokenNameOf(node);
+  const name = nameOf(node);
   // A text reference read "never" keeps its own text, without its embedded target.
   const never = interruptionOf(roles, ctx) === "never";
   const skipsTarget = never && roles.some((role) => textReferenceRoleSet.has(role));
@@ -451,18 +456,14 @@ function walkNode(
     pushRoleContextualization(out, node, ctx, role, "before", variantKey, params);
   }
 
-  // Unless a firing role folded it into its own announcement (e.g. "Table: Team roster. 3 lines...").
-  const foldsName = keptRoles.some((role) => nameFoldingRoleSet.has(role) && ctx.contextualize.has(role));
-  if (name !== undefined && !foldsName) {
-    const utterance = formatDescription(name, ctx);
-    // Only a figure's or table's name is located, as a quote within it.
-    if (roles.includes("figure") || roles.includes("table")) scopeToQuote(utterance, 0, name, node, ctx);
-    push(out, node, [utterance]);
+  // Unless a firing role folded it into its own announcement (e.g. "Table: Team roster. 3 lines..."), or the content reads it.
+  if (name !== undefined && !foldsNameOf(node, ctx) && !contentPrints(name, node, ctx)) {
+    push(out, node, [formatDescription(name, ctx)]);
   }
   const description = descriptionOf(node);
-  if (description !== undefined) {
+  if (description !== undefined && !contentPrints(description, node, ctx)) {
     const contextualized = contextualizedRoles.some((role) => ctx.contextualize.has(role));
-    push(out, node, [descriptionUtterance(description, node, roles, contextualized, ctx)]);
+    push(out, node, [descriptionUtterance(description, contextualized, ctx)]);
   }
 
   // A noteref's own visible text (e.g. "[1]") is a visual marker only,
@@ -539,8 +540,8 @@ function walkNode(
             walkNode(child, out, ctx, index === 0 ? childSuppress : false, undefined, inValue);
           });
         } else {
-          const caption = redundantCaptionOf(node);
-          walk(caption ? node.children.filter((child) => child !== caption) : node.children, out, ctx, childSuppress);
+          const said = childSaidByAnnouncement(node, ctx, (n) => !isSkipped(nodeRoles(n), ctx) && foldsNameOf(n, ctx));
+          walk(said ? node.children.filter((child) => child !== said) : node.children, out, ctx, childSuppress);
         }
       }
     }
