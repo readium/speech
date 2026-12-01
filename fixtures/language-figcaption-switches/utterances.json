@@ -8,8 +8,7 @@
       ],
       "utterances": [
         {
-          "plain": "x",
-          "language": "fr"
+          "plain": "x"
         },
         {
           "plain": "Le cat dort",
@@ -41,8 +40,7 @@
       ],
       "utterances": [
         {
-          "plain": "x",
-          "language": "fr"
+          "plain": "x"
         },
         {
           "plain": "Le",
@@ -151,8 +149,7 @@
           "language": "en"
         },
         {
-          "plain": "x",
-          "language": "fr"
+          "plain": "x"
         },
         {
           "plain": "Le cat dort",
@@ -197,8 +194,7 @@
           "language": "en"
         },
         {
-          "plain": "x",
-          "language": "fr"
+          "plain": "x"
         },
         {
           "plain": "Le",
@@ -315,12 +311,8 @@
       ],
       "utterances": [
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: x",
           "language": "en"
-        },
-        {
-          "plain": "x",
-          "language": "fr"
         },
         {
           "plain": "Le cat dort",
@@ -361,12 +353,8 @@
       ],
       "utterances": [
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: x",
           "language": "en"
-        },
-        {
-          "plain": "x",
-          "language": "fr"
         },
         {
           "plain": "Le",
@@ -490,12 +478,8 @@
           "language": "en"
         },
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: x",
           "language": "en"
-        },
-        {
-          "plain": "x",
-          "language": "fr"
         },
         {
           "plain": "Le cat dort",
@@ -543,12 +527,8 @@
           "language": "en"
         },
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: x",
           "language": "en"
-        },
-        {
-          "plain": "x",
-          "language": "fr"
         },
         {
           "plain": "Le",
@@ -668,8 +648,7 @@
       ],
       "utterances": [
         {
-          "plain": "x",
-          "language": "fr"
+          "plain": "x"
         },
         {
           "plain": "Caption.",
@@ -714,8 +693,7 @@
       ],
       "utterances": [
         {
-          "plain": "x",
-          "language": "fr"
+          "plain": "x"
         },
         {
           "plain": "Caption.",
@@ -846,8 +824,7 @@
           "language": "en"
         },
         {
-          "plain": "x",
-          "language": "fr"
+          "plain": "x"
         },
         {
           "plain": "Caption.",
@@ -899,8 +876,7 @@
           "language": "en"
         },
         {
-          "plain": "x",
-          "language": "fr"
+          "plain": "x"
         },
         {
           "plain": "Caption.",
@@ -1033,12 +1009,8 @@
       ],
       "utterances": [
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: x",
           "language": "en"
-        },
-        {
-          "plain": "x",
-          "language": "fr"
         },
         {
           "plain": "Caption.",
@@ -1086,12 +1058,8 @@
       ],
       "utterances": [
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: x",
           "language": "en"
-        },
-        {
-          "plain": "x",
-          "language": "fr"
         },
         {
           "plain": "Caption.",
@@ -1231,12 +1199,8 @@
           "language": "en"
         },
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: x",
           "language": "en"
-        },
-        {
-          "plain": "x",
-          "language": "fr"
         },
         {
           "plain": "Caption.",
@@ -1291,12 +1255,8 @@
           "language": "en"
         },
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: x",
           "language": "en"
-        },
-        {
-          "plain": "x",
-          "language": "fr"
         },
         {
           "plain": "Caption.",
@@ -5221,8 +5181,7 @@
       ],
       "utterances": [
         {
-          "ssml": "x",
-          "language": "fr"
+          "ssml": "x"
         },
         {
           "ssml": "Le cat dort",
@@ -5254,8 +5213,7 @@
       ],
       "utterances": [
         {
-          "ssml": "x",
-          "language": "fr"
+          "ssml": "x"
         },
         {
           "ssml": "Le <lang xml:lang=\"en\">cat</lang> dort",
@@ -5356,8 +5314,7 @@
           "language": "en"
         },
         {
-          "ssml": "x",
-          "language": "fr"
+          "ssml": "x"
         },
         {
           "ssml": "Le cat dort",
@@ -5402,8 +5359,7 @@
           "language": "en"
         },
         {
-          "ssml": "x",
-          "language": "fr"
+          "ssml": "x"
         },
         {
           "ssml": "Le <lang xml:lang=\"en\">cat</lang> dort",
@@ -5512,7 +5468,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">x</lang>",
+          "ssml": "Image with a label: x",
           "language": "en"
         },
         {
@@ -5554,7 +5510,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">x</lang>",
+          "ssml": "Image with a label: x",
           "language": "en"
         },
         {
@@ -5671,7 +5627,7 @@
           "language": "en"
         },
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">x</lang>",
+          "ssml": "Image with a label: x",
           "language": "en"
         },
         {
@@ -5720,7 +5676,7 @@
           "language": "en"
         },
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">x</lang>",
+          "ssml": "Image with a label: x",
           "language": "en"
         },
         {
@@ -5833,8 +5789,7 @@
       ],
       "utterances": [
         {
-          "ssml": "x",
-          "language": "fr"
+          "ssml": "x"
         },
         {
           "ssml": "Caption.",
@@ -5879,8 +5834,7 @@
       ],
       "utterances": [
         {
-          "ssml": "x",
-          "language": "fr"
+          "ssml": "x"
         },
         {
           "ssml": "Caption.",
@@ -6003,8 +5957,7 @@
           "language": "en"
         },
         {
-          "ssml": "x",
-          "language": "fr"
+          "ssml": "x"
         },
         {
           "ssml": "Caption.",
@@ -6056,8 +6009,7 @@
           "language": "en"
         },
         {
-          "ssml": "x",
-          "language": "fr"
+          "ssml": "x"
         },
         {
           "ssml": "Caption.",
@@ -6182,7 +6134,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">x</lang>",
+          "ssml": "Image with a label: x",
           "language": "en"
         },
         {
@@ -6231,7 +6183,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">x</lang>",
+          "ssml": "Image with a label: x",
           "language": "en"
         },
         {
@@ -6364,7 +6316,7 @@
           "language": "en"
         },
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">x</lang>",
+          "ssml": "Image with a label: x",
           "language": "en"
         },
         {
@@ -6420,7 +6372,7 @@
           "language": "en"
         },
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">x</lang>",
+          "ssml": "Image with a label: x",
           "language": "en"
         },
         {

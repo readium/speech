@@ -4,12 +4,6 @@
 // Option sets grow exponentially with a fixture's roles: past this, its input covers more roles than it tests.
 export const maxUtterancesFileBytes = 10 * 1024 * 1024;
 
-// Expected output depends on aria substitution, which gnd.json can't carry: parsed from input markup instead.
-export const parsedInputFixtures = new Set([
-  "accessible-name-labelledby-aria-hidden",
-  "accessible-name-labelledby-hidden-attribute",
-]);
-
 // Role pools from a @readium/speech module (`build/` or `src/`).
 export function roleListsFrom(mod) {
   return {

@@ -101,7 +101,11 @@
       ],
       "utterances": [
         {
-          "plain": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
+          "plain": "Figure.",
+          "language": "en"
+        },
+        {
+          "plain": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
           "language": "en"
         },
         {
@@ -142,7 +146,10 @@
       ],
       "utterances": [
         {
-          "plain": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
+          "plain": "Figure."
+        },
+        {
+          "plain": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
         },
         {
           "plain": "Sales chart"
@@ -378,7 +385,11 @@
       ],
       "utterances": [
         {
-          "plain": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
+          "plain": "Figure.",
+          "language": "en"
+        },
+        {
+          "plain": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
           "language": "en"
         },
         {
@@ -423,7 +434,10 @@
       ],
       "utterances": [
         {
-          "plain": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
+          "plain": "Figure."
+        },
+        {
+          "plain": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
         },
         {
           "plain": "Image with a label: Sales chart"
@@ -2088,7 +2102,11 @@
       ],
       "utterances": [
         {
-          "plain": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
+          "plain": "Figure.",
+          "language": "en"
+        },
+        {
+          "plain": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
           "language": "en"
         }
       ]
@@ -2175,7 +2193,10 @@
       ],
       "utterances": [
         {
-          "plain": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
+          "plain": "Figure."
+        },
+        {
+          "plain": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
         }
       ]
     },
@@ -2280,7 +2301,11 @@
       ],
       "utterances": [
         {
-          "ssml": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
+          "ssml": "Figure.",
+          "language": "en"
+        },
+        {
+          "ssml": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
           "language": "en"
         },
         {
@@ -2321,7 +2346,10 @@
       ],
       "utterances": [
         {
-          "ssml": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
+          "ssml": "Figure."
+        },
+        {
+          "ssml": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
         },
         {
           "ssml": "Sales chart"
@@ -2557,7 +2585,11 @@
       ],
       "utterances": [
         {
-          "ssml": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
+          "ssml": "Figure.",
+          "language": "en"
+        },
+        {
+          "ssml": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
           "language": "en"
         },
         {
@@ -2602,7 +2634,10 @@
       ],
       "utterances": [
         {
-          "ssml": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
+          "ssml": "Figure."
+        },
+        {
+          "ssml": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
         },
         {
           "ssml": "Image with a label: Sales chart"
@@ -4267,7 +4302,11 @@
       ],
       "utterances": [
         {
-          "ssml": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
+          "ssml": "Figure.",
+          "language": "en"
+        },
+        {
+          "ssml": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season.",
           "language": "en"
         }
       ]
@@ -4354,7 +4393,10 @@
       ],
       "utterances": [
         {
-          "ssml": "Figure: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
+          "ssml": "Figure."
+        },
+        {
+          "ssml": "Description: Full audio description: sales grew 12% year over year, driven primarily by the Q4 holiday season."
         }
       ]
     }

@@ -8,8 +8,7 @@
       ],
       "utterances": [
         {
-          "plain": "Un chien",
-          "language": "fr"
+          "plain": "Un chien"
         },
         {
           "plain": "A dog",
@@ -138,8 +137,7 @@
           "language": "en"
         },
         {
-          "plain": "Un chien",
-          "language": "fr"
+          "plain": "Un chien"
         },
         {
           "plain": "A dog",
@@ -276,12 +274,8 @@
       ],
       "utterances": [
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: Un chien",
           "language": "en"
-        },
-        {
-          "plain": "Un chien",
-          "language": "fr"
         },
         {
           "plain": "A dog",
@@ -428,12 +422,8 @@
           "language": "en"
         },
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: Un chien",
           "language": "en"
-        },
-        {
-          "plain": "Un chien",
-          "language": "fr"
         },
         {
           "plain": "A dog",
@@ -573,8 +563,7 @@
       ],
       "utterances": [
         {
-          "plain": "Un chien",
-          "language": "fr"
+          "plain": "Un chien"
         },
         {
           "plain": "Caption.",
@@ -728,8 +717,7 @@
           "language": "en"
         },
         {
-          "plain": "Un chien",
-          "language": "fr"
+          "plain": "Un chien"
         },
         {
           "plain": "Caption.",
@@ -885,12 +873,8 @@
       ],
       "utterances": [
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: Un chien",
           "language": "en"
-        },
-        {
-          "plain": "Un chien",
-          "language": "fr"
         },
         {
           "plain": "Caption.",
@@ -1056,12 +1040,8 @@
           "language": "en"
         },
         {
-          "plain": "Image with a label:",
+          "plain": "Image with a label: Un chien",
           "language": "en"
-        },
-        {
-          "plain": "Un chien",
-          "language": "fr"
         },
         {
           "plain": "Caption.",
@@ -4890,8 +4870,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Un chien",
-          "language": "fr"
+          "ssml": "Un chien"
         },
         {
           "ssml": "A dog",
@@ -5020,8 +4999,7 @@
           "language": "en"
         },
         {
-          "ssml": "Un chien",
-          "language": "fr"
+          "ssml": "Un chien"
         },
         {
           "ssml": "A dog",
@@ -5158,7 +5136,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">Un chien</lang>",
+          "ssml": "Image with a label: Un chien",
           "language": "en"
         },
         {
@@ -5306,7 +5284,7 @@
           "language": "en"
         },
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">Un chien</lang>",
+          "ssml": "Image with a label: Un chien",
           "language": "en"
         },
         {
@@ -5447,8 +5425,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Un chien",
-          "language": "fr"
+          "ssml": "Un chien"
         },
         {
           "ssml": "Caption.",
@@ -5602,8 +5579,7 @@
           "language": "en"
         },
         {
-          "ssml": "Un chien",
-          "language": "fr"
+          "ssml": "Un chien"
         },
         {
           "ssml": "Caption.",
@@ -5759,7 +5735,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">Un chien</lang>",
+          "ssml": "Image with a label: Un chien",
           "language": "en"
         },
         {
@@ -5926,7 +5902,7 @@
           "language": "en"
         },
         {
-          "ssml": "Image with a label: <lang xml:lang=\"fr\">Un chien</lang>",
+          "ssml": "Image with a label: Un chien",
           "language": "en"
         },
         {
