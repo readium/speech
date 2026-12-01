@@ -42,6 +42,20 @@ test("resolveUtteranceLocate in sentence mode locates a link label in a table ce
   }
 });
 
+test("resolveUtteranceLocate locates each expansion of an abbreviation used twice in a paragraph on its own occurrence", async (t) => {
+  const abbr = '<abbr title="World Health Organization">WHO</abbr>';
+  const gnd = parseMarkup(`<p>${abbr} met. Then ${abbr} left.</p>`, undefined, { textrefs: { roles: true } });
+  for (const abbreviation of ["inline", "after"] as const) {
+    for (const format of ["plain", "ssml"] as const) {
+      const utterances = await extractUtterances(gnd, { format, segmentation: { mode: "sentence" }, interruptions: { abbreviation } });
+      const second = utterances.find((u) => (u.plain ?? u.ssml)?.includes("Then"))!;
+      const locates = resolveUtteranceLocate(second, "sentence").filter((locate) => locate.text?.highlight === "WHO");
+      t.true(locates.length > 0, `${abbreviation}, ${format}`);
+      for (const locate of locates) t.is(locate.text?.before, "WHO met. Then ", `${abbreviation}, ${format}`);
+    }
+  }
+});
+
 test("resolveUtteranceLocate returns the utterance's own locate in structure mode, even with multiple offset pieces", (t) => {
   const utterance = {
     plain: "See note 1.",

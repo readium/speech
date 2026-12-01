@@ -25,8 +25,7 @@ import {
   resolveEntryText,
 } from "./contextualization.js";
 import { applyFormat, mergeUtterances, pieceText } from "./mergeUtterances.js";
-import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, setAliasSpan, setSpans, type Embedding } from "./sourceSpans.js";
-import { resolveNodeLocate, subLocateFor } from "./locate.js";
+import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, locateInOwnText, setAliasSpan, setSpans, type Embedding } from "./sourceSpans.js";
 import { isPageNumber } from "./pageNumber.js";
 import { childSaidByAnnouncement, contentPrints, namePieces } from "./names.js";
 import { formatContentText, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
@@ -183,14 +182,12 @@ function isDeferred(child: GuidedNavigationObject, ctx: WalkContext): boolean {
 // An alias isn't on the page, so it's located on its abbreviation instead, at `range` in the node's own text.
 function locateOnAbbreviation(
   aliasPieces: Piece[],
-  abbreviation: string,
   range: { start: number; end: number },
   node: GuidedNavigationObject,
   ctx: WalkContext,
 ): void {
-  const nodeRef = resolveNodeLocate(node, ctx.ancestorChains);
-  if (!nodeRef) return;
-  const locate = subLocateFor(nodeRef.ref, abbreviation);
+  const locate = locateInOwnText(node, range.start, range.end, ctx);
+  if (!locate) return;
   ctx.aliasLocates.add(locate);
   for (const piece of aliasPieces) {
     piece.locate = locate;
@@ -241,7 +238,7 @@ function emitWithPlaceholders(
     const aliasPieces = pieces.slice(before);
     const abbreviationText = stripSsmlTags(segment.abbreviationText!);
     const range = abbreviationInline ? ownRange([aligner.place(abbreviationText)]) : abbreviationRange;
-    if (range) locateOnAbbreviation(aliasPieces, abbreviationText, range, node, ctx);
+    if (range) locateOnAbbreviation(aliasPieces, range, node, ctx);
     const abbreviation = abbreviationInline ? abbreviationText : undefined;
     aliasPieces.forEach((piece, k) => aliases.set(piece, k === 0 ? abbreviation : undefined));
   };

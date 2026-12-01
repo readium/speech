@@ -324,14 +324,18 @@ function runLocate(span: TextSpan, start: number, end: number, nodeRef: NonNulla
   return locate;
 }
 
-// A name read in place of an inline element's text, quoted in its block with the text around it, which tells it apart
-// from the same text elsewhere there; none when the element has its own box.
-function nameLocateInBlock(span: AliasSpan, ctx: WalkContext): LocatorOptions | undefined {
-  if (!span.block || span.end === span.start || !nameReplacesText(span.node) || resolveNodeLocate(span.node, ctx.ancestorChains)?.own) return undefined;
-  const blockRef = resolveNodeLocate(span.block.node, ctx.ancestorChains);
-  if (!blockRef) return undefined;
-  const block: TextSpan = { node: span.block.node, ownText: plainTextOf(span.block.node), at: 0, map: [] };
-  return runLocate(block, span.block.at + span.start, span.block.at + span.end, blockRef, false);
+// `start`–`end` of `node`'s own text quoted with the text around it, which tells it apart from the same text elsewhere there.
+export function locateInOwnText(node: GuidedNavigationObject, start: number, end: number, ctx: WalkContext): LocatorOptions | undefined {
+  const nodeRef = resolveNodeLocate(node, ctx.ancestorChains);
+  if (!nodeRef) return undefined;
+  const offPage = embeddedRanges(node).filter(({ child }) => holdsMarker(child)).map(({ start, end }) => ({ start, end }));
+  return runLocate({ node, ownText: plainTextOf(node), at: 0, map: [], offPage }, start, end, nodeRef, false);
+}
+
+// An alias of an inline element's text, quoted in its block; none when the element has its own box.
+function aliasLocateInBlock(span: AliasSpan, ctx: WalkContext): LocatorOptions | undefined {
+  if (!span.block || span.end === span.start || resolveNodeLocate(span.node, ctx.ancestorChains)?.own) return undefined;
+  return locateInOwnText(span.block.node, span.block.at + span.start, span.block.at + span.end, ctx);
 }
 
 // An utterance's `offsets`: one per stretch of a node's own text it speaks.
@@ -351,7 +355,7 @@ export function buildOffsets(utterance: Piece, ctx: WalkContext): UtteranceOffse
   const offsets: UtteranceOffset[] = located.map(({ span, nodeRef, start, end }, k) => {
     if (!isText(span)) {
       for (let i = span.at; i < Math.min(span.at + span.length!, text.length); i++) chars[i] = { offset: k, at: -1 };
-      return { start, end, locate: nameLocateInBlock(span, ctx) ?? span.alias };
+      return { start, end, locate: aliasLocateInBlock(span, ctx) ?? span.alias };
     }
     span.map.forEach((position, i) => {
       if (position >= start && position < end && span.at + i < text.length) chars[span.at + i] = { offset: k, at: position - start };
