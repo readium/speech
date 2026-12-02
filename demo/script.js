@@ -32,6 +32,8 @@ const voiceSelect = document.getElementById("voiceSelect");
 const verbositySelect = document.getElementById("verbositySelect");
 const segmentationSelect = document.getElementById("segmentationSelect");
 const reconstructCheckbox = document.getElementById("reconstructCheckbox");
+const interruptionsGroup = document.getElementById("interruptionsGroup");
+const interruptionSelects = interruptionsGroup ? [...interruptionsGroup.querySelectorAll("select[data-role]")] : [];
 const speedInput = document.getElementById("speedInput");
 const speedValue = document.getElementById("speedValue");
 const utteranceStyleSelect = document.getElementById("utteranceStyleSelect");
@@ -297,6 +299,7 @@ function setupEventListeners() {
   if (verbositySelect) verbositySelect.addEventListener("change", handleVerbosityChange);
   if (segmentationSelect) segmentationSelect.addEventListener("change", handleSegmentationChange);
   if (reconstructCheckbox) reconstructCheckbox.addEventListener("change", handleReconstructChange);
+  for (const select of interruptionSelects) select.addEventListener("change", handleInterruptionChange);
   if (scenarioSelect) scenarioSelect.addEventListener("change", (e) => loadScenario(e.target.value));
   new ResizeObserver(() => applyScenarioLayouts(content)).observe(content);
   if (speedInput) speedInput.addEventListener("input", handleSpeedChange);
@@ -499,6 +502,13 @@ async function handleSegmentationChange(e) {
   editor.segmentation.value = e.target.value;
   await navigator.submitPreferences(editor.preferences);
   updateReconstructCheckbox();
+}
+
+async function handleInterruptionChange(e) {
+  if (!navigator) return;
+  const editor = navigator.preferencesEditor;
+  editor.interruptions.value = { ...navigator.settings.interruptions, [e.target.dataset.role]: e.target.value };
+  await navigator.submitPreferences(editor.preferences);
 }
 
 async function handleReconstructChange(e) {
@@ -739,6 +749,7 @@ async function loadScenario(id) {
   const response = await fetch(`scenarios/${scenario.file}`);
   content.innerHTML = await response.text();
   if (articleAttribution) articleAttribution.hidden = id !== "article";
+  if (interruptionsGroup) interruptionsGroup.disabled = !scenario.interruptions;
 
   applyScenarioLayouts(content);
   (content.closest(".main") || document.scrollingElement)?.scrollTo(0, 0);

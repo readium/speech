@@ -3,7 +3,8 @@
     "id": "article", 
     "label": "Article (Wikipedia excerpt)", 
     "file": "article.html",
-    "defaultSegmentation": "sentence"
+    "defaultSegmentation": "sentence",
+    "interruptions": true
   },
   {
     "id": "fixed-layout",
