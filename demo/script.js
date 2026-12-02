@@ -1138,7 +1138,10 @@ function enterUtterance(index) {
   const target = currentUtterance.locate.cssSelector
     ? document.querySelector(currentUtterance.locate.cssSelector)
     : null;
-  if (target && autoScrollEnabled && currentUtterance.offsets?.length) {
+  // Text not on the page locates its whole element, e.g. an announced section:
+  // only figures and tables are worth scrolling to.
+  const scrollable = currentUtterance.offsets?.length || target?.matches("figure, img, table, tr");
+  if (target && autoScrollEnabled && scrollable) {
     // The floating player bar sits fixed over the reading area — reserve
     // space for it so scrollIntoView never tucks the target behind it.
     const playerBarHeight = playerBar ? playerBar.getBoundingClientRect().height + 20 : 0;
