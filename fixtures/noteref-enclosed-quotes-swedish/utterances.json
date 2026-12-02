@@ -4434,11 +4434,25 @@
       ],
       "utterances": [
         {
-          "plain": "Ordet ”Note.” här.",
+          "plain": "Ordet",
           "language": "sv"
         },
         {
-          "plain": "Han sa ”hej” Note. ”nästa”.",
+          "plain": "Note."
+        },
+        {
+          "plain": "här.",
+          "language": "sv"
+        },
+        {
+          "plain": "Han sa ”hej”",
+          "language": "sv"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "”nästa”.",
           "language": "sv"
         }
       ]
@@ -6090,10 +6104,22 @@
       ],
       "utterances": [
         {
-          "plain": "Ordet ”Note.” här."
+          "plain": "Ordet"
         },
         {
-          "plain": "Han sa ”hej” Note. ”nästa”."
+          "plain": "Note."
+        },
+        {
+          "plain": "här."
+        },
+        {
+          "plain": "Han sa ”hej”"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "”nästa”."
         }
       ]
     },
@@ -6556,6 +6582,43 @@
           "contextualize": [
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -6631,6 +6694,46 @@
             "aside",
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -6716,6 +6819,52 @@
           "contextualize": [
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -6809,6 +6958,55 @@
             "aside",
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -6841,192 +7039,6 @@
             "footnote"
           ],
           "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Ordet ”Start of the footnote. Note. End of the footnote.” här.",
-          "language": "sv"
-        },
-        {
-          "plain": "Han sa ”hej” Start of the footnote. Note. End of the footnote. ”nästa”.",
-          "language": "sv"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -7038,7 +7050,7 @@
       ],
       "utterances": [
         {
-          "plain": "Ordet ”",
+          "plain": "Ordet",
           "language": "sv"
         },
         {
@@ -7046,7 +7058,7 @@
           "language": "en"
         },
         {
-          "plain": "” här.",
+          "plain": "här.",
           "language": "sv"
         },
         {
@@ -7394,10 +7406,22 @@
       ],
       "utterances": [
         {
-          "plain": "Ordet ”Start of the footnote. Note. End of the footnote.” här."
+          "plain": "Ordet"
         },
         {
-          "plain": "Han sa ”hej” Start of the footnote. Note. End of the footnote. ”nästa”."
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "här."
+        },
+        {
+          "plain": "Han sa ”hej”"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "”nästa”."
         }
       ]
     },
@@ -11835,11 +11859,25 @@
       ],
       "utterances": [
         {
-          "ssml": "Ordet ”Note.” här.",
+          "ssml": "Ordet",
           "language": "sv"
         },
         {
-          "ssml": "Han sa ”hej” Note. ”nästa”.",
+          "ssml": "Note."
+        },
+        {
+          "ssml": "här.",
+          "language": "sv"
+        },
+        {
+          "ssml": "Han sa ”hej”",
+          "language": "sv"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "”nästa”.",
           "language": "sv"
         }
       ]
@@ -13491,10 +13529,22 @@
       ],
       "utterances": [
         {
-          "ssml": "Ordet ”Note.” här."
+          "ssml": "Ordet"
         },
         {
-          "ssml": "Han sa ”hej” Note. ”nästa”."
+          "ssml": "Note."
+        },
+        {
+          "ssml": "här."
+        },
+        {
+          "ssml": "Han sa ”hej”"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "”nästa”."
         }
       ]
     },
@@ -13957,6 +14007,43 @@
           "contextualize": [
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -14032,6 +14119,46 @@
             "aside",
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -14117,6 +14244,52 @@
           "contextualize": [
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "footnote"
+          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -14210,6 +14383,55 @@
             "aside",
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "aside"
+          ],
+          "contextualize": [
+            "aside",
+            "footnote"
+          ],
           "language": "block-level",
           "interruptions": {
             "noteref": "inline"
@@ -14242,192 +14464,6 @@
             "footnote"
           ],
           "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Ordet ”Start of the footnote. Note. End of the footnote.” här.",
-          "language": "sv"
-        },
-        {
-          "ssml": "Han sa ”hej” Start of the footnote. Note. End of the footnote. ”nästa”.",
-          "language": "sv"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "aside"
-          ],
-          "contextualize": [
-            "aside",
-            "footnote"
-          ],
-          "language": "always",
           "interruptions": {
             "noteref": "inline"
           },
@@ -14439,11 +14475,27 @@
       ],
       "utterances": [
         {
-          "ssml": "Ordet ”<lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang>” här.",
+          "ssml": "Ordet",
           "language": "sv"
         },
         {
-          "ssml": "Han sa ”hej” <lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang> ”nästa”.",
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "här.",
+          "language": "sv"
+        },
+        {
+          "ssml": "Han sa ”hej”",
+          "language": "sv"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "”nästa”.",
           "language": "sv"
         }
       ]
@@ -14779,10 +14831,22 @@
       ],
       "utterances": [
         {
-          "ssml": "Ordet ”Start of the footnote. Note. End of the footnote.” här."
+          "ssml": "Ordet"
         },
         {
-          "ssml": "Han sa ”hej” Start of the footnote. Note. End of the footnote. ”nästa”."
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "här."
+        },
+        {
+          "ssml": "Han sa ”hej”"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "”nästa”."
         }
       ]
     }

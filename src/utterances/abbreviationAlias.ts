@@ -4,6 +4,7 @@ import { joinPieceTexts, type Piece } from "./piece.js";
 import { callerSuppressions, type SentenceBoundary } from "./sentenceSegmenter.js";
 import { pushMergedRuns } from "./utteranceOutput.js";
 import { blockOf } from "./blocks.js";
+import { addAt, hostPieceBefore, pushAt, separateInterruptions, type PiecesAt } from "./interruptions.js";
 import type { WalkContext } from "./walkContext.js";
 
 export function isAlias(piece: Piece): boolean {
@@ -125,19 +126,41 @@ export function punctuateLoneAlias(piece: Piece, ctx: WalkContext): void {
   punctuateSentenceEndingAliases([piece], text, [range], [{ text, ...range, contentEnd: text.length }], ctx);
 }
 
-// Without sentence segmentation, merges each node's pieces the walk left unmerged, once its inline aliases are punctuated.
-export async function mergeAliasPieces(out: Piece[], ctx: WalkContext): Promise<Piece[]> {
+// Without sentence segmentation, merges each node's pieces the walk left unmerged, once its inline aliases are punctuated,
+// cut where an interruption is read inline, and followed by those read after.
+export async function mergeIntoStructureUtterances(walked: Piece[], ctx: WalkContext): Promise<Piece[]> {
+  const { host: out, runs } = separateInterruptions(walked);
+  const readBefore: PiecesAt = new Map();
+  const readAfter: PiecesAt = new Map();
+  for (const run of runs) {
+    const node = run.tag.node;
+    // With nothing of its node before it, one read after still follows its node's text.
+    let after = hostPieceBefore(run, out) ?? (run.tag.kind === "after" && out[run.at]?.placement?.node === node ? run.at : undefined);
+    if (after === undefined) {
+      addAt(readBefore, run.at, await mergeIntoStructureUtterances(run.pieces, ctx));
+      continue;
+    }
+    // The block start it took from its node goes back to the node's text.
+    if (after === run.at && run.pieces[0].blockStart) {
+      delete run.pieces[0].blockStart;
+      out[run.at].blockStart = true;
+    }
+    while (after + 1 < out.length && out[after + 1].placement?.node === node) after++;
+    addAt(readAfter, after, await mergeIntoStructureUtterances(run.pieces, ctx));
+  }
   const newOut: Piece[] = [];
   let i = 0;
   while (i < out.length) {
+    pushAt(readBefore, i, newOut);
     const node = out[i].placement?.node;
     if (!node) {
       newOut.push(out[i]);
+      pushAt(readAfter, i, newOut);
       i++;
       continue;
     }
     let j = i;
-    while (j + 1 < out.length && out[j + 1].placement?.node === node) j++;
+    while (j + 1 < out.length && out[j + 1].placement?.node === node && !readBefore.has(j + 1)) j++;
     const pieces = out.slice(i, j + 1);
     const shared = runLanguage(pieces, ctx);
     const language = (shared === null ? pieces[0].language : shared) ?? "en";
@@ -149,7 +172,9 @@ export async function mergeAliasPieces(out: Piece[], ctx: WalkContext): Promise<
     const boundaries = await segmentAroundAliases(segmented, plainParts, joined, ranges, language, callerSuppressions(language, ctx), ctx);
     punctuateSentenceEndingAliases(pieces, joined, ranges, boundaries, ctx);
     pushMergedRuns(newOut, ctx, node, pieces);
+    for (let k = i; k <= j; k++) pushAt(readAfter, k, newOut);
     i = j + 1;
   }
+  pushAt(readBefore, out.length, newOut);
   return newOut;
 }

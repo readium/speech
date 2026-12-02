@@ -1,13 +1,12 @@
+import { BINDING_PUNCT_CLASS } from "@readium/helpers";
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import type { Interruption } from "./types.js";
 import { languageFor, overrideLangTags, readInside, runLanguage, stripLangTags } from "./language.js";
 import { descriptionOf, nameOf, nameReplacesText, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
 import {
-  enclosedPlaceholders,
   hasLangTag,
   hasPlaceholder,
-  keepsSpaceBefore,
   removeEmptiedPairs,
   resolveNodeText,
   splitOnLangTags,
@@ -25,12 +24,12 @@ import {
   resolveEntryText,
 } from "./contextualization.js";
 import { applyFormat, mergeUtterances, pieceText } from "./mergeUtterances.js";
-import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, locateInOwnText, setAliasSpan, setSpans, type Embedding } from "./sourceSpans.js";
+import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, locateInOwnText, setAliasSpan, setSpans, sliceSpans, type Embedding } from "./sourceSpans.js";
 import { isPageNumber } from "./pageNumber.js";
 import { childSaidByAnnouncement, contentPrints, namePieces } from "./names.js";
 import { formatContentText, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
 import { endsWithSentenceTerminator } from "./abbreviationAlias.js";
-import { nestTags, type Piece } from "./piece.js";
+import { nestTags, type InterruptionTag, type Piece } from "./piece.js";
 import { isBlockNode } from "./blocks.js";
 import {
   contentlessRoleSet,
@@ -162,21 +161,19 @@ function pushTextReferenceTargets(
   pushMergedRuns(out, ctx, ref, pieces);
 }
 
-// A deferred interruption: a node, or a text reference's targets.
-type Deferred = { node: GuidedNavigationObject } | { ref: GuidedNavigationObject; targets: GuidedNavigationObject[] };
-
-// Walks deferred interruptions like `walk()` walks siblings.
-function walkDeferred(deferred: Deferred[], out: Piece[], ctx: WalkContext, suppress: boolean): void {
-  deferred.forEach((entry, index) => {
-    const own = index === 0 ? suppress : false;
-    if ("ref" in entry) pushTextReferenceTargets(entry.ref, entry.targets, out, ctx, own, true);
-    else walkNode(entry.node, out, ctx, own);
-  });
-}
-
-function isDeferred(child: GuidedNavigationObject, ctx: WalkContext): boolean {
-  const interruption = interruptionOf(nodeRoles(child), ctx);
-  return interruption !== undefined && interruption !== "inline";
+// Walks an interruption of `node`'s text at its placeholder, tagging its pieces with where they're read.
+// A text reference's own text isn't the interruption: only its targets are.
+function walkInterruption(
+  child: GuidedNavigationObject,
+  tag: InterruptionTag,
+  out: Piece[],
+  ctx: WalkContext,
+  suppress: boolean,
+): void {
+  const before = out.length;
+  if (!nodeRoles(child).some((role) => textReferenceRoleSet.has(role))) walkNode(child, out, ctx, suppress);
+  else if (child.children?.length) pushTextReferenceTargets(child, child.children, out, ctx, suppress, tag.kind === "after");
+  for (const piece of out.slice(before)) piece.interruptions = [tag, ...(piece.interruptions ?? [])];
 }
 
 // An alias isn't on the page, so it's located on its abbreviation instead, at `range` in the node's own text.
@@ -196,8 +193,49 @@ function locateOnAbbreviation(
   }
 }
 
-// Splits the sentence on its placeholders, merging inline ones back into one
-// utterance; deferred ones are returned for the caller to walk separately.
+// A piece of SSML cut at an inline interruption, without the elements it closes before its text
+// or opens after it, nor the space at that edge, which stand empty once cut.
+function trimCutEdge(piece: Piece, edge: "leading" | "trailing", ctx: WalkContext): void {
+  const { tags, ssml } = piece;
+  if (ssml === undefined) return;
+  const text = pieceText(piece, ctx);
+  if (edge === "leading") {
+    const [skipped] = ssml.match(/^(?:\s|<\/[^>]+>)*/)!;
+    piece.ssml = ssml.slice(skipped.length).replace(/^((?:<[^/!?][^>]*>)*)\s+/, "$1");
+    if (tags) piece.tags = { ...tags, open: tags.open.slice(0, tags.open.length - (skipped.split("</").length - 1)) };
+  } else {
+    const [skipped] = ssml.match(/(?:\s|<[^/!?][^>]*(?<!\/)>)*$/)!;
+    piece.ssml = ssml.slice(0, ssml.length - skipped.length).replace(/\s+((?:<\/[^>]+>)*)$/, "$1");
+    if (tags) piece.tags = { ...tags, close: tags.close.slice(0, tags.close.length - (skipped.split("<").length - 1)) };
+  }
+  const trimmed = pieceText(piece, ctx);
+  const from = edge === "leading" ? text.length - trimmed.length : 0;
+  if (piece.spans) piece.spans = sliceSpans(piece.spans, from, from + trimmed.length);
+}
+
+// Punctuation set against an interruption, or after it across a no-break space, binds to the text before it.
+const bindingPunctuationRe = new RegExp(`^(?:[\u00A0\u202F]*[${BINDING_PUNCT_CLASS}])+`, "u");
+
+// Takes off the start of `piece`, the text after an inline interruption, the punctuation binding to the text before it.
+function bindingPunctuation(piece: Piece, textAfter: string, ctx: WalkContext): Piece | undefined {
+  const bound = textAfter.match(bindingPunctuationRe)?.[0];
+  const marks = bound?.trimStart();
+  const text = piece[ctx.format];
+  if (!marks || text === undefined) return undefined;
+  // In SSML, the marks may be in elements opening at the start of the text.
+  const [opening] = ctx.format === "ssml" ? text.match(/^(?:<[^/!?][^>]*(?<!\/)>)*/)! : [""];
+  if (!text.startsWith(marks, opening.length)) return undefined;
+  const closing = [...opening.matchAll(/<([^\s/>]+)/g)].map(([, name]) => `</${name}>`).reverse().join("");
+  let rest = opening + text.slice(opening.length + marks.length);
+  for (let emptied = rest; (emptied = rest.replace(/^((?:<[^/!?][^>]*>)*)<([^\s/>]+)[^>]*><\/\2>/, "$1")) !== rest; ) rest = emptied;
+  piece[ctx.format] = rest.replace(/^((?:<[^/!?][^>]*>)*)\s+/, "$1");
+  const punctuation: Piece = { ...piece, [ctx.format]: opening + marks + closing, spacing: bound === marks ? "touching" : "spaced" };
+  if (piece.tags) punctuation.tags = { open: piece.tags.open, close: piece.tags.open, around: [] };
+  return punctuation;
+}
+
+// Splits the node's text on its placeholders, walking its interruptions where they stand,
+// for `splitIntoSentenceUtterances()` or `mergeIntoStructureUtterances()` to order and merge.
 function emitWithPlaceholders(
   node: GuidedNavigationObject,
   rawSsml: string,
@@ -205,14 +243,14 @@ function emitWithPlaceholders(
   ctx: WalkContext,
   suppress: boolean,
   isBlockRole: boolean,
-): Deferred[] {
+): void {
   const declaredLanguage = nodeText(node.text)?.language;
   const language = languageFor(declaredLanguage, ctx);
   const childrenById = new Map((node.children ?? []).map((child) => [child.id, child] as const));
   const pieces: Piece[] = [];
-  const deferred: Deferred[] = [];
-  const inserted = new Set<Piece>();
-  const placedAfter = new Set<Piece>();
+  let interruptionCount = 0;
+  // The inline interruption the text next read follows: where its pieces start, and the text after it.
+  let cut: { at: number; textAfter: string } | undefined;
   const aliases = new Map<Piece, string | undefined>();
   const nested = new Set<Piece>();
   const isSentence = ctx.segmentation === "sentence";
@@ -251,28 +289,19 @@ function emitWithPlaceholders(
   const markSpaced = (piece: Piece) => {
     if (piece.spacing !== "touching") piece.spacing = "spaced";
   };
-  // Inline interruptions, walked up front for `isDropped` to know which read nothing in place.
-  const insertedById = new Map<string, Piece[]>();
-  for (const { placeholderId } of splitOnPlaceholders(rawSsml)) {
-    const child = placeholderId === undefined ? undefined : childrenById.get(placeholderId);
-    if (!child || isDeferred(child, ctx) || !nodeRoles(child).some((role) => interruptionRoleSet.has(role))) continue;
-    const walked: Piece[] = [];
-    walkNode(child, walked, ctx, suppress);
-    insertedById.set(placeholderId!, walked);
-  }
-  // A placeholder read neither in place nor as its own words leaves no brackets or quotes around nothing.
+  // An interruption leaves no words of its own in the text, nor brackets or quotes around nothing; a text reference leaves its own.
   const isDropped = (id: string) => {
     const child = childrenById.get(id);
-    if (insertedById.get(id)?.length === 0) return true;
-    return child !== undefined && isDeferred(child, ctx) && !nodeRoles(child).some((role) => textReferenceRoleSet.has(role));
+    if (!child) return false;
+    const roles = nodeRoles(child);
+    return interruptionOf(roles, ctx) !== undefined && !roles.some((role) => textReferenceRoleSet.has(role));
   };
-  // How the next text meets what precedes it across placeholders: spaced where the source spaces a dropped one, else touching if set.
-  let pending: { spaceAcross?: boolean; touching?: boolean } | undefined;
+  // How the next text meets what precedes it across placeholders: spaced where the source spaces a dropped one.
+  let pending: { spaceAcross?: boolean } | undefined;
   const meetPending = (before: number) => {
     const piece = pieces[before];
     if (!pending || !piece) return;
     if (pending.spaceAcross) markSpaced(piece);
-    else if (pending.touching) piece.spacing = "touching";
     pending = undefined;
   };
   const removed = removeEmptiedPairs(rawSsml, isDropped, declaredLanguage);
@@ -283,7 +312,6 @@ function emitWithPlaceholders(
     ssml = overrideLangTags(ssml, ctx.languageOverrides);
     if (ctx.language === "block-level" || ctx.language === "none") ssml = stripLangTags(ssml);
   }
-  const enclosedIds = enclosedPlaceholders(ssml, declaredLanguage);
   for (let segment of splitOnPlaceholders(ssml)) {
     if (segment.abbreviation && (segment.abbreviation === "text" ? abbreviationInline : abbreviationSkipped)) continue;
     if (segment.abbreviation === "alias" && !abbreviationInline) segment = { ...segment, ssml: segment.parenthesizedSsml, touchesPrevious: false };
@@ -292,64 +320,42 @@ function emitWithPlaceholders(
       if (!child) continue;
       const embeddedFrom = pieces.length;
       const embedding = aligner.embed(child);
-      if (isDropped(segment.placeholderId)) {
-        pending = { spaceAcross: spaced.has(segment.placeholderId) };
-      } else {
-        pending = undefined;
-      }
-      if (!isDeferred(child, ctx)) {
+      pending = isDropped(segment.placeholderId) ? { spaceAcross: spaced.has(segment.placeholderId) } : undefined;
+      // Interruptions next to each other make one cut.
+      const cutBefore = cut;
+      cut = undefined;
+      const childRoles = nodeRoles(child);
+      const interruption = interruptionOf(childRoles, ctx);
+      if (interruption === undefined) {
         const before = pieces.length;
-        if (nodeRoles(child).some((role) => interruptionRoleSet.has(role))) {
-          // Copied, since a placeholder may recur and each occurrence nests the pieces in its own elements.
-          pieces.push(...insertedById.get(segment.placeholderId)!.map((piece) => ({ ...piece, tags: piece.tags && { ...piece.tags } })));
-          pieces.slice(before).forEach((piece) => inserted.add(piece));
-          readInside(pieces.slice(before), segment.language ? languageFor(segment.language, ctx) : language, ctx);
-          nestTags(pieces.slice(before), segment.open!);
-          // Inserted text keeps the source's spacing inside a pair enclosing just it; a quote closing a word before it is spaced from it.
-          if (pieces.length > before) {
-            const enclosed = enclosedIds.has(segment.placeholderId);
-            if (/\s$/.test(segment.textBefore!) || (!enclosed && /\S\p{Pi}$/u.test(segment.textBefore!))) markSpaced(pieces[before]);
-            else if (enclosed) pieces[before].spacing = "touching";
-            const spaceAfter = /^\s/.test(segment.textAfter!) && keepsSpaceBefore(segment.textAfter!.trimStart(), declaredLanguage);
-            pending = { spaceAcross: spaceAfter, touching: enclosed };
-          }
-        } else {
-          // Interruptions inside an inline child (e.g. a link) are placed relative to this sentence.
-          walkNode(child, pieces, ctx, suppress, deferred);
-          nestTags(pieces.slice(before), segment.open!);
-          pieces.slice(before).forEach((piece) => piece.placement && nested.add(piece));
-          // Its text keeps the source's spacing, which joining wouldn't add in text written without spaces.
-          if (pieces.length > before) {
-            if (/\s$/.test(segment.textBefore!)) markSpaced(pieces[before]);
-            pending = { spaceAcross: /^\s/.test(segment.textAfter!) };
-          }
+        // Interruptions inside an inline child (e.g. a link) are read in this node's text.
+        walkNode(child, pieces, ctx, suppress);
+        const own = pieces.slice(before).filter((piece) => !piece.interruptions);
+        nestTags(own, segment.open!);
+        own.forEach((piece) => piece.placement && nested.add(piece));
+        // Its text keeps the source's spacing, which joining wouldn't add in text written without spaces.
+        if (own.length > 0) {
+          if (/\s$/.test(segment.textBefore!)) markSpaced(own[0]);
+          pending = { spaceAcross: /^\s/.test(segment.textAfter!) };
         }
       } else {
-        const childRoles = nodeRoles(child);
-        const isTextReference = childRoles.some((role) => textReferenceRoleSet.has(role));
-        if (isTextReference) {
-          push(pieces, child, textReferenceText(child, ctx));
-        }
-        const targets: Deferred[] = !isTextReference
-          ? [{ node: child }]
-          : interruptionOf(childRoles, ctx) === "never" || !child.children?.length
-            ? []
-            : [{ ref: child, targets: child.children }];
-        for (const entry of targets) {
-          deferred.push(entry);
-          // Walked in place for sentence segmentation to move after its sentence, same suppress as walkDeferred()
-          if (isSentence) {
-            const before = pieces.length;
-            walkDeferred([entry], pieces, ctx, deferred.length === 1 && (suppress || isBlockRole));
-            pieces.slice(before).forEach((piece) => placedAfter.add(piece));
+        if (childRoles.some((role) => textReferenceRoleSet.has(role))) push(pieces, child, textReferenceText(child, ctx));
+        if (interruption !== "never") {
+          const last = pieces[pieces.length - 1];
+          if (interruption === "inline" && last?.source === node && !last.interruptions) {
+            trimCutEdge(last, "trailing", ctx);
+            if (!pieceText(last, ctx)) pieces.pop();
           }
+          if (interruption === "inline") cut = { at: cutBefore?.at ?? pieces.length, textAfter: segment.textAfter! };
+          const interruptionSuppress = interruptionCount++ === 0 && (suppress || isBlockRole);
+          walkInterruption(child, { kind: interruption, node }, pieces, ctx, interruptionSuppress);
         }
       }
       embeddedPieces.push({ embedding, pieces: pieces.slice(embeddedFrom) });
       continue;
     }
     if (!segment.ssml) continue;
-    const before = pieces.length;
+    let before = pieces.length;
     const readable = openTags(segment.open ?? []) + segment.ssml + closeTags(segment.close ?? []);
     if (
       ctx.format === "plain" &&
@@ -363,6 +369,7 @@ function emitWithPlaceholders(
         if (segmentLanguage) piece.language = segmentLanguage;
         push(pieces, node, [piece]);
       }
+      cut = undefined;
       placeInOwnText(segment, before);
       meetPending(before);
       placeAlias(segment, before);
@@ -374,7 +381,21 @@ function emitWithPlaceholders(
     if (ctx.format === "ssml") {
       piece.ssml = segment.ssml;
       if (segment.open?.length || segment.close?.length) piece.tags = { open: segment.open!, close: segment.close!, around: [] };
+      if (cut) trimCutEdge(piece, "leading", ctx);
     } else piece.plain = stripSsmlTags(readable);
+    if (cut) {
+      const punctuation = bindingPunctuation(piece, cut.textAfter, ctx);
+      if (punctuation) {
+        pieces.splice(cut.at, 0, punctuation);
+        punctuation.source = node;
+        const span = aligner.place(pieceText(punctuation, ctx));
+        if (span) setSpans(punctuation, [span]);
+        before = pieces.length;
+      }
+    }
+    const emptied = cut && !pieceText(piece, ctx);
+    cut = undefined;
+    if (emptied) continue;
     push(pieces, node, [piece]);
     placeInOwnText(segment, before);
     meetPending(before);
@@ -387,36 +408,36 @@ function emitWithPlaceholders(
     if (range && !holdsMarker(child)) childPieces.forEach((piece) => placeInBlock(piece, child, node, range.start));
   }
   markOffPage(pieces, node, embeddedPieces.map(({ embedding }) => embedding));
-  // Without sentence segmentation, a node whose inline alias may end a sentence is merged once segmented (see `mergeAliasPieces()`).
-  const awaitsSegmentation = !isSentence && (nested.size > 0 || pieces.some((piece) => endsWithSentenceTerminator(aliases.get(piece) ?? "")));
-  if ((isSentence && deferred.length + inserted.size + aliases.size + nested.size > 0) || awaitsSegmentation) {
+  const interrupted = pieces.some((piece) => piece.interruptions);
+  // Without sentence segmentation, a node whose inline alias may end a sentence is merged once segmented (see `mergeIntoStructureUtterances()`).
+  const awaitsSegmentation =
+    !isSentence && (interrupted || nested.size > 0 || pieces.some((piece) => endsWithSentenceTerminator(aliases.get(piece) ?? "")));
+  if ((isSentence && (interrupted || aliases.size + nested.size > 0)) || awaitsSegmentation) {
     pieces.forEach((piece) => {
-      const own = inserted.has(piece)
-        ? { kind: "inline" as const }
-        : placedAfter.has(piece)
-          ? { kind: "after" as const }
-          : aliases.has(piece)
-            ? { kind: "alias" as const, abbreviation: aliases.get(piece) }
-            : nested.has(piece)
-              ? piece.placement
-              : undefined;
+      // An inline child's interruptions are this node's.
+      if (piece.interruptions) {
+        piece.interruptions[0].node = node;
+        return;
+      }
+      const own = aliases.has(piece)
+        ? { kind: "alias" as const, abbreviation: aliases.get(piece) }
+        : nested.has(piece)
+          ? piece.placement
+          : undefined;
       piece.placement = { ...own, node };
     });
     pushPiecesOrMerged(out, node, pieces, undefined);
-    return isSentence ? [] : deferred;
+    return;
   }
   pushMergedRuns(out, ctx, node, pieces);
-  return deferred;
 }
 
-// With `hoisted`, deferred interruptions in the node's own text are handed to the caller instead of walked.
 // With `ownTextInValue`, its own text was already spoken in an ancestor's folded value: only what it embeds is.
 function walkNode(
   node: GuidedNavigationObject,
   out: Piece[],
   ctx: WalkContext,
   suppress: boolean,
-  hoisted?: Deferred[],
   ownTextInValue = false,
 ): void {
   const roles = nodeRoles(node);
@@ -477,8 +498,7 @@ function walkNode(
       if (childRoles.includes("footnote")) {
         const footnoteContextualized = ctx.contextualize.has("footnote");
         const footnoteBlock = ctx.i18n.exists("footnote.block.start") || ctx.i18n.exists("footnote.block.end");
-        const childEligible =
-          isBlockNode(child, ctx) && !suppress && ctx.interruptions.noteref !== "inline";
+        const childEligible = isBlockNode(child, ctx) && !suppress;
         const startText = footnoteContextualized ? resolveEntryText(ctx, footnoteBlock ? "footnote.block.start" : "footnote.inline") : undefined;
         const hasEntry = footnoteContextualized && (startText !== undefined || footnoteBlock);
         const pieces: Piece[] = [];
@@ -506,13 +526,7 @@ function walkNode(
     const rawSsml = nameReplacesText(node) ? undefined : spokenText(node)?.ssml;
     const foldsValue = ownTextInValue || keptRoles.some((role) => valueFoldingRoleSet.has(role) && isRoleContextualized(role, ctx));
     if (rawSsml && hasPlaceholder(rawSsml) && !foldsValue) {
-      const deferred = emitWithPlaceholders(node, rawSsml, out, ctx, suppress, isBlockRole);
-      if (hoisted) {
-        hoisted.push(...deferred);
-      } else if (deferred.length > 0) {
-        const childSuppress = suppress || (isBlockRole && out.length > beforeLength);
-        walkDeferred(deferred, out, ctx, childSuppress);
-      }
+      emitWithPlaceholders(node, rawSsml, out, ctx, suppress, isBlockRole);
     } else if (roles.includes("pagebreak")) {
       push(out, node, buildPagebreakUtterance(node, ctx));
       if (node.children) {
@@ -529,7 +543,7 @@ function walkNode(
       if (node.children && !skipsTarget) {
         const childSuppress = suppress || (isBlockRole && out.length > beforeLength);
         if (roles.some((role) => textReferenceRoleSet.has(role))) {
-          pushTextReferenceTargets(node, node.children, out, ctx, childSuppress, isDeferred(node, ctx));
+          pushTextReferenceTargets(node, node.children, out, ctx, childSuppress, interruptionOf(roles, ctx) === "after");
         } else if (foldsValue && rawSsml && hasPlaceholder(rawSsml)) {
           // A value's plain text holds the words of the links and text references its placeholders embed.
           const embedded = new Set(splitOnPlaceholders(rawSsml).flatMap((segment) => segment.placeholderId ?? []));
@@ -539,7 +553,7 @@ function walkNode(
               child.id !== undefined &&
               embedded.has(child.id) &&
               (childRoles.length === 0 || childRoles.some((role) => textReferenceRoleSet.has(role)));
-            walkNode(child, out, ctx, index === 0 ? childSuppress : false, undefined, inValue);
+            walkNode(child, out, ctx, index === 0 ? childSuppress : false, inValue);
           });
         } else {
           const said = childSaidByAnnouncement(node, ctx, (n) => !isSkipped(nodeRoles(n), ctx) && foldsNameOf(n, ctx));

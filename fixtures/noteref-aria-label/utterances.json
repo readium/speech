@@ -894,97 +894,6 @@
       "options": [
         {
           "format": "plain",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Built in 1698 Rebuilt in 1709.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
           "language": "none"
         },
         {
@@ -997,6 +906,34 @@
         {
           "format": "plain",
           "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "language": "none",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "language": "none",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "language": "none",
+          "interruptions": {
+            "noteref": "inline"
+          },
           "segmentation": {
             "mode": "sentence",
             "reconstruct": true
@@ -1321,43 +1258,6 @@
       "options": [
         {
           "format": "plain",
-          "language": "none",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "none",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "none",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Built in 1698 Rebuilt in 1709."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
           "contextualize": [
             "footnote"
           ]
@@ -1376,6 +1276,40 @@
           "contextualize": [
             "footnote"
           ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "interruptions": {
+            "noteref": "inline"
+          },
           "segmentation": {
             "mode": "sentence",
             "reconstruct": true
@@ -1414,6 +1348,43 @@
           "contextualize": [
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
           "language": "block-level"
         },
         {
@@ -1436,6 +1407,43 @@
             "mode": "sentence",
             "reconstruct": true
           }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
@@ -1445,124 +1453,6 @@
         },
         {
           "plain": "Start of the footnote. Rebuilt in 1709. End of the footnote.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Built in 1698 Start of the footnote. Rebuilt in 1709. End of the footnote.",
           "language": "en"
         }
       ]
@@ -1596,19 +1486,7 @@
             "mode": "sentence",
             "reconstruct": true
           }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Built in 1698."
         },
-        {
-          "plain": "Start of the footnote. Rebuilt in 1709. End of the footnote."
-        }
-      ]
-    },
-    {
-      "options": [
         {
           "format": "plain",
           "contextualize": [
@@ -1649,7 +1527,10 @@
       ],
       "utterances": [
         {
-          "plain": "Built in 1698 Start of the footnote. Rebuilt in 1709. End of the footnote."
+          "plain": "Built in 1698."
+        },
+        {
+          "plain": "Start of the footnote. Rebuilt in 1709. End of the footnote."
         }
       ]
     },
@@ -2547,97 +2428,6 @@
       "options": [
         {
           "format": "ssml",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Built in 1698 Rebuilt in 1709.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
           "language": "none"
         },
         {
@@ -2650,6 +2440,34 @@
         {
           "format": "ssml",
           "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "language": "none",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "language": "none",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "language": "none",
+          "interruptions": {
+            "noteref": "inline"
+          },
           "segmentation": {
             "mode": "sentence",
             "reconstruct": true
@@ -2974,43 +2792,6 @@
       "options": [
         {
           "format": "ssml",
-          "language": "none",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "none",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "none",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Built in 1698 Rebuilt in 1709."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
           "contextualize": [
             "footnote"
           ]
@@ -3029,6 +2810,40 @@
           "contextualize": [
             "footnote"
           ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "interruptions": {
+            "noteref": "inline"
+          },
           "segmentation": {
             "mode": "sentence",
             "reconstruct": true
@@ -3067,6 +2882,43 @@
           "contextualize": [
             "footnote"
           ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "always",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
           "language": "block-level"
         },
         {
@@ -3089,6 +2941,43 @@
             "mode": "sentence",
             "reconstruct": true
           }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "footnote"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "noteref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
@@ -3098,124 +2987,6 @@
         },
         {
           "ssml": "Start of the footnote. Rebuilt in 1709. End of the footnote.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "always",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "footnote"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "noteref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Built in 1698 Start of the footnote. Rebuilt in 1709. End of the footnote.",
           "language": "en"
         }
       ]
@@ -3249,19 +3020,7 @@
             "mode": "sentence",
             "reconstruct": true
           }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Built in 1698."
         },
-        {
-          "ssml": "Start of the footnote. Rebuilt in 1709. End of the footnote."
-        }
-      ]
-    },
-    {
-      "options": [
         {
           "format": "ssml",
           "contextualize": [
@@ -3302,7 +3061,10 @@
       ],
       "utterances": [
         {
-          "ssml": "Built in 1698 Start of the footnote. Rebuilt in 1709. End of the footnote."
+          "ssml": "Built in 1698."
+        },
+        {
+          "ssml": "Start of the footnote. Rebuilt in 1709. End of the footnote."
         }
       ]
     }

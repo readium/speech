@@ -72,11 +72,11 @@ test("content declared in languages differing only in case is one language", asy
   const gnd = GuidedNavigationObject.deserializeArray([
     {
       role: ["paragraph"],
-      text: { plain: "Avant après.", ssml: 'Avant <readium:pagebreak id="p" /> après.', language: "fr" },
-      children: [{ id: "p", role: ["pagebreak"], text: { plain: "cinq", language: "FR" } }],
+      text: { plain: "Avant cinq après.", ssml: 'Avant <readium:link id="l" /> après.', language: "fr" },
+      children: [{ id: "l", role: ["link"], text: { plain: "cinq", language: "FR" } }],
     },
   ])!;
-  t.deepEqual(spoken(await extractUtterances(gnd, { interruptions: { pagebreak: "inline" } })), [["Avant cinq après.", "fr"]]);
+  t.deepEqual(spoken(await extractUtterances(gnd)), [["Avant cinq après.", "fr"]]);
 });
 
 function tableNamedByNotedCaption(): GuidedNavigationObject[] {

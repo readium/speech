@@ -8,7 +8,7 @@ import { hasLangTag, splitOnLangTags, type ResolvedNodeText } from "./text.js";
 import { stripSsmlTags, stripSsmlTagsKeepSpacing } from "./plainText.js";
 import type { ExtractionFormat, LanguageMode } from "./types.js";
 import { preciseLocateFor, resolveNodeLocate, spanLocate } from "./locate.js";
-import { joinedSpans, placeInOwnText, setSpans } from "./sourceSpans.js";
+import { joinedSpans, locateInOwnText, ownTextPart, placeInOwnText, setSpans } from "./sourceSpans.js";
 import type { WalkContext } from "./walkContext.js";
 import { balancedSsml, joinPieceSsml, joinPieceTexts, type Piece } from "./piece.js";
 
@@ -59,6 +59,8 @@ function buildMergeLocate(pieces: Piece[], ctx: WalkContext): LocatorOptions | u
 // Bails (`undefined`) on disagreeing `language` (see `runLanguage()`); still marked synthesized if
 // any piece was, but real sourced pieces still get their own offsets/locate.
 export function mergeUtterances(pieces: Piece[], ctx: WalkContext): Piece | undefined {
+  // An interruption is read apart from the text around it.
+  if (pieces.some((piece) => piece.interruptions)) return undefined;
   const used = pieces.filter((piece) => (ctx.format === "ssml" ? piece.ssml : piece.plain));
   if (used.length === 0) return undefined;
   const language = runLanguage(used, ctx);
@@ -70,7 +72,8 @@ export function mergeUtterances(pieces: Piece[], ctx: WalkContext): Piece | unde
   if (language) merged.language = language;
   if (pieces.some((piece) => piece.synthetic)) merged.synthetic = true;
   setSpans(merged, joinedSpans(used, ranges, ctx));
-  const locate = buildMergeLocate(used, ctx);
+  const part = ownTextPart(merged.spans ?? []);
+  const locate = (part && locateInOwnText(part.node, part.start, part.end, ctx)) ?? buildMergeLocate(used, ctx);
   if (locate) merged.locate = locate;
   const leading = substitutedLocateAt(used[0], "leading", ctx);
   const trailing = substitutedLocateAt(used[used.length - 1], "trailing", ctx);

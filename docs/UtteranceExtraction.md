@@ -261,16 +261,16 @@ await extractUtterances(gnd, { format: "plain", language: "always", languageOver
 
 ### `interruptions`
 
-How each role in [`interruptionRoles`](#role-sets) (`abbreviation`, `biblioref`, `glossref`, `noteref`, `pagebreak`) is read where it interrupts the text: `"never"`, `"inline"` at that exact point, or `"after"` (the default) — after the sentence holding it with `segmentation: { mode: "sentence" }`, after its whole block otherwise. Independent of `skip` and of verbosity presets.
+How each role in [`interruptionRoles`](#role-sets) (`abbreviation`, `biblioref`, `glossref`, `noteref`, `pagebreak`) is read where it interrupts the text: `"never"`, `"inline"` at that exact point, or `"after"` (the default) — after the sentence holding it with `segmentation: { mode: "sentence" }`, after its whole block otherwise. Read inline or after, it's its own utterances, located on it. Inline, it cuts the text holding it into separate utterances there, punctuation set against it, or after it across a no-break space, staying before the cut: `Built in 1698<a role="doc-noteref">1</a>.` reads "Built in 1698." then the note. Independent of `skip` and of verbosity presets.
 
-- `noteref`: its footnote. `"never"` drops it. Read after or never, it takes the brackets or quotes it leaves empty with it: `前（<a role="doc-noteref">1</a>）後` reads "前後", `Text (<a role="doc-noteref">1</a>, <a role="doc-noteref">2</a>) after.` "Text after.".
+- `noteref`: its footnote. `"never"` drops it. It takes the brackets or quotes it leaves empty with it: `前（<a role="doc-noteref">1</a>）後` reads "前後", `Text (<a role="doc-noteref">1</a>, <a role="doc-noteref">2</a>) after.` "Text after.".
 - `pagebreak`: its label. `"never"` drops it. A label that's only a page number is read through the catalog's `pagebreak.number` (`"Page {{ number }}"`), contextualized or not. A page number is one of:
   - a run of digits of any script (`5`, `٥`, `५`), or of letter-number characters (`Ⅻ`);
   - a Roman numeral, any case (`iv`, `XII`);
   - CJK numerals (`五`, `十二`) or Ethiopic numerals (`፭`);
   - letter numerals with their numeral mark: Hebrew geresh or gershayim (`ה׳`, `י״ב`), Greek keraia (`εʹ`), Armenian overline (`Ե̅`), Cyrillic titlo (`е҃`). Without the mark, they can't be told apart from words.
 - `biblioref`/`glossref`: the bibliography entry or definition they embed; their own text is always read in place. With `"after"`, a definition is read as "term: definition" (catalog's `glossref.term`). With them in `contextualize`, "Bibliographic reference." or "Glossary definition." is read before the entry or definition.
-- `abbreviation`: its `<sub alias>` expansion, in parentheses after the abbreviation with `"after"`, in place of it with `"inline"`; `"never"` reads the abbreviation only. Text in the same word, combining marks included, goes with the abbreviation: with `"inline"`, `<abbr>API</abbr>s` reads "application programming interfaces", `non-<abbr>EU</abbr>` "non-European Union"; with `"after"`, `<abbr>API</abbr>ओं` reads "APIओं (…)". Where it meets a script written without spaces, e.g. Japanese or Thai, nothing attaches: `บริษัท<abbr>ABC</abbr>จำกัด` reads "บริษัทABC (…) จำกัด". With `"inline"`, the expansion keeps a period or other terminator of the abbreviation that ends the sentence. A table `cell` or `rowheader` reads its abbreviations as written, whatever this setting.
+- `abbreviation`: its `<sub alias>` expansion, in parentheses after the abbreviation with `"after"`, in place of it with `"inline"`; `"never"` reads the abbreviation only. Unlike the other roles, the expansion is read in the abbreviation's sentence, not as its own utterance. Text in the same word, combining marks included, goes with the abbreviation: with `"inline"`, `<abbr>API</abbr>s` reads "application programming interfaces", `non-<abbr>EU</abbr>` "non-European Union"; with `"after"`, `<abbr>API</abbr>ओं` reads "APIओं (…)". Where it meets a script written without spaces, e.g. Japanese or Thai, nothing attaches: `บริษัท<abbr>ABC</abbr>จำกัด` reads "บริษัทABC (…) จำกัด". With `"inline"`, the expansion keeps a period or other terminator of the abbreviation that ends the sentence. A table `cell` or `rowheader` reads its abbreviations as written, whatever this setting.
 
 ```typescript
 // <p>The <abbr title="World Health Organization">WHO</abbr> said.</p>
@@ -287,7 +287,7 @@ await extractUtterances(gnd, { format: "plain" });
 // [{ language: "en", plain: "...in the middle of a sentence." }, { plain: "Page 5" }]
 
 await extractUtterances(gnd, { format: "plain", interruptions: { pagebreak: "inline" } });
-// [{ language: "en", plain: "...in the middle Page 5 of a sentence." }]
+// [{ language: "en", plain: "...in the middle" }, { plain: "Page 5" }, { language: "en", plain: "of a sentence." }]
 ```
 
 ```typescript
@@ -297,14 +297,14 @@ await extractUtterances(gnd, { format: "plain" });
 // [{ plain: "The light passes through a Fresnel lens at the top." }, { plain: "Fresnel lens: A compact lens for focusing light." }, ...]
 ```
 
-With `segmentation: { mode: "sentence" }`, an inline footnote or pagebreak stays inside the sentence holding it, its own sentences never ending that one. Between two sentences, it closes the one before it:
+With `segmentation: { mode: "sentence" }`, an inline footnote or pagebreak cuts the sentence holding it, or is read between two sentences:
 
 ```typescript
 // <p>First with a note<a epub:type="noteref" href="#n1">1</a> here. Second sentence.</p>
 // <aside epub:type="footnote" id="n1"><p>The note.</p></aside>
 const options = { format: "plain", contextualize: ["footnote"], segmentation: { mode: "sentence" } };
 await extractUtterances(gnd, { ...options, interruptions: { noteref: "inline" } });
-// [{ plain: "First with a note Start of the footnote. The note. End of the footnote. here." }, { plain: "Second sentence." }]
+// [{ plain: "First with a note" }, { plain: "Start of the footnote. The note. End of the footnote." }, { plain: "here." }, { plain: "Second sentence." }]
 
 await extractUtterances(gnd, options);
 // [{ plain: "First with a note here." }, { plain: "Start of the footnote. The note. End of the footnote." }, { plain: "Second sentence." }]

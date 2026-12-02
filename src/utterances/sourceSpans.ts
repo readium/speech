@@ -324,6 +324,36 @@ function runLocate(span: TextSpan, start: number, end: number, nodeRef: NonNulla
   return locate;
 }
 
+// The node whose own text all of `spans` read, text embedded in it counted where it's embedded, and the stretch
+// they read, when they leave other words of it unread.
+export function ownTextPart(spans: SourceSpan[]): { node: GuidedNavigationObject; start: number; end: number } | undefined {
+  const node = spans[0] && (spans[0].block?.node ?? spans[0].node);
+  if (!node) return undefined;
+  let start = Infinity;
+  let end = -1;
+  for (const span of spans) {
+    const at = span.node === node ? 0 : span.block?.node === node ? span.block.at : undefined;
+    if (at === undefined) return undefined;
+    const positions = isText(span) ? span.map.filter((position) => position >= 0) : [span.start, span.end - 1];
+    for (const position of positions) {
+      start = Math.min(start, at + position);
+      end = Math.max(end, at + position + 1);
+    }
+  }
+  if (end === -1) return undefined;
+  const ownText = plainTextOf(node);
+  const markers = embeddedRanges(node).filter(({ child }) => holdsMarker(child));
+  const leftUnread = (from: number, to: number) => {
+    for (let i = from; i < to; ) {
+      const char = String.fromCodePoint(ownText.codePointAt(i)!);
+      if (/[\p{L}\p{N}]/u.test(char) && !markers.some((marker) => i >= marker.start && i < marker.end)) return true;
+      i += char.length;
+    }
+    return false;
+  };
+  return leftUnread(0, start) || leftUnread(end, ownText.length) ? { node, start, end } : undefined;
+}
+
 // `start`–`end` of `node`'s own text quoted with the text around it, which tells it apart from the same text elsewhere there.
 export function locateInOwnText(node: GuidedNavigationObject, start: number, end: number, ctx: WalkContext): LocatorOptions | undefined {
   const nodeRef = resolveNodeLocate(node, ctx.ancestorChains);

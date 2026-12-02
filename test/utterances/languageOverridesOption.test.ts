@@ -88,9 +88,18 @@ test("an announcement is in contextualizationLocale's language, not its node's",
 });
 
 test("an announcement in a language without a region joins content in one of its regions", async (t) => {
-  const gnd = parseMarkup('<p lang="en-US">Before the break <span epub:type="pagebreak" title="5"></span> and before the note end of sentence.</p>');
+  const gnd = parseMarkup(
+    '<div lang="en-US"><p>Text<a epub:type="noteref" href="#n1">1</a> here.</p><aside epub:type="footnote" id="n1"><p>The note.</p></aside></div>',
+  );
   for (const format of ["plain", "ssml"] as const) {
-    const utterances = await extractUtterances(gnd, { format, interruptions: { pagebreak: "inline" } });
-    t.deepEqual(utterances.map((u) => [u[format], u.language]), [["Before the break Page 5 and before the note end of sentence.", "en-US"]], format);
+    const utterances = await extractUtterances(gnd, { format, contextualize: ["footnote"] });
+    t.deepEqual(
+      utterances.map((u) => [u[format], u.language]),
+      [
+        ["Text here.", "en-US"],
+        ["Start of the footnote. The note. End of the footnote.", "en-US"],
+      ],
+      format,
+    );
   }
 });

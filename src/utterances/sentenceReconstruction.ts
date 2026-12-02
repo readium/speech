@@ -16,8 +16,8 @@ import { pieceIndexAt, pieceText, plainOf } from "./mergeUtterances.js";
 import { joinedSpans, setSpans, sliceSpans, spansOf, type SourceSpan } from "./sourceSpans.js";
 import { preciseLocateFor, resolveNodeLocate, spanLocate } from "./locate.js";
 import { callerSuppressions, segmentSentences, type SentenceBoundary } from "./sentenceSegmenter.js";
-import { mergeBoundaries } from "./sentenceBoundaryMerge.js";
 import { blockOf, edgeNode } from "./blocks.js";
+import { addAt, hostPieceBefore, pushAt, separateInterruptions, type PiecesAt } from "./interruptions.js";
 import type { WalkContext } from "./walkContext.js";
 import { encloseOwnTags, joinPieceSsml, joinPieceTexts, type Piece } from "./piece.js";
 
@@ -86,23 +86,7 @@ function isSubstitutedEdge(utterance: Piece, edge: "leading" | "trailing", ctx: 
   return !!source && !Array.isArray(source) && nameReplacesText(source);
 }
 
-function isInserted(piece: Piece): boolean {
-  return piece.placement?.kind === "inline";
-}
-
-function isPlacedAfter(piece: Piece): boolean {
-  return piece.placement?.kind === "after";
-}
-
-// Pieces placed after the sentence holding the end of the piece they follow, keyed by that piece's index.
-type PlacedAfter = Map<number, Piece[]>;
-
-function pushPlacedAfter(placedAfter: PlacedAfter, index: number, newOut: Piece[]): void {
-  newOut.push(...(placedAfter.get(index) ?? []));
-  placedAfter.delete(index);
-}
-
-// Pieces of one sentence around an inline footnote or pagebreak (see `Placement`).
+// Pieces of one node's text around its interruptions or aliases (see `Placement`).
 function isSamePlaceholderSentence(prev: Piece, next: Piece): boolean {
   const prevNode = prev.placement?.node;
   return prevNode !== undefined && prevNode === next.placement?.node;
@@ -193,31 +177,6 @@ export async function detectGenuineJoins(pieces: Piece[], ctx: WalkContext): Pro
   return joinedWithNext;
 }
 
-// An inline footnote or pagebreak never ends a sentence: it continues the one it interrupts,
-// closes the one ending right before it, or opens the next.
-function joinInsertions(pieces: Piece[], joinedWithNext: boolean[]): boolean[] {
-  const joined = [...joinedWithNext];
-  pieces.forEach((piece, k) => {
-    if (!isInserted(piece)) return;
-    const hasPrev = k > 0 && isSamePlaceholderSentence(pieces[k - 1], piece);
-    const hasNext = k < pieces.length - 1 && isSamePlaceholderSentence(piece, pieces[k + 1]);
-    if (hasPrev && !joined[k - 1]) joined[k - 1] = true;
-    else if (hasNext) joined[k] = true;
-  });
-  return joined;
-}
-
-// Drops the sentence boundaries next to or inside an inline footnote or pagebreak, which `joinInsertions()` grouped.
-function keepInsertionsWhole(
-  text: string,
-  boundaries: SentenceBoundary[],
-  pieces: Piece[],
-  ranges: { start: number; end: number }[],
-): SentenceBoundary[] {
-  const insertedAt = (pos: number) => isInserted(pieces[pieceIndexAt(ranges, pos)]);
-  return mergeBoundaries(text, boundaries, (boundary, next) => insertedAt(boundary.contentEnd - 1) || insertedAt(next.start));
-}
-
 // The spans of the pieces `startIdx`..`endIdx` a sentence part reads, positioned in its own text.
 function partSpans(
   pieces: Piece[],
@@ -235,7 +194,7 @@ function partSpans(
 function segmentationLanguage(pieces: Piece[], ctx: WalkContext): string {
   const shared = runLanguage(pieces, ctx);
   if (shared !== null) return shared ?? "en";
-  return pieces.find((piece) => !isInserted(piece))?.language ?? pieces[0].language ?? "en";
+  return pieces[0].language ?? "en";
 }
 
 type SentencePart = {
@@ -245,11 +204,9 @@ type SentencePart = {
   language: string | undefined;
   // Set on a sentence's last part only.
   sentenceEnd?: number;
-  // An inline announcement split off its sentence, spoken as is.
-  isolated: boolean;
 };
 
-// Splits a sentence into one part per run of pieces in a single language, e.g. around an inline announcement.
+// Splits a sentence into one part per run of pieces in a single language.
 function languageParts(
   sentence: SentenceBoundary,
   pieces: Piece[],
@@ -269,14 +226,36 @@ function languageParts(
     const end = isLast ? sentence.end : ranges[last + 1].start;
     const language = runLanguage(pieces.slice(first, last + 1), ctx) ?? undefined;
     const boundary = { text: joined.slice(start, contentEnd), start, end, contentEnd };
-    const isolated = runs.length > 1 && first === last && isInserted(pieces[first]);
-    return { boundary, startIdx: first, endIdx: last, language, sentenceEnd: isLast ? sentence.end : undefined, isolated };
+    return { boundary, startIdx: first, endIdx: last, language, sentenceEnd: isLast ? sentence.end : undefined };
   });
+}
+
+// Cuts `part` before each piece in `cuts`, for the interruption read there.
+function cutPart(part: SentencePart, cuts: number[], ranges: { start: number; end: number }[], joined: string): SentencePart[] {
+  const parts: SentencePart[] = [];
+  let rest = part;
+  for (const cut of cuts) {
+    if (cut <= rest.startIdx || cut > rest.endIdx) continue;
+    const { start } = rest.boundary;
+    const contentEnd = ranges[cut - 1].end;
+    parts.push({ ...rest, boundary: { text: joined.slice(start, contentEnd), start, end: ranges[cut].start, contentEnd }, endIdx: cut - 1, sentenceEnd: undefined });
+    const boundary = { ...rest.boundary, text: joined.slice(ranges[cut].start, rest.boundary.contentEnd), start: ranges[cut].start };
+    rest = { ...rest, boundary, startIdx: cut };
+  }
+  parts.push(rest);
+  return parts;
 }
 
 // Resegments one merge group as its own self-contained text (so its final
 // sentence has no trailing-separator artifact), mapping sentences back onto the piece(s) they span.
-async function pushJoinedGroup(pieces: Piece[], ctx: WalkContext, newOut: Piece[], placedAfter: PlacedAfter): Promise<void> {
+// `readBefore` holds the interruptions read before a piece, `placedAfter` those read after the sentence holding the end of one.
+async function pushJoinedGroup(
+  pieces: Piece[],
+  ctx: WalkContext,
+  newOut: Piece[],
+  placedAfter: PiecesAt,
+  readBefore: PiecesAt,
+): Promise<void> {
   const pieceSources = pieces.map((piece) => piece.source as GuidedNavigationObject);
   const spacing = pieces.map((piece) => piece.spacing);
   const language = segmentationLanguage(pieces, ctx);
@@ -296,17 +275,19 @@ async function pushJoinedGroup(pieces: Piece[], ctx: WalkContext, newOut: Piece[
       segmented = mapAliasBoundaries(aliasSegmentation, pieces, joinedPlain, ranges, ctx);
     }
   }
-  const insertionsWhole = keepInsertionsWhole(joinedPlain, segmented, pieces, ranges);
   const boundaries =
     ctx.format === "ssml"
-      ? keepUnrepeatableWhole(joinPieceSsml(pieces, pieces.map((piece) => piece.ssml ?? ""), plainParts, ranges), insertionsWhole)
-      : insertionsWhole;
+      ? keepUnrepeatableWhole(joinPieceSsml(pieces, pieces.map((piece) => piece.ssml ?? ""), plainParts, ranges), segmented)
+      : segmented;
 
   const effectiveBoundaries =
     boundaries.length > 0
       ? boundaries
       : [{ text: joinedPlain, start: 0, end: joinedPlain.length, contentEnd: joinedPlain.length }];
-  const parts = effectiveBoundaries.flatMap((boundary) => languageParts(boundary, pieces, ranges, joinedPlain, ctx));
+  const cuts = [...readBefore.keys()].sort((a, b) => a - b);
+  const parts = effectiveBoundaries
+    .flatMap((boundary) => languageParts(boundary, pieces, ranges, joinedPlain, ctx))
+    .flatMap((part) => cutPart(part, cuts, ranges, joinedPlain));
 
   let ssmlFragments: string[] | undefined;
   let joinedSsml: string | undefined;
@@ -322,16 +303,11 @@ async function pushJoinedGroup(pieces: Piece[], ctx: WalkContext, newOut: Piece[
   const pushPlacedAfterSentence = (sentenceEnd: number | undefined, k: number) => {
     if (sentenceEnd === undefined) return;
     for (let i = 0; i < pieces.length; i++) {
-      if (ranges[i].end <= sentenceEnd || k === parts.length - 1) pushPlacedAfter(placedAfter, i, newOut);
+      if (ranges[i].end <= sentenceEnd || k === parts.length - 1) pushAt(placedAfter, i, newOut);
     }
   };
-  parts.forEach(({ boundary, startIdx, endIdx, language: partLanguage, sentenceEnd, isolated }, k) => {
-    if (isolated) {
-      encloseOwnTags(pieces[startIdx]);
-      newOut.push(pieces[startIdx]);
-      pushPlacedAfterSentence(sentenceEnd, k);
-      return;
-    }
+  parts.forEach(({ boundary, startIdx, endIdx, language: partLanguage, sentenceEnd }, k) => {
+    for (const cut of cuts) if (ranges[cut].start <= boundary.start) pushAt(readBefore, cut, newOut);
     const text = ctx.format === "ssml" ? (ssmlFragments ? ssmlFragments[k] : joinedSsml!) : boundary.text;
     const merged: Piece = { [ctx.format]: text };
     const mergedLanguage = ctx.language === "none" ? languageFor(undefined, ctx) : partLanguage ?? "en";
@@ -342,22 +318,19 @@ async function pushJoinedGroup(pieces: Piece[], ctx: WalkContext, newOut: Piece[
 
     // Top-level `locate` is the whole first/last span, a convenience anchor
     // for consumers that don't need the per-element breakdown in `offsets`.
-    // An inline footnote or pagebreak's own node is elsewhere, so it isn't an edge of that span.
-    const ownIndices = [...Array(endIdx - startIdx + 1).keys()].map((i) => startIdx + i).filter((i) => !isInserted(pieces[i]));
-    const firstIdx = ownIndices[0] ?? startIdx;
-    const lastIdx = ownIndices[ownIndices.length - 1] ?? endIdx;
-    const firstRef = resolveNodeLocate(pieceSources[firstIdx], ctx.ancestorChains);
-    const firstSource = pieceSources[firstIdx];
+    const firstRef = resolveNodeLocate(pieceSources[startIdx], ctx.ancestorChains);
+    const firstSource = pieceSources[startIdx];
     const fallback =
       (nameReplacesText(firstSource) ? nameLocate(firstSource, ctx) : undefined) ?? preciseLocateFor(firstRef, plainOf(text, ctx.format));
     const locate =
-      firstIdx !== lastIdx ? spanLocate(firstRef, resolveNodeLocate(pieceSources[lastIdx], ctx.ancestorChains), fallback) : fallback;
+      startIdx !== endIdx ? spanLocate(firstRef, resolveNodeLocate(pieceSources[endIdx], ctx.ancestorChains), fallback) : fallback;
     if (locate) merged.locate = locate;
 
-    merged.source = firstIdx === lastIdx ? pieceSources[firstIdx] : [pieceSources[firstIdx], pieceSources[lastIdx]];
+    merged.source = startIdx === endIdx ? pieceSources[startIdx] : [pieceSources[startIdx], pieceSources[endIdx]];
     newOut.push(merged);
     pushPlacedAfterSentence(sentenceEnd, k);
   });
+  for (const cut of cuts) pushAt(readBefore, cut, newOut);
 }
 
 // Expands a multi-sentence utterance into one per sentence, and with `reconstruct`,
@@ -365,48 +338,45 @@ async function pushJoinedGroup(pieces: Piece[], ctx: WalkContext, newOut: Piece[
 // sentence genuinely reaches past get grouped and jointly resegmented.
 export async function splitIntoSentenceUtterances(out: Piece[], ctx: WalkContext): Promise<Piece[]> {
   if (ctx.segmentation !== "sentence") return out;
+  const { host, runs } = separateInterruptions(out);
+  const readBefore: PiecesAt = new Map();
+  const placedAfter: PiecesAt = new Map();
+  for (const run of runs) {
+    const pieces = await splitIntoSentenceUtterances(run.pieces, ctx);
+    const after = hostPieceBefore(run, host);
+    if (after === undefined) addAt(readBefore, run.at, pieces);
+    else addAt(placedAfter, after, pieces);
+  }
+  // The entries of `map` keyed `from`..`to`, rekeyed from 0.
+  const within = (map: PiecesAt, from: number, to: number): PiecesAt =>
+    new Map([...map].filter(([index]) => index >= from && index <= to).map(([index, pieces]) => [index - from, pieces]));
   const newOut: Piece[] = [];
   let i = 0;
-  while (i < out.length) {
+  while (i < host.length) {
+    pushAt(readBefore, i, newOut);
     let j = i;
-    while (j + 1 < out.length && canExtendRun(out[j], out[j + 1], ctx)) j++;
-    if (j === i) {
-      await pushSplitSingle(out[i], ctx, newOut);
-      i = j + 1;
-      continue;
-    }
-    const pieces: Piece[] = [];
-    const placedAfter: PlacedAfter = new Map();
-    for (let k = i; k <= j; k++) {
-      if (!isPlacedAfter(out[k])) {
-        pieces.push(out[k]);
-      } else if (pieces.length === 0) {
-        newOut.push(out[k]);
-      } else {
-        const index = pieces.length - 1;
-        placedAfter.set(index, [...(placedAfter.get(index) ?? []), out[k]]);
-      }
-    }
-    if (pieces.length === 0) {
-      i = j + 1;
-      continue;
-    }
-    const genuineJoins = await detectGenuineJoins(pieces, ctx);
-    const joinedWithNext = joinInsertions(pieces, genuineJoins);
+    while (j + 1 < host.length && canExtendRun(host[j], host[j + 1], ctx)) j++;
+    const pieces = host.slice(i, j + 1);
+    const joinedWithNext = pieces.length > 1 ? await detectGenuineJoins(pieces, ctx) : [];
     let start = 0;
     for (let k = 0; k < pieces.length; k++) {
       if (k < pieces.length - 1 && joinedWithNext[k]) continue;
+      pushAt(readBefore, i + start, newOut);
       if (start === k) {
         await pushSplitSingle(pieces[start], ctx, newOut);
-        pushPlacedAfter(placedAfter, start, newOut);
+        pushAt(placedAfter, i + start, newOut);
       } else {
-        const groupPlacedAfter: PlacedAfter = new Map();
-        for (let g = start; g <= k; g++) if (placedAfter.has(g)) groupPlacedAfter.set(g - start, placedAfter.get(g)!);
-        await pushJoinedGroup(pieces.slice(start, k + 1), ctx, newOut, groupPlacedAfter);
+        const group = [i + start, i + k] as const;
+        await pushJoinedGroup(pieces.slice(start, k + 1), ctx, newOut, within(placedAfter, ...group), within(readBefore, ...group));
+        for (let g = i + start; g <= i + k; g++) {
+          placedAfter.delete(g);
+          readBefore.delete(g);
+        }
       }
       start = k + 1;
     }
     i = j + 1;
   }
+  pushAt(readBefore, host.length, newOut);
   return newOut;
 }

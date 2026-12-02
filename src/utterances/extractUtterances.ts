@@ -4,7 +4,7 @@ import type { ExtractUtterancesOptions } from "./types.js";
 import { makeWalkContext, type SourceTrace } from "./walkContext.js";
 import { walk } from "./walk.js";
 import { splitIntoSentenceUtterances } from "./sentenceReconstruction.js";
-import { mergeAliasPieces } from "./abbreviationAlias.js";
+import { mergeIntoStructureUtterances } from "./abbreviationAlias.js";
 import { attachLocate } from "./locate.js";
 import { applySubstitutions } from "./applySubstitutions.js";
 import { sentenceContinuations } from "./sentenceContinuations.js";
@@ -39,7 +39,7 @@ export async function extractUtterancesWithSources(
   const pieces: Piece[] = [];
   const ctx = await makeWalkContext(nodes, options);
   walk(nodes, pieces, ctx, false);
-  const walked = ctx.segmentation === "sentence" ? pieces : await mergeAliasPieces(pieces, ctx);
+  const walked = ctx.segmentation === "sentence" ? pieces : await mergeIntoStructureUtterances(pieces, ctx);
   const split = await splitIntoSentenceUtterances(walked, ctx);
   const continuations = await sentenceContinuations(split, ctx);
   return {

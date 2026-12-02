@@ -8,6 +8,15 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 - A `captioned` variant for the `audio`, `cover`, `figure`, `image`, `math`, `panel` and `table` contextualization entries: an announcement whose name a caption reads, holding more than text, e.g. a noteref, takes it, and the caption is read as content after it. `<figure><img src="a.png"><figcaption>A cat face<a role="doc-noteref">1</a></figcaption></figure>` with `contextualize: ["image"]` reads "Image." then "A cat face". A custom catalog without `captioned` reads `labelled`.
 
+### Changed
+
+- With `interruptions` set to `"inline"`, a note, page break, bibliography entry or definition is read as its own utterances where it stands, located on it, instead of merged into the text around it, which it cuts into separate utterances there. Punctuation set against it, or after it across a no-break space, stays before the cut: `Built in 1698<a role="doc-noteref">1</a>.` reads "Built in 1698." then the note. Brackets or quotes it leaves empty are dropped, as with `"after"`. An abbreviation's `"inline"` expansion is still read in its sentence.
+
+### Fixed
+
+- With `segmentation: { mode: "sentence" }`, a footnote or bibliography entry read after its sentence is split into sentences, unless merged with its announcement, and a page break inside a footnote read after its sentence is read after its own sentence, instead of where it stands.
+- A page break or other interruption inside a footnote is read as its own utterance, instead of merged into the footnote's announcements, which are then read apart from the footnote's text.
+
 ## [0.25.0] - 2026-11-30
 
 ### Added

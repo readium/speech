@@ -313,7 +313,14 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -474,7 +481,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Notes"
@@ -950,7 +963,18 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "List item.",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -1154,7 +1178,16 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "List item."
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Notes"
@@ -1381,7 +1414,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -1480,7 +1521,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Notes"
@@ -1726,7 +1773,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -1838,7 +1893,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Notes"
@@ -2321,7 +2382,14 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -2532,7 +2600,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -3066,7 +3140,18 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "List item.",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -3302,7 +3387,16 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "List item."
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -3561,7 +3655,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -3680,7 +3782,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -3958,7 +4066,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -4090,7 +4206,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -4571,7 +4693,14 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -4772,7 +4901,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Heading level 2."
@@ -5295,7 +5430,18 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "List item.",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -5521,7 +5667,16 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "List item."
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Heading level 2."
@@ -5773,7 +5928,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -5885,7 +6048,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Heading level 2."
@@ -6156,7 +6325,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -6281,7 +6458,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Heading level 2."
@@ -6811,7 +6994,14 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -7044,7 +7234,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -7625,7 +7821,18 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "List item.",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -7883,7 +8090,16 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "List item."
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -8167,7 +8383,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -8299,7 +8523,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -8602,7 +8832,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -8747,7 +8985,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -9239,7 +9483,14 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -9450,7 +9701,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Notes"
@@ -9984,7 +10241,18 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "List item.",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -10220,7 +10488,16 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "List item."
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Notes"
@@ -10479,7 +10756,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -10598,7 +10883,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Notes"
@@ -10876,7 +11167,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -11008,7 +11307,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Notes"
@@ -11549,7 +11854,14 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -11792,7 +12104,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -12384,7 +12702,18 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "List item.",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -12652,7 +12981,16 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "List item."
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -12943,7 +13281,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -13082,7 +13428,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -13392,7 +13744,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -13544,7 +13904,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -14083,7 +14449,14 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -14316,7 +14689,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Heading level 2."
@@ -14897,7 +15276,18 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "List item.",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -15155,7 +15545,16 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "List item."
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Heading level 2."
@@ -15439,7 +15838,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -15571,7 +15978,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Heading level 2."
@@ -15874,7 +16287,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -16019,7 +16440,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Heading level 2."
@@ -16607,7 +17034,14 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -16872,7 +17306,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -17511,7 +17951,18 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "List item.",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -17801,7 +18252,16 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "List item."
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -18117,7 +18577,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -18269,7 +18737,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -18604,7 +19078,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -18769,7 +19251,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         },
         {
           "plain": "Start of the endnotes."
@@ -39741,7 +40229,14 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -46888,7 +47383,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         }
       ]
     },
@@ -49074,7 +49575,18 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "List item.",
+          "language": "en"
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -49835,7 +50347,16 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "List item."
+        },
+        {
+          "plain": "Text of the note."
+        },
+        {
+          "plain": "in the middle of a sentence."
         }
       ]
     },
@@ -52018,7 +52539,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -52776,7 +53305,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         }
       ]
     },
@@ -55103,7 +55638,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a note",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -55909,7 +56452,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a note"
+        },
+        {
+          "plain": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         }
       ]
     },
@@ -74446,7 +74995,14 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -74607,7 +75163,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Notes"
@@ -75083,7 +75645,18 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "List item.",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -75287,7 +75860,16 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "List item."
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Notes"
@@ -75514,7 +76096,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -75613,7 +76203,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Notes"
@@ -75859,7 +76455,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -75971,7 +76575,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Notes"
@@ -76454,7 +77064,14 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -76665,7 +77282,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -77199,7 +77822,18 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "List item.",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -77435,7 +78069,16 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "List item."
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -77694,7 +78337,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -77813,7 +78464,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -78091,7 +78748,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -78223,7 +78888,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -78704,7 +79375,14 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -78905,7 +79583,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Heading level 2."
@@ -79428,7 +80112,18 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "List item.",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -79654,7 +80349,16 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "List item."
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Heading level 2."
@@ -79906,7 +80610,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -80018,7 +80730,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Heading level 2."
@@ -80289,7 +81007,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -80414,7 +81140,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Heading level 2."
@@ -80944,7 +81676,14 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -81177,7 +81916,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -81758,7 +82503,18 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "List item.",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -82016,7 +82772,16 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "List item."
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -82300,7 +83065,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -82432,7 +83205,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -82735,7 +83514,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -82880,7 +83667,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -83372,7 +84165,14 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -83583,7 +84383,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Notes"
@@ -84117,7 +84923,18 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "List item.",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -84353,7 +85170,16 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "List item."
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Notes"
@@ -84612,7 +85438,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -84731,7 +85565,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Notes"
@@ -85009,7 +85849,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -85141,7 +85989,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Notes"
@@ -85682,7 +86536,14 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -85925,7 +86786,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -86517,7 +87384,18 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "List item.",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -86785,7 +87663,16 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "List item."
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -87076,7 +87963,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -87215,7 +88110,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -87525,7 +88426,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -87677,7 +88586,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -88216,7 +89131,14 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -88449,7 +89371,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Heading level 2."
@@ -89030,7 +89958,18 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "List item.",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -89288,7 +90227,16 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "List item."
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Heading level 2."
@@ -89572,7 +90520,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -89704,7 +90660,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Heading level 2."
@@ -90007,7 +90969,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -90152,7 +91122,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Heading level 2."
@@ -90740,7 +91716,14 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -91005,7 +91988,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -91644,7 +92633,18 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "List item.",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -91934,7 +92934,16 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "List item."
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -92250,7 +93259,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -92402,7 +93419,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -92737,7 +93760,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         },
         {
@@ -92902,7 +93933,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         },
         {
           "ssml": "Start of the endnotes."
@@ -113874,7 +114911,14 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -121021,7 +122065,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         }
       ]
     },
@@ -123207,7 +124257,18 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "List item.",
+          "language": "en"
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -123968,7 +125029,16 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note List item. Text of the note. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "List item."
+        },
+        {
+          "ssml": "Text of the note."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         }
       ]
     },
@@ -126151,7 +127221,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -126909,7 +127987,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         }
       ]
     },
@@ -129236,7 +130320,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a note",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -130042,7 +131134,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a note Start of the footnote. List item. Text of the note. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a note"
+        },
+        {
+          "ssml": "Start of the footnote. List item. Text of the note. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         }
       ]
     },

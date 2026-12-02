@@ -101,12 +101,12 @@ test("resolveUtteranceSourceText gives the page text an utterance reads, in ever
     {
       markup: '<p>Add a cup<span role="doc-pagebreak" aria-label="12"></span>, then stir.</p>',
       options: { interruptions: { pagebreak: "inline" } },
-      texts: ["Add a cup, then stir."],
+      texts: ["Add a cup,", undefined, "then stir."],
     },
     {
       markup: '<p>Add 1/2 cup of <span role="doc-pagebreak" aria-label="12"></span>sugar.</p>',
       options: { interruptions: { pagebreak: "inline" } },
-      texts: ["Add 1/2 cup of sugar."],
+      texts: ["Add 1/2 cup of", undefined, "sugar."],
     },
     { markup: "<table><tr><th>Name</th></tr><tr><td>Alice</td></tr></table>", texts: ["Name", "Alice"] },
     { markup: "<p>A <em>two</em>fold rise.</p>", texts: ["A twofold rise."] },
@@ -137,60 +137,71 @@ test("resolveUtteranceSourceText gives the page text of the voice-stamped copies
   t.is(resolveUtteranceSourceText({ ...utterance, voice: "Samantha", language: "en" }), "Add 1/2 cup of sugar.");
 });
 
-test("resolveUtteranceSourceText leaves out a reference's target read in its place, in every format and segmentation", async (t) => {
+test("resolveUtteranceSourceText gives each part of a sentence an inline reference cuts its own page text, in every format and segmentation", async (t) => {
   const cases = [
     {
       markup: '<p>Prices rose<a epub:type="noteref" href="#n1">*</a> sharply that year.</p><aside epub:type="footnote" id="n1"><p>Adjusted for inflation.</p></aside>',
       role: "noteref",
-      page: "Prices rose sharply that year.",
+      parts: ["Prices rose", "sharply that year."],
     },
     {
       markup: '<p>As shown in <a role="doc-biblioref" href="#b1">[1]</a>, speech works.</p><ol role="doc-bibliography"><li id="b1">Smith, J. Speech Synthesis. 2020.</li></ol>',
       role: "biblioref",
-      page: "As shown in [1], speech works.",
+      parts: ["As shown in [1],", "speech works."],
     },
     {
       markup: '<p>Whisk the <a epub:type="glossref" href="#g1">roux</a> until golden.</p><dl epub:type="glossary"><dt id="g1">roux</dt><dd>Flour cooked in fat.</dd></dl>',
       role: "glossref",
-      page: "Whisk the roux until golden.",
+      parts: ["Whisk the roux", "until golden."],
     },
     {
       markup: '<p><a epub:type="noteref" href="#n1">*</a> Prices rose sharply.</p><aside epub:type="footnote" id="n1"><p>Adjusted for inflation.</p></aside>',
       role: "noteref",
-      page: "Prices rose sharply.",
+      parts: ["Prices rose sharply."],
     },
     {
       markup: '<p><a role="doc-biblioref" href="#b1">[1]</a> shows that speech works.</p><ol role="doc-bibliography"><li id="b1">Smith, J. Speech Synthesis. 2020.</li></ol>',
       role: "biblioref",
-      page: "[1] shows that speech works.",
+      parts: ["[1]", "shows that speech works."],
     },
     {
       markup: '<p><a epub:type="glossref" href="#g1">Roux</a> turns golden.</p><dl epub:type="glossary"><dt id="g1">roux</dt><dd>Flour cooked in fat.</dd></dl>',
       role: "glossref",
-      page: "Roux turns golden.",
+      parts: ["Roux", "turns golden."],
     },
   ];
-  for (const { markup, role, page } of cases) {
+  for (const { markup, role, parts } of cases) {
     const doc = new DOMParser().parseFromString(`<body>${markup}</body>`, "text/html");
     const gnd = parseMarkup(doc.querySelector("body")!, undefined, { textrefs: { roles: true } });
     for (const format of ["plain", "ssml"] as const) {
       for (const segmentation of [{ mode: "structure" }, { mode: "sentence" }, { mode: "sentence", reconstruct: true }] as const) {
-        const [utterance] = await extractUtterances(gnd, { format, segmentation, interruptions: { [role]: "inline" } });
-        t.is(resolveUtteranceSourceText(utterance), page, `${role}, ${format}, ${JSON.stringify(segmentation)}`);
+        const utterances = await extractUtterances(gnd, { format, segmentation, interruptions: { [role]: "inline" } });
+        const texts = utterances.map(resolveUtteranceSourceText);
+        t.deepEqual(
+          texts.filter((text) => text !== undefined && parts.includes(text)),
+          parts,
+          `${role}, ${format}, ${JSON.stringify(segmentation)}`,
+        );
       }
     }
   }
 });
 
-test("resolveUtteranceSourceText leaves out an inline footnote from a sentence reconstructed across elements", async (t) => {
+test("resolveUtteranceSourceText gives each part of a sentence reconstructed across elements and cut by an inline footnote its own page text", async (t) => {
   const doc = new DOMParser().parseFromString(
     '<body><p>The committee met</p><p>in March<a epub:type="noteref" href="#n1">1</a> to vote.</p><aside epub:type="footnote" id="n1"><p>Minutes are archived.</p></aside></body>',
     "text/html",
   );
   const gnd = parseMarkup(doc.querySelector("body")!, undefined, { textrefs: { roles: true } });
-  const [utterance] = await extractUtterances(gnd, { format: "plain", segmentation: { mode: "sentence", reconstruct: true }, interruptions: { noteref: "inline" } });
-  t.is(utterance.plain, "The committee met in March Minutes are archived. to vote.");
-  t.is(resolveUtteranceSourceText(utterance), "The committee met in March to vote.");
+  const utterances = await extractUtterances(gnd, { format: "plain", segmentation: { mode: "sentence", reconstruct: true }, interruptions: { noteref: "inline" } });
+  t.deepEqual(
+    utterances.map((u) => [u.plain, resolveUtteranceSourceText(u)]),
+    [
+      ["The committee met in March", "The committee met in March"],
+      ["Minutes are archived.", "Minutes are archived."],
+      ["to vote.", "to vote."],
+    ],
+  );
 });
 
 test("resolveUtteranceSourceText gives a footnote read after its sentence its own text", async (t) => {
