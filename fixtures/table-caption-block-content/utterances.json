@@ -271,7 +271,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -362,7 +362,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -420,7 +420,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster"
@@ -464,7 +464,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster As of 1843."
@@ -646,7 +646,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -763,7 +763,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -837,7 +837,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster"
@@ -888,7 +888,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster As of 1843."
@@ -1320,7 +1320,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -1421,7 +1421,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -1487,7 +1487,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -1536,7 +1536,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -1733,7 +1733,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -1860,7 +1860,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -1942,7 +1942,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -1998,7 +1998,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -2433,1174 +2433,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "plain": "Team roster"
-        },
-        {
-          "plain": "As of 1843."
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "en"
-        },
-        {
-          "plain": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "plain": "Team roster As of 1843.",
-          "language": "en"
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "en"
-        },
-        {
-          "plain": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
-        },
-        {
-          "plain": "Team roster"
-        },
-        {
-          "plain": "As of 1843."
-        },
-        {
-          "plain": "Row: 1"
-        },
-        {
-          "plain": "Ada"
-        },
-        {
-          "plain": "End of the table."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
-        },
-        {
-          "plain": "Team roster As of 1843."
-        },
-        {
-          "plain": "Row: 1"
-        },
-        {
-          "plain": "Ada"
-        },
-        {
-          "plain": "End of the table."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "plain": "Team roster"
-        },
-        {
-          "plain": "As of 1843."
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "plain": "Team roster As of 1843.",
-          "language": "en"
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
-        },
-        {
-          "plain": "Team roster"
-        },
-        {
-          "plain": "As of 1843."
-        },
-        {
-          "plain": "Row: 1"
-        },
-        {
-          "plain": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
-        },
-        {
-          "plain": "Team roster As of 1843."
-        },
-        {
-          "plain": "Row: 1"
-        },
-        {
-          "plain": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Caption.",
-          "language": "en"
-        },
-        {
-          "plain": "Team roster"
-        },
-        {
-          "plain": "As of 1843."
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Caption.",
-          "language": "en"
-        },
-        {
-          "plain": "Team roster As of 1843.",
-          "language": "en"
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Caption."
-        },
-        {
-          "plain": "Team roster"
-        },
-        {
-          "plain": "As of 1843."
-        },
-        {
-          "plain": "Row: 1"
-        },
-        {
-          "plain": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Caption."
-        },
-        {
-          "plain": "Team roster As of 1843."
-        },
-        {
-          "plain": "Row: 1"
-        },
-        {
-          "plain": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "plain": "Caption.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -3629,6 +2462,1173 @@
           "format": "plain",
           "contextualize": [
             "table",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "plain": "Team roster As of 1843.",
+          "language": "en"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "en"
+        },
+        {
+          "plain": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column."
+        },
+        {
+          "plain": "Team roster"
+        },
+        {
+          "plain": "As of 1843."
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Ada"
+        },
+        {
+          "plain": "End of the table."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column."
+        },
+        {
+          "plain": "Team roster As of 1843."
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Ada"
+        },
+        {
+          "plain": "End of the table."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "plain": "Team roster"
+        },
+        {
+          "plain": "As of 1843."
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "plain": "Team roster As of 1843.",
+          "language": "en"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column."
+        },
+        {
+          "plain": "Team roster"
+        },
+        {
+          "plain": "As of 1843."
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column."
+        },
+        {
+          "plain": "Team roster As of 1843."
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Caption.",
+          "language": "en"
+        },
+        {
+          "plain": "Team roster"
+        },
+        {
+          "plain": "As of 1843."
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Caption.",
+          "language": "en"
+        },
+        {
+          "plain": "Team roster As of 1843.",
+          "language": "en"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Caption."
+        },
+        {
+          "plain": "Team roster"
+        },
+        {
+          "plain": "As of 1843."
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Caption."
+        },
+        {
+          "plain": "Team roster As of 1843."
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "plain": "Caption.",
+          "language": "en"
+        },
+        {
+          "plain": "Team roster"
+        },
+        {
+          "plain": "As of 1843."
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "en"
+        },
+        {
+          "plain": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
             "caption",
             "row"
           ],
@@ -3707,7 +3707,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -3781,7 +3781,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -3835,7 +3835,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -4047,7 +4047,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -4184,7 +4184,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -4274,7 +4274,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -4335,7 +4335,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -6549,7 +6549,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -7018,7 +7018,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -7292,7 +7292,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster"
@@ -7463,7 +7463,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster As of 1843."
@@ -8526,7 +8526,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -9141,7 +9141,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -9511,7 +9511,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster"
@@ -9729,7 +9729,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster As of 1843."
@@ -12212,7 +12212,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -12715,7 +12715,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -13013,7 +13013,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -13197,7 +13197,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -14323,7 +14323,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -14972,7 +14972,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -15366,7 +15366,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -15597,7 +15597,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -16123,7 +16123,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -16238,7 +16238,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -16312,7 +16312,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster"
@@ -16364,7 +16364,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster As of 1843."
@@ -16594,7 +16594,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -16735,7 +16735,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -16825,7 +16825,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster"
@@ -16884,7 +16884,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Team roster As of 1843."
@@ -17460,7 +17460,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -17585,7 +17585,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -17667,7 +17667,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -17724,7 +17724,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -17969,7 +17969,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -18120,7 +18120,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -18218,7 +18218,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -18282,7 +18282,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -29291,7 +29291,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -29382,7 +29382,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -29440,7 +29440,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster"
@@ -29484,7 +29484,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster As of 1843."
@@ -29666,7 +29666,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -29783,7 +29783,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -29857,7 +29857,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster"
@@ -29908,7 +29908,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster As of 1843."
@@ -30340,7 +30340,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -30441,7 +30441,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -30507,7 +30507,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -30556,7 +30556,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -30753,7 +30753,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -30880,7 +30880,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -30962,7 +30962,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -31018,7 +31018,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -31453,1174 +31453,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "ssml": "Team roster"
-        },
-        {
-          "ssml": "As of 1843."
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "en"
-        },
-        {
-          "ssml": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "ssml": "Team roster As of 1843.",
-          "language": "en"
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "en"
-        },
-        {
-          "ssml": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
-        },
-        {
-          "ssml": "Team roster"
-        },
-        {
-          "ssml": "As of 1843."
-        },
-        {
-          "ssml": "Row: 1"
-        },
-        {
-          "ssml": "Ada"
-        },
-        {
-          "ssml": "End of the table."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
-        },
-        {
-          "ssml": "Team roster As of 1843."
-        },
-        {
-          "ssml": "Row: 1"
-        },
-        {
-          "ssml": "Ada"
-        },
-        {
-          "ssml": "End of the table."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "ssml": "Team roster"
-        },
-        {
-          "ssml": "As of 1843."
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "ssml": "Team roster As of 1843.",
-          "language": "en"
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
-        },
-        {
-          "ssml": "Team roster"
-        },
-        {
-          "ssml": "As of 1843."
-        },
-        {
-          "ssml": "Row: 1"
-        },
-        {
-          "ssml": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
-        },
-        {
-          "ssml": "Team roster As of 1843."
-        },
-        {
-          "ssml": "Row: 1"
-        },
-        {
-          "ssml": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Caption.",
-          "language": "en"
-        },
-        {
-          "ssml": "Team roster"
-        },
-        {
-          "ssml": "As of 1843."
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Caption.",
-          "language": "en"
-        },
-        {
-          "ssml": "Team roster As of 1843.",
-          "language": "en"
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Caption."
-        },
-        {
-          "ssml": "Team roster"
-        },
-        {
-          "ssml": "As of 1843."
-        },
-        {
-          "ssml": "Row: 1"
-        },
-        {
-          "ssml": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Caption."
-        },
-        {
-          "ssml": "Team roster As of 1843."
-        },
-        {
-          "ssml": "Row: 1"
-        },
-        {
-          "ssml": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "ssml": "Caption.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -32649,6 +31482,1173 @@
           "format": "ssml",
           "contextualize": [
             "table",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "ssml": "Team roster As of 1843.",
+          "language": "en"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "en"
+        },
+        {
+          "ssml": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column."
+        },
+        {
+          "ssml": "Team roster"
+        },
+        {
+          "ssml": "As of 1843."
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Ada"
+        },
+        {
+          "ssml": "End of the table."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column."
+        },
+        {
+          "ssml": "Team roster As of 1843."
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Ada"
+        },
+        {
+          "ssml": "End of the table."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "ssml": "Team roster"
+        },
+        {
+          "ssml": "As of 1843."
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "ssml": "Team roster As of 1843.",
+          "language": "en"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column."
+        },
+        {
+          "ssml": "Team roster"
+        },
+        {
+          "ssml": "As of 1843."
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column."
+        },
+        {
+          "ssml": "Team roster As of 1843."
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Caption.",
+          "language": "en"
+        },
+        {
+          "ssml": "Team roster"
+        },
+        {
+          "ssml": "As of 1843."
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Caption.",
+          "language": "en"
+        },
+        {
+          "ssml": "Team roster As of 1843.",
+          "language": "en"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Caption."
+        },
+        {
+          "ssml": "Team roster"
+        },
+        {
+          "ssml": "As of 1843."
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Caption."
+        },
+        {
+          "ssml": "Team roster As of 1843."
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "ssml": "Caption.",
+          "language": "en"
+        },
+        {
+          "ssml": "Team roster"
+        },
+        {
+          "ssml": "As of 1843."
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "en"
+        },
+        {
+          "ssml": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
             "caption",
             "row"
           ],
@@ -32727,7 +32727,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -32801,7 +32801,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -32855,7 +32855,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -33067,7 +33067,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -33204,7 +33204,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -33294,7 +33294,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -33355,7 +33355,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -35569,7 +35569,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -36038,7 +36038,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -36312,7 +36312,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster"
@@ -36483,7 +36483,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster As of 1843."
@@ -37546,7 +37546,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -38161,7 +38161,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -38531,7 +38531,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster"
@@ -38749,7 +38749,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster As of 1843."
@@ -41232,7 +41232,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -41735,7 +41735,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -42033,7 +42033,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -42217,7 +42217,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -43343,7 +43343,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -43992,7 +43992,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -44386,7 +44386,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -44617,7 +44617,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -45143,7 +45143,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -45258,7 +45258,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -45332,7 +45332,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster"
@@ -45384,7 +45384,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster As of 1843."
@@ -45614,7 +45614,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -45755,7 +45755,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -45845,7 +45845,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster"
@@ -45904,7 +45904,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Team roster As of 1843."
@@ -46480,7 +46480,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -46605,7 +46605,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -46687,7 +46687,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -46744,7 +46744,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -46989,7 +46989,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -47140,7 +47140,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -47238,7 +47238,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -47302,7 +47302,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Team roster As of 1843.. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- A `captioned` variant for the `audio`, `cover`, `figure`, `image`, `math`, `panel` and `table` contextualization entries: an announcement whose name a caption reads, holding more than text, e.g. a noteref, takes it, and the caption is read as content after it. `<figure><img src="a.png"><figcaption>A cat face<a role="doc-noteref">1</a></figcaption></figure>` with `contextualize: ["image"]` reads "Image." then "A cat face". A custom catalog without `captioned` reads `labelled`.
+
 ## [0.25.0] - 2026-11-30
 
 ### Added

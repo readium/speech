@@ -262,7 +262,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -343,7 +343,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -432,7 +432,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Le roster de l'équipe"
@@ -622,7 +622,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -729,7 +729,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -844,7 +844,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Le roster de l'équipe"
@@ -1272,7 +1272,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -1363,7 +1363,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -1462,7 +1462,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -1667,7 +1667,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -1784,7 +1784,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -1909,7 +1909,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -2340,7 +2340,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -2431,7 +2431,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -2530,1145 +2530,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
-        },
-        {
-          "plain": "Le roster de l'équipe"
-        },
-        {
-          "plain": "Row: 1"
-        },
-        {
-          "plain": "Ada"
-        },
-        {
-          "plain": "End of the table."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "plain": "Le roster de l'équipe",
-          "language": "fr"
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "fr"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "plain": "Le",
-          "language": "fr"
-        },
-        {
-          "plain": "roster",
-          "language": "en"
-        },
-        {
-          "plain": "de l'équipe",
-          "language": "fr"
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "fr"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
-        },
-        {
-          "plain": "Le roster de l'équipe"
-        },
-        {
-          "plain": "Row: 1"
-        },
-        {
-          "plain": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Caption.",
-          "language": "en"
-        },
-        {
-          "plain": "Le roster de l'équipe",
-          "language": "fr"
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "fr"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Caption.",
-          "language": "en"
-        },
-        {
-          "plain": "Le",
-          "language": "fr"
-        },
-        {
-          "plain": "roster",
-          "language": "en"
-        },
-        {
-          "plain": "de l'équipe",
-          "language": "fr"
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "fr"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Caption."
-        },
-        {
-          "plain": "Le roster de l'équipe"
-        },
-        {
-          "plain": "Row: 1"
-        },
-        {
-          "plain": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "plain": "Caption.",
-          "language": "en"
-        },
-        {
-          "plain": "Le roster de l'équipe",
-          "language": "fr"
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "fr"
-        },
-        {
-          "plain": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "plain": "Caption.",
-          "language": "en"
-        },
-        {
-          "plain": "Le",
-          "language": "fr"
-        },
-        {
-          "plain": "roster",
-          "language": "en"
-        },
-        {
-          "plain": "de l'équipe",
-          "language": "fr"
-        },
-        {
-          "plain": "Row: 1",
-          "language": "en"
-        },
-        {
-          "plain": "Ada",
-          "language": "fr"
-        },
-        {
-          "plain": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
-        },
-        {
-          "plain": "Caption."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Le roster de l'équipe"
@@ -3690,6 +2552,1144 @@
           "format": "plain",
           "contextualize": [
             "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "plain": "Le roster de l'équipe",
+          "language": "fr"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "plain": "Le",
+          "language": "fr"
+        },
+        {
+          "plain": "roster",
+          "language": "en"
+        },
+        {
+          "plain": "de l'équipe",
+          "language": "fr"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column."
+        },
+        {
+          "plain": "Le roster de l'équipe"
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Caption.",
+          "language": "en"
+        },
+        {
+          "plain": "Le roster de l'équipe",
+          "language": "fr"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Caption.",
+          "language": "en"
+        },
+        {
+          "plain": "Le",
+          "language": "fr"
+        },
+        {
+          "plain": "roster",
+          "language": "en"
+        },
+        {
+          "plain": "de l'équipe",
+          "language": "fr"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Caption."
+        },
+        {
+          "plain": "Le roster de l'équipe"
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "plain": "Caption.",
+          "language": "en"
+        },
+        {
+          "plain": "Le roster de l'équipe",
+          "language": "fr"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "fr"
+        },
+        {
+          "plain": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "plain": "Caption.",
+          "language": "en"
+        },
+        {
+          "plain": "Le",
+          "language": "fr"
+        },
+        {
+          "plain": "roster",
+          "language": "en"
+        },
+        {
+          "plain": "de l'équipe",
+          "language": "fr"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Ada",
+          "language": "fr"
+        },
+        {
+          "plain": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Table. 1 line. 1 column."
+        },
+        {
+          "plain": "Caption."
+        },
+        {
+          "plain": "Le roster de l'équipe"
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Ada"
+        },
+        {
+          "plain": "End of the table."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
+            "table",
             "caption",
             "row"
           ],
@@ -3885,7 +3885,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -4012,7 +4012,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -4147,7 +4147,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -6407,7 +6407,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -6834,7 +6834,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -7269,7 +7269,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Le roster de l'équipe"
@@ -8372,7 +8372,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -8945,7 +8945,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -9526,7 +9526,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Le roster de l'équipe"
@@ -12040,7 +12040,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -12501,7 +12501,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -12970,7 +12970,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -14136,7 +14136,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -14743,7 +14743,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -15358,7 +15358,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -15883,7 +15883,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -15988,7 +15988,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -16101,7 +16101,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Le roster de l'équipe"
@@ -16339,7 +16339,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -16470,7 +16470,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -16609,7 +16609,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Le roster de l'équipe"
@@ -17181,7 +17181,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -17296,7 +17296,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -17419,7 +17419,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -17672,7 +17672,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -17813,7 +17813,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "plain": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -17962,7 +17962,7 @@
       ],
       "utterances": [
         {
-          "plain": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "plain": "Table. 1 line. 1 column."
         },
         {
           "plain": "Caption."
@@ -28954,7 +28954,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -29035,7 +29035,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -29116,7 +29116,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Le roster de l'équipe"
@@ -29306,7 +29306,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -29413,7 +29413,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -29520,7 +29520,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Le roster de l'équipe"
@@ -29940,7 +29940,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -30031,7 +30031,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -30122,7 +30122,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -30327,7 +30327,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -30444,7 +30444,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -30561,7 +30561,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -30984,7 +30984,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -31075,7 +31075,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -31166,1121 +31166,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
-        },
-        {
-          "ssml": "Le roster de l'équipe"
-        },
-        {
-          "ssml": "Row: 1"
-        },
-        {
-          "ssml": "Ada"
-        },
-        {
-          "ssml": "End of the table."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "ssml": "Le roster de l'équipe",
-          "language": "fr"
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "fr"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "ssml": "Le <lang xml:lang=\"en\">roster</lang> de l'équipe",
-          "language": "fr"
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "fr"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
-        },
-        {
-          "ssml": "Le roster de l'équipe"
-        },
-        {
-          "ssml": "Row: 1"
-        },
-        {
-          "ssml": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Caption.",
-          "language": "en"
-        },
-        {
-          "ssml": "Le roster de l'équipe",
-          "language": "fr"
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "fr"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Caption.",
-          "language": "en"
-        },
-        {
-          "ssml": "Le <lang xml:lang=\"en\">roster</lang> de l'équipe",
-          "language": "fr"
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "fr"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Caption."
-        },
-        {
-          "ssml": "Le roster de l'équipe"
-        },
-        {
-          "ssml": "Row: 1"
-        },
-        {
-          "ssml": "Ada"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "ssml": "Caption.",
-          "language": "en"
-        },
-        {
-          "ssml": "Le roster de l'équipe",
-          "language": "fr"
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "fr"
-        },
-        {
-          "ssml": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
-          "language": "en"
-        },
-        {
-          "ssml": "Caption.",
-          "language": "en"
-        },
-        {
-          "ssml": "Le <lang xml:lang=\"en\">roster</lang> de l'équipe",
-          "language": "fr"
-        },
-        {
-          "ssml": "Row: 1",
-          "language": "en"
-        },
-        {
-          "ssml": "Ada",
-          "language": "fr"
-        },
-        {
-          "ssml": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
-        },
-        {
-          "ssml": "Caption."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Le roster de l'équipe"
@@ -32302,6 +31188,1120 @@
           "format": "ssml",
           "contextualize": [
             "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "ssml": "Le roster de l'équipe",
+          "language": "fr"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "ssml": "Le <lang xml:lang=\"en\">roster</lang> de l'équipe",
+          "language": "fr"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column."
+        },
+        {
+          "ssml": "Le roster de l'équipe"
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Caption.",
+          "language": "en"
+        },
+        {
+          "ssml": "Le roster de l'équipe",
+          "language": "fr"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Caption.",
+          "language": "en"
+        },
+        {
+          "ssml": "Le <lang xml:lang=\"en\">roster</lang> de l'équipe",
+          "language": "fr"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "fr"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Caption."
+        },
+        {
+          "ssml": "Le roster de l'équipe"
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Ada"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "ssml": "Caption.",
+          "language": "en"
+        },
+        {
+          "ssml": "Le roster de l'équipe",
+          "language": "fr"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "fr"
+        },
+        {
+          "ssml": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column.",
+          "language": "en"
+        },
+        {
+          "ssml": "Caption.",
+          "language": "en"
+        },
+        {
+          "ssml": "Le <lang xml:lang=\"en\">roster</lang> de l'équipe",
+          "language": "fr"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Ada",
+          "language": "fr"
+        },
+        {
+          "ssml": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Table. 1 line. 1 column."
+        },
+        {
+          "ssml": "Caption."
+        },
+        {
+          "ssml": "Le roster de l'équipe"
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Ada"
+        },
+        {
+          "ssml": "End of the table."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "table",
             "caption",
             "row"
           ],
@@ -32497,7 +32497,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -32624,7 +32624,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -32751,7 +32751,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -35003,7 +35003,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -35430,7 +35430,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -35857,7 +35857,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Le roster de l'équipe"
@@ -36960,7 +36960,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -37533,7 +37533,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -38106,7 +38106,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Le roster de l'équipe"
@@ -40612,7 +40612,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -41073,7 +41073,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -41534,7 +41534,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -42700,7 +42700,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -43307,7 +43307,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -43914,7 +43914,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -44431,7 +44431,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -44536,7 +44536,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -44641,7 +44641,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Le roster de l'équipe"
@@ -44879,7 +44879,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -45010,7 +45010,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -45141,7 +45141,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Le roster de l'équipe"
@@ -45705,7 +45705,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -45820,7 +45820,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -45935,7 +45935,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."
@@ -46188,7 +46188,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -46329,7 +46329,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column.",
+          "ssml": "Table. 1 line. 1 column.",
           "language": "en"
         },
         {
@@ -46470,7 +46470,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Table: Le roster de l'équipe. 1 line. 1 column."
+          "ssml": "Table. 1 line. 1 column."
         },
         {
           "ssml": "Caption."

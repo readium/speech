@@ -19,7 +19,8 @@
             "audio": {
                 "inline": {
                     "labelled": "Audio with a label: {{ name }}",
-                    "unlabelled": "Audio with no label."
+                    "unlabelled": "Audio with no label.",
+                    "captioned": "Audio."
                 }
             },
             "bibliography": {
@@ -48,7 +49,8 @@
             "cover": {
                 "inline": {
                     "labelled": "Cover with a label: {{ name }}",
-                    "unlabelled": "Cover with no label."
+                    "unlabelled": "Cover with no label.",
+                    "captioned": "Cover."
                 }
             },
             "credit": { "inline": "Credit." },
@@ -77,7 +79,8 @@
             "figure": {
                 "inline": {
                     "labelled": "Figure: {{ name }}",
-                    "unlabelled": "Figure."
+                    "unlabelled": "Figure.",
+                    "captioned": "Figure."
                 }
             },
             "footnote": {
@@ -99,7 +102,8 @@
             "image": {
                 "inline": {
                     "labelled": "Image with a label: {{ name }}",
-                    "unlabelled": "Image with no label."
+                    "unlabelled": "Image with no label.",
+                    "captioned": "Image."
                 }
             },
             "index": {
@@ -115,7 +119,8 @@
             "math": {
                 "inline": {
                     "labelled": "{{ name }}",
-                    "unlabelled": "Math formula with no label."
+                    "unlabelled": "Math formula with no label.",
+                    "captioned": "Math formula."
                 }
             },
             "notice": { "inline": "Notice." },
@@ -126,7 +131,8 @@
             "panel": {
                 "inline": {
                     "labelled": "{{ name }}",
-                    "unlabelled": "Panel."
+                    "unlabelled": "Panel.",
+                    "captioned": "Panel."
                 }
             },
             "panelGroup": { "inline": "Panel group." },
@@ -157,12 +163,14 @@
                     "end": "End of the table.",
                     "start": {
                         "labelled": "Table: {{ name }}. {{ lines }}. {{ columns }}.",
-                        "unlabelled": "Table. {{ lines }}. {{ columns }}."
+                        "unlabelled": "Table. {{ lines }}. {{ columns }}.",
+                        "captioned": "Table. {{ lines }}. {{ columns }}."
                     }
                 },
                 "inline": {
                     "labelled": "Table: {{ name }}. {{ lines }}. {{ columns }}.",
-                    "unlabelled": "Table. {{ lines }}. {{ columns }}."
+                    "unlabelled": "Table. {{ lines }}. {{ columns }}.",
+                    "captioned": "Table. {{ lines }}. {{ columns }}."
                 },
                 "parts": {
                     "columns_one": "1 column",
@@ -176,7 +184,8 @@
             "video": {
                 "inline": {
                     "labelled": "Video with a label: {{ name }}",
-                    "unlabelled": "Video with no label."
+                    "unlabelled": "Video with no label.",
+                    "captioned": "Video."
                 }
             }
         }

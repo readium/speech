@@ -56,6 +56,18 @@ test("a table's name from aria-label, not on the page, highlights nothing in the
   t.is(utterance.offsets, undefined);
 });
 
+test("an image named by a figcaption holding a note is announced without its name, which the caption reads", async (t) => {
+  const nodes = parseMarkup('<figure><img src="a.png"><figcaption>A cat face<a href="#n1" role="doc-noteref">1</a></figcaption></figure><aside id="n1" role="doc-footnote">A note.</aside>');
+  const utterances = await extractUtterances(nodes, { contextualize: ["image"] });
+  t.deepEqual(utterances.slice(0, 2).map((u) => u.plain), ["Image.", "A cat face"]);
+});
+
+test("a cover labelled by a figcaption with emphasis is announced without its name, which the caption reads", async (t) => {
+  const nodes = parseMarkup('<figure role="doc-cover" aria-labelledby="c"><img src="c.png" alt=""><figcaption id="c">Cover <em>art</em></figcaption></figure>');
+  const utterances = await extractUtterances(nodes, { contextualize: ["cover"] });
+  t.deepEqual(utterances.map((u) => u.plain), ["Cover.", "Cover art"]);
+});
+
 test("content declared in languages differing only in case is one language", async (t) => {
   const gnd = GuidedNavigationObject.deserializeArray([
     {

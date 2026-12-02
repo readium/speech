@@ -90,13 +90,17 @@ function holdsMoreThanText(child: GuidedNavigationObject): boolean {
   return !!child.children?.length || spokenText(child)?.ssml !== undefined;
 }
 
-// A child holding only text that prints the name an announcement says, e.g. a table's caption: it's skipped, said there.
+const captionsOf = (node: GuidedNavigationObject, ctx: WalkContext): GuidedNavigationObject[] =>
+  contentHolders(node, ctx).flatMap((holder) => (holder.children ?? []).filter((child) => nodeRoles(child).includes("caption")));
+
+// A caption holding only text that prints the name an announcement says: it's skipped, said there.
 export function childPrintingName(name: string, node: GuidedNavigationObject, ctx: WalkContext): GuidedNavigationObject | undefined {
-  for (const holder of contentHolders(node, ctx)) {
-    const child = holder.children?.find((child) => !holdsMoreThanText(child) && prints(child, name));
-    if (child) return child;
-  }
-  return undefined;
+  return captionsOf(node, ctx).find((caption) => !holdsMoreThanText(caption) && prints(caption, name));
+}
+
+// Whether a caption holding more than text prints the name: it's read as content, and an announcement leaves the name out.
+export function captionReadsName(name: string, node: GuidedNavigationObject, ctx: WalkContext): boolean {
+  return captionsOf(node, ctx).some((caption) => holdsMoreThanText(caption) && prints(caption, name));
 }
 
 // Among `node`'s children, the one an announcement already says: through `node`'s name, or a child's name in a figure.

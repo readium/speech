@@ -6,18 +6,22 @@ import { nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
 import { computeTableStructure } from "./tableStructure.js";
-import { childPrintingName } from "./names.js";
+import { captionReadsName, childPrintingName } from "./names.js";
 import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
+
+// A variant a catalog may lack, and the one read in its place.
+const variantFallbacks: Record<string, string> = { captioned: "labelled" };
 
 // `variantKey`, when given, picks a nested named-variant leaf (e.g.
 // `audio.inline.labelled`); falls back to `base` itself when that specific
 // variant isn't defined there (a plain-string entry like `table.block.end`
 // ignores variantKey entirely).
 export function resolveEntryText(ctx: WalkContext, base: string, variantKey?: string, params?: Record<string, string>): string | undefined {
-  const variantPath = variantKey ? `${base}.${variantKey}` : undefined;
-  if (variantPath && ctx.i18n.exists(variantPath)) return ctx.i18n.t(variantPath, params);
+  for (const key of variantKey ? [variantKey, variantFallbacks[variantKey]] : []) {
+    if (key && ctx.i18n.exists(`${base}.${key}`)) return ctx.i18n.t(`${base}.${key}`, params);
+  }
   if (ctx.i18n.exists(base)) return ctx.i18n.t(base, params);
   return undefined;
 }
@@ -136,11 +140,11 @@ type ContextualizationParams = { variantKey?: string; params?: Record<string, st
 type ContextualizationParamsProvider = (node: GuidedNavigationObject, ctx: WalkContext) => ContextualizationParams;
 
 // Any node with a `name` gets `{{ name }}` interpolated,
-// whatever its role, plus a labelled/unlabelled variant a catalog entry can opt into.
-function genericNameParams(node: GuidedNavigationObject): ContextualizationParams {
+// whatever its role, plus a labelled/unlabelled/captioned variant a catalog entry can opt into.
+function genericNameParams(node: GuidedNavigationObject, ctx: WalkContext): ContextualizationParams {
   const name = nameOf(node);
   if (name === undefined) return { variantKey: "unlabelled" };
-  return { variantKey: "labelled", params: { name } };
+  return { variantKey: captionReadsName(name, node, ctx) ? "captioned" : "labelled", params: { name } };
 }
 
 function cellOrRowheaderParams(node: GuidedNavigationObject, ctx: WalkContext): ContextualizationParams {
@@ -172,7 +176,7 @@ const builtInContextualizationParamProviders: Partial<Record<GndRole, Contextual
 
 // Layers generic name params, then structural params, then the caller's own — later wins per key.
 export function contextualizationParamsFor(role: string, node: GuidedNavigationObject, ctx: WalkContext): ContextualizationParams {
-  const generic = genericNameParams(node);
+  const generic = genericNameParams(node, ctx);
   let variantKey = generic.variantKey;
   let params = generic.params;
   const structural = builtInContextualizationParamProviders[role]?.(node, ctx);
