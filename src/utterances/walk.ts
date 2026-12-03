@@ -548,7 +548,9 @@ function walkNode(
         const resolved = foldsValue ? undefined : resolveNodeText(spokenText(node));
         if (resolved) push(out, node, applyFormat(node, resolved, ctx.format, ctx.language, ctx));
       }
-      if (node.children && !skipsTarget) {
+      // A link's name stands for all of its content, children included.
+      const linkNamed = roles.length === 0 && nameReplacesText(node);
+      if (node.children && !skipsTarget && !linkNamed) {
         const childSuppress = suppress || (isBlockRole && out.length > beforeLength);
         if (roles.some((role) => textReferenceRoleSet.has(role))) {
           pushTextReferenceTargets(node, node.children, out, ctx, childSuppress, interruptionOf(roles, ctx) === "after");
