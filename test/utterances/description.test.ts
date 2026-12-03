@@ -85,6 +85,22 @@ test("an image's alt text is read after an announcement worded without its name"
   t.deepEqual(utterances.map((u) => u.plain), ["Picture.", "A cat face"]);
 });
 
+test("an unnamed aside is not announced by custom wording that only has a labelled variant", async (t) => {
+  const nodes = parseMarkup("<aside><p>Body.</p></aside>");
+  const contextualization = { shapes: { aside: "inline" as const }, contextualizations: { aside: { inline: { labelled: "Note: {{ name }}" } } } };
+  const utterances = await extractUtterances(nodes, { contextualize: ["aside"], contextualization });
+  t.deepEqual(utterances.map((u) => u.plain), ["Body."]);
+});
+
+test("custom wording for an entry replaces it whole in any locale", async (t) => {
+  const nodes = parseMarkup('<p><img src="a.png" alt="A cat face"></p>');
+  const contextualization = { contextualizations: { image: { inline: "Picture: {{ name }}" } } };
+  for (const contextualizationLocale of ["en", "fr"]) {
+    const utterances = await extractUtterances(nodes, { contextualize: ["image"], contextualizationLocale, contextualization });
+    t.deepEqual(utterances.map((u) => u.plain), ["Picture: A cat face"], contextualizationLocale);
+  }
+});
+
 test("a figcaption naming an image is read after an announcement worded without its name", async (t) => {
   const nodes = parseMarkup('<figure><img src="a.png"><figcaption>A cat face</figcaption></figure>');
   const contextualization = { contextualizations: { image: { inline: "Picture." } } };

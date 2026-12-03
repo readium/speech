@@ -144,7 +144,7 @@ await extractUtterances(gnd, { format: "plain", skip: ["pagebreak"] });
 
 #### `contextualizationLocale`
 
-Which shipped catalog to use (wording + plural rules). Falls back to the `"en"` wording if the given locale isn't shipped. Distinct from `language` further below, which governs the content's own inline spans, not the catalog's.
+Which shipped catalog to use (wording + plural rules). Falls back to the `"en"` wording if the given locale isn't shipped, and for any key its catalog lacks. Distinct from `language` further below, which governs the content's own inline spans, not the catalog's.
 
 #### `contextualization.contextualizations`
 
@@ -511,7 +511,7 @@ A role can have either one or both. `table` has both — see [`contextualization
 
 A catalog value can be a plain string, or a small object of named variants — `labelled`/`unlabelled`/`captioned`, `withHeader`/`withoutHeader` — that the extractor picks between based on the node:
 
-- Any role picks `labelled` when the node has a name, `unlabelled` otherwise. It picks `captioned` when a caption that reads the name holds more than text, e.g. a noteref or emphasis: the caption is read as content, so the announcement leaves the name out. An entry with no `captioned` reads `labelled`.
+- Any role picks `labelled` when the node has a name, `unlabelled` otherwise. It picks `captioned` when a caption that reads the name holds more than text, e.g. a noteref or emphasis: the caption is read as content, so the announcement leaves the name out. An entry without the variant a node picks says nothing.
 - `cell`/`rowheader` pick `withHeader` when a column header was found for that cell, `withoutHeader` otherwise. A row with a `columnheader` is the header row for the rows after it, until the next one. A cell's header is the text of the header row's cell at the same position, if not empty. GND has no colspan/rowspan, so a spanning cell shifts every cell after it in its row onto the wrong header. Cells before the first header row have none.
 
 ### `parts`

@@ -4,7 +4,7 @@ import type { GndRole } from "@readium/guided-navigation";
 import type { LocatorOptions } from "../decorator/createLocator.js";
 import { builtInSubstitutions } from "./builtInSubstitutions.js";
 import { nodeRoles } from "./nodeFields.js";
-import { contextualizationsForLocale } from "./contextualizations.js";
+import { contextualizationsForLocale, defaultContextualizations } from "./contextualizations.js";
 import { segmentSentences, type SentenceSegmenter } from "./sentenceSegmenter.js";
 import type {
   ContextualizationEntry,
@@ -135,8 +135,9 @@ function findBlockTerms(nodes: GuidedNavigationObject[], out = new WeakSet<Guide
 
 export async function makeWalkContext(nodes: GuidedNavigationObject[], options: ExtractUtterancesOptions): Promise<WalkContext> {
   const locale = options.contextualizationLocale ?? "en";
+  // A key the locale's catalog lacks is read from the English one, merged as the caller's wording is.
   const contextualizations = mergeContextualizations(
-    await contextualizationsForLocale(locale),
+    mergeContextualizations(defaultContextualizations, await contextualizationsForLocale(locale)),
     options.contextualization?.contextualizations,
   );
   return {

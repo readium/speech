@@ -7,10 +7,11 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Added
 
 - `description` role, proposed in [w3c/epub-specs#2936](https://github.com/w3c/epub-specs/issues/2936): skippable, block-level, and announced "Description." at `"most"`. Like a comics role, it drops every other role on its node.
-- A `captioned` variant for the `audio`, `cover`, `figure`, `image`, `math`, `panel` and `table` contextualization entries: an announcement whose name a caption reads, holding more than text, e.g. a noteref, takes it, and the caption is read as content after it. `<figure><img src="a.png"><figcaption>A cat face<a role="doc-noteref">1</a></figcaption></figure>` with `contextualize: ["image"]` reads "Image." then "A cat face". A custom catalog without `captioned` reads `labelled`.
+- A `captioned` variant for the `audio`, `cover`, `figure`, `image`, `math`, `panel` and `table` contextualization entries: an announcement whose name a caption reads, holding more than text, e.g. a noteref, takes it, and the caption is read as content after it. `<figure><img src="a.png"><figcaption>A cat face<a role="doc-noteref">1</a></figcaption></figure>` with `contextualize: ["image"]` reads "Image." then "A cat face".
 
 ### Changed
 
+- A key a shipped catalog lacks is read from the English catalog.
 - `@readium/decorator`, `@readium/guided-navigation`, `@readium/helpers` and `@readium/shared` are required with tilde ranges, as their minor versions can contain breaking changes.
 - **Breaking:** the contextualization catalog's entry for a node's description is `accessibleDescription`, no longer `description`, which is now the `description` role's.
 - **Breaking:** the contextualization catalog's `{{ description }}` placeholder is `{{ name }}`, filled with the node's name. A custom entry or `contextualization.params` still using `description` loses the label.
@@ -22,6 +23,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Fixed
 
+- A contextualization entry without the variant a node picks, e.g. a custom `{ inline: { labelled: "Note: {{ name }}" } }` for an unnamed node, says nothing, instead of reading i18next's "returned an object instead of string" message.
 - With `autoPause: "block"`, a footnote whose announcement is read apart from its text, e.g. a footnote holding a page break, pauses before "Start of the footnote.", not between it and the footnote's text.
 - A custom contextualization entry without `{{ name }}` for an `audio`, `cover`, `figure`, `image`, `math`, `panel`, `table` or `video` no longer drops the node's name: `<img alt="A cat face">` with `contextualizations: { image: { inline: "Picture." } }` reads "Picture." then "A cat face", and a caption printing the name is read as content.
 - With `segmentation: { mode: "sentence" }`, a footnote or bibliography entry read after its sentence is split into sentences, unless merged with its announcement, and a page break inside a footnote read after its sentence is read after its own sentence, instead of where it stands.

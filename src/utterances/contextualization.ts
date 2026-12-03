@@ -13,18 +13,12 @@ import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
 
-// A variant a catalog may lack, and the one read in its place.
-const variantFallbacks: Record<string, string> = { captioned: "labelled" };
-
 // `variantKey`, when given, picks a nested named-variant leaf (e.g.
-// `audio.inline.labelled`); falls back to `base` itself when that specific
-// variant isn't defined there (a plain-string entry like `table.block.end`
-// ignores variantKey entirely).
+// `audio.inline.labelled`); a plain-string entry like `table.block.end`
+// ignores variantKey entirely, and an entry without that variant says nothing.
 export function resolveEntryText(ctx: WalkContext, base: string, variantKey?: string, params?: Record<string, string>): string | undefined {
-  for (const key of variantKey ? [variantKey, variantFallbacks[variantKey]] : []) {
-    if (key && ctx.i18n.exists(`${base}.${key}`)) return ctx.i18n.t(`${base}.${key}`, params);
-  }
-  if (ctx.i18n.exists(base)) return ctx.i18n.t(base, params);
+  if (variantKey && ctx.i18n.exists(`${base}.${variantKey}`)) return ctx.i18n.t(`${base}.${variantKey}`, params);
+  if (typeof ctx.i18n.t(base, { returnObjects: true }) === "string" && ctx.i18n.exists(base)) return ctx.i18n.t(base, params);
   return undefined;
 }
 
