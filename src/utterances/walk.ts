@@ -27,7 +27,7 @@ import {
 import { applyFormat, mergeUtterances, pieceText } from "./mergeUtterances.js";
 import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, locateInOwnText, setAliasSpan, setSpans, sliceSpans, type Embedding } from "./sourceSpans.js";
 import { isPageNumber } from "./pageNumber.js";
-import { childSaidByAnnouncement, contentPrints, embeddedChildren, namedFromContent, namePieces, nameReplacesText } from "./names.js";
+import { childSaidByAnnouncement, contentPrints, embeddedChildren, labelLanguageOf, namedFromContent, namePieces, nameReplacesText } from "./names.js";
 import { formatContentText, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
 import { endsWithSentenceTerminator } from "./abbreviationAlias.js";
 import { nestTags, type InterruptionTag, type Piece } from "./piece.js";
@@ -496,12 +496,12 @@ function walkNode(
     !foldsNameOf(node, ctx) &&
     !contentPrints(name, node, ctx)
   ) {
-    push(out, node, [formatContentText(name, ctx)]);
+    push(out, node, [formatContentText(name, ctx, labelLanguageOf(name, node, ctx))]);
   }
   const description = descriptionOf(node);
   if (description !== undefined && announced && !contentPrints(description, node, ctx)) {
     const contextualized = contextualizedRoles.some((role) => ctx.contextualize.has(role));
-    push(out, node, [descriptionUtterance(description, contextualized, ctx)]);
+    push(out, node, descriptionUtterance(description, node, contextualized, ctx));
   }
 
   // A noteref's own visible text (e.g. "[1]") is a visual marker only,

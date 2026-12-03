@@ -21,10 +21,10 @@ export function formatEntryText(text: string, ctx: WalkContext): Piece {
   return piece;
 }
 
-// Text in the content's language, e.g. a name or description, which declare none.
-export function formatContentText(text: string, ctx: WalkContext): Piece {
+// Text in `declared`, else the content's language, e.g. a name or description, which GND gives none.
+export function formatContentText(text: string, ctx: WalkContext, declared?: string): Piece {
   const piece = formatPlain(text, ctx);
-  const language = languageFor(undefined, ctx);
+  const language = languageFor(declared, ctx);
   if (language) piece.language = language;
   return piece;
 }

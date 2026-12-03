@@ -35,6 +35,23 @@ test("a name is spoken in the content's language", async (t) => {
   t.deepEqual(spoken(await extractUtterances(asideNamed("Un chat"), { contentLanguage: "fr", contextualize: ["aside"] }))[1], ["Un chat", "fr"]);
 });
 
+test("a name is spoken in its node's text language", async (t) => {
+  const nodes = parseMarkup('<blockquote lang="fr" aria-label="Citation">Le texte.</blockquote>');
+  t.deepEqual(spoken(await extractUtterances(nodes, { contentLanguage: "en", contextualize: ["blockquote"] })).slice(1), [["Citation", "fr"], ["Le texte.", "fr"]]);
+});
+
+test("with language: always, a description in an announcement is in its node's text language, in a <lang> in SSML", async (t) => {
+  const nodes = parseMarkup('<blockquote lang="fr" aria-description="Une remarque">Le texte.</blockquote>');
+  const options: ExtractUtterancesOptions = { format: "ssml", contentLanguage: "en", language: "always", contextualize: ["blockquote"] };
+  t.deepEqual(spoken(await extractUtterances(nodes, options))[1], ['Description: <lang xml:lang="fr">Une remarque</lang>', "en"]);
+});
+
+test("a name printed by a caption is in the caption's language", async (t) => {
+  const nodes = parseMarkup('<figure><img src="a.png"><figcaption lang="fr">Un chat</figcaption></figure>');
+  const options: ExtractUtterancesOptions = { format: "ssml", contentLanguage: "en", language: "always", contextualize: ["image"] };
+  t.deepEqual(spoken(await extractUtterances(nodes, options)), [['Image with a label: <lang xml:lang="fr">Un chat</lang>', "en"]]);
+});
+
 test("a name's language follows languageOverrides", async (t) => {
   t.deepEqual(spoken(await extractUtterances(asideNamed("Un chat"), { contentLanguage: "fr", languageOverrides: { fr: "de" }, contextualize: ["aside"] }))[1], ["Un chat", "de"]);
 });

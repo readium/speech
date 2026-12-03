@@ -54,12 +54,21 @@ export function nameLocate(node: GuidedNavigationObject, ctx: WalkContext): Loca
   return resolved.own || !pageText ? resolved.ref : subLocateFor(resolved.ref, pageText);
 }
 
+// The language declared for `node`'s name or description `label`, which GND gives none: its node's text's, else that
+// of a caption printing it.
+export function labelLanguageOf(label: string, node: GuidedNavigationObject, ctx: WalkContext): string | undefined {
+  const own = nodeText(node.text)?.language;
+  if (own !== undefined) return own;
+  const printing = childPrintingName(label, node, ctx);
+  return printing ? nodeText(printing.text)?.language : undefined;
+}
+
 // A name read in place of a node's text, in that text's language: an alias of the text, as an abbreviation's expansion
 // is of the abbreviation, but its own sentence edge.
 export function namePieces(node: GuidedNavigationObject, ctx: WalkContext): Piece[] {
   const name = nameOf(node)!;
   const piece: Piece = ctx.format === "ssml" ? { ssml: ssmlTextEscape(name) } : { plain: name };
-  const language = languageFor(nodeText(node.text)?.language, ctx);
+  const language = languageFor(labelLanguageOf(name, node, ctx), ctx);
   if (language) piece.language = language;
   const locate = nameLocate(node, ctx);
   if (!locate) return [piece];

@@ -3,12 +3,12 @@ import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import { languageFor, prefixLanguages } from "./language.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
-import { nameOf, nodeText } from "./nodeFields.js";
+import { descriptionOf, nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
 import { splitOnLangTags } from "./text.js";
 import { computeTableStructure } from "./tableStructure.js";
-import { captionReadsName, childPrintingName, nameLocate, nameReplacesText } from "./names.js";
+import { captionReadsName, childPrintingName, labelLanguageOf, nameLocate, nameReplacesText } from "./names.js";
 import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
@@ -117,34 +117,36 @@ export function entryReadsName(role: string, node: GuidedNavigationObject, ctx: 
   return paramAt(ctx, { base, variantKey }, params, "name") !== undefined;
 }
 
-// With inline language changes honored, an entry quoting the node's name, which declares no language, in the content's:
-// as an inline language change in content, in a `<lang>` in SSML, its own utterance in plain text. Undefined when the
-// two languages agree.
-function nameInContentLanguage(
+// With inline language changes honored, an entry quoting the node's name or description in that text's language (see
+// `labelLanguageOf()`): as an inline language change in content, in a `<lang>` in SSML, its own utterance in plain text.
+// Undefined when the two languages agree.
+function labelInLanguage(
   text: string,
   entry: { base: string; variantKey?: string },
   params: Record<string, string> | undefined,
+  key: "name" | "description",
   node: GuidedNavigationObject,
   ctx: WalkContext,
 ): Piece[] | undefined {
-  const name = params?.name;
-  if (ctx.language !== "always" || name === undefined || name !== nameOf(node)) return undefined;
-  const language = languageFor(undefined, ctx);
+  const label = params?.[key];
+  if (ctx.language !== "always" || label === undefined || label !== (key === "name" ? nameOf(node) : descriptionOf(node))) return undefined;
+  const declared = labelLanguageOf(label, node, ctx);
+  const language = languageFor(declared, ctx);
   if (!language || prefixLanguages(language, ctx.contextualizationLanguage)) return undefined;
-  const parts = resolveEntryText(ctx, entry.base, entry.variantKey, { ...params, name: paramMarker })?.split(paramMarker);
+  const parts = resolveEntryText(ctx, entry.base, entry.variantKey, { ...params, [key]: paramMarker })?.split(paramMarker);
   if (!parts || parts.length < 2) return undefined;
-  const ssml = parts.map((part) => ssmlTextEscape(part)).join(`<lang xml:lang="${ssmlAttrEscape(language)}">${ssmlTextEscape(name)}</lang>`);
+  const ssml = parts.map((part) => ssmlTextEscape(part)).join(`<lang xml:lang="${ssmlAttrEscape(language)}">${ssmlTextEscape(label)}</lang>`);
   if (ctx.format === "ssml") {
     const utterance = formatEntryText(text, ctx);
     utterance.ssml = ssml;
     scopeToOwnValue(utterance, entry, node, ctx, params);
     return [utterance];
   }
-  const printing = childPrintingName(name, node, ctx);
+  const printing = childPrintingName(label, node, ctx);
   return splitOnLangTags(ssml, ctx.contextualizationLanguage).map((segment) => {
     if (segment.language !== language) return formatEntryText(segment.plain, ctx);
-    const own = formatContentText(segment.plain, ctx);
-    if (printing) scopeToQuote(own, segment.plain.indexOf(name), name, printing, ctx);
+    const own = formatContentText(segment.plain, ctx, declared);
+    if (printing) scopeToQuote(own, segment.plain.indexOf(label), label, printing, ctx);
     return own;
   });
 }
@@ -158,7 +160,7 @@ function entryUtterances(
 ): Piece[] {
   const text = resolveEntryText(ctx, base, variantKey, params);
   if (!text) return [];
-  const split = nameInContentLanguage(text, { base, variantKey }, params, node, ctx);
+  const split = labelInLanguage(text, { base, variantKey }, params, "name", node, ctx);
   if (split) return split;
   const utterance = formatEntryText(text, ctx);
   scopeToOwnValue(utterance, { base, variantKey }, node, ctx, params);
@@ -166,9 +168,10 @@ function entryUtterances(
 }
 
 // A node's description, through the catalog's `accessibleDescription` entry when its node is contextualized.
-export function descriptionUtterance(description: string, contextualized: boolean, ctx: WalkContext): Piece {
+export function descriptionUtterance(description: string, node: GuidedNavigationObject, contextualized: boolean, ctx: WalkContext): Piece[] {
   const text = contextualized ? resolveEntryText(ctx, "accessibleDescription", undefined, { description }) : undefined;
-  return text === undefined ? formatContentText(description, ctx) : formatEntryText(text, ctx);
+  if (text === undefined) return [formatContentText(description, ctx, labelLanguageOf(description, node, ctx))];
+  return labelInLanguage(text, { base: "accessibleDescription" }, { description }, "description", node, ctx) ?? [formatEntryText(text, ctx)];
 }
 
 // Falls back to the bare number when the catalog has no `parts` entry.
