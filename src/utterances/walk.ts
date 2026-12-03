@@ -34,7 +34,6 @@ import { nestTags, type InterruptionTag, type Piece } from "./piece.js";
 import { isBlockNode } from "./blocks.js";
 import {
   contentlessRoleSet,
-  nameFoldingRoleSet,
   interruptionRoleSet,
   textReferenceRoleSet,
   valueFoldingRoleSet,
@@ -54,7 +53,7 @@ function isSkipped(roles: GndRole[], ctx: WalkContext): boolean {
 function foldsNameOf(node: GuidedNavigationObject, ctx: WalkContext): boolean {
   const roles = nodeRoles(node);
   return roles.some(
-    (role) => nameFoldingRoleSet.has(role) && ctx.contextualize.has(role) && !isDroppedByAnotherRole(role, roles, ctx) && entryReadsName(role, node, ctx),
+    (role) => ctx.contextualize.has(role) && !isDroppedByAnotherRole(role, roles, ctx) && entryReadsName(role, node, ctx),
   );
 }
 

@@ -18,7 +18,6 @@ import type {
 } from "./types.js";
 import {
   interruptionRoles,
-  nameFoldingRoles,
   valueFoldingRoles,
   contentlessRoles,
   textReferenceRoles,
@@ -65,7 +64,6 @@ export interface WalkContext {
 export type SourceTrace = (GuidedNavigationObject | [GuidedNavigationObject, GuidedNavigationObject] | undefined)[];
 
 export const interruptionRoleSet: ReadonlySet<GndRole> = new Set(interruptionRoles);
-export const nameFoldingRoleSet: ReadonlySet<GndRole> = new Set(nameFoldingRoles);
 export const valueFoldingRoleSet: ReadonlySet<GndRole> = new Set(valueFoldingRoles);
 export const contentlessRoleSet: ReadonlySet<GndRole> = new Set(contentlessRoles);
 export const textReferenceRoleSet: ReadonlySet<GndRole> = new Set(textReferenceRoles);

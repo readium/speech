@@ -109,6 +109,13 @@ test("an unnamed aside is not announced by custom wording that only has a labell
   t.deepEqual(utterances.map((u) => u.plain), ["Body."]);
 });
 
+test("an aside's name in custom wording is read once, in its announcement", async (t) => {
+  const nodes = parseMarkup('<aside aria-label="Tip"><p>Body.</p></aside>');
+  const contextualization = { contextualizations: { aside: { block: { start: { labelled: "Aside: {{ name }}.", unlabelled: "Aside." } } } } };
+  const utterances = await extractUtterances(nodes, { contextualize: ["aside"], contextualization });
+  t.deepEqual(utterances.map((u) => u.plain), ["Aside: Tip.", "Body.", "End of the aside."]);
+});
+
 test("custom wording for an entry replaces it whole in any locale", async (t) => {
   const nodes = parseMarkup('<p><img src="a.png" alt="A cat face"></p>');
   const contextualization = { contextualizations: { image: { inline: "Picture: {{ name }}" } } };

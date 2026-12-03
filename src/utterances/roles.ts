@@ -128,11 +128,6 @@ export const textReferenceRoles: GndRole[] = ["biblioref", "glossref"];
 // Roles whose children are the targets they point to, printed elsewhere.
 export const embeddedTargetRoles: GndRole[] = ["biblioref", "glossref", "noteref"];
 
-// Roles whose contextualization template folds `node.name` into its
-// own text (a labelled/unlabelled variant, `{{ name }}`, or both)
-// instead of the node's name being spoken as a separate utterance
-// before its content — see the `foldsName` check in `walkNode()`.
-export const nameFoldingRoles: GndRole[] = ["audio", "video", "image", "figure", "math", "table", "cover", "panel"];
 
 // Roles named from their content (WAI-ARIA 1.2 §5.2.8.6, DPUB-ARIA 1.1 for references): a name the author gives them is read in place of their text.
 export const nameReplacingRoles: GndRole[] = ["heading1", "heading2", "heading3", "heading4", "heading5", "heading6", "cell", "columnheader", "rowheader", "row", "noteref", "biblioref", "glossref", "backlink", "pagebreak"];
