@@ -307,6 +307,20 @@ function emitWithPlaceholders(
     if (pending.spaceAcross) markSpaced(piece);
     pending = undefined;
   };
+  // `piece`, the text read next after an inline interruption, gives the text before it the punctuation binding to it:
+  // `false` when that empties `piece`.
+  const meetCut = (piece: Piece): boolean => {
+    if (!cut) return true;
+    const punctuation = bindingPunctuation(piece, cut.textAfter, ctx);
+    if (punctuation) {
+      pieces.splice(cut.at, 0, punctuation);
+      punctuation.source = node;
+      const span = aligner.place(pieceText(punctuation, ctx));
+      if (span) setSpans(punctuation, [span]);
+    }
+    cut = undefined;
+    return !!pieceText(piece, ctx);
+  };
   const removed = removeEmptiedPairs(rawSsml, isDropped, declaredLanguage);
   const { spaced } = removed;
   let ssml = removed.ssml;
@@ -366,13 +380,16 @@ function emitWithPlaceholders(
       ctx.language !== "none" &&
       hasLangTag(readable)
     ) {
-      for (const langSegment of splitOnLangTags(readable, declaredLanguage)) {
+      const langPieces = splitOnLangTags(readable, declaredLanguage).map((langSegment) => {
         const piece: Piece = { plain: langSegment.plain };
         const segmentLanguage = languageFor(langSegment.language, ctx);
         if (segmentLanguage) piece.language = segmentLanguage;
-        push(pieces, node, [piece]);
-      }
-      cut = undefined;
+        return piece;
+      });
+      if (langPieces.length === 0) cut = undefined;
+      else if (!meetCut(langPieces[0])) langPieces.shift();
+      before = pieces.length;
+      push(pieces, node, langPieces);
       placeInOwnText(segment, before);
       meetPending(before);
       placeAlias(segment, before);
@@ -386,19 +403,9 @@ function emitWithPlaceholders(
       if (segment.open?.length || segment.close?.length) piece.tags = { open: segment.open!, close: segment.close!, around: [] };
       if (cut) trimCutEdge(piece, "leading", ctx);
     } else piece.plain = stripSsmlTags(readable);
-    if (cut) {
-      const punctuation = bindingPunctuation(piece, cut.textAfter, ctx);
-      if (punctuation) {
-        pieces.splice(cut.at, 0, punctuation);
-        punctuation.source = node;
-        const span = aligner.place(pieceText(punctuation, ctx));
-        if (span) setSpans(punctuation, [span]);
-        before = pieces.length;
-      }
-    }
-    const emptied = cut && !pieceText(piece, ctx);
-    cut = undefined;
-    if (emptied) continue;
+    const kept = meetCut(piece);
+    before = pieces.length;
+    if (!kept) continue;
     push(pieces, node, [piece]);
     placeInOwnText(segment, before);
     meetPending(before);

@@ -580,6 +580,12 @@ test("punctuation set against an inline note, or after it across a no-break spac
   }
 });
 
+test("punctuation after an inline note is read with the text before the note when a language change follows, with language: always", async (t) => {
+  const html = '<p>Built in 1698<a role="doc-noteref" href="#n">1</a>. The <i lang="fr">château</i> still stands.</p><aside id="n" role="doc-footnote">Note.</aside>';
+  const utterances = await extractUtterances(parseMarkup(html), { format: "plain", language: "always", interruptions: { noteref: "inline" } });
+  t.deepEqual(utterances.map((u) => u.plain), ["Built in 1698.", "Note.", "The", "château", "still stands."]);
+});
+
 test("text cut by an inline note is located on the stretch of its element it reads", async (t) => {
   const html = '<p>Built in 1698<a role="doc-noteref" href="#n">1</a>. Then more.</p><aside id="n" role="doc-footnote">Note.</aside>';
   const [first] = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format: "plain", interruptions: { noteref: "inline" } });
