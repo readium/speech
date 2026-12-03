@@ -525,8 +525,8 @@ function walkNode(
         // The child's own walk() would otherwise claim this same boundary on its first
         // content utterance instead of the start text pushed above.
         walk([child], inner, ctx, suppress || childEligible);
-        if (childEligible && inner.length > 0) inner[0].blockStart = true;
         pieces.push(...inner);
+        if (childEligible && inner.length > 0) pieces[0].blockStart = true;
         if (hasEntry && footnoteBlock) {
           const endText = resolveEntryText(ctx, "footnote.block.end");
           if (endText !== undefined) push(pieces, child, [formatEntryText(endText, ctx)]);

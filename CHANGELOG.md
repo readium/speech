@@ -22,6 +22,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Fixed
 
+- With `autoPause: "block"`, a footnote whose announcement is read apart from its text, e.g. a footnote holding a page break, pauses before "Start of the footnote.", not between it and the footnote's text.
 - A custom contextualization entry without `{{ name }}` for an `audio`, `cover`, `figure`, `image`, `math`, `panel`, `table` or `video` no longer drops the node's name: `<img alt="A cat face">` with `contextualizations: { image: { inline: "Picture." } }` reads "Picture." then "A cat face", and a caption printing the name is read as content.
 - With `segmentation: { mode: "sentence" }`, a footnote or bibliography entry read after its sentence is split into sentences, unless merged with its announcement, and a page break inside a footnote read after its sentence is read after its own sentence, instead of where it stands.
 - A page break or other interruption inside a footnote is read as its own utterance, instead of merged into the footnote's announcements, which are then read apart from the footnote's text.
