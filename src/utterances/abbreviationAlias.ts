@@ -134,16 +134,10 @@ export async function mergeIntoStructureUtterances(walked: Piece[], ctx: WalkCon
   const readAfter: PiecesAt = new Map();
   for (const run of runs) {
     const node = run.tag.node;
-    // With nothing of its node before it, one read after still follows its node's text.
-    let after = hostPieceBefore(run, out) ?? (run.tag.kind === "after" && out[run.at]?.placement?.node === node ? run.at : undefined);
+    let after = hostPieceBefore(run, out);
     if (after === undefined) {
       addAt(readBefore, run.at, await mergeIntoStructureUtterances(run.pieces, ctx));
       continue;
-    }
-    // The block start it took from its node goes back to the node's text.
-    if (after === run.at && run.pieces[0].blockStart) {
-      delete run.pieces[0].blockStart;
-      out[run.at].blockStart = true;
     }
     while (after + 1 < out.length && out[after + 1].placement?.node === node) after++;
     addAt(readAfter, after, await mergeIntoStructureUtterances(run.pieces, ctx));

@@ -702,3 +702,10 @@ test("a table cell reads its links' and glossrefs' words once, in its value, the
     "Anno Domini.",
   ]);
 });
+
+test("a page break at the start of a paragraph is read before it", async (t) => {
+  const html = '<p><span role="doc-pagebreak" aria-label="5"></span>First sentence. Second.</p>';
+  t.deepEqual((await extractUtterances(parseMarkup(html), { format: "plain" })).map((u) => u.plain), ["Page 5", "First sentence. Second."]);
+  const sentences = await extractUtterances(parseMarkup(html), { format: "plain", segmentation: { mode: "sentence" } });
+  t.deepEqual(sentences.map((u) => u.plain), ["Page 5", "First sentence.", "Second."]);
+});

@@ -310,8 +310,8 @@ test("a caption in another language than the figure announcement before it keeps
 test("a page break's label, not in its node's text, doesn't take the place of the same text read after it", async (t) => {
   const html = '<p><span role="doc-pagebreak" id="p5" aria-label="5"></span>5 <span role="doc-pagebreak" id="p6" aria-label="6"></span>5</p>';
   for (const format of ["plain", "ssml"] as const) {
-    const [utterance] = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format });
-    t.deepEqual(quoted(utterance), [["5", 0, 1], ["5", 2, 3]], format);
+    const utterances = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format });
+    t.deepEqual(quoted(utterances.find((u) => u[format] === "5 5")), [["5", 0, 1], ["5", 2, 3]], format);
   }
 });
 
