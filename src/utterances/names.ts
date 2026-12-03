@@ -10,18 +10,19 @@ import { stripSsmlTags } from "./plainText.js";
 import { nameReplacingRoles } from "./roles.js";
 import { setAliasSpan } from "./sourceSpans.js";
 import { parseSsml, ssmlElements } from "./ssml.js";
+import { placeholderIdOf } from "./text.js";
 import { plainTextOf } from "./tableStructure.js";
 import { embeddedTargetRoleSet, type WalkContext } from "./walkContext.js";
 
 const nameReplacingRoleSet: ReadonlySet<GndRole> = new Set(nameReplacingRoles);
 
-const placeholdersOf = (ssml: string) => [...ssmlElements(parseSsml(ssml))].filter((element) => element.name.startsWith("readium:"));
+const placeholdersOf = (ssml: string) => [...ssmlElements(parseSsml(ssml))].filter((element) => placeholderIdOf(element) !== undefined);
 
 // The children `node`'s text embeds through placeholders, e.g. a paragraph's links.
 export function embeddedChildren(node: GuidedNavigationObject): GuidedNavigationObject[] {
   const ssml = nodeText(node.text)?.ssml;
   if (!ssml) return [];
-  const ids = new Set(placeholdersOf(ssml).map((element) => element.attrs.get("id")));
+  const ids = new Set(placeholdersOf(ssml).map(placeholderIdOf));
   return (node.children ?? []).filter((child) => child.id !== undefined && ids.has(child.id));
 }
 
@@ -96,7 +97,7 @@ export function fullTextOf(node: GuidedNavigationObject): string {
     for (const element of [...placeholders].reverse()) ssml = ssml.slice(0, element.start) + marker + ssml.slice(element.end);
     const [first, ...rest] = stripSsmlTags(ssml).split(marker);
     own = first + rest.map((after, i) => {
-      const child = byId.get(placeholders[i].attrs.get("id"));
+      const child = byId.get(placeholderIdOf(placeholders[i]));
       return (child ? fullTextOf(child) : "") + after;
     }).join("");
   }

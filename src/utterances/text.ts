@@ -27,7 +27,7 @@ export interface ResolvedNodeText {
 }
 
 // The `id` of a `<readium:TAG id="...">` placeholder, `undefined` for any other element.
-function placeholderIdOf(element: SsmlElement): string | undefined {
+export function placeholderIdOf(element: SsmlElement): string | undefined {
   return element.name.startsWith("readium:") ? element.attrs.get("id") : undefined;
 }
 

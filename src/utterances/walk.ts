@@ -565,12 +565,11 @@ function walkNode(
           pushTextReferenceTargets(node, children, out, ctx, childSuppress, interruptionOf(roles, ctx) === "after");
         } else if (foldsValue && rawSsml && hasPlaceholder(rawSsml)) {
           // A value's plain text holds the words of the links and text references its placeholders embed.
-          const embedded = new Set(splitOnPlaceholders(rawSsml).flatMap((segment) => segment.placeholderId ?? []));
+          const embedded = new Set(embeddedChildren(node));
           children.forEach((child, index) => {
             const childRoles = nodeRoles(child);
             const inValue =
-              child.id !== undefined &&
-              embedded.has(child.id) &&
+              embedded.has(child) &&
               (childRoles.length === 0 || childRoles.some((role) => textReferenceRoleSet.has(role)));
             walkNode(child, out, ctx, index === 0 ? childSuppress : false, inValue);
           });
