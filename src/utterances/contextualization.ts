@@ -2,11 +2,11 @@ import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import { languageFor } from "./language.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
-import { nameOf, nodeText } from "./nodeFields.js";
+import { nameOf, nameReplacesText, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
 import { computeTableStructure } from "./tableStructure.js";
-import { captionReadsName, childPrintingName } from "./names.js";
+import { captionReadsName, childPrintingName, nameLocate } from "./names.js";
 import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
@@ -49,7 +49,7 @@ export function scopeToQuote(utterance: Piece, at: number | undefined, quoteText
   const resolved = resolveNodeLocate(node, ctx.ancestorChains);
   if (!resolved) return;
   setQuotedSpan(utterance, node, quoteText, at, ctx);
-  utterance.locate = resolved.own ? resolved.ref : subLocateFor(resolved.ref, quoteText);
+  utterance.locate = nameReplacesText(node) ? nameLocate(node, ctx) : resolved.own ? resolved.ref : subLocateFor(resolved.ref, quoteText);
 }
 
 // `value` is always real DOM text, scoped to the node's own content. `name` is scoped as a quote within the child printing it, if any.

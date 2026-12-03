@@ -66,6 +66,11 @@ const positions = (from: number, to: number) => Array.from({ length: to - from }
 // `ownText` spoken whole from `at` in the utterance: e.g. a cell's value in its header's announcement.
 // In the node's own text, an inline element's name is read in place of its text, as in running text.
 export function setQuotedSpan(utterance: Piece, node: GuidedNavigationObject, ownText: string, at: number, ctx: WalkContext): void {
+  if (nameReplacesText(node)) {
+    const alias = nameLocate(node, ctx);
+    if (alias) setSpans(utterance, [{ node, at, start: 0, end: plainTextOf(node).length, alias, length: ownText.length }]);
+    return;
+  }
   if (ownText !== spokenOwnTextOf(node)) {
     setSpans(utterance, [{ node, ownText, at, map: positions(0, ownText.length), quotedOnly: true }]);
     return;
