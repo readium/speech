@@ -136,7 +136,7 @@ await extractUtterances(gnd, { format: "plain", skip: ["pagebreak"] });
 
 `contextualizationLocale` and `contextualization` are unrelated to each other:
 
-- **`contextualizationLocale`** just retrieves a default shipped JSON catalog — it's a data-source switch, nothing more. Most consumers only need this one. Every announcement carries that catalog's locale as its `language` (English when the requested locale isn't shipped), unless `language` is `"none"`, which gives it `contentLanguage`; `languageOverrides` doesn't apply to the catalog's. Merged with content in the same primary language, it takes the content's; in another language, it's wrapped in a `<lang>` tag in SSML, and stays its own utterance in plain text.
+- **`contextualizationLocale`** just retrieves a default shipped JSON catalog — it's a data-source switch, nothing more. Most consumers only need this one. Every announcement carries that locale as its `language`, shipped or not, unless `language` is `"none"`, which gives it `contentLanguage`; `languageOverrides` doesn't apply to the catalog's. Merged with content in the same primary language, it takes the content's; in another language, it's wrapped in a `<lang>` tag in SSML, and stays its own utterance in plain text.
 - **`contextualization`** (`contextualizations`/`shapes`/`params`) *overrides* whatever catalog ends up loaded — these three depend on each other, not on which locale you picked, which is why they're grouped into one object instead of three flat top-level options:
   - **`contextualizations`** rewords or extends the loaded catalog, for any subset of roles.
   - **`shapes`** picks, for a role whose entry (after that reword) has both forms, which one actually gets spoken.
@@ -144,7 +144,7 @@ await extractUtterances(gnd, { format: "plain", skip: ["pagebreak"] });
 
 #### `contextualizationLocale`
 
-Which shipped catalog to use (wording + plural rules). Falls back to `"en"` if the given locale isn't shipped. Distinct from `language` further below, which governs the content's own inline spans, not the catalog's.
+Which shipped catalog to use (wording + plural rules). Falls back to the `"en"` wording if the given locale isn't shipped. Distinct from `language` further below, which governs the content's own inline spans, not the catalog's.
 
 #### `contextualization.contextualizations`
 
@@ -155,7 +155,7 @@ Override or extend the shipped wording catalog for any subset of roles, at any d
 await extractUtterances(gnd, {
   format: "plain",
   contextualize: ["figure"],
-  contextualization: { contextualizations: { figure: { inline: "Illustration: {{ description }}" } } },
+  contextualization: { contextualizations: { figure: { inline: "Illustration: {{ name }}" } } },
 });
 
 // ...or add wording for a role the shipped catalog has no entry for at all,
@@ -404,7 +404,7 @@ With `reconstruct: true` only. Input: the flat, ordered utterance list the walk 
 **Step 1 — eligibility.** For each pair of adjacent utterances A, B, A may extend a run into B only if all of the following hold:
 
 - Both A and B have real source text (not missing/empty).
-- Neither A nor B was authored by extraction itself rather than lifted from the source — e.g. an image's `description` (its alt text) is extraction-authored, since it stands in for text the document doesn't have.
+- Neither A nor B was authored by extraction itself rather than lifted from the source — e.g. an image's `name` (its alt text) is extraction-authored, since it stands in for text the document doesn't have.
 - A and B have the same `language`, treating a missing `language` on either one as `"en"`.
 - Neither A's nor B's source node carries a role where missing punctuation is not meaningful: `cell`, `rowheader`, `row`, `table`, `list`, `listItem`, `heading1`–`heading6`.
 - A and B sit in the same roled containers: no ancestor with a role other than `presentation` holds one but not the other. `<p>A subtitle</p>` inside a `<header>` never joins the `<p>` after it, and neither do two `listItem`s. Unroled and `presentation` wrappers don't count, so fixed-layout fragments under separate positioning `<div>`s still join.
@@ -454,15 +454,17 @@ await extractUtterances(gnd, { format: "plain", substitutions: { "(c)": null } }
 
 Unlike `segmentation.suppressions`, this table is flat, not per-language — the voice speaks the resulting symbol correctly regardless of the utterance's own language.
 
-## Descriptions
+## Names and descriptions
 
-A node's `description` (alt text, an ARIA name, a caption) is spoken as its own utterance, in the language it's declared in, like content: the content's when undeclared, `languageOverrides` applied.
+A node's `name` (alt text, an ARIA label, a caption) and `description` are each spoken as their own utterance, in `contentLanguage`, `languageOverrides` applied.
 
 - **After the node's announcements, before its content**: "Start of the aside.", "Lighthouse facts", then the sidebar's text for `<aside epub:type="sidebar" aria-label="Lighthouse facts">`.
 - **Only when the node is announced**: one of its roles is in `contextualize`. Otherwise it's not spoken, e.g. a `<section aria-label="Intro">` or a link's `aria-description`, at every [verbosity](Verbosity.md) level. A name read in place of the node's text, e.g. a heading's or a link's, and `math`'s are always spoken.
-- **Folded into the announcement** instead, through `{{ description }}`, when the node is contextualized as `audio`, `video`, `image`, `figure`, `math`, `table`, `cover` or `panel`, and that role isn't [dropped](#skip) by another on the node: "Table: Team roster. 3 lines. 2 columns." It's then not spoken separately.
+- **Not when the content reads it**, e.g. a caption printing the same text.
+- **A name folded into the announcement** instead, through `{{ name }}`, when the node is contextualized as `audio`, `video`, `image`, `figure`, `math`, `table`, `cover` or `panel`, and that role isn't [dropped](#skip) by another on the node: "Table: Team roster. 3 lines. 2 columns." It's then not spoken separately.
+- **A description read through the catalog's `accessibleDescription` entry**, "Description: {{ description }}", when one of the node's own roles is contextualized, in the catalog's language.
 
-`math` never speaks its own text, since math markup can't be voiced reliably: only its description, or "Math formula with no label." when contextualized without one. A `figure` without a description is never announced, even when contextualized; its content still plays.
+`math` never speaks its own text, since math markup can't be voiced reliably: only its name, or "Math formula with no label." when contextualized without one.
 
 ## Joining text
 
@@ -479,17 +481,17 @@ Each entry is keyed by `GndRole` and resolved through [i18next](https://www.i18n
 
 ```jsonc
 {
-  "figure": { "inline": "Figure: {{ description }}" },
+  "figure": { "inline": "Figure: {{ name }}" },
   "table": {
     "block": {
       "start": {
-        "labelled": "Table: {{ description }}. {{ lines }}. {{ columns }}.",
+        "labelled": "Table: {{ name }}. {{ lines }}. {{ columns }}.",
         "unlabelled": "Table. {{ lines }}. {{ columns }}."
       },
       "end": "End of the table."
     },
     "inline": {
-      "labelled": "Table: {{ description }}. {{ lines }}. {{ columns }}.",
+      "labelled": "Table: {{ name }}. {{ lines }}. {{ columns }}.",
       "unlabelled": "Table. {{ lines }}. {{ columns }}."
     },
     "parts": { "lines_one": "1 line", "lines_other": "{{ count }} lines", ... }
@@ -519,7 +521,8 @@ Pluralizable fragments a role's own wording references as tokens (`{{ lines }}`)
 
 Each placeholder below is filled in automatically — no `contextualization.params` needed:
 
-- `{{ description }}` — for any node with a `description`, whatever its role.
+- `{{ name }}` — for any node with a `name`, whatever its role.
+- `{{ description }}` — the node's `description`, in `accessibleDescription` only.
 - `{{ lines }}` / `{{ columns }}` — `table`'s row count, header rows included, and its widest row's cell count.
 - `{{ count }}` — a `row`'s 1-based position.
 - `{{ header }}` / `{{ value }}` — a `cell`/`rowheader`'s column-header text and content, the header matched by position (see [Variants](#variants)).
@@ -528,7 +531,7 @@ Any other placeholder — one not in this list, or on a role of your own — nee
 
 ### Implicit accessible names
 
-A `<table>`/`<figure>` with no explicit ARIA name (`aria-label`/`aria-labelledby`) but a `<caption>`/`<figcaption>`/`role="caption"` child folds that child's text into its own `description`, instead of speaking it as a separate node — matching HTML-AAM's implicit accessible name computation.
+A caption that is a node's name, e.g. a `<table>`'s `<caption>` or an `<img>`'s `<figcaption>` in GND, is read once: through `{{ name }}` when the node is contextualized, the caption then skipped. A caption holding more than text, e.g. a noteref, is read as content instead, after the `captioned` announcement.
 
 ## Role sets
 
