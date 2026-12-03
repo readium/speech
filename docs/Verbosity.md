@@ -62,6 +62,7 @@ A contextualized role gets an announcement from the [contextualization catalog](
 | `credits` | block |  |  | ✓ |
 | `dedication` | inline |  |  | ✓ |
 | `definition` | inline |  |  | ✓ |
+| `description` | inline |  |  | ✓ |
 | `details` | block |  | ✓ | ✓ |
 | `endnotes` | block |  |  | ✓ |
 | `epigraph` | inline |  |  | ✓ |

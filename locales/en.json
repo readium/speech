@@ -4,6 +4,7 @@
             "abstract": {
                 "block": { "start": "Start of the abstract.", "end": "End of the abstract." }
             },
+            "accessibleDescription": "Description: {{ description }}",
             "acknowledgments": {
                 "block": { "start": "Start of the acknowledgments.", "end": "End of the acknowledgments." }
             },
@@ -59,7 +60,7 @@
             },
             "dedication": { "inline": "Dedication." },
             "definition": { "inline": "Definition." },
-            "description": "Description: {{ description }}",
+            "description": { "inline": "Description." },
             "details": {
                 "block": { "start": "Start of the disclosure.", "end": "End of the disclosure." }
             },

@@ -41,6 +41,7 @@ const most: readonly GndRole[] = [
   "credits",
   "dedication",
   "definition",
+  "description",
   "endnotes",
   "epigraph",
   "epilogue",

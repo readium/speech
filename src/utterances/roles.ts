@@ -12,6 +12,7 @@ export const skippableRoles: GndRole[] = [
   "bibliography",
   "cell",
   "columnheader",
+  "description",
   "details",
   "endnotes",
   "figure",
@@ -69,6 +70,7 @@ export const blockLevelRoles: GndRole[] = [
   "panel",
   "bubble",
   "sound",
+  "description",
   // Sectioning / landmark containers
   "abstract",
   "acknowledgments",
@@ -112,6 +114,7 @@ export const roleDropOverrides: Partial<Record<GndRole, { drops: GndRole[] | "*"
   panel: { drops: "*" },
   bubble: { drops: "*" },
   sound: { drops: "*" },
+  description: { drops: "*" },
 };
 
 // Placeholder roles `interruptions` can speak mid-sentence, after, or not at all;

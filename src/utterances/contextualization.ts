@@ -124,9 +124,9 @@ function entryUtterances(
   return [utterance];
 }
 
-// A node's description, through the catalog's `description` entry when its node is contextualized.
+// A node's description, through the catalog's `accessibleDescription` entry when its node is contextualized.
 export function descriptionUtterance(description: string, contextualized: boolean, ctx: WalkContext): Piece {
-  const text = contextualized ? resolveEntryText(ctx, "description", undefined, { description }) : undefined;
+  const text = contextualized ? resolveEntryText(ctx, "accessibleDescription", undefined, { description }) : undefined;
   return text === undefined ? formatContentText(description, ctx) : formatEntryText(text, ctx);
 }
 
