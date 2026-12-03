@@ -91,8 +91,7 @@ export function pushRoleContextualization(
   params?: Record<string, string>,
 ): void {
   if (!isRoleContextualized(role, ctx)) return;
-  const isBlock = ctx.i18n.exists(`${role}.block.start`) || ctx.i18n.exists(`${role}.block.end`);
-  if (isBlock && ctx.contextualizationShapes[role] !== "inline") {
+  if (readsBlock(role, ctx)) {
     const base = phase === "before" ? `${role}.block.start` : `${role}.block.end`;
     push(out, node, entryUtterances(base, variantKey, params, node, ctx));
     return;
@@ -102,12 +101,24 @@ export function pushRoleContextualization(
   }
 }
 
+function readsBlock(role: string, ctx: WalkContext): boolean {
+  const isBlock = ctx.i18n.exists(`${role}.block.start`) || ctx.i18n.exists(`${role}.block.end`);
+  return isBlock && ctx.contextualizationShapes[role] !== "inline";
+}
+
 const paramMarker = "\u0000";
 
 // Where `name`'s value lands in the entry's text: where a marker interpolated in its place does.
 function paramAt(ctx: WalkContext, entry: { base: string; variantKey?: string }, params: Record<string, string> | undefined, name: string): number | undefined {
   const at = resolveEntryText(ctx, entry.base, entry.variantKey, { ...params, [name]: paramMarker })?.indexOf(paramMarker);
   return at === undefined || at === -1 ? undefined : at;
+}
+
+// Whether the entry `role` speaks before `node` says its name: a custom one may leave it out, to be read on its own.
+export function entryReadsName(role: string, node: GuidedNavigationObject, ctx: WalkContext): boolean {
+  const { variantKey, params } = contextualizationParamsFor(role, node, ctx);
+  const base = readsBlock(role, ctx) ? `${role}.block.start` : `${role}.inline`;
+  return paramAt(ctx, { base, variantKey }, params, "name") !== undefined;
 }
 
 function entryUtterances(

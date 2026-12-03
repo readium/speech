@@ -462,7 +462,7 @@ A node's `name` (alt text, an ARIA label, a caption) and `description` are each 
 - **Only when the node is announced**: one of its roles is in `contextualize`. Otherwise it's not spoken, e.g. a `<section aria-label="Intro">` or a link's `aria-description`, at every [verbosity](Verbosity.md) level. A name read in place of the node's text, e.g. a heading's or a link's, and `math`'s are spoken unannounced too.
 - **In place of the node's text** for a link, a heading, a table cell or header, a row, a reference or a page break: the links in that text included. Not when that text holds a noteref, biblioref, glossref or page break, which the name would lose: `<h1 aria-label="Chapter One">Chapter 1<a role="doc-noteref">*</a></h1>` reads "Chapter 1", then the footnote.
 - **Not when the content reads it**, e.g. a caption printing the same text.
-- **A name folded into the announcement** instead, through `{{ name }}`, when the node is contextualized as `audio`, `video`, `image`, `figure`, `math`, `table`, `cover` or `panel`, and that role isn't [dropped](#skip) by another on the node: "Table: Team roster. 3 lines. 2 columns." It's then not spoken separately.
+- **A name folded into the announcement** instead, through `{{ name }}`, when the node is contextualized as `audio`, `video`, `image`, `figure`, `math`, `table`, `cover` or `panel`, and that role isn't [dropped](#skip) by another on the node: "Table: Team roster. 3 lines. 2 columns." It's then not spoken separately. An entry without `{{ name }}`, e.g. a custom `"Picture."`, leaves it spoken on its own, or its caption read as content.
 - **A description read through the catalog's `accessibleDescription` entry**, "Description: {{ description }}", when one of the node's own roles is contextualized, in the catalog's language.
 
 `math` never speaks its own text, since math markup can't be voiced reliably: only its name, or "Math formula with no label." when contextualized without one.
@@ -532,7 +532,7 @@ Any other placeholder — one not in this list, or on a role of your own — nee
 
 ### Implicit accessible names
 
-A caption that is a node's name, e.g. a `<table>`'s `<caption>` or an `<img>`'s `<figcaption>` in GND, is read once: through `{{ name }}` when the node is contextualized, the caption then skipped. A caption holding more than text, e.g. a noteref, is read as content instead, after the `captioned` announcement.
+A caption that is a node's name, e.g. a `<table>`'s `<caption>` or an `<img>`'s `<figcaption>` in GND, is read once: through `{{ name }}` when the node is contextualized and its entry says it, the caption then skipped. A caption holding more than text, e.g. a noteref, is read as content instead, after the `captioned` announcement.
 
 ## Role sets
 

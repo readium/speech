@@ -67,6 +67,20 @@ test("an image named by a figcaption holding a note is announced without its nam
   t.deepEqual(utterances.slice(0, 2).map((u) => u.plain), ["Image.", "A cat face"]);
 });
 
+test("an image's alt text is read after an announcement worded without its name", async (t) => {
+  const nodes = parseMarkup('<p><img src="a.png" alt="A cat face"></p>');
+  const contextualization = { contextualizations: { image: { inline: "Picture." } } };
+  const utterances = await extractUtterances(nodes, { contextualize: ["image"], contextualization });
+  t.deepEqual(utterances.map((u) => u.plain), ["Picture.", "A cat face"]);
+});
+
+test("a figcaption naming an image is read after an announcement worded without its name", async (t) => {
+  const nodes = parseMarkup('<figure><img src="a.png"><figcaption>A cat face</figcaption></figure>');
+  const contextualization = { contextualizations: { image: { inline: "Picture." } } };
+  const utterances = await extractUtterances(nodes, { contextualize: ["image"], contextualization });
+  t.deepEqual(utterances.map((u) => u.plain), ["Picture.", "A cat face"]);
+});
+
 test("a cover labelled by a figcaption with emphasis is announced without its name, which the caption reads", async (t) => {
   const nodes = parseMarkup('<figure role="doc-cover" aria-labelledby="c"><img src="c.png" alt=""><figcaption id="c">Cover <em>art</em></figcaption></figure>');
   const utterances = await extractUtterances(nodes, { contextualize: ["cover"] });

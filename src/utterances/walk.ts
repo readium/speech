@@ -18,6 +18,7 @@ import { closeTags, openTags } from "./ssml.js";
 import {
   contextualizationParamsFor,
   descriptionUtterance,
+  entryReadsName,
   isDroppedByAnotherRole,
   isRoleContextualized,
   pushRoleContextualization,
@@ -52,7 +53,9 @@ function isSkipped(roles: GndRole[], ctx: WalkContext): boolean {
 // Whether a firing role folds the node's name into its own announcement.
 function foldsNameOf(node: GuidedNavigationObject, ctx: WalkContext): boolean {
   const roles = nodeRoles(node);
-  return roles.some((role) => nameFoldingRoleSet.has(role) && ctx.contextualize.has(role) && !isDroppedByAnotherRole(role, roles, ctx));
+  return roles.some(
+    (role) => nameFoldingRoleSet.has(role) && ctx.contextualize.has(role) && !isDroppedByAnotherRole(role, roles, ctx) && entryReadsName(role, node, ctx),
+  );
 }
 
 // The `interruptions` setting of a node's interruption role, undefined when it has none.
