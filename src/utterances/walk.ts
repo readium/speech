@@ -3,7 +3,7 @@ import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import type { Interruption } from "./types.js";
 import { languageFor, overrideLangTags, readInside, runLanguage, stripLangTags } from "./language.js";
-import { descriptionOf, nameOf, nameReplacesText, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
+import { descriptionOf, nameOf, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
 import {
   hasLangTag,
   hasPlaceholder,
@@ -26,7 +26,7 @@ import {
 import { applyFormat, mergeUtterances, pieceText } from "./mergeUtterances.js";
 import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, locateInOwnText, setAliasSpan, setSpans, sliceSpans, type Embedding } from "./sourceSpans.js";
 import { isPageNumber } from "./pageNumber.js";
-import { childSaidByAnnouncement, contentPrints, namePieces } from "./names.js";
+import { childSaidByAnnouncement, contentPrints, embeddedChildren, namedFromContent, namePieces, nameReplacesText } from "./names.js";
 import { formatContentText, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
 import { endsWithSentenceTerminator } from "./abbreviationAlias.js";
 import { nestTags, type InterruptionTag, type Piece } from "./piece.js";
@@ -478,11 +478,11 @@ function walkNode(
 
   // Names and descriptions are said only where the verbosity announces the node. Math is read only through its name.
   const announced = keptRoles.some((role) => ctx.contextualize.has(role));
-  // Unless it replaces the text, a firing role folded it into its own announcement (e.g. "Table: Team roster. 3 lines..."), or the content reads it.
+  // Unless it's read in place of the text or not at all, a firing role folded it into its own announcement (e.g. "Table: Team roster. 3 lines..."), or the content reads it.
   if (
     name !== undefined &&
     (announced || roles.includes("math")) &&
-    !nameReplacesText(node) &&
+    !namedFromContent(node) &&
     !foldsNameOf(node, ctx) &&
     !contentPrints(name, node, ctx)
   ) {
@@ -548,16 +548,16 @@ function walkNode(
         const resolved = foldsValue ? undefined : resolveNodeText(spokenText(node));
         if (resolved) push(out, node, applyFormat(node, resolved, ctx.format, ctx.language, ctx));
       }
-      // A link's name stands for all of its content, children included.
-      const linkNamed = roles.length === 0 && nameReplacesText(node);
-      if (node.children && !skipsTarget && !linkNamed) {
+      const named = nameReplacesText(node) ? new Set(embeddedChildren(node)) : undefined;
+      const children = named ? node.children?.filter((child) => !named.has(child)) : node.children;
+      if (children && !skipsTarget) {
         const childSuppress = suppress || (isBlockRole && out.length > beforeLength);
         if (roles.some((role) => textReferenceRoleSet.has(role))) {
-          pushTextReferenceTargets(node, node.children, out, ctx, childSuppress, interruptionOf(roles, ctx) === "after");
+          pushTextReferenceTargets(node, children, out, ctx, childSuppress, interruptionOf(roles, ctx) === "after");
         } else if (foldsValue && rawSsml && hasPlaceholder(rawSsml)) {
           // A value's plain text holds the words of the links and text references its placeholders embed.
           const embedded = new Set(splitOnPlaceholders(rawSsml).flatMap((segment) => segment.placeholderId ?? []));
-          node.children.forEach((child, index) => {
+          children.forEach((child, index) => {
             const childRoles = nodeRoles(child);
             const inValue =
               child.id !== undefined &&
@@ -567,7 +567,7 @@ function walkNode(
           });
         } else {
           const said = childSaidByAnnouncement(node, ctx, (n) => !isSkipped(nodeRoles(n), ctx) && foldsNameOf(n, ctx));
-          walk(said ? node.children.filter((child) => child !== said) : node.children, out, ctx, childSuppress);
+          walk(said ? children.filter((child) => child !== said) : children, out, ctx, childSuppress);
         }
       }
     }

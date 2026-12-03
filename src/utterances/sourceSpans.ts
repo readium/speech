@@ -7,10 +7,10 @@ import { pieceText } from "./mergeUtterances.js";
 import { recordPage, type PageChar, type PageRun } from "./pageRecord.js";
 import { collapseSpaces, stripSsmlTags } from "./plainText.js";
 import { plainTextOf } from "./tableStructure.js";
-import { nameLocate } from "./names.js";
+import { nameLocate, nameReplacesText } from "./names.js";
 import { splitOnPlaceholders } from "./text.js";
 import { embeddedTargetRoleSet, interruptionRoleSet, textReferenceRoleSet, type WalkContext } from "./walkContext.js";
-import { nameOf, nameReplacesText, nodeRoles, nodeText } from "./nodeFields.js";
+import { nameOf, nodeRoles, nodeText } from "./nodeFields.js";
 
 // In a span's `map`: a spoken space, and a spoken character its node's own text dropped (e.g. a bracket).
 const SPACE = -1;

@@ -49,3 +49,22 @@ test("segmentation: sentence locates every sentence of a multi-sentence link lab
   t.deepEqual(utterances.map((u) => u.plain), ["First part.", "Second part."]);
   for (const utterance of utterances) t.is(utterance.locate?.text?.highlight, "[source]");
 });
+
+test("a heading's aria-label is read in place of its text and the links in it", async (t) => {
+  const gnd = parse(`<body><h1 aria-label="Chapter One">Chapter <a href="#toc">1</a></h1></body>`);
+  for (const nodes of [gnd, roundTrip(gnd)]) {
+    const utterances = await extractUtterances(nodes, { format: "plain" });
+    t.deepEqual(utterances.map((u) => u.plain), ["Chapter One"]);
+  }
+});
+
+test("a heading holding a noteref is read as written, its aria-label left out", async (t) => {
+  const gnd = parse(
+    `<body><h1 aria-label="Chapter One">Chapter 1<a href="#n1" role="doc-noteref">*</a></h1>` +
+      `<aside id="n1" role="doc-footnote"><p>The note.</p></aside></body>`,
+  );
+  for (const nodes of [gnd, roundTrip(gnd)]) {
+    const utterances = await extractUtterances(nodes, { format: "plain", contextualize: ["heading1"] });
+    t.deepEqual(utterances.map((u) => u.plain), ["Heading level 1.", "Chapter 1", "The note."]);
+  }
+});

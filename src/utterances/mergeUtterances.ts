@@ -1,8 +1,7 @@
 import { ssmlTextEscape } from "@readium/helpers";
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { LocatorOptions } from "../decorator/createLocator.js";
-import { nameReplacesText } from "./nodeFields.js";
-import { nameLocate } from "./names.js";
+import { nameLocate, nameReplacesText } from "./names.js";
 import { languageFor, overrideLangTags, runLanguage, ssmlInLanguage, stripLangTags } from "./language.js";
 import { hasLangTag, splitOnLangTags, type ResolvedNodeText } from "./text.js";
 import { stripSsmlTags, stripSsmlTagsKeepSpacing } from "./plainText.js";

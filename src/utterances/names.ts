@@ -1,4 +1,5 @@
 import { ssmlTextEscape } from "@readium/helpers";
+import type { GndRole } from "@readium/guided-navigation";
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { LocatorOptions } from "../decorator/createLocator.js";
 import { languageFor } from "./language.js";
@@ -6,10 +7,43 @@ import { resolveNodeLocate, subLocateFor } from "./locate.js";
 import { nameOf, nodeRoles, nodeText, spokenText } from "./nodeFields.js";
 import type { Piece } from "./piece.js";
 import { stripSsmlTags } from "./plainText.js";
+import { nameReplacingRoles } from "./roles.js";
 import { setAliasSpan } from "./sourceSpans.js";
 import { parseSsml, ssmlElements } from "./ssml.js";
 import { plainTextOf } from "./tableStructure.js";
 import { embeddedTargetRoleSet, type WalkContext } from "./walkContext.js";
+
+const nameReplacingRoleSet: ReadonlySet<GndRole> = new Set(nameReplacingRoles);
+
+const placeholdersOf = (ssml: string) => [...ssmlElements(parseSsml(ssml))].filter((element) => element.name.startsWith("readium:"));
+
+// The children `node`'s text embeds through placeholders, e.g. a paragraph's links.
+export function embeddedChildren(node: GuidedNavigationObject): GuidedNavigationObject[] {
+  const ssml = nodeText(node.text)?.ssml;
+  if (!ssml) return [];
+  const ids = new Set(placeholdersOf(ssml).map((element) => element.attrs.get("id")));
+  return (node.children ?? []).filter((child) => child.id !== undefined && ids.has(child.id));
+}
+
+// Whether `node`'s text embeds what a name can't say: a reference's target or a page break, read on their own.
+function nameLosesContent(node: GuidedNavigationObject): boolean {
+  return embeddedChildren(node).some(
+    (child) => nodeRoles(child).some((role) => embeddedTargetRoleSet.has(role) || role === "pagebreak") || nameLosesContent(child),
+  );
+}
+
+// A named link (the only named node without a role) or a node of `nameReplacingRoles`: its name is read in place of its
+// text or not at all.
+export function namedFromContent(node: GuidedNavigationObject): boolean {
+  if (node.name === undefined) return false;
+  const roles = nodeRoles(node);
+  return roles.length === 0 || roles.some((role) => nameReplacingRoleSet.has(role));
+}
+
+// Whether `node`'s name is read in place of its text and the children that text embeds: not when that loses content.
+export function nameReplacesText(node: GuidedNavigationObject): boolean {
+  return namedFromContent(node) && !nameLosesContent(node);
+}
 
 // Where a name read in place of a node's text is located: on the node's own box, else on its text quoted in its nearest
 // ancestor's, else, with no text, on that ancestor's box.
@@ -44,17 +78,16 @@ const marker = "";
 export function fullTextOf(node: GuidedNavigationObject): string {
   const text = nodeText(node.text);
   const children = node.children ?? [];
-  const embedded = new Set<GuidedNavigationObject>();
+  const embedded = new Set(embeddedChildren(node));
   let own = text?.plain ?? "";
   if (text?.ssml) {
     const byId = new Map(children.map((child) => [child.id, child] as const));
-    const placeholders = [...ssmlElements(parseSsml(text.ssml))].filter((element) => element.name.startsWith("readium:"));
+    const placeholders = placeholdersOf(text.ssml);
     let ssml = text.ssml;
     for (const element of [...placeholders].reverse()) ssml = ssml.slice(0, element.start) + marker + ssml.slice(element.end);
     const [first, ...rest] = stripSsmlTags(ssml).split(marker);
     own = first + rest.map((after, i) => {
       const child = byId.get(placeholders[i].attrs.get("id"));
-      if (child) embedded.add(child);
       return (child ? fullTextOf(child) : "") + after;
     }).join("");
   }

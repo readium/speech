@@ -1,8 +1,8 @@
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
 import { languageFor, languageRuns, prefixLanguages, runLanguage, ssmlInLanguage } from "./language.js";
-import { nameReplacesText, nodeRoles } from "./nodeFields.js";
-import { nameLocate } from "./names.js";
+import { nodeRoles } from "./nodeFields.js";
+import { nameLocate, nameReplacesText } from "./names.js";
 import { keepUnrepeatableWhole, splitSsmlAtSentences } from "./splitSsmlAtSentences.js";
 import {
   isAlias,
