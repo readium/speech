@@ -85,7 +85,7 @@ const marker = "";
 
 // A node's text as printed, which GND builds names from: each placeholder replaced by its child's text, tags stripped,
 // other children's text after it, set apart by a space. A reference's targets are printed elsewhere, so left out.
-export function fullTextOf(node: GuidedNavigationObject): string {
+function fullTextOf(node: GuidedNavigationObject): string {
   const text = nodeText(node.text);
   const children = node.children ?? [];
   const embedded = new Set(embeddedChildren(node));

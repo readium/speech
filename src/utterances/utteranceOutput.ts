@@ -7,7 +7,7 @@ import { encloseOwnTags, type Piece } from "./piece.js";
 
 // Contextualization/label text is always plain (no markup) — formats it
 // per the requested `format`, same as any other utterance.
-export function formatPlain(text: string, ctx: WalkContext): Piece {
+function formatPlain(text: string, ctx: WalkContext): Piece {
   const piece: Piece = ctx.format === "ssml" ? { ssml: ssmlTextEscape(text) } : { plain: text };
   piece.synthetic = true;
   return piece;

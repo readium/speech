@@ -15,7 +15,7 @@ import {
 import { pieceIndexAt, pieceText, plainOf } from "./mergeUtterances.js";
 import { joinedSpans, setSpans, sliceSpans, spansOf, type SourceSpan } from "./sourceSpans.js";
 import { preciseLocateFor, resolveNodeLocate, spanLocate } from "./locate.js";
-import { callerSuppressions, segmentSentences, type SentenceBoundary } from "./sentenceSegmenter.js";
+import { callerSuppressions, type SentenceBoundary } from "./sentenceSegmenter.js";
 import { blockOf, edgeNode } from "./blocks.js";
 import { addAt, hostPieceBefore, pushAt, separateInterruptions, type PiecesAt } from "./interruptions.js";
 import type { WalkContext } from "./walkContext.js";
@@ -269,10 +269,10 @@ async function pushJoinedGroup(
   if (!pieces.some(isAlias)) segmented = await ctx.segmenter(language, joinedPlain, suppressions);
   else {
     const aliasSegmentation = await segmentAliasText(pieces, plainParts, language, suppressions, ctx);
-    segmented = mapAliasBoundaries(aliasSegmentation, pieces, joinedPlain, ranges, ctx);
-    if (punctuateSentenceEndingAliases(pieces, joinedPlain, ranges, segmented, ctx)) {
+    segmented = mapAliasBoundaries(aliasSegmentation, pieces, joinedPlain, ranges);
+    if (punctuateSentenceEndingAliases(pieces, joinedPlain, ranges, segmented)) {
       ({ plainParts, joined: joinedPlain, ranges } = join());
-      segmented = mapAliasBoundaries(aliasSegmentation, pieces, joinedPlain, ranges, ctx);
+      segmented = mapAliasBoundaries(aliasSegmentation, pieces, joinedPlain, ranges);
     }
   }
   const boundaries =

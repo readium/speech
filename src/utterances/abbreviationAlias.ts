@@ -22,7 +22,7 @@ export async function segmentAroundAliases(
   suppressions: string[] | undefined,
   ctx: WalkContext,
 ): Promise<SentenceBoundary[]> {
-  return mapAliasBoundaries(await segmentAliasText(pieces, plainParts, language, suppressions, ctx), pieces, joined, ranges, ctx);
+  return mapAliasBoundaries(await segmentAliasText(pieces, plainParts, language, suppressions, ctx), pieces, joined, ranges);
 }
 
 export type AliasSegmentation = { boundaries: SentenceBoundary[]; textRanges: { start: number; end: number }[]; included: number[] };
@@ -52,7 +52,6 @@ export function mapAliasBoundaries(
   pieces: Piece[],
   joined: string,
   ranges: { start: number; end: number }[],
-  ctx: WalkContext,
 ): SentenceBoundary[] {
   // A content end at or inside an alias's abbreviation is moved past the aliases following it.
   const toJoined = (pos: number, isContentEnd: boolean): number => {
@@ -102,7 +101,6 @@ export function punctuateSentenceEndingAliases(
   joined: string,
   ranges: { start: number; end: number }[],
   boundaries: SentenceBoundary[],
-  ctx: WalkContext,
 ): boolean {
   let punctuated = false;
   pieces.forEach((piece, k) => {
@@ -123,7 +121,7 @@ export function punctuateSentenceEndingAliases(
 export function punctuateLoneAlias(piece: Piece, ctx: WalkContext): void {
   const text = pieceText(piece, ctx);
   const range = { start: 0, end: text.length };
-  punctuateSentenceEndingAliases([piece], text, [range], [{ text, ...range, contentEnd: text.length }], ctx);
+  punctuateSentenceEndingAliases([piece], text, [range], [{ text, ...range, contentEnd: text.length }]);
 }
 
 // Without sentence segmentation, merges each node's pieces the walk left unmerged, once its inline aliases are punctuated,
@@ -164,7 +162,7 @@ export async function mergeIntoStructureUtterances(walked: Piece[], ctx: WalkCon
     const plainParts = segmented.map((piece) => pieceText(piece, ctx));
     const { joined, ranges } = joinPieceTexts(plainParts, segmented.map((piece) => piece.spacing));
     const boundaries = await segmentAroundAliases(segmented, plainParts, joined, ranges, language, callerSuppressions(language, ctx), ctx);
-    punctuateSentenceEndingAliases(pieces, joined, ranges, boundaries, ctx);
+    punctuateSentenceEndingAliases(pieces, joined, ranges, boundaries);
     pushMergedRuns(newOut, ctx, node, pieces);
     for (let k = i; k <= j; k++) pushAt(readAfter, k, newOut);
     i = j + 1;

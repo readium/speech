@@ -40,7 +40,7 @@ export function isDroppedByAnotherRole(role: GndRole, roles: GndRole[], ctx: Wal
 
 // Narrows utterance's offsets/locate to quoteText, spoken at `at` of its text, if it is.
 // Leaves `synthetic` alone — that also gates sentence-splitting/merging.
-export function scopeToQuote(utterance: Piece, at: number | undefined, quoteText: string, node: GuidedNavigationObject, ctx: WalkContext): void {
+function scopeToQuote(utterance: Piece, at: number | undefined, quoteText: string, node: GuidedNavigationObject, ctx: WalkContext): void {
   if (at === undefined || at < 0) return;
   const resolved = resolveNodeLocate(node, ctx.ancestorChains);
   if (!resolved) return;

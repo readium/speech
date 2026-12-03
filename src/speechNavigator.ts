@@ -1,6 +1,6 @@
 import { ReadiumSpeechPlaybackEngine } from "./engine.js";
 import type { GuidedNavigationObject } from "@readium/shared";
-import { ReadiumSpeechContentOptions, ReadiumSpeechNavigatorContract, ReadiumSpeechNavigatorEvent, ReadiumSpeechPlaybackEvent, ReadiumSpeechPlaybackState } from "./navigator.js";
+import { ReadiumSpeechContentOptions, ReadiumSpeechNavigatorContract, ReadiumSpeechNavigatorEvent, ReadiumSpeechPlaybackState } from "./navigator.js";
 import { extractionPreferenceKeys } from "./preferences/constraints.js";
 import { ISpeechDefaults, SpeechDefaults } from "./preferences/SpeechDefaults.js";
 import { ISpeechPreferences, SpeechPreferences, VoicePreference } from "./preferences/SpeechPreferences.js";
