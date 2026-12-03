@@ -11,6 +11,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Changed
 
+- `@readium/decorator`, `@readium/guided-navigation`, `@readium/helpers` and `@readium/shared` are required with tilde ranges, as their minor versions can contain breaking changes.
 - **Breaking:** the contextualization catalog's entry for a node's description is `accessibleDescription`, no longer `description`, which is now the `description` role's.
 - With `interruptions` set to `"inline"`, a note, page break, bibliography entry or definition is read as its own utterances where it stands, located on it, instead of merged into the text around it, which it cuts into separate utterances there. Punctuation set against it, or after it across a no-break space, stays before the cut: `Built in 1698<a role="doc-noteref">1</a>.` reads "Built in 1698." then the note. Brackets or quotes it leaves empty are dropped, as with `"after"`. An abbreviation's `"inline"` expansion is still read in its sentence.
 - A node's name, unless read in place of its text, and its description are spoken only when one of its roles is in `contextualize`, so per `verbosity`: none at `"none"`, an image's or a table's from `"few"`, a blockquote's from `"some"`, an aside's at `"most"`. A name or description on a node no level announces, e.g. `<section aria-label="Intro">` or a link's `aria-description`, isn't spoken. A heading's or a link's name, read in place of its text, and a `math` element's are spoken as before.
