@@ -1,10 +1,12 @@
+import { ssmlAttrEscape, ssmlTextEscape } from "@readium/helpers";
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
-import { languageFor } from "./language.js";
+import { languageFor, prefixLanguages } from "./language.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
 import { nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
+import { splitOnLangTags } from "./text.js";
 import { computeTableStructure } from "./tableStructure.js";
 import { captionReadsName, childPrintingName, nameLocate, nameReplacesText } from "./names.js";
 import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
@@ -121,6 +123,38 @@ export function entryReadsName(role: string, node: GuidedNavigationObject, ctx: 
   return paramAt(ctx, { base, variantKey }, params, "name") !== undefined;
 }
 
+// With inline language changes honored, an entry quoting the node's name, which declares no language, in the content's:
+// as an inline language change in content, in a `<lang>` in SSML, its own utterance in plain text. Undefined when the
+// two languages agree.
+function nameInContentLanguage(
+  text: string,
+  entry: { base: string; variantKey?: string },
+  params: Record<string, string> | undefined,
+  node: GuidedNavigationObject,
+  ctx: WalkContext,
+): Piece[] | undefined {
+  const name = params?.name;
+  if (ctx.language !== "always" || name === undefined || name !== nameOf(node)) return undefined;
+  const language = languageFor(undefined, ctx);
+  if (!language || prefixLanguages(language, ctx.contextualizationLanguage)) return undefined;
+  const parts = resolveEntryText(ctx, entry.base, entry.variantKey, { ...params, name: paramMarker })?.split(paramMarker);
+  if (!parts || parts.length < 2) return undefined;
+  const ssml = parts.map((part) => ssmlTextEscape(part)).join(`<lang xml:lang="${ssmlAttrEscape(language)}">${ssmlTextEscape(name)}</lang>`);
+  if (ctx.format === "ssml") {
+    const utterance = formatEntryText(text, ctx);
+    utterance.ssml = ssml;
+    scopeToOwnValue(utterance, entry, node, ctx, params);
+    return [utterance];
+  }
+  const printing = childPrintingName(name, node, ctx);
+  return splitOnLangTags(ssml, ctx.contextualizationLanguage).map((segment) => {
+    if (segment.language !== language) return formatEntryText(segment.plain, ctx);
+    const own = formatContentText(segment.plain, ctx);
+    if (printing) scopeToQuote(own, segment.plain.indexOf(name), name, printing, ctx);
+    return own;
+  });
+}
+
 function entryUtterances(
   base: string,
   variantKey: string | undefined,
@@ -130,6 +164,8 @@ function entryUtterances(
 ): Piece[] {
   const text = resolveEntryText(ctx, base, variantKey, params);
   if (!text) return [];
+  const split = nameInContentLanguage(text, { base, variantKey }, params, node, ctx);
+  if (split) return split;
   const utterance = formatEntryText(text, ctx);
   scopeToOwnValue(utterance, { base, variantKey }, node, ctx, params);
   return [utterance];

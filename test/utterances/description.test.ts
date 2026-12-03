@@ -4,6 +4,7 @@ import { GuidedNavigationObject } from "@readium/shared";
 import { parseMarkup } from "@readium/guided-navigation";
 import { extractUtterances } from "../../src/utterances/extractUtterances.js";
 import type { GndRole } from "@readium/guided-navigation";
+import type { ExtractUtterancesOptions } from "../../src/utterances/types.js";
 
 test("a name is read after its node's announcement, before its content", async (t) => {
   const nodes = parseMarkup('<aside epub:type="sidebar" aria-label="Lighthouse facts"><p>The tallest stands 106 m.</p></aside>');
@@ -40,6 +41,16 @@ test("a name's language follows languageOverrides", async (t) => {
 
 test("an announcement holding a name is one utterance in the catalog's language", async (t) => {
   t.deepEqual(spoken(await extractUtterances(imageNamed("Un chat"), { contentLanguage: "fr", contextualize: ["image"] }))[1], ["Image with a label: Un chat", "en"]);
+});
+
+test("with language: always, a name in an announcement is in the content's language, in a <lang> in SSML", async (t) => {
+  const options: ExtractUtterancesOptions = { contentLanguage: "fr", language: "always", contextualize: ["image"] };
+  t.deepEqual(spoken(await extractUtterances(imageNamed("Un chat"), { ...options, format: "ssml" }))[1], ['Image with a label: <lang xml:lang="fr">Un chat</lang>', "en"]);
+});
+
+test("with language: always, a name in an announcement is its own utterance in the content's language in plain text", async (t) => {
+  const options: ExtractUtterancesOptions = { contentLanguage: "fr", language: "always", contextualize: ["image"] };
+  t.deepEqual(spoken(await extractUtterances(imageNamed("Un chat"), options)).slice(1), [["Image with a label:", "en"], ["Un chat", "fr"]]);
 });
 
 test("a name in an announcement is escaped in SSML", async (t) => {
