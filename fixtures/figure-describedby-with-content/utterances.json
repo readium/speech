@@ -8,9 +8,6 @@
       ],
       "utterances": [
         {
-          "plain": "ASCII art of a cat face."
-        },
-        {
           "plain": "/\\_/\\ ( o.o )"
         }
       ]
@@ -422,9 +419,6 @@
         }
       ],
       "utterances": [
-        {
-          "ssml": "ASCII art of a cat face."
-        },
         {
           "ssml": "/\\_/\\ ( o.o )"
         }

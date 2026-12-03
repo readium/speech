@@ -476,12 +476,20 @@ function walkNode(
     pushRoleContextualization(out, node, ctx, role, "before", variantKey, params);
   }
 
+  // Names and descriptions are said only where the verbosity announces the node. Math is read only through its name.
+  const announced = keptRoles.some((role) => ctx.contextualize.has(role));
   // Unless it replaces the text, a firing role folded it into its own announcement (e.g. "Table: Team roster. 3 lines..."), or the content reads it.
-  if (name !== undefined && !nameReplacesText(node) && !foldsNameOf(node, ctx) && !contentPrints(name, node, ctx)) {
+  if (
+    name !== undefined &&
+    (announced || roles.includes("math")) &&
+    !nameReplacesText(node) &&
+    !foldsNameOf(node, ctx) &&
+    !contentPrints(name, node, ctx)
+  ) {
     push(out, node, [formatContentText(name, ctx)]);
   }
   const description = descriptionOf(node);
-  if (description !== undefined && !contentPrints(description, node, ctx)) {
+  if (description !== undefined && announced && !contentPrints(description, node, ctx)) {
     const contextualized = contextualizedRoles.some((role) => ctx.contextualize.has(role));
     push(out, node, [descriptionUtterance(description, contextualized, ctx)]);
   }

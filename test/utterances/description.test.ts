@@ -23,14 +23,19 @@ const imageNamed = (name: string) =>
     { role: ["image"], imgref: "a.png", name },
   ])!;
 
+const asideNamed = (name: string) =>
+  GuidedNavigationObject.deserializeArray([
+    { role: ["aside"], name, children: [{ role: ["paragraph"], text: { plain: "Un texte.", language: "fr" } }] },
+  ])!;
+
 const spoken = (utterances: { plain?: string; ssml?: string; language?: string }[]) => utterances.map((u) => [u.plain ?? u.ssml, u.language]);
 
 test("a name is spoken in the content's language", async (t) => {
-  t.deepEqual(spoken(await extractUtterances(imageNamed("Un chat"), { contentLanguage: "fr" })), [["Un texte.", "fr"], ["Un chat", "fr"]]);
+  t.deepEqual(spoken(await extractUtterances(asideNamed("Un chat"), { contentLanguage: "fr", contextualize: ["aside"] }))[1], ["Un chat", "fr"]);
 });
 
 test("a name's language follows languageOverrides", async (t) => {
-  t.deepEqual(spoken(await extractUtterances(imageNamed("Un chat"), { contentLanguage: "fr", languageOverrides: { fr: "de" } }))[1], ["Un chat", "de"]);
+  t.deepEqual(spoken(await extractUtterances(asideNamed("Un chat"), { contentLanguage: "fr", languageOverrides: { fr: "de" }, contextualize: ["aside"] }))[1], ["Un chat", "de"]);
 });
 
 test("an announcement holding a name is one utterance in the catalog's language", async (t) => {

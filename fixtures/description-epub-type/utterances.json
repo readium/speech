@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "options": [
+        {
+          "format": "plain"
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml"
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        }
+      ]
+    }
+  ]
+}

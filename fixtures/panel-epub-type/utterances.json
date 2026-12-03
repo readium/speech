@@ -8,9 +8,6 @@
       ],
       "utterances": [
         {
-          "plain": "Panel 2"
-        },
-        {
           "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
         {
@@ -94,6 +91,96 @@
           "format": "plain",
           "contextualize": [
             "panel"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
           ],
           "language": "block-level",
           "segmentation": {
@@ -120,6 +207,80 @@
         {
           "format": "plain",
           "contextualize": [
+            "panel"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Panel 2"
+        },
+        {
+          "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        },
+        {
+          "plain": "The keeper says: \"Nearly there.\""
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
             "bubble"
           ]
         },
@@ -197,12 +358,99 @@
             "mode": "sentence",
             "reconstruct": true
           }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "description",
+            "bubble"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
-        {
-          "plain": "Panel 2"
-        },
         {
           "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
@@ -248,7 +496,7 @@
         {
           "format": "plain",
           "contextualize": [
-            "panel",
+            "description",
             "bubble"
           ],
           "language": "none"
@@ -256,7 +504,7 @@
         {
           "format": "plain",
           "contextualize": [
-            "panel",
+            "description",
             "bubble"
           ],
           "language": "none",
@@ -267,7 +515,7 @@
         {
           "format": "plain",
           "contextualize": [
-            "panel",
+            "description",
             "bubble"
           ],
           "language": "none",
@@ -278,9 +526,6 @@
         }
       ],
       "utterances": [
-        {
-          "plain": "Panel 2"
-        },
         {
           "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
@@ -383,6 +628,105 @@
             "mode": "sentence",
             "reconstruct": true
           }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ]
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
@@ -405,13 +749,93 @@
     {
       "options": [
         {
-          "format": "ssml"
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
         {
-          "ssml": "Panel 2"
+          "plain": "Panel 2"
         },
+        {
+          "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        },
+        {
+          "plain": "Speech bubble."
+        },
+        {
+          "plain": "The keeper says: \"Nearly there.\""
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml"
+        }
+      ],
+      "utterances": [
         {
           "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
@@ -496,6 +920,96 @@
           "format": "ssml",
           "contextualize": [
             "panel"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
           ],
           "language": "block-level",
           "segmentation": {
@@ -522,6 +1036,80 @@
         {
           "format": "ssml",
           "contextualize": [
+            "panel"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Panel 2"
+        },
+        {
+          "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        },
+        {
+          "ssml": "The keeper says: \"Nearly there.\""
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
             "bubble"
           ]
         },
@@ -599,12 +1187,99 @@
             "mode": "sentence",
             "reconstruct": true
           }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "description",
+            "bubble"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "description",
+            "bubble"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
-        {
-          "ssml": "Panel 2"
-        },
         {
           "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
@@ -650,7 +1325,7 @@
         {
           "format": "ssml",
           "contextualize": [
-            "panel",
+            "description",
             "bubble"
           ],
           "language": "none"
@@ -658,7 +1333,7 @@
         {
           "format": "ssml",
           "contextualize": [
-            "panel",
+            "description",
             "bubble"
           ],
           "language": "none",
@@ -669,7 +1344,7 @@
         {
           "format": "ssml",
           "contextualize": [
-            "panel",
+            "description",
             "bubble"
           ],
           "language": "none",
@@ -680,9 +1355,6 @@
         }
       ],
       "utterances": [
-        {
-          "ssml": "Panel 2"
-        },
         {
           "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
@@ -785,6 +1457,105 @@
             "mode": "sentence",
             "reconstruct": true
           }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ]
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
@@ -798,6 +1569,89 @@
         {
           "ssml": "Speech bubble.",
           "language": "en"
+        },
+        {
+          "ssml": "The keeper says: \"Nearly there.\""
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "description",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Panel 2"
+        },
+        {
+          "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        },
+        {
+          "ssml": "Speech bubble."
         },
         {
           "ssml": "The keeper says: \"Nearly there.\""

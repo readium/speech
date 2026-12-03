@@ -459,6 +459,7 @@ Unlike `segmentation.suppressions`, this table is flat, not per-language — the
 A node's `description` (alt text, an ARIA name, a caption) is spoken as its own utterance, in the language it's declared in, like content: the content's when undeclared, `languageOverrides` applied.
 
 - **After the node's announcements, before its content**: "Start of the aside.", "Lighthouse facts", then the sidebar's text for `<aside epub:type="sidebar" aria-label="Lighthouse facts">`.
+- **Only when the node is announced**: one of its roles is in `contextualize`. Otherwise it's not spoken, e.g. a `<section aria-label="Intro">` or a link's `aria-description`, at every [verbosity](Verbosity.md) level. A name read in place of the node's text, e.g. a heading's or a link's, and `math`'s are always spoken.
 - **Folded into the announcement** instead, through `{{ description }}`, when the node is contextualized as `audio`, `video`, `image`, `figure`, `math`, `table`, `cover` or `panel`, and that role isn't [dropped](#skip) by another on the node: "Table: Team roster. 3 lines. 2 columns." It's then not spoken separately.
 
 `math` never speaks its own text, since math markup can't be voiced reliably: only its description, or "Math formula with no label." when contextualized without one. A `figure` without a description is never announced, even when contextualized; its content still plays.

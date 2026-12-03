@@ -8,9 +8,6 @@
       ],
       "utterances": [
         {
-          "plain": "Sidebar"
-        },
-        {
           "plain": "One."
         }
       ]
@@ -105,9 +102,6 @@
           "language": "en"
         },
         {
-          "plain": "Sidebar"
-        },
-        {
           "plain": "One."
         },
         {
@@ -150,9 +144,6 @@
       "utterances": [
         {
           "plain": "Start of the list."
-        },
-        {
-          "plain": "Sidebar"
         },
         {
           "plain": "One."
@@ -252,9 +243,6 @@
           "language": "en"
         },
         {
-          "plain": "Sidebar"
-        },
-        {
           "plain": "One."
         }
       ]
@@ -293,9 +281,6 @@
       "utterances": [
         {
           "plain": "List item."
-        },
-        {
-          "plain": "Sidebar"
         },
         {
           "plain": "One."
@@ -405,9 +390,6 @@
           "language": "en"
         },
         {
-          "plain": "Sidebar"
-        },
-        {
           "plain": "One."
         },
         {
@@ -456,9 +438,6 @@
         },
         {
           "plain": "List item."
-        },
-        {
-          "plain": "Sidebar"
         },
         {
           "plain": "One."
@@ -475,9 +454,6 @@
         }
       ],
       "utterances": [
-        {
-          "ssml": "Sidebar"
-        },
         {
           "ssml": "One."
         }
@@ -573,9 +549,6 @@
           "language": "en"
         },
         {
-          "ssml": "Sidebar"
-        },
-        {
           "ssml": "One."
         },
         {
@@ -618,9 +591,6 @@
       "utterances": [
         {
           "ssml": "Start of the list."
-        },
-        {
-          "ssml": "Sidebar"
         },
         {
           "ssml": "One."
@@ -720,9 +690,6 @@
           "language": "en"
         },
         {
-          "ssml": "Sidebar"
-        },
-        {
           "ssml": "One."
         }
       ]
@@ -761,9 +728,6 @@
       "utterances": [
         {
           "ssml": "List item."
-        },
-        {
-          "ssml": "Sidebar"
         },
         {
           "ssml": "One."
@@ -873,9 +837,6 @@
           "language": "en"
         },
         {
-          "ssml": "Sidebar"
-        },
-        {
           "ssml": "One."
         },
         {
@@ -924,9 +885,6 @@
         },
         {
           "ssml": "List item."
-        },
-        {
-          "ssml": "Sidebar"
         },
         {
           "ssml": "One."
