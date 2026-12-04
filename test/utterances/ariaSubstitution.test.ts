@@ -32,6 +32,15 @@ test("segmentation: sentence locates a paragraph's leading link label on the lin
   }
 });
 
+test("segmentation: sentence locates a sentence holding a link label on its page text", async (t) => {
+  const gnd = parse(`<body><p>Read here first. <a href="#ref" aria-label="This link">here</a> is the link.</p></body>`);
+  for (const nodes of [gnd, roundTrip(gnd)]) {
+    const utterances = await extractUtterances(nodes, { format: "plain", segmentation: { mode: "sentence" } });
+    t.deepEqual(utterances.map((u) => u.plain), ["Read here first.", "This link is the link."]);
+    t.deepEqual(utterances[1].locate?.text, { highlight: "here is the link.", before: "Read here first. " });
+  }
+});
+
 test("segmentation: sentence never merges a link's aria-labelledby label into the next paragraph", async (t) => {
   const gnd = parse(
     `<body><p>Into speech. <a href="#gloss" aria-labelledby="lbl">*</a></p>` +
