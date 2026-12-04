@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.26.0] - 2026-12-04
 
 ### Added
 
@@ -23,6 +23,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Fixed
 
+- A note, bibliography entry or definition without a textref of its own has no `locate`, instead of being located in its reference's text, where it isn't printed: `<span id="entry">Author <a href="book.html">Title</a>. Year</span>` read after `<a role="doc-biblioref" href="#entry">1</a>` was quoted inside that link.
 - An utterance starting with an inline element, e.g. `<p><a href="#ref">here</a> is the answer.</p>`, is located on its paragraph, `{ cssSelector: "p" }`, instead of on that element's text alone, `highlight: "here"`.
 - A contextualization entry without the variant a node picks, e.g. a custom `{ inline: { labelled: "Note: {{ name }}" } }` for an unnamed node, says nothing, instead of reading i18next's "returned an object instead of string" message.
 - With `autoPause: "block"`, a footnote whose announcement is read apart from its text, e.g. a footnote holding a page break, pauses before "Start of the footnote.", not between it and the footnote's text.
