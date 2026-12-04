@@ -20,6 +20,39 @@
       "options": [
         {
           "format": "plain",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Into speech. see glossary entry synthesized speech can be created.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
           "language": "none"
         },
         {
@@ -28,7 +61,19 @@
           "segmentation": {
             "mode": "sentence"
           }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Into speech. see glossary entry"
         },
+        {
+          "plain": "synthesized speech can be created."
+        }
+      ]
+    },
+    {
+      "options": [
         {
           "format": "plain",
           "language": "none",
@@ -40,10 +85,7 @@
       ],
       "utterances": [
         {
-          "plain": "Into speech. see glossary entry"
-        },
-        {
-          "plain": "synthesized speech can be created."
+          "plain": "Into speech. see glossary entry synthesized speech can be created."
         }
       ]
     },
@@ -67,6 +109,39 @@
       "options": [
         {
           "format": "ssml",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Into speech. see glossary entry synthesized speech can be created.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
           "language": "none"
         },
         {
@@ -75,7 +150,19 @@
           "segmentation": {
             "mode": "sentence"
           }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Into speech. see glossary entry"
         },
+        {
+          "ssml": "synthesized speech can be created."
+        }
+      ]
+    },
+    {
+      "options": [
         {
           "format": "ssml",
           "language": "none",
@@ -87,10 +174,7 @@
       ],
       "utterances": [
         {
-          "ssml": "Into speech. see glossary entry"
-        },
-        {
-          "ssml": "synthesized speech can be created."
+          "ssml": "Into speech. see glossary entry synthesized speech can be created."
         }
       ]
     }

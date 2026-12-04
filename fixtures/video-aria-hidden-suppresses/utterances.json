@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "options": [
+        {
+          "format": "plain"
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Before."
+        },
+        {
+          "plain": "After."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml"
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Before."
+        },
+        {
+          "ssml": "After."
+        }
+      ]
+    }
+  ]
+}

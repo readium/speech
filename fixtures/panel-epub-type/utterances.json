@@ -8,9 +8,6 @@
       ],
       "utterances": [
         {
-          "plain": "Panel 2"
-        },
-        {
           "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
         {
@@ -120,6 +117,49 @@
         {
           "format": "plain",
           "contextualize": [
+            "panel"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Panel 2"
+        },
+        {
+          "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        },
+        {
+          "plain": "The keeper says: \"Nearly there.\""
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "contextualize": [
             "bubble"
           ]
         },
@@ -201,9 +241,6 @@
       ],
       "utterances": [
         {
-          "plain": "Panel 2"
-        },
-        {
           "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
         {
@@ -244,43 +281,9 @@
             "mode": "sentence",
             "reconstruct": true
           }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "panel",
-            "bubble"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "panel",
-            "bubble"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "panel",
-            "bubble"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
         }
       ],
       "utterances": [
-        {
-          "plain": "Panel 2"
-        },
         {
           "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
@@ -405,13 +408,59 @@
     {
       "options": [
         {
-          "format": "ssml"
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
         {
-          "ssml": "Panel 2"
+          "plain": "Panel 2"
         },
+        {
+          "plain": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        },
+        {
+          "plain": "Speech bubble."
+        },
+        {
+          "plain": "The keeper says: \"Nearly there.\""
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml"
+        }
+      ],
+      "utterances": [
         {
           "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
@@ -522,6 +571,49 @@
         {
           "format": "ssml",
           "contextualize": [
+            "panel"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Panel 2"
+        },
+        {
+          "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        },
+        {
+          "ssml": "The keeper says: \"Nearly there.\""
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
             "bubble"
           ]
         },
@@ -603,9 +695,6 @@
       ],
       "utterances": [
         {
-          "ssml": "Panel 2"
-        },
-        {
           "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
         {
@@ -646,43 +735,9 @@
             "mode": "sentence",
             "reconstruct": true
           }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "panel",
-            "bubble"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "panel",
-            "bubble"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "panel",
-            "bubble"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
         }
       ],
       "utterances": [
-        {
-          "ssml": "Panel 2"
-        },
         {
           "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
         },
@@ -798,6 +853,55 @@
         {
           "ssml": "Speech bubble.",
           "language": "en"
+        },
+        {
+          "ssml": "The keeper says: \"Nearly there.\""
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "panel",
+            "bubble"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Panel 2"
+        },
+        {
+          "ssml": "The keeper climbs the last steps of the lighthouse, lantern in hand."
+        },
+        {
+          "ssml": "Speech bubble."
         },
         {
           "ssml": "The keeper says: \"Nearly there.\""

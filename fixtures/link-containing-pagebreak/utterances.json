@@ -302,7 +302,15 @@
       ],
       "utterances": [
         {
-          "plain": "The logbooks are described in the chapter on daily life at the Page 12 lighthouse.",
+          "plain": "The logbooks are described in the chapter on daily life at the",
+          "language": "en"
+        },
+        {
+          "plain": "Page 12",
+          "language": "en"
+        },
+        {
+          "plain": "lighthouse.",
           "language": "en"
         }
       ]
@@ -445,7 +453,13 @@
       ],
       "utterances": [
         {
-          "plain": "The logbooks are described in the chapter on daily life at the Page 12 lighthouse."
+          "plain": "The logbooks are described in the chapter on daily life at the"
+        },
+        {
+          "plain": "Page 12"
+        },
+        {
+          "plain": "lighthouse."
         }
       ]
     },
@@ -657,7 +671,15 @@
       ],
       "utterances": [
         {
-          "plain": "The logbooks are described in the chapter on daily life at the Pagebreak. Page 12. lighthouse.",
+          "plain": "The logbooks are described in the chapter on daily life at the",
+          "language": "en"
+        },
+        {
+          "plain": "Pagebreak. Page 12.",
+          "language": "en"
+        },
+        {
+          "plain": "lighthouse.",
           "language": "en"
         }
       ]
@@ -744,7 +766,13 @@
       ],
       "utterances": [
         {
-          "plain": "The logbooks are described in the chapter on daily life at the Pagebreak. Page 12. lighthouse."
+          "plain": "The logbooks are described in the chapter on daily life at the"
+        },
+        {
+          "plain": "Pagebreak. Page 12."
+        },
+        {
+          "plain": "lighthouse."
         }
       ]
     },
@@ -1050,7 +1078,15 @@
       ],
       "utterances": [
         {
-          "ssml": "The logbooks are described in the chapter on daily life at the Page 12 lighthouse.",
+          "ssml": "The logbooks are described in the chapter on daily life at the",
+          "language": "en"
+        },
+        {
+          "ssml": "Page 12",
+          "language": "en"
+        },
+        {
+          "ssml": "lighthouse.",
           "language": "en"
         }
       ]
@@ -1193,7 +1229,13 @@
       ],
       "utterances": [
         {
-          "ssml": "The logbooks are described in the chapter on daily life at the Page 12 lighthouse."
+          "ssml": "The logbooks are described in the chapter on daily life at the"
+        },
+        {
+          "ssml": "Page 12"
+        },
+        {
+          "ssml": "lighthouse."
         }
       ]
     },
@@ -1405,7 +1447,15 @@
       ],
       "utterances": [
         {
-          "ssml": "The logbooks are described in the chapter on daily life at the Pagebreak. Page 12. lighthouse.",
+          "ssml": "The logbooks are described in the chapter on daily life at the",
+          "language": "en"
+        },
+        {
+          "ssml": "Pagebreak. Page 12.",
+          "language": "en"
+        },
+        {
+          "ssml": "lighthouse.",
           "language": "en"
         }
       ]
@@ -1492,7 +1542,13 @@
       ],
       "utterances": [
         {
-          "ssml": "The logbooks are described in the chapter on daily life at the Pagebreak. Page 12. lighthouse."
+          "ssml": "The logbooks are described in the chapter on daily life at the"
+        },
+        {
+          "ssml": "Pagebreak. Page 12."
+        },
+        {
+          "ssml": "lighthouse."
         }
       ]
     }

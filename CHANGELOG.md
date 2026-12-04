@@ -2,6 +2,35 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project follows [Semantic Versioning](https://semver.org/).
 
+## [0.26.0] - 2026-12-04
+
+### Added
+
+- `description` role, proposed in [w3c/epub-specs#2936](https://github.com/w3c/epub-specs/issues/2936): skippable, block-level, and announced "Description." at `"most"`. Like a comics role, it drops every other role on its node.
+- A `captioned` variant for the `audio`, `cover`, `figure`, `image`, `math`, `panel` and `table` contextualization entries: an announcement whose name a caption reads, holding more than text, e.g. a noteref, takes it, and the caption is read as content after it. `<figure><img src="a.png"><figcaption>A cat face<a role="doc-noteref">1</a></figcaption></figure>` with `contextualize: ["image"]` reads "Image." then "A cat face".
+
+### Changed
+
+- A key a shipped catalog lacks is read from the English catalog.
+- `@readium/decorator`, `@readium/guided-navigation`, `@readium/helpers` and `@readium/shared` are required with tilde ranges, as their minor versions can contain breaking changes.
+- **Breaking:** the contextualization catalog's entry for a node's description is `accessibleDescription`, no longer `description`, which is now the `description` role's.
+- **Breaking:** the contextualization catalog's `{{ description }}` placeholder is `{{ name }}`, filled with the node's name. A custom entry or `contextualization.params` still using `description` loses the label.
+- A `contextualizationLocale` with no shipped catalog is no longer replaced by `"en"` in announcements' `language`.
+- A note, page break, bibliography entry or definition read `"after"` at the very start of its block, with nothing of the block before it, is read before the block, as with `segmentation: { mode: "sentence" }`, instead of after it: `<p><span role="doc-pagebreak" aria-label="5"></span>First sentence.</p>` reads "Page 5" then "First sentence.".
+- With `interruptions` set to `"inline"`, a note, page break, bibliography entry or definition is read as its own utterances where it stands, located on it, instead of merged into the text around it, which it cuts into separate utterances there. Punctuation set against it, or after it across a no-break space, stays before the cut: `Built in 1698<a role="doc-noteref">1</a>.` reads "Built in 1698." then the note. Brackets or quotes it leaves empty are dropped, as with `"after"`. An abbreviation's `"inline"` expansion is still read in its sentence.
+- A node's name, unless read in place of its text, and its description are spoken only when one of its roles is in `contextualize`, so per `verbosity`: none at `"none"`, an image's or a table's from `"few"`, a blockquote's from `"some"`, an aside's at `"most"`. A name or description on a node no level announces, e.g. `<section aria-label="Intro">` or a link's `aria-description`, isn't spoken. A heading's or a link's name, read in place of its text, and a `math` element's are spoken as before.
+- A name read in place of a node's content, e.g. a heading's, a cell's or a link's, stands for all of it, its links and images included: `<h1 aria-label="Chapter One">Chapter <a href="#toc">1</a></h1>` reads "Chapter One", not "Chapter One" then "1", and `<a aria-label="Home"><img alt="Logo"></a>` reads "Home", not "Home" then the image. It isn't used when that content holds a noteref, biblioref, glossref or page break, which it would lose: the content is read instead.
+
+### Fixed
+
+- A note, bibliography entry or definition without a textref of its own has no `locate`, instead of being located in its reference's text, where it isn't printed: `<span id="entry">Author <a href="book.html">Title</a>. Year</span>` read after `<a role="doc-biblioref" href="#entry">1</a>` was quoted inside that link.
+- An utterance starting with an inline element, e.g. `<p><a href="#ref">here</a> is the answer.</p>`, is located on its paragraph, `{ cssSelector: "p" }`, instead of on that element's text alone, `highlight: "here"`.
+- A contextualization entry without the variant a node picks, e.g. a custom `{ inline: { labelled: "Note: {{ name }}" } }` for an unnamed node, says nothing, instead of reading i18next's "returned an object instead of string" message.
+- With `autoPause: "block"`, a footnote whose announcement is read apart from its text, e.g. a footnote holding a page break, pauses before "Start of the footnote.", not between it and the footnote's text.
+- A custom contextualization entry without `{{ name }}` for an `audio`, `cover`, `figure`, `image`, `math`, `panel`, `table` or `video` no longer drops the node's name: `<img alt="A cat face">` with `contextualizations: { image: { inline: "Picture." } }` reads "Picture." then "A cat face", and a caption printing the name is read as content.
+- With `segmentation: { mode: "sentence" }`, a footnote or bibliography entry read after its sentence is split into sentences, unless merged with its announcement, and a page break inside a footnote read after its sentence is read after its own sentence, instead of where it stands.
+- A page break or other interruption inside a footnote is read as its own utterance, instead of merged into the footnote's announcements, which are then read apart from the footnote's text.
+
 ## [0.25.0] - 2026-11-30
 
 ### Added

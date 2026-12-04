@@ -8,9 +8,6 @@
       ],
       "utterances": [
         {
-          "plain": "Sidebar"
-        },
-        {
           "plain": "One."
         },
         {
@@ -25,9 +22,6 @@
         }
       ],
       "utterances": [
-        {
-          "ssml": "Sidebar"
-        },
         {
           "ssml": "One."
         },

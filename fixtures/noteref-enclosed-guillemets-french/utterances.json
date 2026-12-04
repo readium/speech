@@ -4445,15 +4445,36 @@
       ],
       "utterances": [
         {
-          "plain": "Le mot « Note. » ici.",
+          "plain": "Le mot",
           "language": "fr"
         },
         {
-          "plain": "Il dit « bonjour » Note. « suite ».",
+          "plain": "Note."
+        },
+        {
+          "plain": "ici.",
           "language": "fr"
         },
         {
-          "plain": "Il dit « bonjour Note. » et part.",
+          "plain": "Il dit « bonjour »",
+          "language": "fr"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "« suite ».",
+          "language": "fr"
+        },
+        {
+          "plain": "Il dit « bonjour",
+          "language": "fr"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "» et part.",
           "language": "fr"
         }
       ]
@@ -6114,13 +6135,31 @@
       ],
       "utterances": [
         {
-          "plain": "Le mot « Note. » ici."
+          "plain": "Le mot"
         },
         {
-          "plain": "Il dit « bonjour » Note. « suite »."
+          "plain": "Note."
         },
         {
-          "plain": "Il dit « bonjour Note. » et part."
+          "plain": "ici."
+        },
+        {
+          "plain": "Il dit « bonjour »"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "« suite »."
+        },
+        {
+          "plain": "Il dit « bonjour"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "» et part."
         }
       ]
     },
@@ -7059,7 +7098,7 @@
       ],
       "utterances": [
         {
-          "plain": "Le mot «",
+          "plain": "Le mot",
           "language": "fr"
         },
         {
@@ -7067,7 +7106,7 @@
           "language": "en"
         },
         {
-          "plain": "» ici.",
+          "plain": "ici.",
           "language": "fr"
         },
         {
@@ -7433,13 +7472,31 @@
       ],
       "utterances": [
         {
-          "plain": "Le mot « Start of the footnote. Note. End of the footnote. » ici."
+          "plain": "Le mot"
         },
         {
-          "plain": "Il dit « bonjour » Start of the footnote. Note. End of the footnote. « suite »."
+          "plain": "Start of the footnote. Note. End of the footnote."
         },
         {
-          "plain": "Il dit « bonjour Start of the footnote. Note. End of the footnote. » et part."
+          "plain": "ici."
+        },
+        {
+          "plain": "Il dit « bonjour »"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "« suite »."
+        },
+        {
+          "plain": "Il dit « bonjour"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "» et part."
         }
       ]
     },
@@ -11888,15 +11945,36 @@
       ],
       "utterances": [
         {
-          "ssml": "Le mot « Note. » ici.",
+          "ssml": "Le mot",
           "language": "fr"
         },
         {
-          "ssml": "Il dit « bonjour » Note. « suite ».",
+          "ssml": "Note."
+        },
+        {
+          "ssml": "ici.",
           "language": "fr"
         },
         {
-          "ssml": "Il dit « bonjour Note. » et part.",
+          "ssml": "Il dit « bonjour »",
+          "language": "fr"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "« suite ».",
+          "language": "fr"
+        },
+        {
+          "ssml": "Il dit « bonjour",
+          "language": "fr"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "» et part.",
           "language": "fr"
         }
       ]
@@ -13557,13 +13635,31 @@
       ],
       "utterances": [
         {
-          "ssml": "Le mot « Note. » ici."
+          "ssml": "Le mot"
         },
         {
-          "ssml": "Il dit « bonjour » Note. « suite »."
+          "ssml": "Note."
         },
         {
-          "ssml": "Il dit « bonjour Note. » et part."
+          "ssml": "ici."
+        },
+        {
+          "ssml": "Il dit « bonjour »"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "« suite »."
+        },
+        {
+          "ssml": "Il dit « bonjour"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "» et part."
         }
       ]
     },
@@ -14502,15 +14598,39 @@
       ],
       "utterances": [
         {
-          "ssml": "Le mot « <lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang> » ici.",
+          "ssml": "Le mot",
           "language": "fr"
         },
         {
-          "ssml": "Il dit « bonjour » <lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang> « suite ».",
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "ici.",
           "language": "fr"
         },
         {
-          "ssml": "Il dit « bonjour <lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang> » et part.",
+          "ssml": "Il dit « bonjour »",
+          "language": "fr"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "« suite ».",
+          "language": "fr"
+        },
+        {
+          "ssml": "Il dit « bonjour",
+          "language": "fr"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "» et part.",
           "language": "fr"
         }
       ]
@@ -14852,13 +14972,31 @@
       ],
       "utterances": [
         {
-          "ssml": "Le mot « Start of the footnote. Note. End of the footnote. » ici."
+          "ssml": "Le mot"
         },
         {
-          "ssml": "Il dit « bonjour » Start of the footnote. Note. End of the footnote. « suite »."
+          "ssml": "Start of the footnote. Note. End of the footnote."
         },
         {
-          "ssml": "Il dit « bonjour Start of the footnote. Note. End of the footnote. » et part."
+          "ssml": "ici."
+        },
+        {
+          "ssml": "Il dit « bonjour »"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "« suite »."
+        },
+        {
+          "ssml": "Il dit « bonjour"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "» et part."
         }
       ]
     }

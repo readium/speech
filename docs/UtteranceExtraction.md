@@ -114,7 +114,7 @@ A node's `<p>` and `<s>` are not kept in `ssml`: paragraphs come from GND roles,
 
 Drops a role and its whole subtree — content and announcement both — from the output. The exported [`skippableRoles`](#role-sets) lists the roles meant to be skipped. `skip` ignores the roles [`interruptions`](#interruptions) controls.
 
-A role a more specific one on the same node drops isn't skipped either: skipping `aside` keeps `<aside epub:type="footnote">`, which `skip: ["footnote"]` drops instead. A `pullquote` or a `cover` drops its `aside`/`blockquote` or `image` this way only when contextualized, and a comics role (`panelGroup`, `panel`, `bubble`, `sound`) every other role on its node. Roles that drop every other role don't drop each other.
+A role a more specific one on the same node drops isn't skipped either: skipping `aside` keeps `<aside epub:type="footnote">`, which `skip: ["footnote"]` drops instead. A `pullquote` or a `cover` drops its `aside`/`blockquote` or `image` this way only when contextualized, and a comics role (`panelGroup`, `panel`, `bubble`, `sound`) or a `description` every other role on its node. Roles that drop every other role don't drop each other.
 
 ### `contextualize`
 
@@ -136,7 +136,7 @@ await extractUtterances(gnd, { format: "plain", skip: ["pagebreak"] });
 
 `contextualizationLocale` and `contextualization` are unrelated to each other:
 
-- **`contextualizationLocale`** just retrieves a default shipped JSON catalog — it's a data-source switch, nothing more. Most consumers only need this one. Every announcement carries that catalog's locale as its `language` (English when the requested locale isn't shipped), unless `language` is `"none"`, which gives it `contentLanguage`; `languageOverrides` doesn't apply to the catalog's. Merged with content in the same primary language, it takes the content's; in another language, it's wrapped in a `<lang>` tag in SSML, and stays its own utterance in plain text.
+- **`contextualizationLocale`** just retrieves a default shipped JSON catalog — it's a data-source switch, nothing more. Most consumers only need this one. Every announcement carries that locale as its `language`, shipped or not, unless `language` is `"none"`, which gives it `contentLanguage`; `languageOverrides` doesn't apply to the catalog's. Merged with content, e.g. a footnote's, it takes the content's language, unless `language` is `"always"`: then one in another language is wrapped in a `<lang>` tag in SSML, and stays its own utterance in plain text.
 - **`contextualization`** (`contextualizations`/`shapes`/`params`) *overrides* whatever catalog ends up loaded — these three depend on each other, not on which locale you picked, which is why they're grouped into one object instead of three flat top-level options:
   - **`contextualizations`** rewords or extends the loaded catalog, for any subset of roles.
   - **`shapes`** picks, for a role whose entry (after that reword) has both forms, which one actually gets spoken.
@@ -144,7 +144,7 @@ await extractUtterances(gnd, { format: "plain", skip: ["pagebreak"] });
 
 #### `contextualizationLocale`
 
-Which shipped catalog to use (wording + plural rules). Falls back to `"en"` if the given locale isn't shipped. Distinct from `language` further below, which governs the content's own inline spans, not the catalog's.
+Which shipped catalog to use (wording + plural rules). Falls back to the `"en"` wording if the given locale isn't shipped, and for any key its catalog lacks. Distinct from `language` further below, which governs the content's own inline spans, not the catalog's.
 
 #### `contextualization.contextualizations`
 
@@ -155,7 +155,7 @@ Override or extend the shipped wording catalog for any subset of roles, at any d
 await extractUtterances(gnd, {
   format: "plain",
   contextualize: ["figure"],
-  contextualization: { contextualizations: { figure: { inline: "Illustration: {{ description }}" } } },
+  contextualization: { contextualizations: { figure: { inline: "Illustration: {{ name }}" } } },
 });
 
 // ...or add wording for a role the shipped catalog has no entry for at all,
@@ -261,16 +261,16 @@ await extractUtterances(gnd, { format: "plain", language: "always", languageOver
 
 ### `interruptions`
 
-How each role in [`interruptionRoles`](#role-sets) (`abbreviation`, `biblioref`, `glossref`, `noteref`, `pagebreak`) is read where it interrupts the text: `"never"`, `"inline"` at that exact point, or `"after"` (the default) — after the sentence holding it with `segmentation: { mode: "sentence" }`, after its whole block otherwise. Independent of `skip` and of verbosity presets.
+How each role in [`interruptionRoles`](#role-sets) (`abbreviation`, `biblioref`, `glossref`, `noteref`, `pagebreak`) is read where it interrupts the text: `"never"`, `"inline"` at that exact point, or `"after"` (the default) — after the sentence holding it with `segmentation: { mode: "sentence" }`, after its whole block otherwise, but before its block when nothing of it comes first. Read inline or after, it's its own utterances, located on it. Inline, it cuts the text holding it into separate utterances there, punctuation set against it, or after it across a no-break space, staying before the cut: `Built in 1698<a role="doc-noteref">1</a>.` reads "Built in 1698." then the note. Independent of `skip` and of verbosity presets.
 
-- `noteref`: its footnote. `"never"` drops it. Read after or never, it takes the brackets or quotes it leaves empty with it: `前（<a role="doc-noteref">1</a>）後` reads "前後", `Text (<a role="doc-noteref">1</a>, <a role="doc-noteref">2</a>) after.` "Text after.".
+- `noteref`: its footnote. `"never"` drops it. It takes the brackets or quotes it leaves empty with it: `前（<a role="doc-noteref">1</a>）後` reads "前後", `Text (<a role="doc-noteref">1</a>, <a role="doc-noteref">2</a>) after.` "Text after.".
 - `pagebreak`: its label. `"never"` drops it. A label that's only a page number is read through the catalog's `pagebreak.number` (`"Page {{ number }}"`), contextualized or not. A page number is one of:
   - a run of digits of any script (`5`, `٥`, `५`), or of letter-number characters (`Ⅻ`);
   - a Roman numeral, any case (`iv`, `XII`);
   - CJK numerals (`五`, `十二`) or Ethiopic numerals (`፭`);
   - letter numerals with their numeral mark: Hebrew geresh or gershayim (`ה׳`, `י״ב`), Greek keraia (`εʹ`), Armenian overline (`Ե̅`), Cyrillic titlo (`е҃`). Without the mark, they can't be told apart from words.
 - `biblioref`/`glossref`: the bibliography entry or definition they embed; their own text is always read in place. With `"after"`, a definition is read as "term: definition" (catalog's `glossref.term`). With them in `contextualize`, "Bibliographic reference." or "Glossary definition." is read before the entry or definition.
-- `abbreviation`: its `<sub alias>` expansion, in parentheses after the abbreviation with `"after"`, in place of it with `"inline"`; `"never"` reads the abbreviation only. Text in the same word, combining marks included, goes with the abbreviation: with `"inline"`, `<abbr>API</abbr>s` reads "application programming interfaces", `non-<abbr>EU</abbr>` "non-European Union"; with `"after"`, `<abbr>API</abbr>ओं` reads "APIओं (…)". Where it meets a script written without spaces, e.g. Japanese or Thai, nothing attaches: `บริษัท<abbr>ABC</abbr>จำกัด` reads "บริษัทABC (…) จำกัด". With `"inline"`, the expansion keeps a period or other terminator of the abbreviation that ends the sentence. A table `cell` or `rowheader` reads its abbreviations as written, whatever this setting.
+- `abbreviation`: its `<sub alias>` expansion, in parentheses after the abbreviation with `"after"`, in place of it with `"inline"`; `"never"` reads the abbreviation only. Unlike the other roles, the expansion is read in the abbreviation's sentence, not as its own utterance. Text in the same word, combining marks included, goes with the abbreviation: with `"inline"`, `<abbr>API</abbr>s` reads "application programming interfaces", `non-<abbr>EU</abbr>` "non-European Union"; with `"after"`, `<abbr>API</abbr>ओं` reads "APIओं (…)". Where it meets a script written without spaces, e.g. Japanese or Thai, nothing attaches: `บริษัท<abbr>ABC</abbr>จำกัด` reads "บริษัทABC (…) จำกัด". With `"inline"`, the expansion keeps a period or other terminator of the abbreviation that ends the sentence. A table `cell` or `rowheader` reads its abbreviations as written, whatever this setting.
 
 ```typescript
 // <p>The <abbr title="World Health Organization">WHO</abbr> said.</p>
@@ -287,7 +287,7 @@ await extractUtterances(gnd, { format: "plain" });
 // [{ language: "en", plain: "...in the middle of a sentence." }, { plain: "Page 5" }]
 
 await extractUtterances(gnd, { format: "plain", interruptions: { pagebreak: "inline" } });
-// [{ language: "en", plain: "...in the middle Page 5 of a sentence." }]
+// [{ language: "en", plain: "...in the middle" }, { plain: "Page 5" }, { language: "en", plain: "of a sentence." }]
 ```
 
 ```typescript
@@ -297,14 +297,14 @@ await extractUtterances(gnd, { format: "plain" });
 // [{ plain: "The light passes through a Fresnel lens at the top." }, { plain: "Fresnel lens: A compact lens for focusing light." }, ...]
 ```
 
-With `segmentation: { mode: "sentence" }`, an inline footnote or pagebreak stays inside the sentence holding it, its own sentences never ending that one. Between two sentences, it closes the one before it:
+With `segmentation: { mode: "sentence" }`, an inline footnote or pagebreak cuts the sentence holding it, or is read between two sentences:
 
 ```typescript
 // <p>First with a note<a epub:type="noteref" href="#n1">1</a> here. Second sentence.</p>
 // <aside epub:type="footnote" id="n1"><p>The note.</p></aside>
 const options = { format: "plain", contextualize: ["footnote"], segmentation: { mode: "sentence" } };
 await extractUtterances(gnd, { ...options, interruptions: { noteref: "inline" } });
-// [{ plain: "First with a note Start of the footnote. The note. End of the footnote. here." }, { plain: "Second sentence." }]
+// [{ plain: "First with a note" }, { plain: "Start of the footnote. The note. End of the footnote." }, { plain: "here." }, { plain: "Second sentence." }]
 
 await extractUtterances(gnd, options);
 // [{ plain: "First with a note here." }, { plain: "Start of the footnote. The note. End of the footnote." }, { plain: "Second sentence." }]
@@ -404,7 +404,7 @@ With `reconstruct: true` only. Input: the flat, ordered utterance list the walk 
 **Step 1 — eligibility.** For each pair of adjacent utterances A, B, A may extend a run into B only if all of the following hold:
 
 - Both A and B have real source text (not missing/empty).
-- Neither A nor B was authored by extraction itself rather than lifted from the source — e.g. an image's `description` (its alt text) is extraction-authored, since it stands in for text the document doesn't have.
+- Neither A nor B was authored by extraction itself rather than lifted from the source — e.g. an image's `name` (its alt text) is extraction-authored, since it stands in for text the document doesn't have.
 - A and B have the same `language`, treating a missing `language` on either one as `"en"`.
 - Neither A's nor B's source node carries a role where missing punctuation is not meaningful: `cell`, `rowheader`, `row`, `table`, `list`, `listItem`, `heading1`–`heading6`.
 - A and B sit in the same roled containers: no ancestor with a role other than `presentation` holds one but not the other. `<p>A subtitle</p>` inside a `<header>` never joins the `<p>` after it, and neither do two `listItem`s. Unroled and `presentation` wrappers don't count, so fixed-layout fragments under separate positioning `<div>`s still join.
@@ -454,14 +454,18 @@ await extractUtterances(gnd, { format: "plain", substitutions: { "(c)": null } }
 
 Unlike `segmentation.suppressions`, this table is flat, not per-language — the voice speaks the resulting symbol correctly regardless of the utterance's own language.
 
-## Descriptions
+## Names and descriptions
 
-A node's `description` (alt text, an ARIA name, a caption) is spoken as its own utterance, in the language it's declared in, like content: the content's when undeclared, `languageOverrides` applied.
+A node's `name` (alt text, an ARIA label, a caption) and `description` are each spoken as their own utterance, `languageOverrides` applied. GND gives neither a language: each is in its node's text language, else that of a caption printing it, else `contentLanguage`.
 
 - **After the node's announcements, before its content**: "Start of the aside.", "Lighthouse facts", then the sidebar's text for `<aside epub:type="sidebar" aria-label="Lighthouse facts">`.
-- **Folded into the announcement** instead, through `{{ description }}`, when the node is contextualized as `audio`, `video`, `image`, `figure`, `math`, `table`, `cover` or `panel`, and that role isn't [dropped](#skip) by another on the node: "Table: Team roster. 3 lines. 2 columns." It's then not spoken separately.
+- **Only when the node is announced**: one of its roles is in `contextualize`. Otherwise it's not spoken, e.g. a `<section aria-label="Intro">` or a link's `aria-description`, at every [verbosity](Verbosity.md) level. A name read in place of the node's text, e.g. a heading's or a link's, and `math`'s are spoken unannounced too.
+- **In place of the node's content** for a link, a heading, a table cell or header, a reference or a page break: its links and images included, e.g. `<a aria-label="Home"><img alt="Logo"></a>` reads "Home". A reference's target isn't its content. Not when that content holds a noteref, biblioref, glossref or page break, which the name would lose: `<h1 aria-label="Chapter One">Chapter 1<a role="doc-noteref">*</a></h1>` reads "Chapter 1", then the footnote.
+- **Not when the content reads it**, e.g. a caption printing the same text.
+- **In the announcement, when its wording holds `{{ name }}`**: `"Table: {{ name }}. {{ lines }}. {{ columns }}."` reads "Table: Team roster. 3 lines. 2 columns.", and the name isn't spoken on its own. Wording without `{{ name }}`, e.g. a custom `"Picture."`, leaves the name spoken on its own, or its caption read as content. With `language: "always"`, the name keeps its own language inside the announcement: in a `<lang>` in SSML, its own utterance in plain text.
+- **A description through the catalog's `accessibleDescription` entry**, `"Description: {{ description }}"`, when one of the node's own roles is contextualized. With `language: "always"`, the description keeps its own language inside it, as a name does in an announcement.
 
-`math` never speaks its own text, since math markup can't be voiced reliably: only its description, or "Math formula with no label." when contextualized without one. A `figure` without a description is never announced, even when contextualized; its content still plays.
+`math` never speaks its own text, since math markup can't be voiced reliably: only its name, or "Math formula with no label." when contextualized without one.
 
 ## Joining text
 
@@ -478,17 +482,17 @@ Each entry is keyed by `GndRole` and resolved through [i18next](https://www.i18n
 
 ```jsonc
 {
-  "figure": { "inline": "Figure: {{ description }}" },
+  "figure": { "inline": "Figure: {{ name }}" },
   "table": {
     "block": {
       "start": {
-        "labelled": "Table: {{ description }}. {{ lines }}. {{ columns }}.",
+        "labelled": "Table: {{ name }}. {{ lines }}. {{ columns }}.",
         "unlabelled": "Table. {{ lines }}. {{ columns }}."
       },
       "end": "End of the table."
     },
     "inline": {
-      "labelled": "Table: {{ description }}. {{ lines }}. {{ columns }}.",
+      "labelled": "Table: {{ name }}. {{ lines }}. {{ columns }}.",
       "unlabelled": "Table. {{ lines }}. {{ columns }}."
     },
     "parts": { "lines_one": "1 line", "lines_other": "{{ count }} lines", ... }
@@ -505,9 +509,9 @@ A role can have either one or both. `table` has both — see [`contextualization
 
 ### Variants
 
-A catalog value can be a plain string, or a small object of named variants — `labelled`/`unlabelled`, `withHeader`/`withoutHeader` — that the extractor picks between based on the node:
+A catalog value can be a plain string, or a small object of named variants — `labelled`/`unlabelled`/`captioned`, `withHeader`/`withoutHeader` — that the extractor picks between based on the node:
 
-- `audio`/`video`/`image`/`math`/`table` (and any other role with a `description`) pick `labelled` when the node has one, `unlabelled` otherwise.
+- Any role picks `labelled` when the node has a name, `unlabelled` otherwise. It picks `captioned` when a caption that reads the name holds more than text, e.g. a noteref or emphasis: the caption is read as content, so the announcement leaves the name out. An entry without the variant a node picks says nothing.
 - `cell`/`rowheader` pick `withHeader` when a column header was found for that cell, `withoutHeader` otherwise. A row with a `columnheader` is the header row for the rows after it, until the next one. A cell's header is the text of the header row's cell at the same position, if not empty. GND has no colspan/rowspan, so a spanning cell shifts every cell after it in its row onto the wrong header. Cells before the first header row have none.
 
 ### `parts`
@@ -518,7 +522,8 @@ Pluralizable fragments a role's own wording references as tokens (`{{ lines }}`)
 
 Each placeholder below is filled in automatically — no `contextualization.params` needed:
 
-- `{{ description }}` — for any node with a `description`, whatever its role.
+- `{{ name }}` — for any node with a `name`, whatever its role.
+- `{{ description }}` — the node's `description`, in `accessibleDescription` only.
 - `{{ lines }}` / `{{ columns }}` — `table`'s row count, header rows included, and its widest row's cell count.
 - `{{ count }}` — a `row`'s 1-based position.
 - `{{ header }}` / `{{ value }}` — a `cell`/`rowheader`'s column-header text and content, the header matched by position (see [Variants](#variants)).
@@ -527,7 +532,7 @@ Any other placeholder — one not in this list, or on a role of your own — nee
 
 ### Implicit accessible names
 
-A `<table>`/`<figure>` with no explicit ARIA name (`aria-label`/`aria-labelledby`) but a `<caption>`/`<figcaption>`/`role="caption"` child folds that child's text into its own `description`, instead of speaking it as a separate node — matching HTML-AAM's implicit accessible name computation.
+A caption that is a node's name, e.g. a `<table>`'s `<caption>` or an `<img>`'s `<figcaption>` in GND, is read once: through `{{ name }}` when the node is contextualized and its entry says it, the caption then skipped. A caption holding more than text, e.g. a noteref, is read as content instead, after the `captioned` announcement.
 
 ## Role sets
 
@@ -536,7 +541,7 @@ Generated by `npm run generate-role-sets`.
 `skippableRoles`, the roles meant to be skipped (see [`skip`](#skip)):
 
 <!-- generated:skippableRoles -->
-`aside`, `audio`, `bibliography`, `cell`, `columnheader`, `details`, `endnotes`, `figure`, `footnote`, `glossary`, `image`, `landmarks`, `loa`, `loi`, `lot`, `lov`, `pullquote`, `row`, `rowheader`, `table`, `toc`, `video`
+`aside`, `audio`, `bibliography`, `cell`, `columnheader`, `description`, `details`, `endnotes`, `figure`, `footnote`, `glossary`, `image`, `landmarks`, `loa`, `loi`, `lot`, `lov`, `pullquote`, `row`, `rowheader`, `table`, `toc`, `video`
 <!-- /generated:skippableRoles -->
 
 `interruptionRoles`, the roles [`interruptions`](#interruptions) places:
@@ -548,7 +553,7 @@ Generated by `npm run generate-role-sets`.
 `blockLevelRoles`, the roles that start a block, for [`segmentation`](#segmentation) and `autoPause: "block"` (see [Preferences](Preferences.md#prosody)):
 
 <!-- generated:blockLevelRoles -->
-`abstract`, `acknowledgments`, `afterword`, `appendix`, `article`, `aside`, `audio`, `bibliography`, `blockquote`, `bubble`, `cell`, `chapter`, `colophon`, `columnheader`, `conclusion`, `dedication`, `endnotes`, `epigraph`, `epilogue`, `errata`, `example`, `figure`, `footnote`, `foreword`, `glossary`, `heading1`, `heading2`, `heading3`, `heading4`, `heading5`, `heading6`, `image`, `index`, `introduction`, `list`, `listItem`, `math`, `notice`, `panel`, `panelGroup`, `paragraph`, `part`, `preface`, `preformatted`, `prologue`, `pullquote`, `qna`, `row`, `rowheader`, `section`, `sound`, `summary`, `table`, `tip`, `video`
+`abstract`, `acknowledgments`, `afterword`, `appendix`, `article`, `aside`, `audio`, `bibliography`, `blockquote`, `bubble`, `cell`, `chapter`, `colophon`, `columnheader`, `conclusion`, `dedication`, `description`, `endnotes`, `epigraph`, `epilogue`, `errata`, `example`, `figure`, `footnote`, `foreword`, `glossary`, `heading1`, `heading2`, `heading3`, `heading4`, `heading5`, `heading6`, `image`, `index`, `introduction`, `list`, `listItem`, `math`, `notice`, `panel`, `panelGroup`, `paragraph`, `part`, `preface`, `preformatted`, `prologue`, `pullquote`, `qna`, `row`, `rowheader`, `section`, `sound`, `summary`, `table`, `tip`, `video`
 <!-- /generated:blockLevelRoles -->
 
 A `term` followed by a `definition` among its siblings, like `<dt>`, also starts a block; an inline `<dfn>`, also a `term`, doesn't.

@@ -4448,15 +4448,43 @@
       ],
       "utterances": [
         {
-          "plain": "Das Wort „Note.“ hier, »Note.« dort.",
+          "plain": "Das Wort",
           "language": "de"
         },
         {
-          "plain": "Er sagt «Hallo» Note. «Welt».",
+          "plain": "Note."
+        },
+        {
+          "plain": "hier,",
           "language": "de"
         },
         {
-          "plain": "Er sagt »Hallo« Note. »Welt«.",
+          "plain": "Note."
+        },
+        {
+          "plain": "dort.",
+          "language": "de"
+        },
+        {
+          "plain": "Er sagt «Hallo»",
+          "language": "de"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "«Welt».",
+          "language": "de"
+        },
+        {
+          "plain": "Er sagt »Hallo«",
+          "language": "de"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "»Welt«.",
           "language": "de"
         }
       ]
@@ -6120,13 +6148,37 @@
       ],
       "utterances": [
         {
-          "plain": "Das Wort „Note.“ hier, »Note.« dort."
+          "plain": "Das Wort"
         },
         {
-          "plain": "Er sagt «Hallo» Note. «Welt»."
+          "plain": "Note."
         },
         {
-          "plain": "Er sagt »Hallo« Note. »Welt«."
+          "plain": "hier,"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "dort."
+        },
+        {
+          "plain": "Er sagt «Hallo»"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "«Welt»."
+        },
+        {
+          "plain": "Er sagt »Hallo«"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "»Welt«."
         }
       ]
     },
@@ -7069,7 +7121,7 @@
       ],
       "utterances": [
         {
-          "plain": "Das Wort „",
+          "plain": "Das Wort",
           "language": "de"
         },
         {
@@ -7077,7 +7129,7 @@
           "language": "en"
         },
         {
-          "plain": "“ hier, »",
+          "plain": "hier,",
           "language": "de"
         },
         {
@@ -7085,7 +7137,7 @@
           "language": "en"
         },
         {
-          "plain": "« dort.",
+          "plain": "dort.",
           "language": "de"
         },
         {
@@ -7454,13 +7506,37 @@
       ],
       "utterances": [
         {
-          "plain": "Das Wort „Start of the footnote. Note. End of the footnote.“ hier, »Start of the footnote. Note. End of the footnote.« dort."
+          "plain": "Das Wort"
         },
         {
-          "plain": "Er sagt «Hallo» Start of the footnote. Note. End of the footnote. «Welt»."
+          "plain": "Start of the footnote. Note. End of the footnote."
         },
         {
-          "plain": "Er sagt »Hallo« Start of the footnote. Note. End of the footnote. »Welt«."
+          "plain": "hier,"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "dort."
+        },
+        {
+          "plain": "Er sagt «Hallo»"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "«Welt»."
+        },
+        {
+          "plain": "Er sagt »Hallo«"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "»Welt«."
         }
       ]
     },
@@ -11912,15 +11988,43 @@
       ],
       "utterances": [
         {
-          "ssml": "Das Wort „Note.“ hier, »Note.« dort.",
+          "ssml": "Das Wort",
           "language": "de"
         },
         {
-          "ssml": "Er sagt «Hallo» Note. «Welt».",
+          "ssml": "Note."
+        },
+        {
+          "ssml": "hier,",
           "language": "de"
         },
         {
-          "ssml": "Er sagt »Hallo« Note. »Welt«.",
+          "ssml": "Note."
+        },
+        {
+          "ssml": "dort.",
+          "language": "de"
+        },
+        {
+          "ssml": "Er sagt «Hallo»",
+          "language": "de"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "«Welt».",
+          "language": "de"
+        },
+        {
+          "ssml": "Er sagt »Hallo«",
+          "language": "de"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "»Welt«.",
           "language": "de"
         }
       ]
@@ -13584,13 +13688,37 @@
       ],
       "utterances": [
         {
-          "ssml": "Das Wort „Note.“ hier, »Note.« dort."
+          "ssml": "Das Wort"
         },
         {
-          "ssml": "Er sagt «Hallo» Note. «Welt»."
+          "ssml": "Note."
         },
         {
-          "ssml": "Er sagt »Hallo« Note. »Welt«."
+          "ssml": "hier,"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "dort."
+        },
+        {
+          "ssml": "Er sagt «Hallo»"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "«Welt»."
+        },
+        {
+          "ssml": "Er sagt »Hallo«"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "»Welt«."
         }
       ]
     },
@@ -14533,15 +14661,47 @@
       ],
       "utterances": [
         {
-          "ssml": "Das Wort „<lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang>“ hier, »<lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang>« dort.",
+          "ssml": "Das Wort",
           "language": "de"
         },
         {
-          "ssml": "Er sagt «Hallo» <lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang> «Welt».",
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "hier,",
           "language": "de"
         },
         {
-          "ssml": "Er sagt »Hallo« <lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang> »Welt«.",
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "dort.",
+          "language": "de"
+        },
+        {
+          "ssml": "Er sagt «Hallo»",
+          "language": "de"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "«Welt».",
+          "language": "de"
+        },
+        {
+          "ssml": "Er sagt »Hallo«",
+          "language": "de"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "»Welt«.",
           "language": "de"
         }
       ]
@@ -14886,13 +15046,37 @@
       ],
       "utterances": [
         {
-          "ssml": "Das Wort „Start of the footnote. Note. End of the footnote.“ hier, »Start of the footnote. Note. End of the footnote.« dort."
+          "ssml": "Das Wort"
         },
         {
-          "ssml": "Er sagt «Hallo» Start of the footnote. Note. End of the footnote. «Welt»."
+          "ssml": "Start of the footnote. Note. End of the footnote."
         },
         {
-          "ssml": "Er sagt »Hallo« Start of the footnote. Note. End of the footnote. »Welt«."
+          "ssml": "hier,"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "dort."
+        },
+        {
+          "ssml": "Er sagt «Hallo»"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "«Welt»."
+        },
+        {
+          "ssml": "Er sagt »Hallo«"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "»Welt«."
         }
       ]
     }

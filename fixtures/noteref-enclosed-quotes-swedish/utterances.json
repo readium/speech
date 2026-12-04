@@ -4434,11 +4434,25 @@
       ],
       "utterances": [
         {
-          "plain": "Ordet ”Note.” här.",
+          "plain": "Ordet",
           "language": "sv"
         },
         {
-          "plain": "Han sa ”hej” Note. ”nästa”.",
+          "plain": "Note."
+        },
+        {
+          "plain": "här.",
+          "language": "sv"
+        },
+        {
+          "plain": "Han sa ”hej”",
+          "language": "sv"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "”nästa”.",
           "language": "sv"
         }
       ]
@@ -6090,10 +6104,22 @@
       ],
       "utterances": [
         {
-          "plain": "Ordet ”Note.” här."
+          "plain": "Ordet"
         },
         {
-          "plain": "Han sa ”hej” Note. ”nästa”."
+          "plain": "Note."
+        },
+        {
+          "plain": "här."
+        },
+        {
+          "plain": "Han sa ”hej”"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "”nästa”."
         }
       ]
     },
@@ -7024,7 +7050,7 @@
       ],
       "utterances": [
         {
-          "plain": "Ordet ”",
+          "plain": "Ordet",
           "language": "sv"
         },
         {
@@ -7032,7 +7058,7 @@
           "language": "en"
         },
         {
-          "plain": "” här.",
+          "plain": "här.",
           "language": "sv"
         },
         {
@@ -7380,10 +7406,22 @@
       ],
       "utterances": [
         {
-          "plain": "Ordet ”Start of the footnote. Note. End of the footnote.” här."
+          "plain": "Ordet"
         },
         {
-          "plain": "Han sa ”hej” Start of the footnote. Note. End of the footnote. ”nästa”."
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "här."
+        },
+        {
+          "plain": "Han sa ”hej”"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "”nästa”."
         }
       ]
     },
@@ -11821,11 +11859,25 @@
       ],
       "utterances": [
         {
-          "ssml": "Ordet ”Note.” här.",
+          "ssml": "Ordet",
           "language": "sv"
         },
         {
-          "ssml": "Han sa ”hej” Note. ”nästa”.",
+          "ssml": "Note."
+        },
+        {
+          "ssml": "här.",
+          "language": "sv"
+        },
+        {
+          "ssml": "Han sa ”hej”",
+          "language": "sv"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "”nästa”.",
           "language": "sv"
         }
       ]
@@ -13477,10 +13529,22 @@
       ],
       "utterances": [
         {
-          "ssml": "Ordet ”Note.” här."
+          "ssml": "Ordet"
         },
         {
-          "ssml": "Han sa ”hej” Note. ”nästa”."
+          "ssml": "Note."
+        },
+        {
+          "ssml": "här."
+        },
+        {
+          "ssml": "Han sa ”hej”"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "”nästa”."
         }
       ]
     },
@@ -14411,11 +14475,27 @@
       ],
       "utterances": [
         {
-          "ssml": "Ordet ”<lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang>” här.",
+          "ssml": "Ordet",
           "language": "sv"
         },
         {
-          "ssml": "Han sa ”hej” <lang xml:lang=\"en\">Start of the footnote. Note. End of the footnote.</lang> ”nästa”.",
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "här.",
+          "language": "sv"
+        },
+        {
+          "ssml": "Han sa ”hej”",
+          "language": "sv"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "”nästa”.",
           "language": "sv"
         }
       ]
@@ -14751,10 +14831,22 @@
       ],
       "utterances": [
         {
-          "ssml": "Ordet ”Start of the footnote. Note. End of the footnote.” här."
+          "ssml": "Ordet"
         },
         {
-          "ssml": "Han sa ”hej” Start of the footnote. Note. End of the footnote. ”nästa”."
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "här."
+        },
+        {
+          "ssml": "Han sa ”hej”"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "”nästa”."
         }
       ]
     }

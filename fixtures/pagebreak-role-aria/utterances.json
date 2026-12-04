@@ -310,7 +310,15 @@
           "language": "en"
         },
         {
-          "plain": "And the next pagebreak is in the middle Page 5 of a sentence.",
+          "plain": "And the next pagebreak is in the middle",
+          "language": "en"
+        },
+        {
+          "plain": "Page 5",
+          "language": "en"
+        },
+        {
+          "plain": "of a sentence.",
           "language": "en"
         }
       ]
@@ -459,7 +467,13 @@
           "plain": "Page 4"
         },
         {
-          "plain": "And the next pagebreak is in the middle Page 5 of a sentence."
+          "plain": "And the next pagebreak is in the middle"
+        },
+        {
+          "plain": "Page 5"
+        },
+        {
+          "plain": "of a sentence."
         }
       ]
     },
@@ -679,7 +693,15 @@
           "language": "en"
         },
         {
-          "plain": "And the next pagebreak is in the middle Pagebreak. Page 5. of a sentence.",
+          "plain": "And the next pagebreak is in the middle",
+          "language": "en"
+        },
+        {
+          "plain": "Pagebreak. Page 5.",
+          "language": "en"
+        },
+        {
+          "plain": "of a sentence.",
           "language": "en"
         }
       ]
@@ -772,7 +794,13 @@
           "plain": "Pagebreak. Page 4."
         },
         {
-          "plain": "And the next pagebreak is in the middle Pagebreak. Page 5. of a sentence."
+          "plain": "And the next pagebreak is in the middle"
+        },
+        {
+          "plain": "Pagebreak. Page 5."
+        },
+        {
+          "plain": "of a sentence."
         }
       ]
     },
@@ -1086,7 +1114,15 @@
           "language": "en"
         },
         {
-          "ssml": "And the next pagebreak is in the middle Page 5 of a sentence.",
+          "ssml": "And the next pagebreak is in the middle",
+          "language": "en"
+        },
+        {
+          "ssml": "Page 5",
+          "language": "en"
+        },
+        {
+          "ssml": "of a sentence.",
           "language": "en"
         }
       ]
@@ -1235,7 +1271,13 @@
           "ssml": "Page 4"
         },
         {
-          "ssml": "And the next pagebreak is in the middle Page 5 of a sentence."
+          "ssml": "And the next pagebreak is in the middle"
+        },
+        {
+          "ssml": "Page 5"
+        },
+        {
+          "ssml": "of a sentence."
         }
       ]
     },
@@ -1455,7 +1497,15 @@
           "language": "en"
         },
         {
-          "ssml": "And the next pagebreak is in the middle Pagebreak. Page 5. of a sentence.",
+          "ssml": "And the next pagebreak is in the middle",
+          "language": "en"
+        },
+        {
+          "ssml": "Pagebreak. Page 5.",
+          "language": "en"
+        },
+        {
+          "ssml": "of a sentence.",
           "language": "en"
         }
       ]
@@ -1548,7 +1598,13 @@
           "ssml": "Pagebreak. Page 4."
         },
         {
-          "ssml": "And the next pagebreak is in the middle Pagebreak. Page 5. of a sentence."
+          "ssml": "And the next pagebreak is in the middle"
+        },
+        {
+          "ssml": "Pagebreak. Page 5."
+        },
+        {
+          "ssml": "of a sentence."
         }
       ]
     }

@@ -4383,7 +4383,14 @@
           "plain": "He said \"hello"
         },
         {
-          "plain": "world\" Note. \"next\"",
+          "plain": "world\"",
+          "language": "en"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "\"next\"",
           "language": "en"
         }
       ]
@@ -4709,7 +4716,14 @@
       ],
       "utterances": [
         {
-          "plain": "He said \"hello world\" Note. \"next\"",
+          "plain": "He said \"hello world\"",
+          "language": "en"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "\"next\"",
           "language": "en"
         }
       ]
@@ -6274,7 +6288,13 @@
           "plain": "He said \"hello"
         },
         {
-          "plain": "world\" Note. \"next\""
+          "plain": "world\""
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "\"next\""
         }
       ]
     },
@@ -6391,7 +6411,13 @@
       ],
       "utterances": [
         {
-          "plain": "He said \"hello world\" Note. \"next\""
+          "plain": "He said \"hello world\""
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "\"next\""
         }
       ]
     },
@@ -6970,7 +6996,15 @@
           "plain": "He said \"hello"
         },
         {
-          "plain": "world\" Start of the footnote. Note. End of the footnote. \"next\"",
+          "plain": "world\"",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "\"next\"",
           "language": "en"
         }
       ]
@@ -7344,7 +7378,15 @@
       ],
       "utterances": [
         {
-          "plain": "He said \"hello world\" Start of the footnote. Note. End of the footnote. \"next\"",
+          "plain": "He said \"hello world\"",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "\"next\"",
           "language": "en"
         }
       ]
@@ -7568,7 +7610,13 @@
           "plain": "He said \"hello"
         },
         {
-          "plain": "world\" Start of the footnote. Note. End of the footnote. \"next\""
+          "plain": "world\""
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "\"next\""
         }
       ]
     },
@@ -7701,7 +7749,13 @@
       ],
       "utterances": [
         {
-          "plain": "He said \"hello world\" Start of the footnote. Note. End of the footnote. \"next\""
+          "plain": "He said \"hello world\""
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "\"next\""
         }
       ]
     },
@@ -12088,7 +12142,14 @@
           "ssml": "He said \"hello"
         },
         {
-          "ssml": "world\" Note. \"next\"",
+          "ssml": "world\"",
+          "language": "en"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "\"next\"",
           "language": "en"
         }
       ]
@@ -12414,7 +12475,14 @@
       ],
       "utterances": [
         {
-          "ssml": "He said \"hello world\" Note. \"next\"",
+          "ssml": "He said \"hello world\"",
+          "language": "en"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "\"next\"",
           "language": "en"
         }
       ]
@@ -13979,7 +14047,13 @@
           "ssml": "He said \"hello"
         },
         {
-          "ssml": "world\" Note. \"next\""
+          "ssml": "world\""
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "\"next\""
         }
       ]
     },
@@ -14096,7 +14170,13 @@
       ],
       "utterances": [
         {
-          "ssml": "He said \"hello world\" Note. \"next\""
+          "ssml": "He said \"hello world\""
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "\"next\""
         }
       ]
     },
@@ -14675,7 +14755,15 @@
           "ssml": "He said \"hello"
         },
         {
-          "ssml": "world\" Start of the footnote. Note. End of the footnote. \"next\"",
+          "ssml": "world\"",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "\"next\"",
           "language": "en"
         }
       ]
@@ -15049,7 +15137,15 @@
       ],
       "utterances": [
         {
-          "ssml": "He said \"hello world\" Start of the footnote. Note. End of the footnote. \"next\"",
+          "ssml": "He said \"hello world\"",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "\"next\"",
           "language": "en"
         }
       ]
@@ -15273,7 +15369,13 @@
           "ssml": "He said \"hello"
         },
         {
-          "ssml": "world\" Start of the footnote. Note. End of the footnote. \"next\""
+          "ssml": "world\""
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "\"next\""
         }
       ]
     },
@@ -15406,7 +15508,13 @@
       ],
       "utterances": [
         {
-          "ssml": "He said \"hello world\" Start of the footnote. Note. End of the footnote. \"next\""
+          "ssml": "He said \"hello world\""
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "\"next\""
         }
       ]
     }
