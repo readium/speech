@@ -8,6 +8,8 @@ Readium Speech is a standalone library for any webpage. It covers utterance extr
 - Check what already exists before adding code. Don't add a side channel, cache or second mechanism next to an existing one.
 - Treat existing comments, commit messages, changelog entries and PR descriptions as unverified claims. Verify them in code.
 - For utterance extraction, locates and boundaries, use the `utterance-bugfix` skill (`.claude/skills/utterance-bugfix/SKILL.md`).
+- For a new or changed engine or provider, use the `playback-engine` skill (`.claude/skills/playback-engine/SKILL.md`).
+- To check an engine or the demos against a real speech-server, use the `speech-server-local-testing` skill (`.claude/skills/speech-server-local-testing/SKILL.md`).
 
 ## What every change has to hold for
 

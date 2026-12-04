@@ -4424,7 +4424,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a footnote 1. Text of the footnote. in the middle of a sentence.",
+          "plain": "This text has a footnote",
+          "language": "en"
+        },
+        {
+          "plain": "1. Text of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -6067,7 +6075,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a footnote 1. Text of the footnote. in the middle of a sentence."
+          "plain": "This text has a footnote"
+        },
+        {
+          "plain": "1. Text of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         }
       ]
     },
@@ -6990,7 +7004,15 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a footnote Start of the footnote. 1. Text of the footnote. End of the footnote. in the middle of a sentence.",
+          "plain": "This text has a footnote",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. 1. Text of the footnote. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -7320,7 +7342,13 @@
       ],
       "utterances": [
         {
-          "plain": "This text has a footnote Start of the footnote. 1. Text of the footnote. End of the footnote. in the middle of a sentence."
+          "plain": "This text has a footnote"
+        },
+        {
+          "plain": "Start of the footnote. 1. Text of the footnote. End of the footnote."
+        },
+        {
+          "plain": "in the middle of a sentence."
         }
       ]
     },
@@ -11748,7 +11776,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a footnote 1. Text of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a footnote",
+          "language": "en"
+        },
+        {
+          "ssml": "1. Text of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -13391,7 +13427,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a footnote 1. Text of the footnote. in the middle of a sentence."
+          "ssml": "This text has a footnote"
+        },
+        {
+          "ssml": "1. Text of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         }
       ]
     },
@@ -14314,7 +14356,15 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a footnote Start of the footnote. 1. Text of the footnote. End of the footnote. in the middle of a sentence.",
+          "ssml": "This text has a footnote",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. 1. Text of the footnote. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "in the middle of a sentence.",
           "language": "en"
         }
       ]
@@ -14644,7 +14694,13 @@
       ],
       "utterances": [
         {
-          "ssml": "This text has a footnote Start of the footnote. 1. Text of the footnote. End of the footnote. in the middle of a sentence."
+          "ssml": "This text has a footnote"
+        },
+        {
+          "ssml": "Start of the footnote. 1. Text of the footnote. End of the footnote."
+        },
+        {
+          "ssml": "in the middle of a sentence."
         }
       ]
     }

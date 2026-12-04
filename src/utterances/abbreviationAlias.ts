@@ -1,9 +1,10 @@
-import { sharedLanguage } from "./language.js";
+import { runLanguage } from "./language.js";
 import { pieceIndexAt, pieceText } from "./mergeUtterances.js";
 import { joinPieceTexts, type Piece } from "./piece.js";
 import { callerSuppressions, type SentenceBoundary } from "./sentenceSegmenter.js";
 import { pushMergedRuns } from "./utteranceOutput.js";
 import { blockOf } from "./blocks.js";
+import { addAt, hostPieceBefore, pushAt, readBeforeAt, separateInterruptions, type PiecesAt } from "./interruptions.js";
 import type { WalkContext } from "./walkContext.js";
 
 export function isAlias(piece: Piece): boolean {
@@ -21,7 +22,7 @@ export async function segmentAroundAliases(
   suppressions: string[] | undefined,
   ctx: WalkContext,
 ): Promise<SentenceBoundary[]> {
-  return mapAliasBoundaries(await segmentAliasText(pieces, plainParts, language, suppressions, ctx), pieces, joined, ranges, ctx);
+  return mapAliasBoundaries(await segmentAliasText(pieces, plainParts, language, suppressions, ctx), pieces, joined, ranges);
 }
 
 export type AliasSegmentation = { boundaries: SentenceBoundary[]; textRanges: { start: number; end: number }[]; included: number[] };
@@ -51,7 +52,6 @@ export function mapAliasBoundaries(
   pieces: Piece[],
   joined: string,
   ranges: { start: number; end: number }[],
-  ctx: WalkContext,
 ): SentenceBoundary[] {
   // A content end at or inside an alias's abbreviation is moved past the aliases following it.
   const toJoined = (pos: number, isContentEnd: boolean): number => {
@@ -101,7 +101,6 @@ export function punctuateSentenceEndingAliases(
   joined: string,
   ranges: { start: number; end: number }[],
   boundaries: SentenceBoundary[],
-  ctx: WalkContext,
 ): boolean {
   let punctuated = false;
   pieces.forEach((piece, k) => {
@@ -122,24 +121,40 @@ export function punctuateSentenceEndingAliases(
 export function punctuateLoneAlias(piece: Piece, ctx: WalkContext): void {
   const text = pieceText(piece, ctx);
   const range = { start: 0, end: text.length };
-  punctuateSentenceEndingAliases([piece], text, [range], [{ text, ...range, contentEnd: text.length }], ctx);
+  punctuateSentenceEndingAliases([piece], text, [range], [{ text, ...range, contentEnd: text.length }]);
 }
 
-// Without sentence segmentation, merges each node's pieces the walk left unmerged, once its inline aliases are punctuated.
-export async function mergeAliasPieces(out: Piece[], ctx: WalkContext): Promise<Piece[]> {
+// Without sentence segmentation, merges each node's pieces the walk left unmerged, once its inline aliases are punctuated,
+// cut where an interruption is read inline, and followed by those read after.
+export async function mergeIntoStructureUtterances(walked: Piece[], ctx: WalkContext): Promise<Piece[]> {
+  const { host: out, runs } = separateInterruptions(walked);
+  const readBefore: PiecesAt = new Map();
+  const readAfter: PiecesAt = new Map();
+  for (const run of runs) {
+    const node = run.tag.node;
+    let after = hostPieceBefore(run, out);
+    if (after === undefined) {
+      addAt(readBefore, readBeforeAt(run, out), await mergeIntoStructureUtterances(run.pieces, ctx));
+      continue;
+    }
+    while (after + 1 < out.length && out[after + 1].placement?.node === node) after++;
+    addAt(readAfter, after, await mergeIntoStructureUtterances(run.pieces, ctx));
+  }
   const newOut: Piece[] = [];
   let i = 0;
   while (i < out.length) {
+    pushAt(readBefore, i, newOut);
     const node = out[i].placement?.node;
     if (!node) {
       newOut.push(out[i]);
+      pushAt(readAfter, i, newOut);
       i++;
       continue;
     }
     let j = i;
-    while (j + 1 < out.length && out[j + 1].placement?.node === node) j++;
+    while (j + 1 < out.length && out[j + 1].placement?.node === node && !readBefore.has(j + 1)) j++;
     const pieces = out.slice(i, j + 1);
-    const shared = sharedLanguage(pieces, ctx);
+    const shared = runLanguage(pieces, ctx);
     const language = (shared === null ? pieces[0].language : shared) ?? "en";
     // The text following the node in its block tells whether a sentence ending the node's own text goes on past it.
     const block = blockOf(node, "trailing", ctx);
@@ -147,9 +162,11 @@ export async function mergeAliasPieces(out: Piece[], ctx: WalkContext): Promise<
     const plainParts = segmented.map((piece) => pieceText(piece, ctx));
     const { joined, ranges } = joinPieceTexts(plainParts, segmented.map((piece) => piece.spacing));
     const boundaries = await segmentAroundAliases(segmented, plainParts, joined, ranges, language, callerSuppressions(language, ctx), ctx);
-    punctuateSentenceEndingAliases(pieces, joined, ranges, boundaries, ctx);
+    punctuateSentenceEndingAliases(pieces, joined, ranges, boundaries);
     pushMergedRuns(newOut, ctx, node, pieces);
+    for (let k = i; k <= j; k++) pushAt(readAfter, k, newOut);
     i = j + 1;
   }
+  pushAt(readBefore, out.length, newOut);
   return newOut;
 }

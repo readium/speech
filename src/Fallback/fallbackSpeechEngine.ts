@@ -3,12 +3,16 @@ import { ReadiumSpeechEngineProvider } from "../provider.js";
 import { ReadiumSpeechPlaybackEvent, ReadiumSpeechPlaybackState } from "../navigator.js";
 import { ReadiumSpeechUtterance } from "../utterance.js";
 import { ReadiumSpeechVoice } from "../voices/types.js";
-import { processLanguages } from "../voices/languages.js";
-import { groupVoicesByLanguage, pickBestVoiceByRegion, filterByBoundarySupport } from "../voices/sorting.js";
 import { EventEmitter } from "../utils/eventEmitter.js";
+import { isIndexInRange } from "../utils/array.js";
 import { isRecoverableFailure } from "./recoverableFailure.js";
 import { isVoiceReachable } from "../voices/reachability.js";
 import { getVoiceId } from "../voices/voiceId.js";
+import { findVoice, uniqueVoices } from "../voices/voiceLookup.js";
+import { hasBoundaryEvents } from "../voices/voiceMatching.js";
+import { voiceBaseLanguage } from "../voices/languageCode.js";
+import { pickFallbackVoice } from "./fallbackVoice.js";
+import { playbackEventTypes } from "../playbackEvents.js";
 
 export interface FallbackSpeechEngineOptions {
   primaryEngine: ReadiumSpeechPlaybackEngine;
@@ -25,12 +29,16 @@ export interface FallbackSpeechEngineOptions {
 
 const DEFAULT_HEALTH_CHECK_INTERVAL_MS = 30000;
 
-// Every event a wrapped engine can emit except "error", which is intercepted (see handleError)
-// to decide whether it's worth swapping engines over before being forwarded or not.
-const FORWARDED_EVENTS: ReadiumSpeechPlaybackEvent["type"][] = [
-  "start", "pause", "resume", "end", "stop", "skip", "boundary", "mark",
-  "idle", "loading", "ready", "voiceschanged"
-];
+interface ReplacedVoice {
+  voice: string;
+  replacement: string | undefined;
+}
+
+// Every event a wrapped engine can emit, except:
+// - "error", intercepted (see handleError) to decide whether to swap engines before forwarding it;
+// - "enginefallback" and "enginerecovered": this wrapper sends its own;
+// - "languagefallback", which only the navigator sends.
+const FORWARDED_EVENTS = playbackEventTypes("error", "languagefallback", "enginefallback", "enginerecovered");
 
 // Wraps a primary engine and swaps to a fallback provider's engine the first time the primary
 // reports a recoverable failure, resuming at the same utterance with the best matching voice.
@@ -54,7 +62,12 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
   // State the ReadiumSpeechPlaybackEngine interface doesn't expose getters for, kept here so it
   // can be replayed into a freshly created fallback (or recovered primary) engine.
   private currentUtterances: ReadiumSpeechUtterance[] = [];
+  private currentIsContextual: ((index: number) => boolean) | undefined;
   private lastVoiceRequest: ReadiumSpeechVoice | string | undefined;
+  // While on the fallback: each voice id it met and doesn't have, and the id of the fallback voice speaking it, if any.
+  private replacedVoices: ReplacedVoice[] = [];
+  // While on the fallback: the primary engine it replaces.
+  private replacedEngine: ReadiumSpeechPlaybackEngine | null = null;
 
   // Live, not a snapshot — a swap in progress reads these at "ready" time, not when it started.
   private desiredIndex = 0;
@@ -63,8 +76,8 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
   // While false, playback state/index live here instead of on the (unspoken) active engine.
   private engineStarted = true;
 
-  // True during swapToFallback()/recoverToPrimary(), until activeEngine is reassigned — while
-  // true, activeEngine is untrustworthy and control methods must only update desired state.
+  // True while activeEngine is untrustworthy, so control methods must only update desired state: during
+  // swapToFallback()/recoverToPrimary() until the arriving engine is loaded, and while the fallback picks voices for a queue.
   private swapInFlight = false;
   // Bumped only by destroy(), to abort an in-flight swap and destroy the arriving engine instead
   // of adopting it. stop()/loadUtterances()/speak() let an in-flight swap land instead.
@@ -94,18 +107,27 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
   }
 
   // Mid-swap, only records the new queue live — activeEngine is dying/about to be replaced.
-  loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number): void {
+  loadUtterances(contents: ReadiumSpeechUtterance[], startIndex?: number, isContextual?: (index: number) => boolean): void {
     this.loadToken++;
     this.currentUtterances = contents;
+    this.currentIsContextual = isContextual;
     this.desiredIndex = startIndex ?? 0;
     this.desiredPlaying = false;
     if (this.swapInFlight) return;
+    if (this.unmetVoices(this.activeEngine, contents, isContextual).length > 0) {
+      void this.loadReplacingVoices(this.activeEngine);
+      return;
+    }
     this.engineStarted = true;
-    this.activeEngine.loadUtterances(this.withReachableVoices(contents, this.activeEngine), startIndex);
+    this.activeEngine.loadUtterances(this.withEngineVoices(contents, this.activeEngine), startIndex, isContextual);
   }
 
   setVoice(voice: ReadiumSpeechVoice | string): void {
     this.lastVoiceRequest = voice;
+    if (this.replacedEngine) {
+      void this.setFallbackVoice(voice);
+      return;
+    }
     this.activeEngine.setVoice(voice);
   }
 
@@ -114,16 +136,23 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
   }
 
   // Reachable voices only, on either engine, so content isn't given a voice that fails for lack of network.
+  // On the fallback, also the primary voices it picked a voice for, and those of voiceIds.
   async getAvailableVoices(languages?: string[], voiceIds?: string[]): Promise<ReadiumSpeechVoice[]> {
     const engine = this.activeEngine;
+    const primaryEngine = this.replacedEngine;
+    const replacedIds = [...this.replacedVoices.filter(entry => entry.replacement).map(entry => entry.voice), ...(voiceIds ?? [])];
+    const replaced = primaryEngine ? replacedIds.flatMap(id => this.listedVoice(primaryEngine, id) ?? []) : [];
     const voices = await engine.getAvailableVoices(languages, voiceIds);
     this.recordListedVoices(engine, voices);
-    return this.reachableVoices(voices);
+    return uniqueVoices([this.reachableVoices(voices), replaced]);
   }
 
   // The navigator advances to the next utterance via speak(nextIndex) — the one gap where we can
   // recover without an audible glitch, so intercept it if the primary is already reachable.
   speak(utteranceIndex?: number): void {
+    if (utteranceIndex !== undefined && !isIndexInRange(utteranceIndex, this.currentUtterances.length)) {
+      throw new Error("Invalid utterance index");
+    }
     this.desiredIndex = utteranceIndex ?? this.desiredIndex;
     this.desiredPlaying = true;
     if (this.swapInFlight) return; // read live once the arriving engine's "ready" fires
@@ -205,6 +234,10 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
   // Keeps desiredIndex authoritative even while trusted, like speak() does — otherwise a seek
   // followed by a failure with no intervening speak() would resume at the stale pre-seek index.
   setCurrentUtteranceIndex(index: number, onComplete?: (success: boolean) => void): void {
+    if (!isIndexInRange(index, this.currentUtterances.length)) {
+      onComplete?.(false);
+      return;
+    }
     this.desiredIndex = index;
     if (!this.isEngineTrusted()) {
       onComplete?.(true);
@@ -214,6 +247,7 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
   }
 
   getUtteranceCount(): number {
+    if (!this.isEngineTrusted()) return this.currentUtterances.length;
     return this.activeEngine.getUtteranceCount();
   }
 
@@ -258,6 +292,7 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
     const unsubscribeReady = engine.on("ready", () => {
       unsubscribeReady();
       if (loadToken !== this.loadToken) return; // a newer loadUtterances() superseded this queue
+      if (this.engineStarted) return; // already told to speak, e.g. by another "ready" listener
       if (this.desiredPlaying) {
         this.engineStarted = true;
         engine.speak(this.desiredIndex);
@@ -295,20 +330,26 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
 
   private async swapToFallback(originalEvent: ReadiumSpeechPlaybackEvent<"error">): Promise<void> {
     let bestVoice: ReadiumSpeechVoice | null = null;
+    let replacements: ReplacedVoice[] = [];
+    const primaryEngine = this.activeEngine;
 
     await this.performSwap(
       async () => {
-        const primaryEngine = this.activeEngine;
-        const failedVoice = await this.utteranceVoice(primaryEngine, this.currentUtterances[this.desiredIndex])
+        await this.listUtteranceVoices(primaryEngine, this.currentUtterances);
+        const failedId = this.currentUtterances[this.desiredIndex]?.voice;
+        const failedVoice = (failedId ? this.listedVoice(primaryEngine, failedId) : undefined)
           ?? primaryEngine.getCurrentVoice()
           ?? (typeof this.lastVoiceRequest === "object" ? this.lastVoiceRequest : null);
-        const language = failedVoice?.language || this.currentUtterances[this.desiredIndex]?.language || (typeof navigator !== "undefined" ? navigator.language : "en");
-        bestVoice = await this.pickBestFallbackVoice(language, failedVoice?.gender, failedVoice?.controls?.boundary !== false);
+        const language = this.currentUtterances[this.desiredIndex]?.language || failedVoice?.language;
+        bestVoice = await pickFallbackVoice(this.fallbackProvider, language, failedVoice?.gender, failedVoice ? hasBoundaryEvents(failedVoice) : true);
         if (!bestVoice) throw new Error("no offline-available fallback voice found");
+        if (failedId && !this.currentIsContextual?.(this.desiredIndex)) replacements = [{ voice: failedId, replacement: getVoiceId(bestVoice) }];
         return this.fallbackProvider.createEngine(bestVoice);
       },
       () => {
         this.hasFallenBack = true;
+        this.replacedVoices = replacements;
+        this.replacedEngine = primaryEngine;
         if (this.onFailure === "fallbackAndRecover") {
           this.startHealthCheck();
         }
@@ -323,11 +364,73 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
     );
   }
 
-  // The utterance's own voice, when the engine has it.
-  private async utteranceVoice(engine: ReadiumSpeechPlaybackEngine, utterance: ReadiumSpeechUtterance | undefined): Promise<ReadiumSpeechVoice | undefined> {
-    if (!utterance?.voice) return undefined;
-    await this.listUtteranceVoices(engine, [utterance]);
-    return this.listedVoice(engine, utterance.voice);
+  // Picks a fallback voice for each voice of the utterances that the fallback neither has nor has met yet.
+  // A voice the primary listed gets the fallback's closest voice to it. Another gets the fallback's closest voice
+  // in the utterance's language. Without a language or a fallback voice in it, the engine speaks it with its current voice.
+  private async fallbackVoicesFor(engine: ReadiumSpeechPlaybackEngine, utterances: ReadiumSpeechUtterance[]): Promise<void> {
+    const primaryEngine = this.replacedEngine;
+    if (!primaryEngine) return;
+    await this.listUtteranceVoices(engine, utterances);
+    const languages = new Map<string, string | undefined>();
+    this.unmetVoices(engine, utterances).forEach(({ voice, language }) => {
+      if (!languages.get(voice!)) languages.set(voice!, language);
+    });
+    const replaced = await Promise.all([...languages].map(async ([id, language]): Promise<ReplacedVoice> => {
+      const voice = this.listedVoice(primaryEngine, id);
+      if (voice) {
+        const replacement = await pickFallbackVoice(this.fallbackProvider, voice.language, voice.gender, hasBoundaryEvents(voice)).catch(() => null);
+        return { voice: id, replacement: replacement ? getVoiceId(replacement) : undefined };
+      }
+      const replacement = language ? await pickFallbackVoice(this.fallbackProvider, language, undefined, true).catch(() => null) : null;
+      const inLanguage = replacement && voiceBaseLanguage(replacement.language) === voiceBaseLanguage(language!);
+      return { voice: id, replacement: inLanguage ? getVoiceId(replacement) : undefined };
+    }));
+    if (engine !== this.activeEngine) return;
+    this.replacedVoices.push(...replaced.filter(entry => !this.replacementFor(entry.voice)));
+  }
+
+  // The utterances whose voice the fallback neither has nor has met yet, leaving out those another engine speaks.
+  private unmetVoices(engine: ReadiumSpeechPlaybackEngine, utterances: ReadiumSpeechUtterance[], isContextual?: (index: number) => boolean): ReadiumSpeechUtterance[] {
+    if (!this.replacedEngine) return [];
+    return utterances.filter((utterance, index) => utterance.voice && !isContextual?.(index)
+      && !this.replacementFor(utterance.voice) && !this.listedVoice(engine, utterance.voice));
+  }
+
+  private replacementFor(id: string): ReplacedVoice | undefined {
+    return this.replacedVoices.find(entry => entry.voice === id);
+  }
+
+  // Loads the live queue into the engine. On the fallback, first picks how to speak the voices it meets for the first time.
+  private async loadReplacingVoices(engine: ReadiumSpeechPlaybackEngine): Promise<void> {
+    const teardownEpoch = this.teardownEpoch;
+    let unmet = this.unmetVoices(engine, this.currentUtterances, this.currentIsContextual);
+    const replacing = unmet.length > 0;
+    if (replacing) {
+      this.swapInFlight = true;
+      // The previous queue is silenced without telling listeners, as a load replaces it.
+      this.unbindActiveEngine?.();
+      if (["playing", "paused", "loading"].includes(engine.getState())) engine.stop();
+    }
+    while (unmet.length > 0) {
+      await this.fallbackVoicesFor(engine, unmet);
+      if (teardownEpoch !== this.teardownEpoch) return;
+      unmet = this.unmetVoices(engine, this.currentUtterances, this.currentIsContextual); // a load meanwhile can bring others
+    }
+    if (replacing) this.bindActiveEngine();
+    this.swapInFlight = false;
+    this.engineStarted = false;
+    this.startEngineWhenReady(engine);
+    engine.loadUtterances(this.withEngineVoices(this.currentUtterances, engine), this.desiredIndex, this.currentIsContextual);
+  }
+
+  // Sets the voice on the fallback by the same rule as an utterance's voice.
+  private async setFallbackVoice(voice: ReadiumSpeechVoice | string): Promise<void> {
+    const engine = this.activeEngine;
+    const utterance = typeof voice === "string" ? { voice } : { voice: getVoiceId(voice), language: voice.language };
+    if (this.unmetVoices(engine, [utterance]).length > 0) await this.fallbackVoicesFor(engine, [utterance]);
+    if (voice !== this.lastVoiceRequest || engine !== this.activeEngine) return;
+    const [spoken] = this.withEngineVoices([utterance], engine);
+    if (spoken.voice) engine.setVoice(spoken.voice === utterance.voice ? voice : spoken.voice);
   }
 
   private async recoverToPrimary(): Promise<void> {
@@ -336,6 +439,8 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
       (primaryEngine) => {
         this.hasFallenBack = false;
         this.primaryReachable = false;
+        this.replacedVoices = [];
+        this.replacedEngine = null;
         return { type: "enginerecovered", detail: { voice: primaryEngine.getCurrentVoice() } };
       },
       () => {
@@ -359,6 +464,7 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
     this.swapInFlight = true;
     const teardownEpoch = this.teardownEpoch;
     const oldEngine = this.activeEngine;
+    const voiceRequest = this.lastVoiceRequest;
 
     let newEngine: ReadiumSpeechPlaybackEngine;
     try {
@@ -380,14 +486,14 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
     this.unbindActiveEngine?.();
     this.activeEngine = newEngine;
     this.engineStarted = false;
-    this.swapInFlight = false;
     this.bindActiveEngine();
 
     // Emitted before the calls below, which can synchronously cascade into "ready"/"start".
     this.emitEvent(onSwapped(newEngine));
+    // A setVoice() during the swap went to the old engine.
+    if (this.lastVoiceRequest !== undefined && this.lastVoiceRequest !== voiceRequest) this.setVoice(this.lastVoiceRequest);
 
-    this.startEngineWhenReady(newEngine);
-    newEngine.loadUtterances(this.withReachableVoices(this.currentUtterances, newEngine), this.desiredIndex); // live read — picks up any reload that raced the swap
+    await this.loadReplacingVoices(newEngine); // live read — picks up any reload that raced the swap
 
     // Outside the try: a teardown failure here must not be mistaken for the swap itself failing.
     await oldEngine.destroy();
@@ -403,55 +509,29 @@ export class FallbackSpeechEngine implements ReadiumSpeechPlaybackEngine {
     this.listedVoices.set(engine, listed);
   }
 
-  // Matched by id, else by name, as engines match an utterance's voice.
   private listedVoice(engine: ReadiumSpeechPlaybackEngine, id: string): ReadiumSpeechVoice | undefined {
-    const listed = this.listedVoices.get(engine);
-    return listed?.get(id) ?? [...(listed?.values() ?? [])].find(voice => voice.name === id);
+    return findVoice(this.listedVoices.get(engine)?.values() ?? [], id);
   }
 
-  // Lists the utterances' own voices on the engine, so withReachableVoices() can tell which it can't reach.
+  // Lists the utterances' own voices on the engine, so withEngineVoices() can tell which it can't reach.
   private async listUtteranceVoices(engine: ReadiumSpeechPlaybackEngine, utterances: ReadiumSpeechUtterance[]): Promise<void> {
     const ids = [...new Set(utterances.flatMap(utterance => utterance.voice ?? []))];
     if (ids.length === 0) return;
     this.recordListedVoices(engine, await engine.getAvailableVoices(undefined, ids).catch(() => []));
   }
 
-  // Drops an utterance's own voice the engine lists as unreachable, so the engine speaks it with its own instead.
-  private withReachableVoices(utterances: ReadiumSpeechUtterance[], engine: ReadiumSpeechPlaybackEngine): ReadiumSpeechUtterance[] {
+  // An utterance's own voice as the engine speaks it: the fallback voice replacing it.
+  // It is dropped, so the engine speaks it with its own voice, when the fallback has none for it or the engine lists it as unreachable.
+  private withEngineVoices(utterances: ReadiumSpeechUtterance[], engine: ReadiumSpeechPlaybackEngine): ReadiumSpeechUtterance[] {
     return utterances.map(utterance => {
-      const voice = utterance.voice ? this.listedVoice(engine, utterance.voice) : undefined;
-      if (!voice || isVoiceReachable(voice)) return utterance;
+      if (!utterance.voice) return utterance;
+      const replacement = this.replacementFor(utterance.voice);
+      if (replacement?.replacement) return { ...utterance, voice: replacement.replacement };
+      const voice = this.listedVoice(engine, utterance.voice);
+      if (!replacement && (!voice || isVoiceReachable(voice))) return utterance;
       const { voice: _unreachable, ...rest } = utterance;
       return rest;
     });
-  }
-
-  // Language narrows first, gender second, boundary-support third: a same-language wrong-gender
-  // voice beats a different-language right-gender one, and a same-gender voice that drops
-  // boundary events beats one that also mismatches on boundary support. Falls back to any
-  // language if none matches, then to any gender within that if none matches, then to any
-  // boundary support within that if none matches. Region/quality ranking within the final
-  // candidate set is delegated to pickBestVoiceByRegion, the same ranking logic
-  // sortVoicesByRegions uses.
-  private async pickBestFallbackVoice(
-    language: string,
-    gender: ReadiumSpeechVoice["gender"],
-    needsBoundary: boolean
-  ): Promise<ReadiumSpeechVoice | null> {
-    const voices = this.reachableVoices(await this.fallbackProvider.getVoices());
-    if (voices.length === 0) return null;
-
-    const [processedLang] = processLanguages([language]);
-    const { voicesByLang } = groupVoicesByLanguage(voices, [processedLang]);
-    const byLanguage = voicesByLang.get(processedLang.baseLang) ?? [];
-    const languageMatches = byLanguage.length > 0 ? byLanguage : voices;
-
-    const byGender = gender ? languageMatches.filter(voice => voice.gender === gender) : [];
-    const genderMatches = byGender.length > 0 ? byGender : languageMatches;
-
-    const candidates = filterByBoundarySupport(genderMatches, needsBoundary);
-
-    return pickBestVoiceByRegion(language, candidates);
   }
 
   async destroy(): Promise<void> {

@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project follows [Semantic Versioning](https://semver.org/).
 
-## [0.24.1] - 2026-11-25
+## [0.26.1] - 2026-12-04
 
 ### Fixed
 
@@ -10,9 +10,71 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - When an element's own textref has only a text directive with a range (no id, `css()` or `domrange()`), an `offsets` entry for part of the element, and the `locate` of an utterance reading part of it, like a sentence, highlighted the whole range. They're now quoted.
 - Under an ancestor's textref with a range of text and no id, `css()` or `domrange()`, an element without a textref of its own had its `locate`, `offsets` and words highlight the ancestor's whole range. They're now quoted.
 - An `offsets` entry for an element without a textref of its own, like a link, quoted its text alone, so of two links reading the same text in a paragraph (`Go <a>here</a> and <a>here</a> now.`), both highlighted the first. It's now quoted with the text around it in its paragraph, or other block holding it, when that block takes the same textref, as are its words.
-- An abbreviation's `locate` quoted it with no text around it, so a consumer highlighted the first matching text: an earlier abbreviation in the same element, or, when the element's own textref has only a text directive, the whole range or anywhere on the page. It's now quoted as its `offsets` entry is.
-- An utterance's `locate` quoting part of an element, like a sentence, or a paragraph without a textref of its own under its section's, quoted the text spoken with no text around it, or only its text before a link. With an abbreviation's expansion read in it, nothing on the page matched, and of two sentences reading the same text (`Go <a>home</a>. Go <a>home</a>.`), both highlighted the first. It now quotes the page's text the utterance reads, with the text around it, unless an aria-labelled element, noteref or page break sits within it.
+- An abbreviation's `locate` in an element without a textref of its own, like a link, was quoted in that element's text alone, so of two links reading the same abbreviation in a paragraph, both highlighted the first. It's now quoted with the paragraph's text around it.
+- An utterance's `locate` reading part of a paragraph without a textref of its own, under its section's, like a sentence, quoted the text spoken with no text around it. With an abbreviation's expansion read in it, nothing on the page matched, and of two sentences reading the same text (`Go <a>home</a>. Go <a>home</a>.`), both highlighted the first. It now quotes the page's text the utterance reads, with the text around it.
 - An `offsets` entry for part of an element whose own textref quotes the element's text with a prefix or suffix (`:~:text=sea.-,Call%20me%20Ishmael.,-Bye`), and its words, left that prefix or suffix out of `before`/`after` where they reach the element's start or end.
+
+## [0.26.0] - 2026-12-04
+
+### Added
+
+- `description` role, proposed in [w3c/epub-specs#2936](https://github.com/w3c/epub-specs/issues/2936): skippable, block-level, and announced "Description." at `"most"`. Like a comics role, it drops every other role on its node.
+- A `captioned` variant for the `audio`, `cover`, `figure`, `image`, `math`, `panel` and `table` contextualization entries: an announcement whose name a caption reads, holding more than text, e.g. a noteref, takes it, and the caption is read as content after it. `<figure><img src="a.png"><figcaption>A cat face<a role="doc-noteref">1</a></figcaption></figure>` with `contextualize: ["image"]` reads "Image." then "A cat face".
+
+### Changed
+
+- A key a shipped catalog lacks is read from the English catalog.
+- `@readium/decorator`, `@readium/guided-navigation`, `@readium/helpers` and `@readium/shared` are required with tilde ranges, as their minor versions can contain breaking changes.
+- **Breaking:** the contextualization catalog's entry for a node's description is `accessibleDescription`, no longer `description`, which is now the `description` role's.
+- **Breaking:** the contextualization catalog's `{{ description }}` placeholder is `{{ name }}`, filled with the node's name. A custom entry or `contextualization.params` still using `description` loses the label.
+- A `contextualizationLocale` with no shipped catalog is no longer replaced by `"en"` in announcements' `language`.
+- A note, page break, bibliography entry or definition read `"after"` at the very start of its block, with nothing of the block before it, is read before the block, as with `segmentation: { mode: "sentence" }`, instead of after it: `<p><span role="doc-pagebreak" aria-label="5"></span>First sentence.</p>` reads "Page 5" then "First sentence.".
+- With `interruptions` set to `"inline"`, a note, page break, bibliography entry or definition is read as its own utterances where it stands, located on it, instead of merged into the text around it, which it cuts into separate utterances there. Punctuation set against it, or after it across a no-break space, stays before the cut: `Built in 1698<a role="doc-noteref">1</a>.` reads "Built in 1698." then the note. Brackets or quotes it leaves empty are dropped, as with `"after"`. An abbreviation's `"inline"` expansion is still read in its sentence.
+- A node's name, unless read in place of its text, and its description are spoken only when one of its roles is in `contextualize`, so per `verbosity`: none at `"none"`, an image's or a table's from `"few"`, a blockquote's from `"some"`, an aside's at `"most"`. A name or description on a node no level announces, e.g. `<section aria-label="Intro">` or a link's `aria-description`, isn't spoken. A heading's or a link's name, read in place of its text, and a `math` element's are spoken as before.
+- A name read in place of a node's content, e.g. a heading's, a cell's or a link's, stands for all of it, its links and images included: `<h1 aria-label="Chapter One">Chapter <a href="#toc">1</a></h1>` reads "Chapter One", not "Chapter One" then "1", and `<a aria-label="Home"><img alt="Logo"></a>` reads "Home", not "Home" then the image. It isn't used when that content holds a noteref, biblioref, glossref or page break, which it would lose: the content is read instead.
+
+### Fixed
+
+- A note, bibliography entry or definition without a textref of its own has no `locate`, instead of being located in its reference's text, where it isn't printed: `<span id="entry">Author <a href="book.html">Title</a>. Year</span>` read after `<a role="doc-biblioref" href="#entry">1</a>` was quoted inside that link.
+- An utterance starting with an inline element, e.g. `<p><a href="#ref">here</a> is the answer.</p>`, is located on its paragraph, `{ cssSelector: "p" }`, instead of on that element's text alone, `highlight: "here"`.
+- A contextualization entry without the variant a node picks, e.g. a custom `{ inline: { labelled: "Note: {{ name }}" } }` for an unnamed node, says nothing, instead of reading i18next's "returned an object instead of string" message.
+- With `autoPause: "block"`, a footnote whose announcement is read apart from its text, e.g. a footnote holding a page break, pauses before "Start of the footnote.", not between it and the footnote's text.
+- A custom contextualization entry without `{{ name }}` for an `audio`, `cover`, `figure`, `image`, `math`, `panel`, `table` or `video` no longer drops the node's name: `<img alt="A cat face">` with `contextualizations: { image: { inline: "Picture." } }` reads "Picture." then "A cat face", and a caption printing the name is read as content.
+- With `segmentation: { mode: "sentence" }`, a footnote or bibliography entry read after its sentence is split into sentences, unless merged with its announcement, and a page break inside a footnote read after its sentence is read after its own sentence, instead of where it stands.
+- A page break or other interruption inside a footnote is read as its own utterance, instead of merged into the footnote's announcements, which are then read apart from the footnote's text.
+
+## [0.25.0] - 2026-11-30
+
+### Added
+
+- `RoutingEngineProvider` and `RoutingSpeechEngine`: one engine over several providers, speaking each utterance with the provider whose voice it is, so a navigator mixes e.g. Web Speech and speech-server voices across a publication's languages without restarting. See [RoutingEngine](docs/RoutingEngine.md).
+- A `"waiting"` navigator event: playback is asked for, but the utterance's audio isn't there yet, e.g. while `SpeechServerEngine` synthesizes it or content loads. Its `"start"` ends the wait. See [`"waiting"` events](docs/Playback.md#waiting-events).
+- An optional `isContextual(index)` argument to `ReadiumSpeechPlaybackEngine.loadUtterances()`: true when another engine speaks that utterance, so it's only context, e.g. for a speech-server's `prev_utterance`/`next_utterance`. `SpeechServerEngine` doesn't fetch it ahead.
+- `voiceProviders` option on `SpeechServerEngine` and `SpeechServerEngineProvider`: only voices of these server providers, e.g. `["pocket"]`, are listed and spoken with. See [SpeechServerEngine](docs/SpeechServerEngine.md#options).
+- `ReadiumSpeechNavigator` picks other languages' voices from the same kind of source as the voice they follow, the browser or a server, before matching boundary events, e.g. a browser voice for French when a browser voice is chosen for English. `pickLanguageVoice()` takes that `source`, and `filterBySource()` and `voiceSourceKind()` are new.
+
+### Changed
+
+- `ReadiumSpeechNavigator` no longer picks voices again when `FallbackSpeechEngine` switches engines. Instead, the fallback engine replaces each voice it doesn't have with its closest own voice, and `"enginefallback"` gives the failed voice's replacement. See [Voices on the fallback](docs/FallbackEngine.md#voices-on-the-fallback).
+
+### Fixed
+
+- `SpeechServerEngine` with `adaptBitrateToNetwork` requests its reduced bitrates in kbps, as `output.bitrate` is, instead of 1000 times them.
+- A paused `SpeechServerEngine` stays paused when an upcoming utterance it prefetches arrives, instead of playing on.
+- `SpeechServerEngine.pause()` pauses an utterance still being synthesized, instead of being ignored: its audio waits for `resume()`, and its `"start"` comes then.
+- `ReadiumSpeechNavigator.pause()` while content loads for a `play()` tells `"pause"`, as a pause between utterances does.
+- `ReadiumSpeechNavigator` goes `"idle"` once empty content is loaded, as at the end of the queue, instead of staying `"loading"`. Playback waiting for it, a `play()` or a reload while playing, ends with `"stop"`.
+- With `timeoutMs`, time `SpeechServerEngine` spends paused no longer counts toward a stall, so a long pause doesn't end in a `SpeechServerStallError`.
+- `SpeechServerEngine.resume()` after moving to another utterance while paused (`setCurrentUtteranceIndex()`, a navigator skip while paused) plays that utterance, instead of nothing.
+- `SpeechServerEngine.setCurrentUtteranceIndex()` while an utterance loads or plays drops it and tells `"stop"`, as `WebSpeechEngine` does, instead of playing it once its audio arrives or staying `"playing"` in silence.
+- `FallbackSpeechEngine.speak(index)` with an index outside the queue throws at once, as an engine does, instead of when the engine it swaps to is ready, and no longer keeps that index to speak after a later swap. `setCurrentUtteranceIndex()` with one calls `onComplete(false)` during a swap too, instead of `onComplete(true)`.
+- `WebSpeechEngine.setCurrentUtteranceIndex()` while an utterance plays tells `"idle"` and `"stop"` at once, after moving and before `onComplete`, as `SpeechServerEngine` does, instead of when the browser reports the cancel: later in most browsers, and in Safari before moving, so that a `speak()` from a `"stop"` listener was undone by the move. An utterance Safari was about to speak after a cancel is no longer spoken.
+- `WebSpeechEngine.stop()` ends the timer that pauses and resumes speech every 5 seconds for voices without pause events, e.g. Chrome's Google voices, instead of leaving it to pause and resume `speechSynthesis` until the next utterance.
+- `SpeechServerEngine` no longer requests prefetches queued before the queue, voice, rate or pitch changed, and a skip past the prefetched window fetches the utterance skipped to first, instead of after the old window.
+- `SpeechServerEngineProvider` keeps a voice listing that is empty, e.g. when `voiceProviders` leaves no voice, instead of requesting `/voices` again on each `getVoices()` and `createEngine()`.
+- Without `languages` or a content language, `ReadiumSpeechNavigator` picks voices with the boundary support of the `voice` preference's voices when they agree, e.g. one without boundary events for French when the one preferred for English has none, instead of always preferring boundary events.
+- `ReadiumSpeechNavigator` no longer waits `pauseDuration`, nor auto-pauses with `autoPause: "utterance"`, in the middle of a sentence cut at a change of language (`language: "always"` with `format: "plain"`).
+- `FallbackEngineProvider.createEngine(voice)` with a voice object and a primary that fails to create its engine gives the fallback its closest voice, as a mid-playback fallback does, instead of the primary's voice. A fallback that can't list its voices gets none, so it uses its default one.
 
 ## [0.24.0] - 2026-11-24
 

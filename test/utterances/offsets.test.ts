@@ -71,12 +71,13 @@ test("a contextualized figure caption's offset is a position in the caption's ow
 test("an SSML utterance's text quotes and offsets are its plain text, without markup", async (t) => {
   const cases = [
     { html: '<p lang="ja">東京<em>大学</em><a href="x.html">リンク</a>です。</p>', highlights: ["東京大学", "リンク", "です。"] },
-    { html: '<p>Text (<a role="doc-noteref" href="#n">1</a> <em>)</em> after.</p><aside id="n" role="doc-footnote">Note.</aside>', highlights: ["Text", "Note.", "after."] },
+    { html: '<p>Text (<a role="doc-noteref" href="#n">1</a> <em>)</em> after.</p><aside id="n" role="doc-footnote">Note.</aside>', highlights: ["Text", "after."] },
   ];
   for (const { html, highlights } of cases) {
-    const [utterance] = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format: "ssml", interruptions: { noteref: "inline" } });
-    t.deepEqual(utterance.offsets?.map((offset) => offset.locate.text?.highlight), highlights, html);
-    t.deepEqual(utterance.offsets?.map((offset) => offset.end - offset.start), highlights.map((h) => h.length), html);
+    const utterances = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format: "ssml", interruptions: { noteref: "inline" } });
+    const offsets = utterances.flatMap((utterance) => utterance.offsets ?? []).filter((offset) => offset.locate.text);
+    t.deepEqual(offsets.map((offset) => offset.locate.text?.highlight), highlights, html);
+    t.deepEqual(offsets.map((offset) => offset.end - offset.start), highlights.map((h) => h.length), html);
   }
 });
 
@@ -122,14 +123,13 @@ test("sentences split out of a language-split fragment have offsets in the share
 
 const quoted = (u: ReadiumSpeechUtterance | undefined) => u?.offsets?.map(({ start, end, locate }) => [locate.text?.highlight, start, end]);
 
-test("an inline note's brackets, not in the node's own text, are left out of its offsets", async (t) => {
+test("an inline note's brackets are left out of the offsets of the parts it cuts", async (t) => {
   const html = '<p>Text (<a role="doc-noteref" href="#n">1</a>) after. Next.</p><aside id="n" role="doc-footnote">Note.</aside>';
   for (const format of ["plain", "ssml"] as const) {
-    const [structure] = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format, interruptions: { noteref: "inline" } });
-    t.deepEqual(quoted(structure), [["Text", 0, 4], ["Note.", 0, 5], ["after. Next.", 5, 17]], `structure ${format}`);
-    const [first, second] = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format, interruptions: { noteref: "inline" }, segmentation: { mode: "sentence" } });
-    t.deepEqual(quoted(first), [["Text", 0, 4], ["Note.", 0, 5], ["after.", 5, 11]], `sentence ${format}`);
-    t.deepEqual(quoted(second), [["Next.", 12, 17]], `sentence ${format}`);
+    const structure = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format, interruptions: { noteref: "inline" } });
+    t.deepEqual(structure.map(quoted), [[["Text", 0, 4]], [[undefined, 0, 5]], [["after. Next.", 5, 17]]], `structure ${format}`);
+    const sentence = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format, interruptions: { noteref: "inline" }, segmentation: { mode: "sentence" } });
+    t.deepEqual(sentence.map(quoted), [[["Text", 0, 4]], [[undefined, 0, 5]], [["after.", 5, 11]], [["Next.", 12, 17]]], `sentence ${format}`);
   }
 });
 
@@ -310,8 +310,8 @@ test("a caption in another language than the figure announcement before it keeps
 test("a page break's label, not in its node's text, doesn't take the place of the same text read after it", async (t) => {
   const html = '<p><span role="doc-pagebreak" id="p5" aria-label="5"></span>5 <span role="doc-pagebreak" id="p6" aria-label="6"></span>5</p>';
   for (const format of ["plain", "ssml"] as const) {
-    const [utterance] = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format });
-    t.deepEqual(quoted(utterance), [["5", 0, 1], ["5", 2, 3]], format);
+    const utterances = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format });
+    t.deepEqual(quoted(utterances.find((u) => u[format] === "5 5")), [["5", 0, 1], ["5", 2, 3]], format);
   }
 });
 

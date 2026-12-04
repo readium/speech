@@ -1,13 +1,13 @@
 import { ssmlTextEscape } from "@readium/helpers";
 import type { GuidedNavigationObject } from "@readium/shared";
-import { isAriaSubstituted, substitutedOwnSelector } from "@readium/guided-navigation";
 import type { LocatorOptions } from "../decorator/createLocator.js";
+import { nameLocate, nameReplacesText } from "./names.js";
 import { languageFor, overrideLangTags, runLanguage, ssmlInLanguage, stripLangTags } from "./language.js";
 import { hasLangTag, splitOnLangTags, type ResolvedNodeText } from "./text.js";
 import { stripSsmlTags, stripSsmlTagsKeepSpacing } from "./plainText.js";
 import type { ExtractionFormat, LanguageMode } from "./types.js";
 import { preciseLocateFor, resolveNodeLocate, spanLocate } from "./locate.js";
-import { joinedSpans, placeInOwnText, setSpans } from "./sourceSpans.js";
+import { joinedSpans, ownTextLocate, placeInOwnText, setSpans } from "./sourceSpans.js";
 import type { WalkContext } from "./walkContext.js";
 import { balancedSsml, joinPieceSsml, joinPieceTexts, type Piece } from "./piece.js";
 
@@ -19,26 +19,13 @@ export function pieceIndexAt(ranges: { start: number; end: number }[], pos: numb
   return idx;
 }
 
-// A substituted node's own box when computed (precise), else its nearest
-// ancestor's — never a quote search, since the substituted text isn't on the page.
-export function substitutedBareLocate(node: GuidedNavigationObject, ctx: WalkContext): LocatorOptions | undefined {
-  const ownSelector = substitutedOwnSelector(node);
-  const ref = resolveNodeLocate(node, ctx.ancestorChains)?.ref;
-  if (ownSelector) {
-    const locate: LocatorOptions = { cssSelector: ownSelector };
-    if (ref?.href !== undefined) locate.href = ref.href;
-    return locate;
-  }
-  return ref;
-}
-
 // Recurses through a piece that's itself a prior merge, since its edge locate
 // was already recorded when it was built — undefined means real, quotable text.
 function substitutedLocateAt(piece: Piece, edge: "leading" | "trailing", ctx: WalkContext): LocatorOptions | undefined {
   if (piece.edgeLocates) return piece.edgeLocates[edge];
   const { source } = piece;
-  if (!source || Array.isArray(source) || !isAriaSubstituted(source)) return undefined;
-  return substitutedBareLocate(source, ctx);
+  if (!source || Array.isArray(source) || !nameReplacesText(source)) return undefined;
+  return nameLocate(source, ctx);
 }
 
 // Top-level `locate` anchor for a merge: the span from its first to last contributing piece.
@@ -50,7 +37,6 @@ function buildMergeLocate(pieces: Piece[], ctx: WalkContext): LocatorOptions | u
     if (!source || Array.isArray(source)) return undefined;
     const text = pieceText(piece, ctx);
     if (!text) return undefined;
-    if (isAriaSubstituted(source)) return resolveNodeLocate(source, ctx.ancestorChains) && substitutedBareLocate(source, ctx);
     return preciseLocateFor(resolveNodeLocate(source, ctx.ancestorChains), text);
   });
   const firstIndex = locates.findIndex((locate) => locate !== undefined);
@@ -72,18 +58,20 @@ function buildMergeLocate(pieces: Piece[], ctx: WalkContext): LocatorOptions | u
 // Bails (`undefined`) on disagreeing `language` (see `runLanguage()`); still marked synthesized if
 // any piece was, but real sourced pieces still get their own offsets/locate.
 export function mergeUtterances(pieces: Piece[], ctx: WalkContext): Piece | undefined {
+  // An interruption is read apart from the text around it.
+  if (pieces.some((piece) => piece.interruptions)) return undefined;
   const used = pieces.filter((piece) => (ctx.format === "ssml" ? piece.ssml : piece.plain));
   if (used.length === 0) return undefined;
   const language = runLanguage(used, ctx);
   if (language === null) return undefined;
   const plainParts = used.map((piece) => pieceText(piece, ctx));
   const { joined: plain, ranges } = joinPieceTexts(plainParts, used.map((piece) => piece.spacing));
-  const joined = ctx.format === "ssml" ? joinPieceSsml(used, used.map((piece) => ssmlInLanguage(piece, language, ctx)), plainParts, ranges) : plain;
+  const joined = ctx.format === "ssml" ? joinPieceSsml(used, used.map((piece) => ssmlInLanguage(piece, ctx)), plainParts, ranges) : plain;
   const merged: Piece = ctx.format === "ssml" ? { ssml: joined } : { plain: joined };
   if (language) merged.language = language;
   if (pieces.some((piece) => piece.synthetic)) merged.synthetic = true;
   setSpans(merged, joinedSpans(used, ranges, ctx));
-  const locate = buildMergeLocate(used, ctx);
+  const locate = ownTextLocate(merged.spans ?? [], ctx) ?? buildMergeLocate(used, ctx);
   if (locate) merged.locate = locate;
   const leading = substitutedLocateAt(used[0], "leading", ctx);
   const trailing = substitutedLocateAt(used[used.length - 1], "trailing", ctx);

@@ -11,10 +11,11 @@ export type Interruption = "never" | "inline" | "after";
 
 // Synthesized navigational text the extractor adds around a node, keyed by
 // `GndRole` and resolved via i18next (`<role>.inline`, `<role>.block.start`/
-// `.end`, nested variants, `<role>.parts.*_one`/`*_other` plurals).
+// `.end`, nested variants, `<role>.parts.*_one`/`*_other` plurals), plus
+// `accessibleDescription`, read before a contextualized node's description.
 export type ContextualizationEntry = string | { [key: string]: ContextualizationEntry };
 
-export type Contextualizations = Record<GndRole, ContextualizationEntry>;
+export type Contextualizations = Record<GndRole | "accessibleDescription", ContextualizationEntry>;
 
 // The three levers that all shape the same announcement, on top of whatever
 // `contextualizationLocale` catalog they're layered over — grouped together
@@ -33,7 +34,7 @@ export interface ContextualizationOptions {
 
   // Computes `{{ placeholder }}` params for a role's catalog entry from its
   // node. Built-in roles (table, row, cell, rowheader, and roles with a
-  // `description`) already get params without this; its return is merged on
+  // a `name`) already get params without this; its return is merged on
   // top of those (this function's keys win), and for any other role — e.g.
   // one only this caller's `contextualizations` catalog defines — it's the
   // only source of params, since nothing else knows what that role's node

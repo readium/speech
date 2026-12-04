@@ -926,3 +926,22 @@ test("segmentation: sentence breaks in the same places whatever an abbreviation'
     }
   }
 });
+
+test("a footnote read apart from its announcement starts its block at the announcement", async (t) => {
+  const html =
+    '<p>See<a href="#a" role="doc-noteref">1</a> and<a href="#b" role="doc-noteref">2</a> now.</p>' +
+    '<aside id="a" role="doc-footnote"><p>First.</p></aside>' +
+    '<aside id="b" role="doc-footnote"><p>Note<span role="doc-pagebreak" aria-label="5"></span> text.</p></aside>';
+  const { utterances, blockStarts } = await extractUtterancesWithSources(parseMarkup(html), { format: "plain", contextualize: ["footnote"] });
+  t.deepEqual(
+    utterances.map((u, i) => [u.plain, blockStarts[i]]),
+    [
+      ["See and now.", true],
+      ["Start of the footnote. First. End of the footnote.", false],
+      ["Start of the footnote.", true],
+      ["Note text.", false],
+      ["Page 5", false],
+      ["End of the footnote.", false],
+    ],
+  );
+});

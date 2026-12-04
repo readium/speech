@@ -1,5 +1,5 @@
 // Auto-generated language metadata
-// Generated on: 2026-01-15T13:47:16.304Z
+// Generated on: 2026-12-03T11:13:38.261Z
 // DO NOT EDIT MANUALLY - Run scripts/generate-metadata.js to regenerate
 
 export interface LanguageMetadata {
@@ -241,7 +241,7 @@ export const LANGUAGE_METADATA: Record<string, LanguageMetadata> = {
     "availableRegions": [
       "KZ"
     ],
-    "testUtterance": "Sälemetsiz be, meniñ atım {name} jäne men qazaq dawısımın."
+    "testUtterance": "Сәлеметсіз бе, менің атым {name} және мен қазақ дауыстымын."
   },
   "kn": {
     "defaultRegion": "IN",

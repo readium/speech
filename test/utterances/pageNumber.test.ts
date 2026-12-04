@@ -62,6 +62,7 @@ const frenchPagebreak = (label: string) =>
 async function spokenPagebreak(format: "plain" | "ssml", inline: boolean) {
   const utterances = await extractUtterances(frenchPagebreak("cinq"), {
     format,
+    language: "always",
     contextualize: ["pagebreak"],
     interruptions: inline ? { pagebreak: "inline" } : {},
   });
@@ -76,11 +77,17 @@ test("a contextualized label in another language than the catalog's keeps its tr
   ]);
 });
 
-test("an inline contextualized label in another language than the catalog's ends before the sentence resumes", async (t) => {
-  t.deepEqual(await spokenPagebreak("plain", true), [
-    ["Avant", "fr"],
-    ["Pagebreak.", "en"],
-    ["cinq. après.", "fr"],
-  ]);
-  t.deepEqual(await spokenPagebreak("ssml", true), [['Avant <lang xml:lang="en">Pagebreak.</lang> cinq. après.', "fr"]]);
+test("an inline contextualized label in another language than the catalog's keeps its trailing period where it stands", async (t) => {
+  for (const format of ["plain", "ssml"] as const) {
+    t.deepEqual(
+      await spokenPagebreak(format, true),
+      [
+        ["Avant", "fr"],
+        ["Pagebreak.", "en"],
+        ["cinq.", "fr"],
+        ["après.", "fr"],
+      ],
+      format,
+    );
+  }
 });

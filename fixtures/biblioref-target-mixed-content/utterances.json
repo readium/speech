@@ -38,6 +38,25 @@
         },
         {
           "format": "plain",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
           "language": "always",
           "segmentation": {
             "mode": "sentence"
@@ -53,6 +72,27 @@
         },
         {
           "format": "plain",
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
           "language": "block-level",
           "segmentation": {
             "mode": "sentence"
@@ -61,6 +101,27 @@
         {
           "format": "plain",
           "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          },
           "segmentation": {
             "mode": "sentence",
             "reconstruct": true
@@ -73,7 +134,11 @@
           "language": "en"
         },
         {
-          "plain": "Author Title. Year",
+          "plain": "Author Title.",
+          "language": "en"
+        },
+        {
+          "plain": "Year",
           "language": "en"
         },
         {
@@ -295,119 +360,6 @@
       "utterances": [
         {
           "plain": "See 1.",
-          "language": "en"
-        },
-        {
-          "plain": "Author Title.",
-          "language": "en"
-        },
-        {
-          "plain": "Year",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "See 1 Author Title. Year.",
-          "language": "en"
-        },
-        {
-          "plain": "Author Title. Year",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "See 1 Author Title. Year.",
           "language": "en"
         },
         {
@@ -425,6 +377,13 @@
         {
           "format": "plain",
           "language": "none"
+        },
+        {
+          "format": "plain",
+          "language": "none",
+          "interruptions": {
+            "biblioref": "inline"
+          }
         }
       ],
       "utterances": [
@@ -455,6 +414,27 @@
             "mode": "sentence",
             "reconstruct": true
           }
+        },
+        {
+          "format": "plain",
+          "language": "none",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "language": "none",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
@@ -462,7 +442,10 @@
           "plain": "See 1."
         },
         {
-          "plain": "Author Title. Year"
+          "plain": "Author Title."
+        },
+        {
+          "plain": "Year"
         },
         {
           "plain": "Author Title."
@@ -555,61 +538,6 @@
       "utterances": [
         {
           "plain": "See 1."
-        },
-        {
-          "plain": "Author Title."
-        },
-        {
-          "plain": "Year"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "language": "none",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "See 1 Author Title. Year."
-        },
-        {
-          "plain": "Author Title. Year"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "language": "none",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "language": "none",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "See 1 Author Title. Year."
         },
         {
           "plain": "Author Title."
@@ -632,6 +560,15 @@
           "contextualize": [
             "biblioref"
           ],
+          "interruptions": {
+            "biblioref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
           "language": "always"
         },
         {
@@ -639,7 +576,27 @@
           "contextualize": [
             "biblioref"
           ],
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
           "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          }
         }
       ],
       "utterances": [
@@ -683,6 +640,31 @@
           "contextualize": [
             "biblioref"
           ],
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
           "language": "always",
           "segmentation": {
             "mode": "sentence"
@@ -704,6 +686,33 @@
           "contextualize": [
             "biblioref"
           ],
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
           "language": "block-level",
           "segmentation": {
             "mode": "sentence"
@@ -715,6 +724,33 @@
             "biblioref"
           ],
           "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          },
           "segmentation": {
             "mode": "sentence",
             "reconstruct": true
@@ -728,146 +764,6 @@
         },
         {
           "plain": "Bibliographic reference. Author Title. Year",
-          "language": "en"
-        },
-        {
-          "plain": "Author Title.",
-          "language": "en"
-        },
-        {
-          "plain": "Year",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "See 1 Bibliographic reference. Author Title. Year.",
-          "language": "en"
-        },
-        {
-          "plain": "Author Title. Year",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "See 1 Bibliographic reference. Author Title. Year.",
           "language": "en"
         },
         {
@@ -888,6 +784,16 @@
             "biblioref"
           ],
           "language": "none"
+        },
+        {
+          "format": "plain",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "none",
+          "interruptions": {
+            "biblioref": "inline"
+          }
         }
       ],
       "utterances": [
@@ -924,47 +830,7 @@
             "mode": "sentence",
             "reconstruct": true
           }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "See 1."
         },
-        {
-          "plain": "Bibliographic reference. Author Title. Year"
-        },
-        {
-          "plain": "Author Title."
-        },
-        {
-          "plain": "Year"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "none",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "See 1 Bibliographic reference. Author Title. Year."
-        },
-        {
-          "plain": "Author Title. Year"
-        }
-      ]
-    },
-    {
-      "options": [
         {
           "format": "plain",
           "contextualize": [
@@ -995,7 +861,10 @@
       ],
       "utterances": [
         {
-          "plain": "See 1 Bibliographic reference. Author Title. Year."
+          "plain": "See 1."
+        },
+        {
+          "plain": "Bibliographic reference. Author Title. Year"
         },
         {
           "plain": "Author Title."
@@ -1043,6 +912,25 @@
         },
         {
           "format": "ssml",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
           "language": "always",
           "segmentation": {
             "mode": "sentence"
@@ -1058,6 +946,27 @@
         },
         {
           "format": "ssml",
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
           "language": "block-level",
           "segmentation": {
             "mode": "sentence"
@@ -1066,6 +975,27 @@
         {
           "format": "ssml",
           "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          },
           "segmentation": {
             "mode": "sentence",
             "reconstruct": true
@@ -1078,7 +1008,11 @@
           "language": "en"
         },
         {
-          "ssml": "Author Title. Year",
+          "ssml": "Author Title.",
+          "language": "en"
+        },
+        {
+          "ssml": "Year",
           "language": "en"
         },
         {
@@ -1300,119 +1234,6 @@
       "utterances": [
         {
           "ssml": "See 1.",
-          "language": "en"
-        },
-        {
-          "ssml": "Author Title.",
-          "language": "en"
-        },
-        {
-          "ssml": "Year",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "See 1 Author Title. Year.",
-          "language": "en"
-        },
-        {
-          "ssml": "Author Title. Year",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "See 1 Author Title. Year.",
           "language": "en"
         },
         {
@@ -1430,6 +1251,13 @@
         {
           "format": "ssml",
           "language": "none"
+        },
+        {
+          "format": "ssml",
+          "language": "none",
+          "interruptions": {
+            "biblioref": "inline"
+          }
         }
       ],
       "utterances": [
@@ -1460,6 +1288,27 @@
             "mode": "sentence",
             "reconstruct": true
           }
+        },
+        {
+          "format": "ssml",
+          "language": "none",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "language": "none",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
         }
       ],
       "utterances": [
@@ -1467,7 +1316,10 @@
           "ssml": "See 1."
         },
         {
-          "ssml": "Author Title. Year"
+          "ssml": "Author Title."
+        },
+        {
+          "ssml": "Year"
         },
         {
           "ssml": "Author Title."
@@ -1560,61 +1412,6 @@
       "utterances": [
         {
           "ssml": "See 1."
-        },
-        {
-          "ssml": "Author Title."
-        },
-        {
-          "ssml": "Year"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "language": "none",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "See 1 Author Title. Year."
-        },
-        {
-          "ssml": "Author Title. Year"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "language": "none",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "language": "none",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "See 1 Author Title. Year."
         },
         {
           "ssml": "Author Title."
@@ -1637,6 +1434,15 @@
           "contextualize": [
             "biblioref"
           ],
+          "interruptions": {
+            "biblioref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
           "language": "always"
         },
         {
@@ -1644,7 +1450,27 @@
           "contextualize": [
             "biblioref"
           ],
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
           "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          }
         }
       ],
       "utterances": [
@@ -1688,6 +1514,31 @@
           "contextualize": [
             "biblioref"
           ],
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
           "language": "always",
           "segmentation": {
             "mode": "sentence"
@@ -1709,6 +1560,33 @@
           "contextualize": [
             "biblioref"
           ],
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "always",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
           "language": "block-level",
           "segmentation": {
             "mode": "sentence"
@@ -1720,6 +1598,33 @@
             "biblioref"
           ],
           "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "block-level",
+          "interruptions": {
+            "biblioref": "inline"
+          },
           "segmentation": {
             "mode": "sentence",
             "reconstruct": true
@@ -1733,146 +1638,6 @@
         },
         {
           "ssml": "Bibliographic reference. Author Title. Year",
-          "language": "en"
-        },
-        {
-          "ssml": "Author Title.",
-          "language": "en"
-        },
-        {
-          "ssml": "Year",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "See 1 Bibliographic reference. Author Title. Year.",
-          "language": "en"
-        },
-        {
-          "ssml": "Author Title. Year",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "always",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "block-level",
-          "interruptions": {
-            "biblioref": "inline"
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "See 1 Bibliographic reference. Author Title. Year.",
           "language": "en"
         },
         {
@@ -1893,6 +1658,16 @@
             "biblioref"
           ],
           "language": "none"
+        },
+        {
+          "format": "ssml",
+          "contextualize": [
+            "biblioref"
+          ],
+          "language": "none",
+          "interruptions": {
+            "biblioref": "inline"
+          }
         }
       ],
       "utterances": [
@@ -1929,47 +1704,7 @@
             "mode": "sentence",
             "reconstruct": true
           }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "See 1."
         },
-        {
-          "ssml": "Bibliographic reference. Author Title. Year"
-        },
-        {
-          "ssml": "Author Title."
-        },
-        {
-          "ssml": "Year"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "contextualize": [
-            "biblioref"
-          ],
-          "language": "none",
-          "interruptions": {
-            "biblioref": "inline"
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "See 1 Bibliographic reference. Author Title. Year."
-        },
-        {
-          "ssml": "Author Title. Year"
-        }
-      ]
-    },
-    {
-      "options": [
         {
           "format": "ssml",
           "contextualize": [
@@ -2000,7 +1735,10 @@
       ],
       "utterances": [
         {
-          "ssml": "See 1 Bibliographic reference. Author Title. Year."
+          "ssml": "See 1."
+        },
+        {
+          "ssml": "Bibliographic reference. Author Title. Year"
         },
         {
           "ssml": "Author Title."

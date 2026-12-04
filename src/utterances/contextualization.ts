@@ -1,26 +1,24 @@
 import { ssmlAttrEscape, ssmlTextEscape } from "@readium/helpers";
 import type { GuidedNavigationObject } from "@readium/shared";
 import type { GndRole } from "@readium/guided-navigation";
-import { extractLangRegionFromBCP47 } from "../utils/language.js";
-import { languageFor } from "./language.js";
+import { languageFor, prefixLanguages } from "./language.js";
 import { resolveNodeLocate, subLocateFor } from "./locate.js";
-import { descriptionLanguageOf, descriptionOf, nodeText } from "./nodeFields.js";
+import { descriptionOf, nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
-import { setQuotedSpan } from "./sourceSpans.js";
+import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
 import { splitOnLangTags } from "./text.js";
-import { computeTableStructure, plainTextOf, spokenDescriptionOf } from "./tableStructure.js";
-import { formatDescription, formatEntryText, push } from "./utteranceOutput.js";
+import { computeTableStructure } from "./tableStructure.js";
+import { captionReadsName, childPrintingName, labelLanguageOf, nameLocate, nameReplacesText } from "./names.js";
+import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
 import type { Piece } from "./piece.js";
 
 // `variantKey`, when given, picks a nested named-variant leaf (e.g.
-// `audio.inline.labelled`); falls back to `base` itself when that specific
-// variant isn't defined there (a plain-string entry like `table.block.end`
-// ignores variantKey entirely).
+// `audio.inline.labelled`); a plain-string entry like `table.block.end`
+// ignores variantKey entirely, and an entry without that variant says nothing.
 export function resolveEntryText(ctx: WalkContext, base: string, variantKey?: string, params?: Record<string, string>): string | undefined {
-  const variantPath = variantKey ? `${base}.${variantKey}` : undefined;
-  if (variantPath && ctx.i18n.exists(variantPath)) return ctx.i18n.t(variantPath, params);
-  if (ctx.i18n.exists(base)) return ctx.i18n.t(base, params);
+  if (variantKey && ctx.i18n.exists(`${base}.${variantKey}`)) return ctx.i18n.t(`${base}.${variantKey}`, params);
+  if (typeof ctx.i18n.t(base, { returnObjects: true }) === "string" && ctx.i18n.exists(base)) return ctx.i18n.t(base, params);
   return undefined;
 }
 
@@ -42,25 +40,24 @@ export function isDroppedByAnotherRole(role: GndRole, roles: GndRole[], ctx: Wal
 
 // Narrows utterance's offsets/locate to quoteText, spoken at `at` of its text, if it is.
 // Leaves `synthetic` alone — that also gates sentence-splitting/merging.
-export function scopeToQuote(utterance: Piece, at: number | undefined, quoteText: string, node: GuidedNavigationObject, ctx: WalkContext): void {
+function scopeToQuote(utterance: Piece, at: number | undefined, quoteText: string, node: GuidedNavigationObject, ctx: WalkContext): void {
   if (at === undefined || at < 0) return;
   const resolved = resolveNodeLocate(node, ctx.ancestorChains);
   if (!resolved) return;
-  setQuotedSpan(utterance, node, quoteText, at);
-  utterance.locate = resolved.own ? resolved.ref : subLocateFor(resolved.ref, { highlight: quoteText });
+  setQuotedSpan(utterance, node, quoteText, at, ctx);
+  utterance.locate = nameReplacesText(node) ? nameLocate(node, ctx) : resolved.own ? resolved.ref : subLocateFor(resolved.ref, { highlight: quoteText });
 }
 
-// `value` is always real DOM text, scoped to the node's own content. `description` is scoped as a quote within the node only for figure/table.
+// `value` is always real DOM text, scoped to the node's own content. `name` is scoped as a quote within the child printing it, if any.
 function scopeToOwnValue(
   utterance: Piece,
   entry: { base: string; variantKey?: string },
   node: GuidedNavigationObject,
   ctx: WalkContext,
-  role: string,
   params?: Record<string, string>,
 ): void {
   const value = params?.value;
-  if (value !== undefined && value === plainTextOf(node)) {
+  if (value !== undefined && value === spokenOwnTextOf(node)) {
     // Language reflects the node's own real text regardless of whether a
     // locate can be computed — a node with no textref still lost its language otherwise.
     const language = languageFor(nodeText(node.text)?.language, ctx);
@@ -69,10 +66,10 @@ function scopeToOwnValue(
     scopeToQuote(utterance, paramAt(ctx, entry, params, "value"), value, node, ctx);
     return;
   }
-  const description = params?.description;
-  if (description !== undefined && description === descriptionOf(node) && (role === "figure" || role === "table")) {
-    scopeToQuote(utterance, paramAt(ctx, entry, params, "description"), description, node, ctx);
-  }
+  const name = params?.name;
+  if (name === undefined || name !== nameOf(node)) return;
+  const printing = childPrintingName(name, node, ctx);
+  if (printing) scopeToQuote(utterance, paramAt(ctx, entry, params, "name"), name, printing, ctx);
 }
 
 // Speaks `role`'s catalog entry for this `phase`: `inline` only has
@@ -90,15 +87,19 @@ export function pushRoleContextualization(
   params?: Record<string, string>,
 ): void {
   if (!isRoleContextualized(role, ctx)) return;
-  const isBlock = ctx.i18n.exists(`${role}.block.start`) || ctx.i18n.exists(`${role}.block.end`);
-  if (isBlock && ctx.contextualizationShapes[role] !== "inline") {
+  if (readsBlock(role, ctx)) {
     const base = phase === "before" ? `${role}.block.start` : `${role}.block.end`;
-    push(out, node, entryUtterances(base, variantKey, params, node, role, ctx));
+    push(out, node, entryUtterances(base, variantKey, params, node, ctx));
     return;
   }
   if (phase === "before") {
-    push(out, node, entryUtterances(`${role}.inline`, variantKey, params, node, role, ctx));
+    push(out, node, entryUtterances(`${role}.inline`, variantKey, params, node, ctx));
   }
+}
+
+function readsBlock(role: string, ctx: WalkContext): boolean {
+  const isBlock = ctx.i18n.exists(`${role}.block.start`) || ctx.i18n.exists(`${role}.block.end`);
+  return isBlock && ctx.contextualizationShapes[role] !== "inline";
 }
 
 const paramMarker = "\u0000";
@@ -109,51 +110,68 @@ function paramAt(ctx: WalkContext, entry: { base: string; variantKey?: string },
   return at === undefined || at === -1 ? undefined : at;
 }
 
-// An entry holding the node's description in another primary language than the catalog's wraps it in a `<lang>`
-// in SSML, and is split around it in plain text; in the same one, it's a single utterance in the description's tag.
+// Whether the entry `role` speaks before `node` says its name: a custom one may leave it out, to be read on its own.
+export function entryReadsName(role: string, node: GuidedNavigationObject, ctx: WalkContext): boolean {
+  const { variantKey, params } = contextualizationParamsFor(role, node, ctx);
+  const base = readsBlock(role, ctx) ? `${role}.block.start` : `${role}.inline`;
+  return paramAt(ctx, { base, variantKey }, params, "name") !== undefined;
+}
+
+// With inline language changes honored, an entry quoting the node's name or description in that text's language (see
+// `labelLanguageOf()`): as an inline language change in content, in a `<lang>` in SSML, its own utterance in plain text.
+// Undefined when the two languages agree.
+function labelInLanguage(
+  text: string,
+  entry: { base: string; variantKey?: string },
+  params: Record<string, string> | undefined,
+  key: "name" | "description",
+  node: GuidedNavigationObject,
+  ctx: WalkContext,
+): Piece[] | undefined {
+  const label = params?.[key];
+  if (ctx.language !== "always" || label === undefined || label !== (key === "name" ? nameOf(node) : descriptionOf(node))) return undefined;
+  const declared = labelLanguageOf(label, node, ctx);
+  const language = languageFor(declared, ctx);
+  if (!language || prefixLanguages(language, ctx.contextualizationLanguage)) return undefined;
+  const parts = resolveEntryText(ctx, entry.base, entry.variantKey, { ...params, [key]: paramMarker })?.split(paramMarker);
+  if (!parts || parts.length < 2) return undefined;
+  const ssml = parts.map((part) => ssmlTextEscape(part)).join(`<lang xml:lang="${ssmlAttrEscape(language)}">${ssmlTextEscape(label)}</lang>`);
+  if (ctx.format === "ssml") {
+    const utterance = formatEntryText(text, ctx);
+    utterance.ssml = ssml;
+    scopeToOwnValue(utterance, entry, node, ctx, params);
+    return [utterance];
+  }
+  const printing = childPrintingName(label, node, ctx);
+  return splitOnLangTags(ssml, ctx.contextualizationLanguage).map((segment) => {
+    if (segment.language !== language) return formatEntryText(segment.plain, ctx);
+    const own = formatContentText(segment.plain, ctx, declared);
+    if (printing) scopeToQuote(own, segment.plain.indexOf(label), label, printing, ctx);
+    return own;
+  });
+}
+
 function entryUtterances(
   base: string,
   variantKey: string | undefined,
   params: Record<string, string> | undefined,
   node: GuidedNavigationObject,
-  role: string,
   ctx: WalkContext,
 ): Piece[] {
   const text = resolveEntryText(ctx, base, variantKey, params);
   if (!text) return [];
-  const description = params?.description;
-  const language =
-    ctx.language !== "none" && description !== undefined && description === descriptionOf(node)
-      ? languageFor(descriptionLanguageOf(node), ctx)
-      : undefined;
-  const parts = language ? resolveEntryText(ctx, base, variantKey, { ...params, description: paramMarker })?.split(paramMarker) : undefined;
-  if (!language || !parts || parts.length < 2) {
-    const utterance = formatEntryText(text, ctx);
-    scopeToOwnValue(utterance, { base, variantKey }, node, ctx, role, params);
-    return [utterance];
-  }
-  if (extractLangRegionFromBCP47(language)[0] === extractLangRegionFromBCP47(ctx.contextualizationLanguage)[0]) {
-    const utterance = formatEntryText(text, ctx);
-    utterance.language = language;
-    scopeToOwnValue(utterance, { base, variantKey }, node, ctx, role, params);
-    return [utterance];
-  }
-  const wrapped = `<lang xml:lang="${ssmlAttrEscape(language)}">${ssmlTextEscape(description!)}</lang>`;
-  const ssml = parts.map((part) => ssmlTextEscape(part)).join(wrapped);
-  if (ctx.format === "ssml") {
-    const utterance = formatEntryText(text, ctx);
-    utterance.ssml = ssml;
-    scopeToOwnValue(utterance, { base, variantKey }, node, ctx, role, params);
-    return [utterance];
-  }
-  // Split like inline `<lang>` spans in content, punctuation closing the description staying with it.
-  return splitOnLangTags(ssml, ctx.contextualizationLanguage).map((segment) => {
-    if (segment.language !== language) return formatEntryText(segment.plain, ctx);
-    const own = formatDescription(segment.plain, node, ctx);
-    // The segment holds only the description and the punctuation around it moved in from the entry.
-    if (role === "figure" || role === "table") scopeToQuote(own, segment.plain.indexOf(description!), description!, node, ctx);
-    return own;
-  });
+  const split = labelInLanguage(text, { base, variantKey }, params, "name", node, ctx);
+  if (split) return split;
+  const utterance = formatEntryText(text, ctx);
+  scopeToOwnValue(utterance, { base, variantKey }, node, ctx, params);
+  return [utterance];
+}
+
+// A node's description, through the catalog's `accessibleDescription` entry when its node is contextualized.
+export function descriptionUtterance(description: string, node: GuidedNavigationObject, contextualized: boolean, ctx: WalkContext): Piece[] {
+  const text = contextualized ? resolveEntryText(ctx, "accessibleDescription", undefined, { description }) : undefined;
+  if (text === undefined) return [formatContentText(description, ctx, labelLanguageOf(description, node, ctx))];
+  return labelInLanguage(text, { base: "accessibleDescription" }, { description }, "description", node, ctx) ?? [formatEntryText(text, ctx)];
 }
 
 // Falls back to the bare number when the catalog has no `parts` entry.
@@ -165,19 +183,19 @@ export function resolvePluralPart(ctx: WalkContext, role: string, name: string, 
 type ContextualizationParams = { variantKey?: string; params?: Record<string, string> };
 type ContextualizationParamsProvider = (node: GuidedNavigationObject, ctx: WalkContext) => ContextualizationParams;
 
-// Any node with a `description` gets `{{ description }}` interpolated,
-// whatever its role, plus a labelled/unlabelled variant a catalog entry can opt into.
-function genericDescriptionParams(node: GuidedNavigationObject): ContextualizationParams {
-  const description = spokenDescriptionOf(node);
-  if (description === undefined) return { variantKey: "unlabelled" };
-  return { variantKey: "labelled", params: { description } };
+// Any node with a `name` gets `{{ name }}` interpolated,
+// whatever its role, plus a labelled/unlabelled/captioned variant a catalog entry can opt into.
+function genericNameParams(node: GuidedNavigationObject, ctx: WalkContext): ContextualizationParams {
+  const name = nameOf(node);
+  if (name === undefined) return { variantKey: "unlabelled" };
+  return { variantKey: captionReadsName(name, node, ctx) ? "captioned" : "labelled", params: { name } };
 }
 
 function cellOrRowheaderParams(node: GuidedNavigationObject, ctx: WalkContext): ContextualizationParams {
   const header = ctx.tableCellHeaders.get(node);
   return {
     variantKey: header !== undefined ? "withHeader" : "withoutHeader",
-    params: { header: header ?? "", value: plainTextOf(node) },
+    params: { header: header ?? "", value: spokenOwnTextOf(node) },
   };
 }
 
@@ -200,9 +218,9 @@ const builtInContextualizationParamProviders: Partial<Record<GndRole, Contextual
   rowheader: cellOrRowheaderParams,
 };
 
-// Layers generic description params, then structural params, then the caller's own — later wins per key.
+// Layers generic name params, then structural params, then the caller's own — later wins per key.
 export function contextualizationParamsFor(role: string, node: GuidedNavigationObject, ctx: WalkContext): ContextualizationParams {
-  const generic = genericDescriptionParams(node);
+  const generic = genericNameParams(node, ctx);
   let variantKey = generic.variantKey;
   let params = generic.params;
   const structural = builtInContextualizationParamProviders[role]?.(node, ctx);

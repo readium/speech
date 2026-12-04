@@ -4423,7 +4423,14 @@
       ],
       "utterances": [
         {
-          "plain": "Text \"Note.\" here.",
+          "plain": "Text",
+          "language": "en"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "here.",
           "language": "en"
         }
       ]
@@ -6066,7 +6073,13 @@
       ],
       "utterances": [
         {
-          "plain": "Text \"Note.\" here."
+          "plain": "Text"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "here."
         }
       ]
     },
@@ -6989,7 +7002,15 @@
       ],
       "utterances": [
         {
-          "plain": "Text \"Start of the footnote. Note. End of the footnote.\" here.",
+          "plain": "Text",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "here.",
           "language": "en"
         }
       ]
@@ -7319,7 +7340,13 @@
       ],
       "utterances": [
         {
-          "plain": "Text \"Start of the footnote. Note. End of the footnote.\" here."
+          "plain": "Text"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "here."
         }
       ]
     },
@@ -11746,7 +11773,14 @@
       ],
       "utterances": [
         {
-          "ssml": "Text \"Note.\" here.",
+          "ssml": "Text",
+          "language": "en"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "here.",
           "language": "en"
         }
       ]
@@ -13389,7 +13423,13 @@
       ],
       "utterances": [
         {
-          "ssml": "Text \"Note.\" here."
+          "ssml": "Text"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "here."
         }
       ]
     },
@@ -14312,7 +14352,15 @@
       ],
       "utterances": [
         {
-          "ssml": "Text \"Start of the footnote. Note. End of the footnote.\" here.",
+          "ssml": "Text",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "here.",
           "language": "en"
         }
       ]
@@ -14642,7 +14690,13 @@
       ],
       "utterances": [
         {
-          "ssml": "Text \"Start of the footnote. Note. End of the footnote.\" here."
+          "ssml": "Text"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "here."
         }
       ]
     }

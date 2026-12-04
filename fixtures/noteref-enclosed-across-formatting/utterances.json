@@ -4423,7 +4423,14 @@
       ],
       "utterances": [
         {
-          "plain": "Text (Note.) after.",
+          "plain": "Text",
+          "language": "en"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "after.",
           "language": "en"
         }
       ]
@@ -6066,7 +6073,13 @@
       ],
       "utterances": [
         {
-          "plain": "Text (Note.) after."
+          "plain": "Text"
+        },
+        {
+          "plain": "Note."
+        },
+        {
+          "plain": "after."
         }
       ]
     },
@@ -6989,7 +7002,15 @@
       ],
       "utterances": [
         {
-          "plain": "Text (Start of the footnote. Note. End of the footnote.) after.",
+          "plain": "Text",
+          "language": "en"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "plain": "after.",
           "language": "en"
         }
       ]
@@ -7319,7 +7340,13 @@
       ],
       "utterances": [
         {
-          "plain": "Text (Start of the footnote. Note. End of the footnote.) after."
+          "plain": "Text"
+        },
+        {
+          "plain": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "plain": "after."
         }
       ]
     },
@@ -11746,7 +11773,14 @@
       ],
       "utterances": [
         {
-          "ssml": "Text (Note.<emphasis>)</emphasis> after.",
+          "ssml": "Text",
+          "language": "en"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "after.",
           "language": "en"
         }
       ]
@@ -13389,7 +13423,13 @@
       ],
       "utterances": [
         {
-          "ssml": "Text (Note.<emphasis>)</emphasis> after."
+          "ssml": "Text"
+        },
+        {
+          "ssml": "Note."
+        },
+        {
+          "ssml": "after."
         }
       ]
     },
@@ -14312,7 +14352,15 @@
       ],
       "utterances": [
         {
-          "ssml": "Text (Start of the footnote. Note. End of the footnote.<emphasis>)</emphasis> after.",
+          "ssml": "Text",
+          "language": "en"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote.",
+          "language": "en"
+        },
+        {
+          "ssml": "after.",
           "language": "en"
         }
       ]
@@ -14642,7 +14690,13 @@
       ],
       "utterances": [
         {
-          "ssml": "Text (Start of the footnote. Note. End of the footnote.<emphasis>)</emphasis> after."
+          "ssml": "Text"
+        },
+        {
+          "ssml": "Start of the footnote. Note. End of the footnote."
+        },
+        {
+          "ssml": "after."
         }
       ]
     }

@@ -10,13 +10,20 @@ import type { SourceTrace } from "./walkContext.js";
 // How a piece meets the previous one: touching it with no space, or spaced from it, whatever punctuation meets there.
 export type PieceSpacing = "touching" | "spaced" | undefined;
 
-// A piece of a sentence around its footnotes, pagebreaks or abbreviation aliases, left unmerged for sentence segmentation:
-// `inline` inside the sentence holding it, `after` right after it, `alias` where it falls, never cut.
+// A piece of a node's text around its interruptions or abbreviation aliases, left unmerged for sentence segmentation:
+// an `alias` where it falls, never cut.
 export interface Placement {
   node: GuidedNavigationObject;
-  kind?: "inline" | "after" | "alias";
+  kind?: "alias";
   // On an inline alias: the plain text it replaces, segmented in its place.
   abbreviation?: string;
+}
+
+// An interruption in `node`'s text, read as its own utterances where it stands (`inline`)
+// or after the sentence or node holding it (`after`). One object per occurrence.
+export interface InterruptionTag {
+  kind: "inline" | "after";
+  node: GuidedNavigationObject;
 }
 
 // The elements of its node's SSML open around a piece cut from it: at its start and end,
@@ -41,10 +48,12 @@ export interface Piece {
   synthetic?: boolean;
   blockStart?: boolean;
   placement?: Placement;
+  // The interruptions it's read in, outermost first.
+  interruptions?: InterruptionTag[];
   spacing?: PieceSpacing;
   // Set on an `ssml` slice whose elements open or close outside it.
   tags?: PieceTags;
-  // The language declared around the placeholder it's inserted at.
+  // The language of the text it's read inside (see `readInside()`).
   enclosingLanguage?: string;
   // The aria-substituted or alias locate of its leading/trailing text, never quote-searchable.
   edgeLocates?: { leading?: LocatorOptions; trailing?: LocatorOptions };

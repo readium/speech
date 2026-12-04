@@ -4,7 +4,7 @@ import type { GndRole } from "@readium/guided-navigation";
 import type { LocatorOptions } from "../decorator/createLocator.js";
 import { builtInSubstitutions } from "./builtInSubstitutions.js";
 import { nodeRoles } from "./nodeFields.js";
-import { catalogLocale, contextualizationsForLocale } from "./contextualizations.js";
+import { contextualizationsForLocale, defaultContextualizations } from "./contextualizations.js";
 import { segmentSentences, type SentenceSegmenter } from "./sentenceSegmenter.js";
 import type {
   ContextualizationEntry,
@@ -18,7 +18,6 @@ import type {
 } from "./types.js";
 import {
   interruptionRoles,
-  descriptionFoldingRoles,
   valueFoldingRoles,
   contentlessRoles,
   textReferenceRoles,
@@ -28,7 +27,7 @@ import {
 export interface WalkContext {
   // Backs only `resolvePluralPart()`'s `<role>.parts.<name>` lookups.
   i18n: i18n;
-  // The language of `i18n`'s catalog, which every contextualization is spoken in.
+  // `contextualizationLocale`, which every contextualization is spoken in, shipped or not.
   contextualizationLanguage: string;
   skip: ReadonlySet<GndRole>;
   contextualize: ReadonlySet<GndRole>;
@@ -65,7 +64,6 @@ export interface WalkContext {
 export type SourceTrace = (GuidedNavigationObject | [GuidedNavigationObject, GuidedNavigationObject] | undefined)[];
 
 export const interruptionRoleSet: ReadonlySet<GndRole> = new Set(interruptionRoles);
-export const descriptionFoldingRoleSet: ReadonlySet<GndRole> = new Set(descriptionFoldingRoles);
 export const valueFoldingRoleSet: ReadonlySet<GndRole> = new Set(valueFoldingRoles);
 export const contentlessRoleSet: ReadonlySet<GndRole> = new Set(contentlessRoles);
 export const textReferenceRoleSet: ReadonlySet<GndRole> = new Set(textReferenceRoles);
@@ -135,13 +133,14 @@ function findBlockTerms(nodes: GuidedNavigationObject[], out = new WeakSet<Guide
 
 export async function makeWalkContext(nodes: GuidedNavigationObject[], options: ExtractUtterancesOptions): Promise<WalkContext> {
   const locale = options.contextualizationLocale ?? "en";
+  // A key the locale's catalog lacks is read from the English one, merged as the caller's wording is.
   const contextualizations = mergeContextualizations(
-    await contextualizationsForLocale(locale),
+    mergeContextualizations(defaultContextualizations, await contextualizationsForLocale(locale)),
     options.contextualization?.contextualizations,
   );
   return {
     i18n: makeContextualizer(locale, contextualizations),
-    contextualizationLanguage: catalogLocale(locale),
+    contextualizationLanguage: locale,
     skip: new Set(options.skip ?? []),
     contextualize: new Set(options.contextualize ?? []),
     contextualizationShapes: options.contextualization?.shapes ?? {},
