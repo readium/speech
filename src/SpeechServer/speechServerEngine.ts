@@ -9,7 +9,7 @@ import { ErrorEventDetail } from "../Fallback/recoverableFailure.js";
 import { EventEmitter } from "../utils/eventEmitter.js";
 import { clampIndex, isIndexInRange } from "../utils/array.js";
 import { clamp } from "../utils/clamp.js";
-import { chunkPlainText, chunkSsmlText, TextChunk } from "./chunkText.js";
+import { chunkPlainText, chunkSsmlText } from "./chunkText.js";
 import { ssmlIndexToPlainIndex, stripSsmlTagsWithMap } from "../utterances/plainText.js";
 import { neutralizeAngleBrackets } from "../utils/text.js";
 import { CanPlayType, selectBitrate, selectFormat, SpeechServerFormatOptions } from "./selectFormat.js";

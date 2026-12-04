@@ -3,18 +3,17 @@ import type { GuidedNavigationObject } from "@readium/shared";
 import type { SourceTrace, WalkContext } from "./walkContext.js";
 import { languageFor, languageRuns } from "./language.js";
 import { mergeUtterances } from "./mergeUtterances.js";
-import { descriptionLanguageOf } from "./nodeFields.js";
 import { encloseOwnTags, type Piece } from "./piece.js";
 
 // Contextualization/label text is always plain (no markup) — formats it
 // per the requested `format`, same as any other utterance.
-export function formatPlain(text: string, ctx: WalkContext): Piece {
+function formatPlain(text: string, ctx: WalkContext): Piece {
   const piece: Piece = ctx.format === "ssml" ? { ssml: ssmlTextEscape(text) } : { plain: text };
   piece.synthetic = true;
   return piece;
 }
 
-// A catalog entry's text, in the catalog's language.
+// A catalog entry's text, in the language the catalog was asked for.
 export function formatEntryText(text: string, ctx: WalkContext): Piece {
   const piece = formatPlain(text, ctx);
   const language = ctx.language === "none" ? languageFor(undefined, ctx) : ctx.contextualizationLanguage;
@@ -22,10 +21,10 @@ export function formatEntryText(text: string, ctx: WalkContext): Piece {
   return piece;
 }
 
-// A node's description, in the language it's declared in.
-export function formatDescription(text: string, node: GuidedNavigationObject, ctx: WalkContext): Piece {
+// Text in `declared`, else the content's language, e.g. a name or description, which GND gives none.
+export function formatContentText(text: string, ctx: WalkContext, declared?: string): Piece {
   const piece = formatPlain(text, ctx);
-  const language = languageFor(descriptionLanguageOf(node), ctx);
+  const language = languageFor(declared, ctx);
   if (language) piece.language = language;
   return piece;
 }

@@ -1,4 +1,4 @@
-import { sameLanguage } from "./language.js";
+import { prefixLanguages } from "./language.js";
 import { pieceText } from "./mergeUtterances.js";
 import type { Piece } from "./piece.js";
 import { detectGenuineJoins } from "./sentenceReconstruction.js";
@@ -11,7 +11,7 @@ export async function sentenceContinuations(pieces: Piece[], ctx: WalkContext): 
   const isLanguageCut = (i: number): boolean => {
     const prev = pieces[i - 1];
     const piece = pieces[i];
-    return !piece.blockStart && !sameLanguage(prev.language, piece.language) && !!pieceText(prev, ctx).trim() && !!pieceText(piece, ctx).trim();
+    return !piece.blockStart && !prefixLanguages(prev.language, piece.language) && !!pieceText(prev, ctx).trim() && !!pieceText(piece, ctx).trim();
   };
   for (let start = 0; start < pieces.length; ) {
     let end = start + 1;

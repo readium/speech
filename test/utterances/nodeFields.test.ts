@@ -35,10 +35,14 @@ test("a node's root speak is unwrapped in its utterance, its language spoken", a
       children: [{ id: "pb", role: ["pagebreak"], text: { plain: "5" } }],
     })!,
   ];
-  const utterances = await extractUtterances(gnd, { format: "ssml", interruptions: { pagebreak: "inline" } });
+  const utterances = await extractUtterances(gnd, { format: "ssml", language: "always", interruptions: { pagebreak: "inline" } });
   t.deepEqual(
     utterances.map((u) => [u.ssml, u.language]),
-    [['<emphasis>Bonjour <lang xml:lang="en">Page 5</lang> le monde.</emphasis>', "fr"]],
+    [
+      ["<emphasis>Bonjour</emphasis>", "fr"],
+      ["Page 5", "en"],
+      ["<emphasis>le monde.</emphasis>", "fr"],
+    ],
   );
 });
 

@@ -3,13 +3,11 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { JSDOM } from "jsdom";
 import { GuidedNavigationObject } from "@readium/shared";
-import { parseMarkup } from "@readium/guided-navigation";
 import {
   collectRoles,
   fixtureTopLevel,
   maxUtterancesFileBytes,
   optionSpace,
-  parsedInputFixtures,
   roleListsFrom,
   sameJson,
   sortKeysDeep,
@@ -46,9 +44,6 @@ const entries = JSON.parse(readFileSync(path.join(GND_FIXTURES_DIR, "manifest.js
   .sort((a, b) => a.id.localeCompare(b.id));
 
 function loadNodes(entry) {
-  if (parsedInputFixtures.has(entry.id)) {
-    return parseMarkup(readFileSync(path.join(GND_FIXTURES_DIR, entry.dir, entry.files.input), "utf-8"));
-  }
   const gnd = JSON.parse(readFileSync(path.join(GND_FIXTURES_DIR, entry.id, "gnd.json"), "utf-8"));
   return GuidedNavigationObject.deserializeArray(fixtureTopLevel(gnd));
 }

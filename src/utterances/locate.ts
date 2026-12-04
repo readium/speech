@@ -1,11 +1,12 @@
 import type { GuidedNavigationObject } from "@readium/shared";
-import { combineDomRangeTextrefs, decodeTextref, isAriaSubstituted, type DecodedTextref } from "@readium/guided-navigation";
+import { combineDomRangeTextrefs, decodeTextref, type DecodedTextref } from "@readium/guided-navigation";
 import type { LocatorOptions } from "../decorator/createLocator.js";
 import type { ReadiumSpeechUtterance } from "../utterance.js";
 import type { WalkContext } from "./walkContext.js";
 import { toUtterance, type Piece } from "./piece.js";
-import { plainOf, substitutedBareLocate } from "./mergeUtterances.js";
-import { buildOffsets } from "./sourceSpans.js";
+import { plainOf } from "./mergeUtterances.js";
+import { buildOffsets, ownTextLocate, spansOf } from "./sourceSpans.js";
+import { contentChildren } from "./names.js";
 
 // Anchors just `quoteText` within the node via a text-quote, since a
 // character-offset domRange would need its internal text-node layout.
@@ -24,13 +25,17 @@ export function subLocateFor(nodeRef: DecodedTextref, quoteText: string): Locato
 // has no locator of its own.
 // Resolves one node's own locator, falling back through its ancestors
 // (nearest first) when it has no textref of its own — `own: false` then,
-// since the result describes that ancestor's whole extent, not just this node.
+// since the result describes that ancestor's whole extent, not just this node. Never a reference's, from its target,
+// which is printed elsewhere.
 export function resolveNodeLocate(node: GuidedNavigationObject, ancestorChains: Map<GuidedNavigationObject, GuidedNavigationObject[]>): { own: boolean; ref: DecodedTextref } | undefined {
   const ref = decodeTextref(node);
   if (ref) return { own: true, ref };
+  let child = node;
   for (const ancestor of ancestorChains.get(node) ?? []) {
+    if (!contentChildren(ancestor).includes(child)) return undefined;
     const ancestorRef = decodeTextref(ancestor);
     if (ancestorRef) return { own: false, ref: ancestorRef };
+    child = ancestor;
   }
   return undefined;
 }
@@ -56,7 +61,7 @@ export function spanLocate(
 }
 
 // Builds each utterance's `offsets` from its spans, and resolves `locate` for those not given one:
-// a single offset's own, else the source node's, quoted to the utterance's text when it covers only part of it.
+// a single offset's own, else the source node's, quoting the page text it reads when that is only part of it.
 export function attachLocate(pieces: Piece[], ctx: WalkContext): ReadiumSpeechUtterance[] {
   const { ancestorChains } = ctx;
   return pieces.map((u) => {
@@ -77,8 +82,7 @@ export function attachLocate(pieces: Piece[], ctx: WalkContext): ReadiumSpeechUt
     if (!resolved) return result;
     if (u.synthetic) return { ...result, locate: resolved.ref };
     if (offsets.length === 1) return { ...result, locate: offsets[0].locate };
-    const substituted = source && isAriaSubstituted(source) ? substitutedBareLocate(source, ctx) : undefined;
-    const quoted = offsets.length > 0 ? subLocateFor(resolved.ref, text) : preciseLocateFor(resolved, text);
-    return { ...result, locate: substituted ?? quoted };
+    if (offsets.length === 0) return { ...result, locate: preciseLocateFor(resolved, text) };
+    return { ...result, locate: ownTextLocate(spansOf(u, ctx), ctx) ?? subLocateFor(resolved.ref, text) };
   });
 }

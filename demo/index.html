@@ -139,6 +139,42 @@
         <p id="wordHighlightUnavailable" class="read-along-unavailable" role="status" hidden>Word highlighting is not available for this voice, sorry.</p>
       </fieldset>
     </fieldset>
+
+    <fieldset id="interruptionsGroup" class="interruptions-group" disabled>
+      <legend class="read-along-legend">Interruptions</legend>
+      <div class="field">
+        <label for="abbreviationInterruption">Abbreviations:</label>
+        <select id="abbreviationInterruption" data-role="abbreviation">
+          <option value="never">As written</option>
+          <option value="inline">Expanded</option>
+          <option value="after" selected>With their expansion</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="noterefInterruption">Notes:</label>
+        <select id="noterefInterruption" data-role="noteref">
+          <option value="never">Never</option>
+          <option value="inline">Where they are referenced</option>
+          <option value="after" selected>After the sentence</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="glossrefInterruption">Glossary definitions:</label>
+        <select id="glossrefInterruption" data-role="glossref">
+          <option value="never">Never</option>
+          <option value="inline">Where they are referenced</option>
+          <option value="after" selected>After the sentence</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bibliorefInterruption">Bibliographic references:</label>
+        <select id="bibliorefInterruption" data-role="biblioref">
+          <option value="never">Never</option>
+          <option value="inline">Where they are referenced</option>
+          <option value="after" selected>After the sentence</option>
+        </select>
+      </div>
+    </fieldset>
   </div>
 
   <button id="controls-show" class="controls-show" type="button" aria-expanded="true" aria-controls="controls" aria-label="Show settings panel" hidden>

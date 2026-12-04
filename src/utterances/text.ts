@@ -1,6 +1,6 @@
 import { BINDING_PUNCT_CLASS, ssmlTextEscape, startsWithBindingPunct } from "@readium/helpers";
 import type { GuidedNavigationObject } from "@readium/shared";
-import { DROPPED, droppedMask, removeDropped } from "@readium/guided-navigation";
+import { DROPPED, droppedMask } from "@readium/guided-navigation";
 import {
   closeTag,
   commonAncestors,
@@ -27,7 +27,7 @@ export interface ResolvedNodeText {
 }
 
 // The `id` of a `<readium:TAG id="...">` placeholder, `undefined` for any other element.
-function placeholderIdOf(element: SsmlElement): string | undefined {
+export function placeholderIdOf(element: SsmlElement): string | undefined {
   return element.name.startsWith("readium:") ? element.attrs.get("id") : undefined;
 }
 
@@ -544,21 +544,6 @@ function withoutEmptied(nodes: SsmlNode[]): SsmlNode[] {
   });
 }
 
-// The placeholders that a bracket or quote pair encloses alone, as `removeDropped()` finds it.
-export function enclosedPlaceholders(ssml: string, language: string | undefined): Set<string> {
-  const { chars, removed } = dropInText(parseSsml(ssml), () => true, language);
-  const nearest = (k: number, step: number) => {
-    for (let i = k + step; i >= 0 && i < chars.length; i += step) if (chars[i].id === undefined && !/\s/.test(chars[i].char)) return i;
-    return -1;
-  };
-  const enclosed = new Set<string>();
-  chars.forEach(({ id }, k) => {
-    const [before, after] = [nearest(k, -1), nearest(k, 1)];
-    if (id !== undefined && before !== -1 && after !== -1 && removed[before] && removed[after]) enclosed.add(id);
-  });
-  return enclosed;
-}
-
 // The text of `nodes`, each placeholder or abbreviation as one character, and which characters `removeDropped()` takes out.
 function dropInText(nodes: SsmlNode[], isDropped: (id: string) => boolean, language: string | undefined) {
   const chars: { char: string; node?: SsmlText; index?: number; id?: string }[] = [];
@@ -572,11 +557,6 @@ function dropInText(nodes: SsmlNode[], isDropped: (id: string) => boolean, langu
   }
   const removed = droppedMask(chars.map(({ char }) => char).join(""), language);
   return { chars, removed };
-}
-
-// Whether `text`, after a space and a dropped object, keeps that space as `removeDropped()` joins them.
-export function keepsSpaceBefore(text: string, language: string | undefined): boolean {
-  return removeDropped(`x ${DROPPED}${text}`, language).startsWith("x ");
 }
 
 // A placeholder, or a `<sub alias>` with the formatting elements wrapping just it, at `[start, end)` in the source.

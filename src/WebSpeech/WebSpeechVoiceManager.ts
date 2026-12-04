@@ -46,23 +46,9 @@ interface VoiceGroup {
 }
 
 /**
- * Sort order for voices
- */
-type SortOrder = "asc" | "desc";
-
-/**
  * Grouping criteria for voices
  */
 type GroupBy = "languages" | "gender" | "quality" | "region";
-
-/**
- * Sort options for voices
- */
-interface SortOptions {
-  by: GroupBy | "name";
-  order?: SortOrder;
-  preferredLanguages?: string[];
-}
 
 /**
  * Manages Web Speech API voices with enhanced functionality
@@ -544,7 +530,7 @@ export class WebSpeechVoiceManager {
     const voices = getAvailableVoices();
     if (Array.isArray(voices) && voices.length) return Promise.resolve(voices);
 
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       // Calculate iterations from total timeout
       let counter = Math.floor(maxTimeout / interval);
       // Flag to ensure polling only starts once

@@ -62,6 +62,7 @@ A contextualized role gets an announcement from the [contextualization catalog](
 | `credits` | block |  |  | ✓ |
 | `dedication` | inline |  |  | ✓ |
 | `definition` | inline |  |  | ✓ |
+| `description` | inline |  |  | ✓ |
 | `details` | block |  | ✓ | ✓ |
 | `endnotes` | block |  |  | ✓ |
 | `epigraph` | inline |  |  | ✓ |
@@ -108,6 +109,8 @@ A contextualized role gets an announcement from the [contextualization catalog](
 | `tip` | inline |  | ✓ | ✓ |
 | `video` | inline | ✓ | ✓ | ✓ |
 <!-- /generated:contextualized -->
+
+A node's name and description are spoken only when one of its roles is contextualized, so not at `none` (see [Names and descriptions](UtteranceExtraction.md#names-and-descriptions)).
 
 `—`: no catalog entry, so the role stays silent unless one is supplied via [`contextualization.contextualizations`](UtteranceExtraction.md#contextualizationcontextualizations).
 

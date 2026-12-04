@@ -4,7 +4,6 @@ import {
   collectRoles,
   expectedCase,
   fixtureTopLevel,
-  parsedInputFixtures,
   roleListsFrom,
   sameJson,
   stripLocatorDetails,
@@ -701,9 +700,7 @@ async function selectFixture(id) {
     }
   }
 
-  const comparisonInput = parsedInputFixtures.has(id)
-    ? gndActual
-    : GuidedNavigationObject.deserializeArray(fixtureTopLevel(gnd));
+  const comparisonInput = GuidedNavigationObject.deserializeArray(fixtureTopLevel(gnd));
   currentFixture = {
     gndActual,
     comparisonInput,

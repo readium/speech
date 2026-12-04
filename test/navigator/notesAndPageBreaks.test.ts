@@ -27,7 +27,6 @@ async function queue(preset: "few" | "most", notes: Interruption, pageBreaks: In
 // "most" contextualizes footnotes and page breaks, "few" doesn't.
 const note = { few: "The note.", most: "Start of the footnote. The note. End of the footnote." };
 const pageBreak = { few: "Page 5", most: "Pagebreak. Page 5." };
-const inlinePageBreak = { few: "Second Page 5 breaks.", most: "Second Pagebreak. Page 5. breaks." };
 
 for (const preset of ["few", "most"] as const) {
   test(`'${preset}': never drops notes and page breaks, keeping the preset`, async (t) => {
@@ -36,10 +35,14 @@ for (const preset of ["few", "most"] as const) {
     t.deepEqual(plain, ["First with a note here.", "Second breaks.", "Next paragraph."]);
   });
 
-  test(`'${preset}': inline speaks them inside their sentence`, async (t) => {
+  test(`'${preset}': inline speaks them where they stand, cutting their sentence`, async (t) => {
     t.deepEqual((await queue(preset, "inline", "inline")).plain, [
-      `First with a note ${note[preset]} here.`,
-      inlinePageBreak[preset],
+      "First with a note",
+      note[preset],
+      "here.",
+      "Second",
+      pageBreak[preset],
+      "breaks.",
       "Next paragraph.",
     ]);
   });

@@ -1,9 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "fs";
 import { GuidedNavigationObject } from "@readium/shared";
-import { parseMarkup } from "@readium/guided-navigation";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
-import { fixtureTopLevel, parsedInputFixtures } from "../scripts/fixtureCases.js";
+import { fixtureTopLevel } from "../scripts/fixtureCases.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -60,9 +59,6 @@ export function loadManifest(): FixtureManifestEntry[] {
  */
 export function loadFixture(entry: FixtureManifestEntry): LoadedFixture {
   const utterances: UtterancesFile = JSON.parse(readFileSync(join(fixturesDir, entry.id, "utterances.json"), "utf-8"));
-  if (parsedInputFixtures.has(entry.id)) {
-    return { gnd: parseMarkup(readFileSync(join(gndFixturesDir, entry.dir, entry.files.input), "utf-8")), utterances };
-  }
   const gndJson = JSON.parse(readFileSync(join(gndFixturesDir, entry.id, "gnd.json"), "utf-8"));
   return { gnd: GuidedNavigationObject.deserializeArray(fixtureTopLevel(gndJson))!, utterances };
 }

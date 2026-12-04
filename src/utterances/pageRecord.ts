@@ -47,7 +47,7 @@ const isSpace = (char: string) => /\s/.test(char);
 type OnPage = Exclude<PageRun, { offPage: true }>;
 
 // The text as printed: each block's own text, from the first to the last of its characters spoken (an alias's abbreviation
-// included), without the labels read in place of some of it. Alias expansions, announcements and descriptions aren't on the page.
+// included), without the labels read in place of some of it. Alias expansions, announcements and names aren't on the page.
 export function pageTextOf(record: PageRecord): string {
   if (record.pageText !== undefined) return record.pageText;
   // `resumedAt`: where the text read off the page before it ends.
