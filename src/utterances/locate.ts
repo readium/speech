@@ -6,6 +6,7 @@ import type { WalkContext } from "./walkContext.js";
 import { toUtterance, type Piece } from "./piece.js";
 import { plainOf } from "./mergeUtterances.js";
 import { buildOffsets, ownTextLocate, spansOf } from "./sourceSpans.js";
+import { contentChildren } from "./names.js";
 
 // Anchors just `quoteText` within the node via a text-quote, since a
 // character-offset domRange would need its internal text-node layout.
@@ -24,13 +25,17 @@ export function subLocateFor(nodeRef: DecodedTextref, quoteText: string): Locato
 // has no locator of its own.
 // Resolves one node's own locator, falling back through its ancestors
 // (nearest first) when it has no textref of its own — `own: false` then,
-// since the result describes that ancestor's whole extent, not just this node.
+// since the result describes that ancestor's whole extent, not just this node. Never a reference's, from its target,
+// which is printed elsewhere.
 export function resolveNodeLocate(node: GuidedNavigationObject, ancestorChains: Map<GuidedNavigationObject, GuidedNavigationObject[]>): { own: boolean; ref: DecodedTextref } | undefined {
   const ref = decodeTextref(node);
   if (ref) return { own: true, ref };
+  let child = node;
   for (const ancestor of ancestorChains.get(node) ?? []) {
+    if (!contentChildren(ancestor).includes(child)) return undefined;
     const ancestorRef = decodeTextref(ancestor);
     if (ancestorRef) return { own: false, ref: ancestorRef };
+    child = ancestor;
   }
   return undefined;
 }
