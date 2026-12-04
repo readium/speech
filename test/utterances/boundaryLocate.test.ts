@@ -532,3 +532,18 @@ test("resolveBoundaryLocate keeps a no-break space of the page text in the word'
     t.is(locate.before! + locate.highlight + locate.after, (quote.before ?? "") + quote.highlight + (quote.after ?? ""), format);
   }
 });
+
+test("resolveBoundaryLocate highlights a table cell's words after its labelled note in the cell's text", async (t) => {
+  const gnd = parseMarkup(
+    '<table><tr><th>Bio</th></tr><tr><td>Born 1815<a epub:type="noteref" href="#n" aria-label="Note 1">1</a> in London</td></tr></table>' +
+      '<aside epub:type="footnote" id="n">Unconfirmed.</aside>',
+    undefined,
+    { textrefs: true },
+  );
+  const utterances = await extractUtterances(gnd, { format: "plain" });
+  const utterance = utterances.find((u) => u.plain === "Bio: Born 1815 in London")!;
+
+  const locate = resolveBoundaryLocate(utterance, utterance.plain!.indexOf("London"), "London".length)!.locate;
+  t.is(locate.cssSelector, "td");
+  t.is(locate.text?.highlight, "London");
+});

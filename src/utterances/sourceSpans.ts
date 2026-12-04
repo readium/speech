@@ -78,7 +78,7 @@ export function setQuotedSpan(utterance: Piece, node: GuidedNavigationObject, ow
   const page = plainTextOf(node);
   const embedded = embeddedRanges(node);
   const offPage = embedded.filter(({ child }) => holdsMarker(child)).map(({ start, end }) => ({ start, end }));
-  const named = embedded.filter(({ child }) => nameReplacesText(child));
+  const named = embedded.filter(({ child }) => nameReadInText(child));
   if (named.length === 0) {
     setSpans(utterance, [{ node, ownText, at, map: positions(0, ownText.length), offPage }]);
     return;
@@ -102,6 +102,9 @@ export function setQuotedSpan(utterance: Piece, node: GuidedNavigationObject, ow
   setSpans(utterance, spans);
 }
 
+// An inline child whose name is read in its parent's text, in place of its own; a marker's is read apart.
+const nameReadInText = (child: GuidedNavigationObject) => nameReplacesText(child) && !holdsMarker(child);
+
 // A node's own text as spoken: as printed, but with a name read in place of an inline element's text.
 export function spokenOwnTextOf(node: GuidedNavigationObject): string {
   if (nameReplacesText(node)) return nameOf(node)!;
@@ -109,7 +112,7 @@ export function spokenOwnTextOf(node: GuidedNavigationObject): string {
   let spoken = "";
   let from = 0;
   for (const { child, start, end } of embeddedRanges(node)) {
-    if (!nameReplacesText(child) || holdsMarker(child)) continue;
+    if (!nameReadInText(child)) continue;
     spoken += page.slice(from, start) + child.name;
     from = end;
   }
