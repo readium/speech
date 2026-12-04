@@ -220,3 +220,12 @@ test("a table name reading as a caption with a language change is ignored, the c
   t.true(utterances.some((u) => u.ssml?.includes('<lang xml:lang="fr">finaux</lang>')));
   t.is(utterances.filter((u) => u.ssml?.includes("Results")).length, 1);
 });
+
+test("a table caption holding an icon font character and a link is read once", async (t) => {
+  const nodes = parseMarkup(
+    '<table><caption><span class="icon"></span> Team roster, see <a href="#notes">notes</a></caption>' +
+      "<tr><th>Name</th></tr><tr><td>Ann</td></tr></table>",
+  );
+  const texts = (await extractUtterances(nodes, { contextualize: ["table"] })).map((u) => u.plain ?? "");
+  t.is(texts.filter((text) => text.includes("Team roster")).length, 1);
+});

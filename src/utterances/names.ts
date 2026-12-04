@@ -86,7 +86,12 @@ export function namePieces(node: GuidedNavigationObject, ctx: WalkContext): Piec
 
 const collapsed = (text: string): string => text.replace(/\s+/g, " ").trim();
 
-const marker = "";
+// A private-use character `text` doesn't hold, to mark where placeholders were once tags are stripped.
+function markerAbsentFrom(text: string): string {
+  let code = 0xe000;
+  while (text.includes(String.fromCharCode(code))) code++;
+  return String.fromCharCode(code);
+}
 
 // A node's text as printed, which GND builds names from: each placeholder replaced by its child's text, tags stripped,
 // other children's text after it, set apart by a space. A reference's targets are printed elsewhere, so left out.
@@ -98,6 +103,7 @@ function fullTextOf(node: GuidedNavigationObject): string {
   if (text?.ssml) {
     const byId = new Map(children.map((child) => [child.id, child] as const));
     const placeholders = placeholdersOf(text.ssml);
+    const marker = markerAbsentFrom(stripSsmlTags(text.ssml));
     let ssml = text.ssml;
     for (const element of [...placeholders].reverse()) ssml = ssml.slice(0, element.start) + marker + ssml.slice(element.end);
     const [first, ...rest] = stripSsmlTags(ssml).split(marker);
