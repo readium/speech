@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- With an element's own textref pointing to a range of text (`:~:text=start,end`), a `"word"` boundary's `locate` highlighted the whole range instead of the word.
+- When an element's own textref has only a text directive with a range (no id, `css()` or `domrange()`), an `offsets` entry for part of the element, and the `locate` of an utterance reading part of it, like a sentence, highlighted the whole range. They're now quoted.
+- Under an ancestor's textref with a range of text and no id, `css()` or `domrange()`, an element without a textref of its own had its `locate`, `offsets` and words highlight the ancestor's whole range. They're now quoted.
+- An `offsets` entry for an element without a textref of its own, like a link, quoted its text alone, so of two links reading the same text in a paragraph (`Go <a>here</a> and <a>here</a> now.`), both highlighted the first. It's now quoted with the text around it in its paragraph, or other block holding it, when that block takes the same textref, as are its words.
+- An abbreviation's `locate` in an element without a textref of its own, like a link, was quoted in that element's text alone, so of two links reading the same abbreviation in a paragraph, both highlighted the first. It's now quoted with the paragraph's text around it.
+- An utterance's `locate` reading part of a paragraph without a textref of its own, under its section's, like a sentence, quoted the text spoken with no text around it. With an abbreviation's expansion read in it, nothing on the page matched, and of two sentences reading the same text (`Go <a>home</a>. Go <a>home</a>.`), both highlighted the first. It now quotes the page's text the utterance reads, with the text around it.
+- An `offsets` entry for part of an element whose own textref quotes the element's text with a prefix or suffix (`:~:text=sea.-,Call%20me%20Ishmael.,-Bye`), and its words, left that prefix or suffix out of `before`/`after` where they reach the element's start or end.
+- When an element's own textref quotes its text with a text directive without a range (`:~:text=` with no end), its `locate`, and its `offsets` entry when read whole, highlighted the polyfill's lowercased, accent-stripped quote: `10 print "hello"` for `<pre>10 PRINT "HELLO"</pre>`, which a consumer matching quotes may not find. They're now located on the element's selector, or, without one, on the directive, as their `fragment`.
+
 ## [0.26.0] - 2026-12-04
 
 ### Added
