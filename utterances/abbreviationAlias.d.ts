@@ -18,11 +18,11 @@ export declare function segmentAliasText(pieces: Piece[], plainParts: string[], 
 export declare function mapAliasBoundaries({ boundaries: textBoundaries, textRanges, included }: AliasSegmentation, pieces: Piece[], joined: string, ranges: {
     start: number;
     end: number;
-}[], ctx: WalkContext): SentenceBoundary[];
+}[]): SentenceBoundary[];
 export declare function endsWithSentenceTerminator(text: string): boolean;
 export declare function punctuateSentenceEndingAliases(pieces: Piece[], joined: string, ranges: {
     start: number;
     end: number;
-}[], boundaries: SentenceBoundary[], ctx: WalkContext): boolean;
+}[], boundaries: SentenceBoundary[]): boolean;
 export declare function punctuateLoneAlias(piece: Piece, ctx: WalkContext): void;
-export declare function mergeAliasPieces(out: Piece[], ctx: WalkContext): Promise<Piece[]>;
+export declare function mergeIntoStructureUtterances(walked: Piece[], ctx: WalkContext): Promise<Piece[]>;

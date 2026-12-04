@@ -8,7 +8,7 @@ export type Interruption = "never" | "inline" | "after";
 export type ContextualizationEntry = string | {
     [key: string]: ContextualizationEntry;
 };
-export type Contextualizations = Record<GndRole, ContextualizationEntry>;
+export type Contextualizations = Record<GndRole | "accessibleDescription", ContextualizationEntry>;
 export interface ContextualizationOptions {
     contextualizations?: Contextualizations;
     shapes?: Partial<Record<GndRole, "inline" | "block">>;

@@ -1,12 +1,12 @@
-import { DecorationController as ha, DirectCommsChannel as da, Decorator as fa } from "@readium/decorator";
+import { DecorationController as Oa, DirectCommsChannel as Ta, Decorator as La } from "@readium/decorator";
 export * from "@readium/decorator";
-import { LocatorText as ga, LocatorLocations as pa, Locator as ma, GuidedNavigationText as va } from "@readium/shared";
-import { Locator as Ic, LocatorLocations as Pc, LocatorText as xc } from "@readium/shared";
-import { ssmlTextEscape as pe, ssmlAttrEscape as $e, startsWithBindingPunct as kt, BINDING_PUNCT_CLASS as Te } from "@readium/helpers";
-import { DROPPED as hn, removeDropped as ya, droppedMask as Sa, isAriaSubstituted as Q, substitutedOwnSelector as ba, decodeTextref as Gn, combineDomRangeTextrefs as wa } from "@readium/guided-navigation";
-import ka from "i18next";
-import { DomRange as Ea, DomRangePoint as qn } from "@readium/shared/html";
-const P = (n) => {
+import { LocatorText as Ua, LocatorLocations as Na, Locator as Ma, GuidedNavigationText as za } from "@readium/shared";
+import { Locator as Jc, LocatorLocations as Zc, LocatorText as Yc } from "@readium/shared";
+import { ssmlTextEscape as he, ssmlAttrEscape as We, startsWithBindingPunct as Rt, BINDING_PUNCT_CLASS as Ie } from "@readium/helpers";
+import { DROPPED as $s, droppedMask as ja, decodeTextref as as, combineDomRangeTextrefs as Ba } from "@readium/guided-navigation";
+import Da from "i18next";
+import { DomRange as Fa, DomRangePoint as rs } from "@readium/shared/html";
+const O = (n) => {
   if (!n) return ["", void 0];
   const e = n.replace(/_/g, "-");
   try {
@@ -22,20 +22,20 @@ const P = (n) => {
       t[1]?.toUpperCase()
     ];
   }
-}, Ca = (n, e) => {
-  const t = e.toLowerCase().replace(/_/g, "-"), [s] = P(e), i = Object.entries(n);
+}, _a = (n, e) => {
+  const t = e.toLowerCase().replace(/_/g, "-"), [s] = O(e), i = Object.entries(n);
   for (const a of [t, s]) {
     const r = i.find(([o]) => o.toLowerCase().replace(/_/g, "-") === a);
     if (r) return r[1];
   }
-}, xs = (n, e) => {
-  const t = e.toLowerCase().replace(/_/g, "-"), [s] = P(e);
+}, Gs = (n, e) => {
+  const t = e.toLowerCase().replace(/_/g, "-"), [s] = O(e);
   let i;
   for (const a of [s, t])
     for (const [r, o] of Object.entries(n))
       r.toLowerCase().replace(/_/g, "-") === a && (i ??= /* @__PURE__ */ new Set(), o.forEach((l) => i.add(l)));
   return i && [...i];
-}, ke = {
+}, Ae = {
   cmn: "cmn",
   "cmn-CN": "cmn-CN",
   "cmn-TW": "cmn-TW",
@@ -47,15 +47,15 @@ const P = (n) => {
   "zh-HK": "yue-HK",
   wuu: "wuu",
   "wuu-CN": "wuu-CN"
-}, A = (n) => {
+}, x = (n) => {
   if (!n) return "";
   const e = (a) => {
     if (!/\w{2,3}-\w{2,3}/.test(a)) return a;
     const [r, o] = a.split("-");
     return `${r}-${o.toUpperCase()}`;
   }, t = n.toLowerCase().replace(/_/g, "-"), s = e(t), i = e(t.split("-").filter((a, r) => r === 0 || !/^[a-z]{4}$/.test(a)).join("-"));
-  return ke[s] || ke[i] || s;
-}, Z = (n) => A(n).split("-")[0], Y = {
+  return Ae[s] || Ae[i] || s;
+}, Y = (n) => x(n).split("-")[0], X = {
   ar: {
     defaultRegion: "SA",
     availableRegions: [
@@ -288,7 +288,7 @@ const P = (n) => {
     availableRegions: [
       "KZ"
     ],
-    testUtterance: "Sälemetsiz be, meniñ atım {name} jäne men qazaq dawısımın."
+    testUtterance: "Сәлеметсіз бе, менің атым {name} және мен қазақ дауыстымын."
   },
   kn: {
     defaultRegion: "IN",
@@ -442,16 +442,16 @@ const P = (n) => {
     ],
     testUtterance: "你好，我叫 {name}，係越中文聲。"
   }
-}, zt = /* @__PURE__ */ new Map(), Ra = /* @__PURE__ */ Object.assign({ "../../json/ar.json": () => import("./ar-BGKtJRyt.js"), "../../json/bg.json": () => import("./bg-D9Q1JriY.js"), "../../json/bho.json": () => import("./bho-CpuLBMN3.js"), "../../json/bn.json": () => import("./bn-Bpn_lzoe.js"), "../../json/ca.json": () => import("./ca-5hzouNcE.js"), "../../json/cmn.json": () => import("./cmn-DlnYMCd8.js"), "../../json/cs.json": () => import("./cs-CDpMkMNO.js"), "../../json/da.json": () => import("./da-XWCfWAwB.js"), "../../json/de.json": () => import("./de-DU0USiOh.js"), "../../json/el.json": () => import("./el-ClBwbIAW.js"), "../../json/en.json": () => import("./en-l3wcpTw3.js"), "../../json/es.json": () => import("./es-DwOFJY07.js"), "../../json/eu.json": () => import("./eu-DxWirHU-.js"), "../../json/fa.json": () => import("./fa-Ml9KtIw1.js"), "../../json/fi.json": () => import("./fi-Dk-5Fhhl.js"), "../../json/fr.json": () => import("./fr-MfhjukJ4.js"), "../../json/gl.json": () => import("./gl-DwtzWds9.js"), "../../json/he.json": () => import("./he-CfajFNE_.js"), "../../json/hi.json": () => import("./hi-pv2ttBoh.js"), "../../json/hr.json": () => import("./hr-MRApcEKR.js"), "../../json/hu.json": () => import("./hu-DGRDZdHH.js"), "../../json/id.json": () => import("./id-DZUuUiTG.js"), "../../json/it.json": () => import("./it-DJUYnjyj.js"), "../../json/ja.json": () => import("./ja-BpFcZRMu.js"), "../../json/kk.json": () => import("./kk-C480t1iH.js"), "../../json/kn.json": () => import("./kn-BVqs26qv.js"), "../../json/ko.json": () => import("./ko-TNoPZd6N.js"), "../../json/mr.json": () => import("./mr-DstAHTvT.js"), "../../json/ms.json": () => import("./ms-BceBSD-j.js"), "../../json/nb.json": () => import("./nb-CwPbwG-i.js"), "../../json/nl.json": () => import("./nl-BmW-Dmw5.js"), "../../json/pl.json": () => import("./pl-CH8qoDu8.js"), "../../json/pt.json": () => import("./pt-CjCENn24.js"), "../../json/ro.json": () => import("./ro-BlJN7qkA.js"), "../../json/ru.json": () => import("./ru-udzq1D5e.js"), "../../json/sk.json": () => import("./sk-VAEHsTWJ.js"), "../../json/sl.json": () => import("./sl-DaZQ1gp0.js"), "../../json/sv.json": () => import("./sv-CicHwXe4.js"), "../../json/ta.json": () => import("./ta-CvpRY89g.js"), "../../json/te.json": () => import("./te-D5TcdW9V.js"), "../../json/th.json": () => import("./th-CYakoFVa.js"), "../../json/tr.json": () => import("./tr-BfYrcAz7.js"), "../../json/uk.json": () => import("./uk-BVs6lQbX.js"), "../../json/vi.json": () => import("./vi-DP1xN9KL.js"), "../../json/wuu.json": () => import("./wuu-C6uQvT6g.js"), "../../json/yue.json": () => import("./yue-C8kEWdfv.js") });
-async function Ia(n) {
+}, Ht = /* @__PURE__ */ new Map(), $a = /* @__PURE__ */ Object.assign({ "../../json/ar.json": () => import("./ar-BGKtJRyt.js"), "../../json/bg.json": () => import("./bg-D9Q1JriY.js"), "../../json/bho.json": () => import("./bho-CpuLBMN3.js"), "../../json/bn.json": () => import("./bn-Bpn_lzoe.js"), "../../json/ca.json": () => import("./ca-5hzouNcE.js"), "../../json/cmn.json": () => import("./cmn-DlnYMCd8.js"), "../../json/cs.json": () => import("./cs-CDpMkMNO.js"), "../../json/da.json": () => import("./da-XWCfWAwB.js"), "../../json/de.json": () => import("./de-DU0USiOh.js"), "../../json/el.json": () => import("./el-ClBwbIAW.js"), "../../json/en.json": () => import("./en-l3wcpTw3.js"), "../../json/es.json": () => import("./es-DwOFJY07.js"), "../../json/eu.json": () => import("./eu-DxWirHU-.js"), "../../json/fa.json": () => import("./fa-Ml9KtIw1.js"), "../../json/fi.json": () => import("./fi-Dk-5Fhhl.js"), "../../json/fr.json": () => import("./fr-MfhjukJ4.js"), "../../json/gl.json": () => import("./gl-DwtzWds9.js"), "../../json/he.json": () => import("./he-CfajFNE_.js"), "../../json/hi.json": () => import("./hi-pv2ttBoh.js"), "../../json/hr.json": () => import("./hr-MRApcEKR.js"), "../../json/hu.json": () => import("./hu-DGRDZdHH.js"), "../../json/id.json": () => import("./id-DZUuUiTG.js"), "../../json/it.json": () => import("./it-DJUYnjyj.js"), "../../json/ja.json": () => import("./ja-BpFcZRMu.js"), "../../json/kk.json": () => import("./kk-C480t1iH.js"), "../../json/kn.json": () => import("./kn-BVqs26qv.js"), "../../json/ko.json": () => import("./ko-TNoPZd6N.js"), "../../json/mr.json": () => import("./mr-DstAHTvT.js"), "../../json/ms.json": () => import("./ms-BceBSD-j.js"), "../../json/nb.json": () => import("./nb-CwPbwG-i.js"), "../../json/nl.json": () => import("./nl-BmW-Dmw5.js"), "../../json/pl.json": () => import("./pl-CH8qoDu8.js"), "../../json/pt.json": () => import("./pt-CjCENn24.js"), "../../json/ro.json": () => import("./ro-BlJN7qkA.js"), "../../json/ru.json": () => import("./ru-udzq1D5e.js"), "../../json/sk.json": () => import("./sk-VAEHsTWJ.js"), "../../json/sl.json": () => import("./sl-DaZQ1gp0.js"), "../../json/sv.json": () => import("./sv-CicHwXe4.js"), "../../json/ta.json": () => import("./ta-CvpRY89g.js"), "../../json/te.json": () => import("./te-D5TcdW9V.js"), "../../json/th.json": () => import("./th-CYakoFVa.js"), "../../json/tr.json": () => import("./tr-BfYrcAz7.js"), "../../json/uk.json": () => import("./uk-BVs6lQbX.js"), "../../json/vi.json": () => import("./vi-DP1xN9KL.js"), "../../json/wuu.json": () => import("./wuu-C6uQvT6g.js"), "../../json/yue.json": () => import("./yue-C8kEWdfv.js") });
+async function Ga(n) {
   try {
-    const e = n.split("-")[0], t = Ra[`../../json/${e}.json`];
+    const e = n.split("-")[0], t = $a[`../../json/${e}.json`];
     if (!t)
       throw new Error(`No voice data found for language: ${n}`);
     const i = (await t()).default;
     return {
       ...i,
-      voices: i.voices.map(Aa)
+      voices: i.voices.map(Ka)
     };
   } catch (e) {
     return console.warn(`Failed to load voice data for ${n}:`, e), {
@@ -462,28 +462,28 @@ async function Ia(n) {
     };
   }
 }
-function Hn(n) {
-  return zt.has(n) || zt.set(n, Ia(n)), zt.get(n);
+function os(n) {
+  return Ht.has(n) || Ht.set(n, Ga(n)), Ht.get(n);
 }
-const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "apple"], Aa = (n) => ({
+const qa = ["veryLow", "low", "normal", "high", "veryHigh"], Ha = ["android", "apple"], Ka = (n) => ({
   ...n,
-  quality: n.quality?.filter((e) => Pa.includes(e)),
-  localizedName: n.localizedName && xa.includes(n.localizedName) ? n.localizedName : void 0
-}), $t = async (n) => {
+  quality: n.quality?.filter((e) => qa.includes(e)),
+  localizedName: n.localizedName && Ha.includes(n.localizedName) ? n.localizedName : void 0
+}), Xt = async (n) => {
   if (!n) return [];
   try {
-    const e = A(n);
+    const e = x(n);
     try {
-      const s = await Hn(e);
+      const s = await os(e);
       if (s?.voices?.length)
         return s.voices;
     } catch (s) {
       console.warn(`Failed to load voices for ${e}:`, s);
     }
-    const [t] = P(e);
+    const [t] = O(e);
     if (t !== e)
       try {
-        const s = await Hn(t);
+        const s = await os(t);
         if (s?.voices?.length)
           return s.voices;
       } catch (s) {
@@ -493,7 +493,7 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
   } catch (e) {
     return console.error(`Error in getVoices for ${n}:`, e), [];
   }
-}, Gt = (n, e) => {
+}, en = (n, e) => {
   try {
     return new Intl.DisplayNames(
       e ? [e] : [],
@@ -502,39 +502,39 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
   } catch {
     return n.toUpperCase();
   }
-}, Kn = (n) => {
+}, ls = (n) => {
   if (!n) return "";
   try {
-    const e = A(n), t = Y[e];
+    const e = x(n), t = X[e];
     if (t?.testUtterance)
       return t.testUtterance;
-    if (e in ke) {
-      const i = ke[e];
-      if (i && Y[i]?.testUtterance)
-        return Y[i].testUtterance;
+    if (e in Ae) {
+      const i = Ae[e];
+      if (i && X[i]?.testUtterance)
+        return X[i].testUtterance;
     }
-    const [s] = P(e);
-    return s !== e && Y[s]?.testUtterance ? Y[s].testUtterance : "";
+    const [s] = O(e);
+    return s !== e && X[s]?.testUtterance ? X[s].testUtterance : "";
   } catch (e) {
     return console.error(`Error in getTestUtterance for ${n}:`, e), "";
   }
-}, Et = (n) => {
+}, It = (n) => {
   if (!n) return "";
   try {
-    const e = A(n), t = Y[e];
+    const e = x(n), t = X[e];
     if (t?.defaultRegion)
       return `${e}-${t.defaultRegion}`;
-    if (e in ke) {
-      const i = ke[e];
+    if (e in Ae) {
+      const i = Ae[e];
       if (i) {
-        const a = Y[i];
+        const a = X[i];
         if (a?.defaultRegion)
           return `${i}-${a.defaultRegion}`;
       }
     }
-    const [s] = P(e);
+    const [s] = O(e);
     if (s !== e) {
-      const i = Y[s];
+      const i = X[s];
       if (i?.defaultRegion)
         return `${s}-${i.defaultRegion}`;
     }
@@ -542,17 +542,17 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
   } catch (e) {
     return console.error(`Failed to get default region for ${n}:`, e), "";
   }
-}, Ct = (n) => {
+}, Pt = (n) => {
   if (!n?.length) return [];
   const e = /* @__PURE__ */ new Set(), t = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Map();
   for (const [i, a] of n.entries()) {
     if (!a) continue;
-    const r = A(a), [o, l] = P(r);
+    const r = x(a), [o, l] = O(r);
     l && (e.add(l), s.has(l) || s.set(l, i)), t.has(o) || t.set(o, /* @__PURE__ */ new Set()), l && t.get(o).add(l);
   }
   return Array.from(t.entries()).map(([i, a]) => {
     const r = new Set(
-      Y[i]?.availableRegions || []
+      X[i]?.availableRegions || []
     ), o = Array.from(a), l = Array.from(e).filter(
       (u) => r.has(u) && !o.includes(u)
     ), c = Array.from(/* @__PURE__ */ new Set([...o, ...l])).sort((u, h) => {
@@ -560,7 +560,7 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
       return d - f;
     });
     if (c.length === 0) {
-      const u = Et(i), [, h] = P(u);
+      const u = It(i), [, h] = O(u);
       h && c.push(h);
     }
     return {
@@ -568,19 +568,19 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
       regions: c
     };
   });
-}, Ne = (n) => n.controls?.boundary !== !1, dn = (n, e) => {
+}, De = (n) => n.controls?.boundary !== !1, kn = (n, e) => {
   const t = n.filter(e);
   return t.length > 0 ? t : n;
-}, Ee = async (n) => {
+}, xe = async (n) => {
   const e = /* @__PURE__ */ new Map();
   for (const s of n) {
     if (s.source !== "json") continue;
-    const [i] = P(s.language);
+    const [i] = O(s.language);
     e.has(i) || e.set(i, []), e.get(i).push(s);
   }
   const t = /* @__PURE__ */ new Map();
   for (const [s, i] of e.entries()) {
-    const a = /* @__PURE__ */ new Map(), r = await $t(s), o = /* @__PURE__ */ new Map();
+    const a = /* @__PURE__ */ new Map(), r = await Xt(s), o = /* @__PURE__ */ new Map();
     r.forEach((l, c) => {
       o.set(l.name.toLowerCase(), c), l.altNames?.forEach((u) => {
         o.set(u.toLowerCase(), c);
@@ -593,14 +593,14 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
     a.size > 0 && t.set(s, a);
   }
   return t;
-}, Va = {
+}, Wa = {
   veryLow: 1,
   low: 2,
   normal: 3,
   high: 4,
   veryHigh: 5
-}, st = (n) => n ? Va[n] ?? 0 : 0, de = (n, e, t, s) => {
-  const i = st(n.quality), a = st(e.quality);
+}, ot = (n) => n ? Wa[n] ?? 0 : 0, ge = (n, e, t, s) => {
+  const i = ot(n.quality), a = ot(e.quality);
   if (t && s && n.source === "json" && e.source === "json") {
     const r = t.get(s);
     if (r) {
@@ -610,38 +610,38 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
     }
   }
   return a !== i ? a - i : n.name.localeCompare(e.name);
-}, Rt = (n, e) => {
+}, At = (n, e) => {
   const t = new Map(e.map((a) => [a.baseLang, a])), s = /* @__PURE__ */ new Map(), i = [];
   for (const a of n) {
-    const [r] = P(a.language);
+    const [r] = O(a.language);
     t.get(r) ? (s.has(r) || s.set(r, []), s.get(r).push(a)) : i.push(a);
   }
   return { voicesByLang: s, otherLangVoices: i };
-}, As = (n, e, t, s) => {
-  const [, i] = P(n.language), [, a] = P(e.language), r = i && t.regions.includes(i), o = a && t.regions.includes(a);
+}, qs = (n, e, t, s) => {
+  const [, i] = O(n.language), [, a] = O(e.language), r = i && t.regions.includes(i), o = a && t.regions.includes(a);
   if (r && o) {
     const d = t.regions.indexOf(i), f = t.regions.indexOf(a);
-    return d === f ? de(n, e, s, t.baseLang) : d - f;
+    return d === f ? ge(n, e, s, t.baseLang) : d - f;
   }
   if (r) return -1;
   if (o) return 1;
-  const l = Et(t.baseLang), [, c] = P(l), u = !!c && i === c, h = !!c && a === c;
+  const l = It(t.baseLang), [, c] = O(l), u = !!c && i === c, h = !!c && a === c;
   if (u && !h) return -1;
   if (!u && h) return 1;
   if (i && a) {
     const d = i.localeCompare(a);
-    return d !== 0 ? d : de(n, e, s, t.baseLang);
+    return d !== 0 ? d : ge(n, e, s, t.baseLang);
   }
-  return i ? -1 : a ? 1 : de(n, e, s, t.baseLang);
-}, Oa = async (n, e, t) => {
-  const s = t ?? await Ee(n);
-  n.sort((i, a) => As(i, a, e, s));
-}, Vs = (n, e, t) => {
-  const [s] = P(n.language), [i] = P(e.language), a = Gt(s).toLowerCase(), r = Gt(i).toLowerCase(), o = a.localeCompare(r);
+  return i ? -1 : a ? 1 : ge(n, e, s, t.baseLang);
+}, Qa = async (n, e, t) => {
+  const s = t ?? await xe(n);
+  n.sort((i, a) => qs(i, a, e, s));
+}, Hs = (n, e, t) => {
+  const [s] = O(n.language), [i] = O(e.language), a = en(s).toLowerCase(), r = en(i).toLowerCase(), o = a.localeCompare(r);
   if (o !== 0)
     return o;
   if (s === i) {
-    const l = Et(s), [, c] = P(n.language), [, u] = P(e.language), h = l && c === l.split("-")[1], d = l && u === l.split("-")[1];
+    const l = It(s), [, c] = O(n.language), [, u] = O(e.language), h = l && c === l.split("-")[1], d = l && u === l.split("-")[1];
     if (h && !d) return -1;
     if (!h && d) return 1;
     if (c && u) {
@@ -649,46 +649,46 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
       if (f !== 0)
         return f;
     }
-    return c && !u ? -1 : !c && u ? 1 : de(n, e, t, s);
+    return c && !u ? -1 : !c && u ? 1 : ge(n, e, t, s);
   }
-  return de(n, e, t, s);
-}, qt = async (n, e) => {
-  const t = e ?? await Ee(n);
-  n.sort((s, i) => Vs(s, i, t));
-}, Os = async (n, e) => {
+  return ge(n, e, t, s);
+}, tn = async (n, e) => {
+  const t = e ?? await xe(n);
+  n.sort((s, i) => Hs(s, i, t));
+}, Ks = async (n, e) => {
   if (!e?.length) return [];
-  const t = Ct(n || []), { voicesByLang: s, otherLangVoices: i } = Rt(e, t), a = await Ee(e), r = [];
+  const t = Pt(n || []), { voicesByLang: s, otherLangVoices: i } = At(e, t), a = await xe(e), r = [];
   for (const o of t) {
     const l = s.get(o.baseLang);
-    l && (await Oa(l, o, a), r.push(...l));
+    l && (await Qa(l, o, a), r.push(...l));
   }
-  return await qt(i, a), r.push(...i), r;
-}, Ls = async (n, e) => {
+  return await tn(i, a), r.push(...i), r;
+}, Ws = async (n, e) => {
   if (!e.length) return null;
-  const [t] = Ct([n]), { voicesByLang: s, otherLangVoices: i } = Rt(e, [t]), a = s.get(t.baseLang), r = a?.length ? a : i, o = await Ee(e), l = a?.length ? (c, u) => As(c, u, t, o) : (c, u) => Vs(c, u, o);
+  const [t] = Pt([n]), { voicesByLang: s, otherLangVoices: i } = At(e, [t]), a = s.get(t.baseLang), r = a?.length ? a : i, o = await xe(e), l = a?.length ? (c, u) => qs(c, u, t, o) : (c, u) => Hs(c, u, o);
   return r.reduce((c, u) => l(u, c) < 0 ? u : c);
-}, Ht = (n) => n === "json" ? "browser" : n, La = (n, e) => dn(n, (t) => Ht(t.source) === Ht(e)), Ts = (n, e) => dn(n, (t) => Ne(t) === e), Ta = [{ name: "Albert", nativeID: ["com.apple.speech.synthesis.voice.Albert"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Bad News", nativeID: ["com.apple.speech.synthesis.voice.BadNews"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Mauvaises nouvelles", "Malas noticias", "Brutte notizie"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Bahh", nativeID: ["com.apple.speech.synthesis.voice.Bahh"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Bells", nativeID: ["com.apple.speech.synthesis.voice.Bells"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Cloches", "Campanas", "Campane"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Boing", nativeID: ["com.apple.speech.synthesis.voice.Boing"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Bubbles", nativeID: ["com.apple.speech.synthesis.voice.Bubbles"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Bulles", "Burbujas", "Bollicine"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Cellos", nativeID: ["com.apple.speech.synthesis.voice.Cellos"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Violoncelles", "Violonchelos", "Violoncelli"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Good News", nativeID: ["com.apple.speech.synthesis.voice.GoodNews"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Bonnes nouvelles", "Buenas noticias", "Buone notizie"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Jester", nativeID: ["com.apple.speech.synthesis.voice.Hysterical"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Bouffon", "Bufón", "Giullare"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Organ", nativeID: ["com.apple.speech.synthesis.voice.Organ"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Orgue", "Órgano", "Organo"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Superstar", nativeID: ["com.apple.speech.synthesis.voice.Princess"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Superestrella"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Trinoids", nativeID: ["com.apple.speech.synthesis.voice.Trinoids"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Trinoïdes"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Whisper", nativeID: ["com.apple.speech.synthesis.voice.Whisper"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Murmure", "Susurro", "Sussurro"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Wobble", nativeID: ["com.apple.speech.synthesis.voice.Deranged"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Zarvox", nativeID: ["com.apple.speech.synthesis.voice.Zarvox"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }], Ua = {
-  voices: Ta
-}, Na = [{ name: "Eddy", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Flo", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Grandma", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Grandpa", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Jacques", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Reed", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Rocko", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Sandy", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Shelley", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Fred", language: "en-US", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Junior", language: "en-US", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Kathy", language: "en-US", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Ralph", language: "en-US", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "eSpeak Arabic", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ar", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Bulgarian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "bg", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Bengali", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "bn", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Catalan", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ca", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Chinese (Mandarin, latin as English)", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "cmn", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Czech", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "cs", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Danish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "da", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak German", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "de", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Greek", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "el", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Spanish (Spain)", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "es", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Estonian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "et", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Finnish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "fi", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Gujarati", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "gu", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Croatian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "hr", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Hungarian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "hu", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Indonesian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "id", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Italian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "it", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Kannada", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "kn", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Korean", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ko", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Lithuanian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "lt", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Latvian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "lv", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Malayalm", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ml", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Marathi", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "mr", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Malay", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ms", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Norwegian Bokmål", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "nb", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Polish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "pl", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Portuguese (Brazil)", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "pt-br", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Romanian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ro", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Russian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ru", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Slovak", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sk", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Slovenian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sl", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Serbian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sv", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Swedish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sv", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Swahili", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sw", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Tamil", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ta", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Telugu", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "te", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Turkish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "tr", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Vietnamese (Northern)", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "vi", os: ["ChromeOS"], preloaded: !0 }], Ma = {
-  voices: Na
-}, za = Ua, ja = Ma, Kt = (n, e) => za.voices.some(
+}, nn = (n) => n === "json" ? "browser" : n, Ja = (n, e) => kn(n, (t) => nn(t.source) === nn(e)), Qs = (n, e) => kn(n, (t) => De(t) === e), Za = [{ name: "Albert", nativeID: ["com.apple.speech.synthesis.voice.Albert"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Bad News", nativeID: ["com.apple.speech.synthesis.voice.BadNews"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Mauvaises nouvelles", "Malas noticias", "Brutte notizie"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Bahh", nativeID: ["com.apple.speech.synthesis.voice.Bahh"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Bells", nativeID: ["com.apple.speech.synthesis.voice.Bells"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Cloches", "Campanas", "Campane"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Boing", nativeID: ["com.apple.speech.synthesis.voice.Boing"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Bubbles", nativeID: ["com.apple.speech.synthesis.voice.Bubbles"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Bulles", "Burbujas", "Bollicine"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Cellos", nativeID: ["com.apple.speech.synthesis.voice.Cellos"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Violoncelles", "Violonchelos", "Violoncelli"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Good News", nativeID: ["com.apple.speech.synthesis.voice.GoodNews"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Bonnes nouvelles", "Buenas noticias", "Buone notizie"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Jester", nativeID: ["com.apple.speech.synthesis.voice.Hysterical"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Bouffon", "Bufón", "Giullare"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Organ", nativeID: ["com.apple.speech.synthesis.voice.Organ"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Orgue", "Órgano", "Organo"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Superstar", nativeID: ["com.apple.speech.synthesis.voice.Princess"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Superestrella"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Trinoids", nativeID: ["com.apple.speech.synthesis.voice.Trinoids"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Trinoïdes"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Whisper", nativeID: ["com.apple.speech.synthesis.voice.Whisper"], note: "This novelty voice is part of a pack preloaded by Apple.", altNames: ["Murmure", "Susurro", "Sussurro"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Wobble", nativeID: ["com.apple.speech.synthesis.voice.Deranged"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Zarvox", nativeID: ["com.apple.speech.synthesis.voice.Zarvox"], note: "This novelty voice is part of a pack preloaded by Apple.", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }], Ya = {
+  voices: Za
+}, Xa = [{ name: "Eddy", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Flo", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Grandma", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Grandpa", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Jacques", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Reed", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Rocko", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Sandy", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Shelley", localizedName: "apple", note: "Eloquence voices are preloaded by default on Apple devices.", language: "en-US", otherLanguages: ["en-GB", "de-DE", "fr-FR", "fr-CA", "es-ES", "es-MX", "fi-FI", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-HK"], os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Fred", language: "en-US", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Junior", language: "en-US", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Kathy", language: "en-US", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "Ralph", language: "en-US", os: ["macOS", "iOS", "iPadOS"], preloaded: !0 }, { name: "eSpeak Arabic", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ar", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Bulgarian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "bg", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Bengali", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "bn", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Catalan", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ca", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Chinese (Mandarin, latin as English)", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "cmn", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Czech", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "cs", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Danish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "da", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak German", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "de", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Greek", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "el", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Spanish (Spain)", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "es", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Estonian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "et", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Finnish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "fi", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Gujarati", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "gu", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Croatian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "hr", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Hungarian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "hu", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Indonesian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "id", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Italian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "it", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Kannada", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "kn", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Korean", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ko", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Lithuanian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "lt", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Latvian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "lv", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Malayalm", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ml", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Marathi", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "mr", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Malay", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ms", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Norwegian Bokmål", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "nb", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Polish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "pl", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Portuguese (Brazil)", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "pt-br", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Romanian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ro", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Russian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ru", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Slovak", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sk", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Slovenian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sl", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Serbian", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sv", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Swedish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sv", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Swahili", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "sw", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Tamil", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "ta", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Telugu", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "te", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Turkish", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "tr", os: ["ChromeOS"], preloaded: !0 }, { name: "eSpeak Vietnamese (Northern)", note: "eSpeak voices are preloaded by default on Chrome OS.", language: "vi", os: ["ChromeOS"], preloaded: !0 }], er = {
+  voices: Xa
+}, tr = Ya, nr = er, sn = (n, e) => tr.voices.some(
   (t) => n.includes(t.name) || e && t.nativeID?.some((s) => e.includes(s)) || t.altNames?.some((s) => n.includes(s))
-), Wt = (n, e) => ja.voices.some(
+), an = (n, e) => nr.voices.some(
   (t) => n.includes(t.name)
-) || e === "veryLow", Qt = (n) => n?.length ? n.filter((e) => !(e.isNovelty || Kt(e.name, e.voiceURI))) : [], Jt = (n) => n?.length ? n.filter((e) => !Wt(e.name, e.quality)) : [], Ba = (n, e) => {
-  const t = (Array.isArray(e) ? e : [e]).map(Z);
-  return n.filter((s) => [s.language, s.altLanguage].some((i) => !!i && t.includes(Z(i))));
-}, Da = { ar: { normal: "محسن", high: "استثنائي" }, ca: { normal: "millorada", high: "prèmium" }, "cmn-CN": { normal: "优化音质", high: "高音质" }, "cmn-TW": { normal: "增強音質", high: "高音質" }, cs: { normal: "vylepšená verze", high: "prémiový" }, da: { normal: "forbedret", high: "høj kvalitet" }, de: { normal: "erweitert", high: "premium" }, el: { normal: "βελτιωμένη", high: "υψηλής ποιότητας" }, en: { normal: "Enhanced", high: "Premium" }, es: { normal: "mejorada", high: "premium" }, fi: { normal: "parannettu", high: "korkealaatuinen" }, fr: { normal: "premium", high: "de qualité" }, he: { normal: "משופר", high: "פרימיום" }, hi: { normal: "बेहतर", high: "प्रीमियम" }, hr: { normal: "poboljšani", high: "vrhunski" }, hu: { normal: "továbbfejlesztett", high: "prémium" }, id: { normal: "Ditingkatkan", high: "Premium" }, it: { normal: "ottimizzata", high: "premium" }, ja: { normal: "拡張", high: "プレミアム" }, ko: { normal: "고품질", high: "프리미엄" }, ms: { normal: "Dipertingkat", high: "Premium" }, nb: { normal: "forbedret", high: "premium" }, nl: { normal: "verbeterd", high: "premium" }, pl: { normal: "rozszerzony", high: "premium" }, pt: { normal: "melhorada", high: "premium" }, ro: { normal: "îmbunătățită", high: "premium" }, ru: { normal: "улучшенный", high: "высшее качество" }, sk: { normal: "vylepšený", high: "prémiový" }, sl: { normal: "izboljšano", high: "prvovrsten" }, sv: { normal: "förbättrad", high: "premium" }, th: { normal: "คุณภาพสูง", high: "คุณภาพสูง" }, tr: { normal: "Geliştirilmiş", high: "Yüksek Kaliteli" }, uk: { normal: "вдосконалений", high: "високої якості" }, vi: { normal: "Nâng cao", high: "Cao cấp" } }, Fa = {
-  quality: Da
-}, Zt = {
-  apple: Fa.quality
+) || e === "veryLow", rn = (n) => n?.length ? n.filter((e) => !(e.isNovelty || sn(e.name, e.voiceURI))) : [], on = (n) => n?.length ? n.filter((e) => !an(e.name, e.quality)) : [], sr = (n, e) => {
+  const t = (Array.isArray(e) ? e : [e]).map(Y);
+  return n.filter((s) => [s.language, s.altLanguage].some((i) => !!i && t.includes(Y(i))));
+}, ir = { ar: { normal: "محسن", high: "استثنائي" }, ca: { normal: "millorada", high: "prèmium" }, "cmn-CN": { normal: "优化音质", high: "高音质" }, "cmn-TW": { normal: "增強音質", high: "高音質" }, cs: { normal: "vylepšená verze", high: "prémiový" }, da: { normal: "forbedret", high: "høj kvalitet" }, de: { normal: "erweitert", high: "premium" }, el: { normal: "βελτιωμένη", high: "υψηλής ποιότητας" }, en: { normal: "Enhanced", high: "Premium" }, es: { normal: "mejorada", high: "premium" }, fi: { normal: "parannettu", high: "korkealaatuinen" }, fr: { normal: "premium", high: "de qualité" }, he: { normal: "משופר", high: "פרימיום" }, hi: { normal: "बेहतर", high: "प्रीमियम" }, hr: { normal: "poboljšani", high: "vrhunski" }, hu: { normal: "továbbfejlesztett", high: "prémium" }, id: { normal: "Ditingkatkan", high: "Premium" }, it: { normal: "ottimizzata", high: "premium" }, ja: { normal: "拡張", high: "プレミアム" }, ko: { normal: "고품질", high: "프리미엄" }, ms: { normal: "Dipertingkat", high: "Premium" }, nb: { normal: "forbedret", high: "premium" }, nl: { normal: "verbeterd", high: "premium" }, pl: { normal: "rozszerzony", high: "premium" }, pt: { normal: "melhorada", high: "premium" }, ro: { normal: "îmbunătățită", high: "premium" }, ru: { normal: "улучшенный", high: "высшее качество" }, sk: { normal: "vylepšený", high: "prémiový" }, sl: { normal: "izboljšano", high: "prvovrsten" }, sv: { normal: "förbättrad", high: "premium" }, th: { normal: "คุณภาพสูง", high: "คุณภาพสูง" }, tr: { normal: "Geliştirilmiş", high: "Yüksek Kaliteli" }, uk: { normal: "вдосконалений", high: "високої якості" }, vi: { normal: "Nâng cao", high: "Cao cấp" } }, ar = {
+  quality: ir
+}, ln = {
+  apple: ar.quality
   // android: androidQualities.quality
-}, _a = (n, e, t) => {
+}, rr = (n, e, t) => {
   if (!n) return;
   const s = Array.isArray(t) ? t : t ? [t] : [];
   for (const i of s)
-    if (i && Zt[i]) {
-      const a = Zt[i], r = P(e)[0], o = a[e] || a[r];
+    if (i && ln[i]) {
+      const a = ln[i], r = O(e)[0], o = a[e] || a[r];
       if (o) {
         const l = n.toLowerCase(), { normal: c, high: u } = o;
         if (u && l.includes(u.toLowerCase()))
@@ -697,15 +697,15 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
           return "normal";
       }
     }
-}, $a = (n, e) => {
-  const t = Zt[e];
+}, or = (n, e) => {
+  const t = ln[e];
   if (t)
     for (const [s, { high: i, normal: a }] of Object.entries(t)) {
       const r = i && n.some((l) => l.includes(i)), o = a && n.some((l) => l.includes(a));
       if (r && o)
         return s;
     }
-}, Ga = {
+}, lr = {
   low: {
     values: ["super-compact", "compact"],
     quality: "low"
@@ -718,26 +718,26 @@ const Pa = ["veryLow", "low", "normal", "high", "veryHigh"], xa = ["android", "a
     values: ["premium"],
     quality: "high"
   }
-}, Wn = (n) => {
+}, cs = (n) => {
   if (!n) return;
   const t = n.toLowerCase().split(/[._-]/);
-  for (const s of Object.values(Ga))
+  for (const s of Object.values(lr))
     if (s.values.some((i) => t.includes(i)))
       return s.quality;
 };
-function qa(n, e) {
+function cr(n, e) {
   if (n.name === n.originalName) return n;
   if (e.name === e.originalName) return e;
   const t = [n.originalName, ...n.altNames || []], s = [e.originalName, ...e.altNames || []], i = t.findIndex((r) => s.includes(r)), a = s.findIndex((r) => t.includes(r));
   return i === -1 && a === -1 || i !== -1 && (a === -1 || i <= a) ? n : e;
 }
-function Ha(n, e) {
+function ur(n, e) {
   if (!n.altNames && !e.altNames)
     return !1;
   const t = n.originalName, s = e.originalName, i = n.altNames || [], a = e.altNames || [];
   return a.includes(t) || i.includes(s) ? !0 : i.filter((o) => a.includes(o)).length > 0;
 }
-const Us = () => {
+const Js = () => {
   const e = typeof window < "u" && (window.navigator || {}).userAgent || "", t = () => /android/i.test(e), s = () => /kaios/i.test(e), i = () => /linux/i.test(e) && !t(), a = () => typeof window.InstallTrigger < "u" ? !0 : /firefox/i.test(e), r = () => /AppleWebKit/i.test(e) && !/Chrome|Chromium|Edg\/|OPR|Android/i.test(e);
   return {
     isAndroid: t(),
@@ -747,7 +747,7 @@ const Us = () => {
     isLinux: i()
   };
 };
-class I {
+class P {
   static instance;
   static initializationPromise = null;
   systemLocale;
@@ -761,7 +761,7 @@ class I {
   constructor() {
     if (typeof window > "u" || !window.speechSynthesis)
       throw new Error("Web Speech API is not available in this environment");
-    this.systemLocale = navigator.languages?.[0]?.split("-")[0] || "en", this.isAndroid = Us().isAndroid;
+    this.systemLocale = navigator.languages?.[0]?.split("-")[0] || "en", this.isAndroid = Js().isAndroid;
   }
   /**
    * Initialize voice manager, or broaden an already-initialized singleton to
@@ -776,20 +776,20 @@ class I {
    * @returns Promise that resolves with the WebSpeechVoiceManager instance
    */
   static async initialize(e) {
-    if (I.instance?.isInitialized) {
-      const t = I.instance;
+    if (P.instance?.isInitialized) {
+      const t = P.instance;
       return e?.languages && e.languages.length > 0 && await t.broadenLanguages(e.languages), t;
     }
-    return I.initializationPromise || (I.initializationPromise = (async () => {
+    return P.initializationPromise || (P.initializationPromise = (async () => {
       try {
-        const t = new I();
-        I.instance = t, t.browserVoices = await t.getBrowserVoices(e?.maxTimeout, e?.interval), t.updateSystemLocale(t.browserVoices);
+        const t = new P();
+        P.instance = t, t.browserVoices = await t.getBrowserVoices(e?.maxTimeout, e?.interval), t.updateSystemLocale(t.browserVoices);
         let s = t.browserVoices;
-        return e?.languages && e.languages.length > 0 ? (s = t.filterBrowserVoicesByLanguages(t.browserVoices, e.languages), t.scopedLanguages = I.toBaseLangSet(e.languages)) : t.scopedLanguages = null, t.voices = await t.parseToReadiumSpeechVoices(s), t.isInitialized = !0, t;
+        return e?.languages && e.languages.length > 0 ? (s = t.filterBrowserVoicesByLanguages(t.browserVoices, e.languages), t.scopedLanguages = P.toBaseLangSet(e.languages)) : t.scopedLanguages = null, t.voices = await t.parseToReadiumSpeechVoices(s), t.isInitialized = !0, t;
       } catch (t) {
-        throw I.initializationPromise = null, console.error("Failed to initialize WebSpeechVoiceManager:", t), t;
+        throw P.initializationPromise = null, console.error("Failed to initialize WebSpeechVoiceManager:", t), t;
       }
-    })()), I.initializationPromise;
+    })()), P.initializationPromise;
   }
   /**
    * Filter browser voices based on preferred languages
@@ -797,10 +797,10 @@ class I {
    */
   filterBrowserVoicesByLanguages(e, t) {
     if (!t?.length) return e;
-    const s = I.toBaseLangSet(t);
+    const s = P.toBaseLangSet(t);
     return e.filter((i) => {
       if (!i?.lang) return !1;
-      const a = A(i.lang), [r] = I.extractLangRegionFromBCP47(a);
+      const a = x(i.lang), [r] = P.extractLangRegionFromBCP47(a);
       return s.has(r);
     });
   }
@@ -811,7 +811,7 @@ class I {
   static toBaseLangSet(e) {
     return new Set(
       e.map((t) => {
-        const s = A(t), [i] = I.extractLangRegionFromBCP47(s);
+        const s = x(t), [i] = P.extractLangRegionFromBCP47(s);
         return i;
       })
     );
@@ -824,7 +824,7 @@ class I {
    */
   async broadenLanguages(e) {
     if (this.scopedLanguages === null) return;
-    const s = [...I.toBaseLangSet(e)].filter((o) => !this.scopedLanguages.has(o));
+    const s = [...P.toBaseLangSet(e)].filter((o) => !this.scopedLanguages.has(o));
     if (s.length === 0) return;
     const i = s.filter((o) => this.broadenPromises.has(o)), a = s.filter((o) => !this.broadenPromises.has(o));
     let r;
@@ -842,7 +842,7 @@ class I {
    * @returns A tuple of [language, region] where language is lowercase and region is UPPERCASE
    */
   static extractLangRegionFromBCP47(e) {
-    return P(e);
+    return O(e);
   }
   /**
    * Clean voice name by removing specific formatting
@@ -881,7 +881,7 @@ class I {
    */
   updateSystemLocale(e) {
     if (!e?.length) return;
-    const t = e.map((i) => i.name), s = $a(t, "apple");
+    const t = e.map((i) => i.name), s = or(t, "apple");
     s && (this.systemLocale = s);
   }
   /**
@@ -890,15 +890,15 @@ class I {
    * @private
    */
   inferVoiceQuality(e, t, s) {
-    const i = e.voiceURI ? Wn(e.voiceURI) : void 0;
+    const i = e.voiceURI ? cs(e.voiceURI) : void 0;
     if (i) return i;
     if (t?.nativeID && Array.isArray(t.nativeID))
       for (const a of t.nativeID) {
-        const r = Wn(a);
+        const r = cs(a);
         if (r) return r;
       }
     if (t?.localizedName && e.voiceURI && e.lang) {
-      const a = _a(
+      const a = rr(
         e.voiceURI,
         this.systemLocale,
         t.localizedName
@@ -933,9 +933,9 @@ class I {
       if (!a)
         t.set(i, s);
       else {
-        const r = st(a.quality), o = st(s.quality);
-        if (o === r && Ha(s, a)) {
-          const l = qa(s, a);
+        const r = ot(a.quality), o = ot(s.quality);
+        if (o === r && ur(s, a)) {
+          const l = cr(s, a);
           t.set(i, l);
         } else
           o >= r && t.set(i, s);
@@ -950,11 +950,11 @@ class I {
    */
   getTestUtterance(e) {
     if (!e) return "";
-    const t = Kn(e);
+    const t = ls(e);
     if (t) return t;
-    const [s] = I.extractLangRegionFromBCP47(e);
+    const [s] = P.extractLangRegionFromBCP47(e);
     if (s && s !== e) {
-      const i = Kn(s);
+      const i = ls(s);
       if (i) return i;
     }
     return "";
@@ -995,10 +995,10 @@ class I {
   countLanguages(e, t) {
     const s = /* @__PURE__ */ new Map();
     for (const i of e) {
-      const a = A(i).split("-")[0];
+      const a = x(i).split("-")[0];
       s.set(a, (s.get(a) ?? 0) + 1);
     }
-    return [...s].map(([i, a]) => ({ code: i, label: Gt(i, t), count: a }));
+    return [...s].map(([i, a]) => ({ code: i, label: en(i, t), count: a }));
   }
   /**
    * Get available regions with voice counts
@@ -1011,11 +1011,11 @@ class I {
       throw new Error("WebSpeechVoiceManager not initialized. Call initialize() first.");
     const i = s ?? this.voices, a = t ? this.filterVoices(t, i) : i, r = [], o = /* @__PURE__ */ new Set(), l = /* @__PURE__ */ new Map();
     for (const c of a) {
-      const [, u] = I.extractLangRegionFromBCP47(c.language);
+      const [, u] = P.extractLangRegionFromBCP47(c.language);
       u && l.set(u, (l.get(u) || 0) + 1);
     }
     for (const c of a) {
-      const [, u] = I.extractLangRegionFromBCP47(c.language);
+      const [, u] = P.extractLangRegionFromBCP47(c.language);
       if (u && !o.has(u)) {
         let h = c.language;
         try {
@@ -1050,24 +1050,24 @@ class I {
     if (!window.speechSynthesis)
       return Promise.resolve([]);
     const i = s();
-    return Array.isArray(i) && i.length ? Promise.resolve(i) : new Promise((a, r) => {
-      let o = Math.floor(e / t), l = !1;
-      const c = () => {
-        if (l) return;
-        l = !0;
-        const u = () => {
-          if (o < 1) return a([]);
-          --o;
-          const h = s();
-          if (Array.isArray(h) && h.length) return a(h);
-          setTimeout(u, t);
+    return Array.isArray(i) && i.length ? Promise.resolve(i) : new Promise((a) => {
+      let r = Math.floor(e / t), o = !1;
+      const l = () => {
+        if (o) return;
+        o = !0;
+        const c = () => {
+          if (r < 1) return a([]);
+          --r;
+          const u = s();
+          if (Array.isArray(u) && u.length) return a(u);
+          setTimeout(c, t);
         };
-        setTimeout(u, t);
+        setTimeout(c, t);
       };
       window.speechSynthesis.onvoiceschanged !== void 0 ? window.speechSynthesis.onvoiceschanged = () => {
-        const u = s();
-        Array.isArray(u) && u.length ? a(u) : c();
-      } : c(), setTimeout(() => a([]), e);
+        const c = s();
+        Array.isArray(c) && c.length ? a(c) : l();
+      } : l(), setTimeout(() => a([]), e);
     });
   }
   /**
@@ -1078,9 +1078,9 @@ class I {
     const t = this.countVoiceDuplicates(e);
     return await Promise.all(
       e.filter((i) => i?.name && i?.lang).map(async (i) => {
-        const a = A(i.lang), [r] = I.extractLangRegionFromBCP47(a), o = this.normalizeVoiceName(i.name), l = `${i.lang.toLowerCase()}_${o}`, c = t.get(l) || 1;
-        let u = await $t(a);
-        (!u || u.length === 0) && (u = await $t(r));
+        const a = x(i.lang), [r] = P.extractLangRegionFromBCP47(a), o = this.normalizeVoiceName(i.name), l = `${i.lang.toLowerCase()}_${o}`, c = t.get(l) || 1;
+        let u = await Xt(a);
+        (!u || u.length === 0) && (u = await Xt(r));
         const h = this.findMatchingJsonVoice(u, o), d = this.inferVoiceQuality(i, h, c), f = this.isAndroid || !h ? { ...h?.controls, boundary: !1 } : h?.controls;
         return h ? {
           ...h,
@@ -1093,8 +1093,8 @@ class I {
           quality: d,
           isDefault: i.default || !1,
           offlineAvailability: i.localService || !1,
-          isNovelty: Kt(i.name, i.voiceURI),
-          isLowQuality: Wt(i.name, d)
+          isNovelty: sn(i.name, i.voiceURI),
+          isLowQuality: an(i.name, d)
         } : {
           source: "browser",
           label: this.cleanVoiceName(i.name),
@@ -1106,8 +1106,8 @@ class I {
           quality: d,
           isDefault: i.default || !1,
           offlineAvailability: i.localService || !1,
-          isNovelty: Kt(i.name, i.voiceURI),
-          isLowQuality: Wt(i.name, d)
+          isNovelty: sn(i.name, i.voiceURI),
+          isLowQuality: an(i.name, d)
         };
       })
     );
@@ -1134,13 +1134,13 @@ class I {
       ...e
       // Let explicit options override the defaults
     };
-    if (i.languages && (s = Ba(s, i.languages)), i.source && (s = s.filter((a) => a.source === i.source)), i.gender && (s = s.filter((a) => a.gender === i.gender)), i.quality) {
+    if (i.languages && (s = sr(s, i.languages)), i.source && (s = s.filter((a) => a.source === i.source)), i.gender && (s = s.filter((a) => a.gender === i.gender)), i.quality) {
       const a = Array.isArray(i.quality) ? i.quality : [i.quality];
       s = s.filter((r) => r.quality && a.includes(r.quality));
     }
     return i.offlineOnly && (s = s.filter((a) => a.offlineAvailability === !0)), i.provider && (s = s.filter(
       (a) => a.provider?.toLowerCase() === i.provider?.toLowerCase()
-    )), i.excludeNovelty && (s = Qt(s)), i.excludeVeryLowQuality && (s = Jt(s)), i.removeDuplicates && (s = this.removeDuplicates(s)), s;
+    )), i.excludeNovelty && (s = rn(s)), i.excludeVeryLowQuality && (s = on(s)), i.removeDuplicates && (s = this.removeDuplicates(s)), s;
   }
   /**
    * Filter out novelty voices
@@ -1149,7 +1149,7 @@ class I {
    */
   filterOutNoveltyVoices(e) {
     const t = e ?? this.voices;
-    return Qt(t);
+    return rn(t);
   }
   /**
    * Filter out very low quality voices
@@ -1158,7 +1158,7 @@ class I {
    */
   filterOutVeryLowQualityVoices(e) {
     const t = e ?? this.voices;
-    return Jt(t);
+    return on(t);
   }
   /**
    * Sort voices by quality, respecting JSON name order, then alphabetically for undefined/null quality
@@ -1168,17 +1168,17 @@ class I {
   async sortVoicesByQuality(e) {
     const t = e || this.voices;
     if (!t?.length) return [];
-    const s = await Ee(t);
-    return [...t].sort((i, a) => de(i, a, s));
+    const s = await xe(t);
+    return [...t].sort((i, a) => ge(i, a, s));
   }
   /**
    * Sort regions by default then alphabetically, sort voices by quality
    */
   static async sortByDefaultRegion(e, t) {
-    const s = await Ee(e), i = Et(t);
+    const s = await xe(e), i = It(t);
     e.sort((a, r) => {
-      const [, o] = I.extractLangRegionFromBCP47(a.language), [, l] = I.extractLangRegionFromBCP47(r.language), c = i && o === i.split("-")[1], u = i && l === i.split("-")[1];
-      return c && !u ? -1 : !c && u ? 1 : de(a, r, s, t);
+      const [, o] = P.extractLangRegionFromBCP47(a.language), [, l] = P.extractLangRegionFromBCP47(r.language), c = i && o === i.split("-")[1], u = i && l === i.split("-")[1];
+      return c && !u ? -1 : !c && u ? 1 : ge(a, r, s, t);
     });
   }
   /**
@@ -1192,14 +1192,14 @@ class I {
     if (!s?.length) return [];
     if (!e?.length) {
       const l = [...s];
-      return await qt(l), l;
+      return await tn(l), l;
     }
-    const i = Ct(e), { voicesByLang: a, otherLangVoices: r } = Rt(s, i), o = [];
+    const i = Pt(e), { voicesByLang: a, otherLangVoices: r } = At(s, i), o = [];
     for (const l of i) {
       const c = a.get(l.baseLang);
-      c && (await I.sortByDefaultRegion(c, l.baseLang), o.push(...c));
+      c && (await P.sortByDefaultRegion(c, l.baseLang), o.push(...c));
     }
-    return await qt(r), o.push(...r), o;
+    return await tn(r), o.push(...r), o;
   }
   /**
    * Sort voices by region preference, then alphabetically
@@ -1208,7 +1208,7 @@ class I {
    * @returns Sorted array of voices
    */
   async sortVoicesByRegions(e, t) {
-    return Os(e, t || this.voices);
+    return Ks(e, t || this.voices);
   }
   /**
    * Group voices by the specified criteria
@@ -1222,7 +1222,7 @@ class I {
       let r = "Unknown";
       switch (e) {
         case "languages":
-          r = I.extractLangRegionFromBCP47(a.language)[0];
+          r = P.extractLangRegionFromBCP47(a.language)[0];
           break;
         case "gender":
           r = a.gender || "unknown";
@@ -1231,7 +1231,7 @@ class I {
           r = a.quality || "unknown";
           break;
         case "region":
-          const [, o] = I.extractLangRegionFromBCP47(a.language);
+          const [, o] = P.extractLangRegionFromBCP47(a.language);
           r = o || "unknown";
           break;
       }
@@ -1240,19 +1240,19 @@ class I {
     return s;
   }
 }
-const Ns = async (n, e, t = !0, s) => {
-  const i = (l) => P(A(l))[0], a = i(n), r = Jt(Qt(e)).filter((l) => i(l.language) === a);
+const Zs = async (n, e, t = !0, s) => {
+  const i = (l) => O(x(l))[0], a = i(n), r = on(rn(e)).filter((l) => i(l.language) === a);
   if (r.length === 0) return null;
-  const o = s ? La(r, s) : r;
-  return Ls(n, Ts(o, t));
-}, Ms = async (n, e) => {
+  const o = s ? Ja(r, s) : r;
+  return Ws(n, Qs(o, t));
+}, Ys = async (n, e) => {
   n?.length || (n = typeof navigator < "u" && navigator.languages?.length ? [...navigator.languages] : ["en"]);
   for (const t of n) {
-    const s = await Ns(t, e);
+    const s = await Zs(t, e);
     if (s) return s;
   }
-  return (await Os(n, e))[0] ?? null;
-}, O = (n) => n.voiceURI ?? n.identifier ?? n.name, Ka = ["webKit", "moz", "ms", "o"], Wa = [
+  return (await Ks(n, e))[0] ?? null;
+}, L = (n) => n.voiceURI ?? n.identifier ?? n.name, hr = ["webKit", "moz", "ms", "o"], dr = [
   "boundary",
   "end",
   "error",
@@ -1260,10 +1260,10 @@ const Ns = async (n, e, t = !0, s) => {
   "pause",
   "resume",
   "start"
-], Qa = (n) => `${n.charAt(0).toUpperCase()}${n.slice(1)}`, Ve = (n = {}, e) => Object.hasOwnProperty.call(n, e) || e in n || !!n[e], Ja = (n) => typeof window < "u" && n in window, Za = (n) => {
-  const e = Qa(n), t = Ka.map((i) => `${i}${e}`), s = [n, e].concat(t).find(Ja);
+], fr = (n) => `${n.charAt(0).toUpperCase()}${n.slice(1)}`, Me = (n = {}, e) => Object.hasOwnProperty.call(n, e) || e in n || !!n[e], gr = (n) => typeof window < "u" && n in window, pr = (n) => {
+  const e = fr(n), t = hr.map((i) => `${i}${e}`), s = [n, e].concat(t).find(gr);
   return s && typeof window < "u" ? window[s] : void 0;
-}, Ya = () => {
+}, mr = () => {
   const n = {};
   [
     "speechSynthesis",
@@ -1272,15 +1272,15 @@ const Ns = async (n, e, t = !0, s) => {
     "speechSynthesisEvent",
     "speechSynthesisErrorEvent"
   ].forEach((t) => {
-    n[t] = Za(t);
-  }), n.onvoiceschanged = Ve(n.speechSynthesis, "onvoiceschanged"), n.speechSynthesisSpeaking = Ve(n.speechSynthesis, "speaking"), n.speechSynthesisPaused = Ve(n.speechSynthesis, "paused");
-  const e = n.speechSynthesisUtterance ? Ve(n.speechSynthesisUtterance, "prototype") : !1;
-  return Wa.forEach((t) => {
+    n[t] = pr(t);
+  }), n.onvoiceschanged = Me(n.speechSynthesis, "onvoiceschanged"), n.speechSynthesisSpeaking = Me(n.speechSynthesis, "speaking"), n.speechSynthesisPaused = Me(n.speechSynthesis, "paused");
+  const e = n.speechSynthesisUtterance ? Me(n.speechSynthesisUtterance, "prototype") : !1;
+  return dr.forEach((t) => {
     const s = `on${t}`;
-    n[s] = e && n.speechSynthesisUtterance ? Ve(n.speechSynthesisUtterance.prototype, s) : !1;
+    n[s] = e && n.speechSynthesisUtterance ? Me(n.speechSynthesisUtterance.prototype, s) : !1;
   }), n;
 };
-class Ge {
+class Qe {
   listeners = /* @__PURE__ */ new Map();
   on(e, t) {
     return this.listeners.has(e) || this.listeners.set(e, []), this.listeners.get(e).push(t), () => {
@@ -1305,55 +1305,55 @@ class Ge {
     this.listeners.clear();
   }
 }
-const we = (n, e) => Math.min(Math.max(n, 0), Math.max(e - 1, 0)), te = (n, e) => n >= 0 && n < e;
-function fe(n, e, t, s) {
+const Pe = (n, e) => Math.min(Math.max(n, 0), Math.max(e - 1, 0)), ne = (n, e) => n >= 0 && n < e;
+function pe(n, e, t, s) {
   return Number.isFinite(n) ? Math.max(e, Math.min(t, n)) : s;
 }
-const it = "\\p{Ps}\\p{Pi}¿¡", Xa = new RegExp(`^[${it}]`, "u"), er = new RegExp(`[${it}]$`, "u"), tr = new RegExp("^\\p{P}$", "u");
-function nr(n) {
-  return Xa.test(n);
+const lt = "\\p{Ps}\\p{Pi}¿¡", vr = new RegExp(`^[${lt}]`, "u"), yr = new RegExp(`[${lt}]$`, "u"), Sr = new RegExp("^\\p{P}$", "u");
+function br(n) {
+  return vr.test(n);
 }
-function sr(n) {
-  return er.test(n);
+function wr(n) {
+  return yr.test(n);
 }
-const zs = "\\p{scx=Han}\\p{scx=Hiragana}\\p{scx=Katakana}\\p{scx=Thai}\\p{scx=Lao}\\p{scx=Khmer}\\p{scx=Myanmar}\\u3000-\\u303F\\uFF00-\\uFFEF", js = new RegExp(`[${zs}]$`, "u"), Bs = new RegExp(`^[${zs}]`, "u");
-function Ds(n, e) {
-  return js.test(n) && Bs.test(e);
+const Xs = "\\p{scx=Han}\\p{scx=Hiragana}\\p{scx=Katakana}\\p{scx=Thai}\\p{scx=Lao}\\p{scx=Khmer}\\p{scx=Myanmar}\\u3000-\\u303F\\uFF00-\\uFFEF", ei = new RegExp(`[${Xs}]$`, "u"), ti = new RegExp(`^[${Xs}]`, "u");
+function ni(n, e) {
+  return ei.test(n) && ti.test(e);
 }
-function Fs(n, e) {
-  return js.test(n) || Bs.test(e);
+function si(n, e) {
+  return ei.test(n) || ti.test(e);
 }
-function ir(n) {
-  return tr.test(n);
+function kr(n) {
+  return Sr.test(n);
 }
-function _s(n) {
+function ii(n) {
   return n.replace(/[<>]/g, "​");
 }
-const at = "[A-Za-z_][\\w.:-]*", ar = new RegExp(`(${at})\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "g"), rr = new RegExp(`^<(${at})((?:\\s+${at}\\s*=\\s*(?:"[^"]*"|'[^']*'))*)\\s*(/?)>`), or = new RegExp(`^</(${at})\\s*>`), lr = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'", nbsp: " " }, $s = /&(?:#x([0-9a-fA-F]+)|#([0-9]+)|(lt|gt|amp|quot|apos|nbsp));/g;
-function Gs(n, e, t, s) {
-  if (s) return lr[s];
+const ct = "[A-Za-z_][\\w.:-]*", Er = new RegExp(`(${ct})\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "g"), Cr = new RegExp(`^<(${ct})((?:\\s+${ct}\\s*=\\s*(?:"[^"]*"|'[^']*'))*)\\s*(/?)>`), Rr = new RegExp(`^</(${ct})\\s*>`), Ir = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'", nbsp: " " }, ai = /&(?:#x([0-9a-fA-F]+)|#([0-9]+)|(lt|gt|amp|quot|apos|nbsp));/g;
+function ri(n, e, t, s) {
+  if (s) return Ir[s];
   const i = e ? parseInt(e, 16) : parseInt(t, 10);
   return i <= 1114111 ? String.fromCodePoint(i) : n;
 }
-function fn(n) {
-  return n.replace($s, Gs);
+function En(n) {
+  return n.replace(ai, ri);
 }
-function cr(n, e) {
-  const t = new RegExp($s.source, "y");
+function Pr(n, e) {
+  const t = new RegExp(ai.source, "y");
   t.lastIndex = e;
   const s = t.exec(n);
-  return s ? { length: s[0].length, decoded: Gs(s[0], s[1], s[2], s[3]) } : void 0;
+  return s ? { length: s[0].length, decoded: ri(s[0], s[1], s[2], s[3]) } : void 0;
 }
-function ur(n) {
+function Ar(n) {
   const e = /* @__PURE__ */ new Map();
-  for (const t of n.matchAll(ar)) e.set(t[1], fn(t[2] ?? t[3]));
+  for (const t of n.matchAll(Er)) e.set(t[1], En(t[2] ?? t[3]));
   return e;
 }
-function* qs(n) {
+function* oi(n) {
   let e = 0;
   for (; e < n.length; ) {
     const t = n.indexOf("<", e), s = t === -1 ? n.length : t;
-    if (s > e && (yield { kind: "text", text: fn(n.slice(e, s)), start: e, end: s }), t === -1) return;
+    if (s > e && (yield { kind: "text", text: En(n.slice(e, s)), start: e, end: s }), t === -1) return;
     const i = n.slice(t);
     if (i.startsWith("<!--")) {
       const a = n.indexOf("-->", t + 4);
@@ -1372,33 +1372,33 @@ function* qs(n) {
       if (a === -1) throw new Error("unclosed declaration");
       e = a + 1;
     } else if (i.startsWith("</")) {
-      const a = or.exec(i);
+      const a = Rr.exec(i);
       if (!a) throw new Error("malformed closing tag");
       e = t + a[0].length, yield { kind: "close", name: a[1], markup: a[0], start: t, end: e };
     } else {
-      const a = rr.exec(i);
+      const a = Cr.exec(i);
       if (!a) throw new Error("malformed tag");
       e = t + a[0].length, yield { kind: "open", name: a[1], attrs: a[2], selfClosing: a[3] === "/", markup: a[0], start: t, end: e };
     }
   }
 }
-function hr(n, e) {
+function xr(n, e) {
   const t = [];
   for (let s = e.start; s < e.end; ) {
-    const i = !e.cdata && n[s] === "&" ? cr(n, s) : void 0;
+    const i = !e.cdata && n[s] === "&" ? Pr(n, s) : void 0;
     for (let a = 0; a < (i?.decoded.length ?? 1); a++) t.push(s);
     s += i?.length ?? 1;
   }
   return t;
 }
-function dr(n) {
+function Vr(n) {
   const e = [], t = [], s = () => t.length ? t[t.length - 1].children : e, i = (a, r) => {
     const o = s(), l = o[o.length - 1];
     l?.kind === "text" ? (l.text += a, l.positions.push(...r)) : o.push({ kind: "text", text: a, positions: r });
   };
-  for (const a of qs(n))
+  for (const a of oi(n))
     if (a.kind === "text")
-      i(a.text, hr(n, a));
+      i(a.text, xr(n, a));
     else if (a.kind === "close") {
       const r = t.pop();
       if (r?.name !== a.name) throw new Error("mismatched closing tag");
@@ -1407,7 +1407,7 @@ function dr(n) {
       const r = {
         kind: "element",
         name: a.name,
-        attrs: ur(a.attrs),
+        attrs: Ar(a.attrs),
         children: [],
         selfClosing: a.selfClosing,
         openTag: a.markup,
@@ -1420,10 +1420,10 @@ function dr(n) {
   if (t.length) throw new Error("unclosed element");
   return e;
 }
-function fr(n) {
+function Or(n) {
   try {
     let e = "";
-    for (const t of qs(n)) t.kind !== "text" && (e += t.markup);
+    for (const t of oi(n)) t.kind !== "text" && (e += t.markup);
     return e;
   } catch {
     return;
@@ -1431,45 +1431,45 @@ function fr(n) {
 }
 function j(n) {
   try {
-    return dr(n);
+    return Vr(n);
   } catch {
     return n ? [{ kind: "text", text: n, positions: Array.from({ length: n.length }, (e, t) => t) }] : [];
   }
 }
-function It(n) {
+function xt(n) {
   return n.selfClosing ? "" : `</${n.name}>`;
 }
-function gn(n) {
+function Cn(n) {
   return n.map((e) => e.openTag).join("");
 }
-function rt(n) {
-  return n.map(It).reverse().join("");
+function ut(n) {
+  return n.map(xt).reverse().join("");
 }
-function Re(n) {
+function Te(n) {
   let e = "";
   for (const t of n)
-    t.kind === "text" ? e += pe(t.text) : e += t.openTag + (t.selfClosing ? "" : Re(t.children) + It(t));
+    t.kind === "text" ? e += he(t.text) : e += t.openTag + (t.selfClosing ? "" : Te(t.children) + xt(t));
   return e;
 }
-function Pt(n, e) {
+function Vt(n, e) {
   let t = 0;
   for (; t < n.length && t < e.length && n[t] === e[t]; ) t++;
   return n.slice(0, t);
 }
-class pn {
+class Rn {
   out = "";
   open = [];
   moveTo(e) {
-    const t = Pt(this.open, e).length;
-    for (; this.open.length > t; ) this.out += It(this.open.pop());
+    const t = Vt(this.open, e).length;
+    for (; this.open.length > t; ) this.out += xt(this.open.pop());
     for (const s of e.slice(t))
       this.out += s.openTag, this.open.push(s);
   }
   text(e, t) {
-    t && (this.moveTo(e), this.out += pe(t));
+    t && (this.moveTo(e), this.out += he(t));
   }
   node(e, t) {
-    this.moveTo(e), this.out += Re([t]);
+    this.moveTo(e), this.out += Te([t]);
   }
   // The SSML written so far, with every open element closed; the writer starts over empty.
   flush() {
@@ -1478,24 +1478,24 @@ class pn {
     return this.out = "", e;
   }
 }
-const gr = /* @__PURE__ */ new Set(["speak", "audio"]);
-function Hs(n) {
-  return gr.has(n.name);
+const Tr = /* @__PURE__ */ new Set(["speak", "audio"]);
+function li(n) {
+  return Tr.has(n.name);
 }
-const pr = /* @__PURE__ */ new Set(["lang", "p", "s", "voice", "token", "w"]);
-function le(n) {
-  return pr.has(n.name) ? n.attrs.get("xml:lang") : void 0;
+const Lr = /* @__PURE__ */ new Set(["lang", "p", "s", "voice", "token", "w"]);
+function ue(n) {
+  return Lr.has(n.name) ? n.attrs.get("xml:lang") : void 0;
 }
-function* ve(n) {
+function* fe(n) {
   for (const e of n)
-    e.kind === "element" && (yield e, yield* ve(e.children));
+    e.kind === "element" && (yield e, yield* fe(e.children));
 }
-function Ks(n, e, t) {
+function ci(n, e, t) {
   t === void 0 ? n.attrs.delete(e) : n.attrs.set(e, t);
-  const s = [...n.attrs].map(([i, a]) => ` ${i}="${$e(a)}"`).join("");
+  const s = [...n.attrs].map(([i, a]) => ` ${i}="${We(a)}"`).join("");
   n.openTag = `<${n.name}${s}${n.selfClosing ? "/" : ""}>`;
 }
-function mn(n, e) {
+function In(n, e) {
   const t = [], s = (r, o) => {
     for (const l of r) {
       if (l.kind !== "element") continue;
@@ -1507,7 +1507,7 @@ function mn(n, e) {
       const c = [...o].filter(([u]) => !l.attrs.has(u));
       if (c.length) {
         const u = l.start + l.openTag.search(/\s*\/?>$/);
-        t.push({ at: u, text: c.map(([h, d]) => ` ${h}="${$e(d)}"`).join("") });
+        t.push({ at: u, text: c.map(([h, d]) => ` ${h}="${We(d)}"`).join("") });
       }
       s(l.children, /* @__PURE__ */ new Map());
     }
@@ -1518,40 +1518,40 @@ function mn(n, e) {
     i += n.slice(a, r.at) + r.text, a = r.at;
   return i + n.slice(a);
 }
-function Ws(n, e) {
+function ui(n, e) {
   return n.flatMap((t) => {
     if (t.kind === "text") return [t];
-    const s = Ws(t.children, e);
+    const s = ui(t.children, e);
     return e(t) ? s : [{ ...t, children: s }];
   });
 }
-function Ie(n, e, t = []) {
+function Le(n, e, t = []) {
   const s = [];
   for (const i of n)
-    i.kind === "element" && i.children.length > 0 && !e?.(i) ? s.push(...Ie(i.children, e, [...t, i])) : s.push({ node: i, ancestors: t });
+    i.kind === "element" && i.children.length > 0 && !e?.(i) ? s.push(...Le(i.children, e, [...t, i])) : s.push({ node: i, ancestors: t });
   return s;
 }
-function Qs(n, e) {
-  return n.length > 0 && e.length > 0 && !/\s$/.test(n) && !/^\s/.test(e) && !kt(e) && !Ds(n, e);
+function hi(n, e) {
+  return n.length > 0 && e.length > 0 && !/\s$/.test(n) && !/^\s/.test(e) && !Rt(e) && !ni(n, e);
 }
-const mr = /* @__PURE__ */ new Set(["speak", "p", "s", "voice", "audio", "desc", "token", "w"]);
-function Qn(n) {
-  return /^<[^>]*\/>/.test(n) || mr.has(/^<\/?([^\s/>]+)/.exec(n)?.[1] ?? "");
+const Ur = /* @__PURE__ */ new Set(["speak", "p", "s", "voice", "audio", "desc", "token", "w"]);
+function us(n) {
+  return /^<[^>]*\/>/.test(n) || Ur.has(/^<\/?([^\s/>]+)/.exec(n)?.[1] ?? "");
 }
 function ye(n) {
   let e = "", t = !1, s = [];
   const i = [];
-  for (const { node: a, ancestors: r } of Ie(j(n))) {
-    const o = Pt(s, r).length;
-    if ([...s.slice(o), ...r.slice(o)].some((l) => Qn(l.openTag)) && (t = !0), s = r, a.kind === "element") {
-      i.push({ kind: "element", node: a, chain: r }), Qn(a.openTag) && (t = !0);
+  for (const { node: a, ancestors: r } of Le(j(n))) {
+    const o = Vt(s, r).length;
+    if ([...s.slice(o), ...r.slice(o)].some((l) => us(l.openTag)) && (t = !0), s = r, a.kind === "element") {
+      i.push({ kind: "element", node: a, chain: r }), us(a.openTag) && (t = !0);
       continue;
     }
-    t && Qs(e, a.text) && (i.push({ kind: "separator", start: e.length, position: a.positions[0], chain: r.slice(0, o) }), e += " "), i.push({ kind: "text", text: a.text, start: e.length, positions: a.positions, chain: r }), e += a.text, t = !1;
+    t && hi(e, a.text) && (i.push({ kind: "separator", start: e.length, position: a.positions[0], chain: r.slice(0, o) }), e += " "), i.push({ kind: "text", text: a.text, start: e.length, positions: a.positions, chain: r }), e += a.text, t = !1;
   }
   return { plain: e, pieces: i };
 }
-function Js(n) {
+function di(n) {
   let e = "";
   const t = [];
   for (const s of n)
@@ -1559,12 +1559,12 @@ function Js(n) {
       e += s.text;
       for (const i of s.positions) t.push(i);
     }
-  return (s, i) => e.slice(Me(t, s), Me(t, i));
+  return (s, i) => e.slice(Fe(t, s), Fe(t, i));
 }
-function Zs(n) {
+function fi(n) {
   return ye(n).plain;
 }
-function ot(n) {
+function ht(n) {
   let e = "";
   const t = [];
   for (let r = 0; r < n.length; r++)
@@ -1574,20 +1574,20 @@ function ot(n) {
   let i = e.length;
   for (; i > s && /\s/.test(e[i - 1]); ) i--;
   const a = t.slice(s, i);
-  return { text: e.slice(s, i), kept: a, at: (r) => Me(a, r) };
+  return { text: e.slice(s, i), kept: a, at: (r) => Fe(a, r) };
 }
-function Ys(n) {
+function gi(n) {
   const e = ye(n), t = [];
   for (const a of e.pieces)
     if (a.kind === "separator") t.push(a.position);
     else if (a.kind === "text") for (let r = 0; r < a.text.length; r++) t.push(a.positions[r]);
-  const { text: s, kept: i } = ot(e.plain);
+  const { text: s, kept: i } = ht(e.plain);
   return { plain: s, map: i.map((a) => t[a]) };
 }
-function H(n) {
-  return Ys(n).plain;
+function _(n) {
+  return gi(n).plain;
 }
-function Me(n, e) {
+function Fe(n, e) {
   let t = 0, s = n.length;
   for (; t < s; ) {
     const i = t + s >> 1;
@@ -1595,8 +1595,8 @@ function Me(n, e) {
   }
   return t;
 }
-const vr = 250;
-class Jn {
+const Nr = 250;
+class hs {
   speechSynthesis;
   speechSynthesisUtterance;
   currentVoice = null;
@@ -1605,7 +1605,7 @@ class Jn {
   currentUtterances = [];
   currentUtteranceIndex = 0;
   playbackState = "idle";
-  events = new Ge();
+  events = new Qe();
   voiceManager = null;
   defaultVoice = null;
   // Shared by concurrent initialize() calls, e.g. an app's with languages and its navigator's without
@@ -1638,7 +1638,7 @@ class Jn {
   features;
   patches;
   constructor() {
-    if (this.features = Ya(), this.patches = Us(), this.lacksNativePause = this.patches.isAndroid || this.patches.isFirefox && this.patches.isLinux, !this.features.speechSynthesis || !this.features.speechSynthesisUtterance)
+    if (this.features = mr(), this.patches = Js(), this.lacksNativePause = this.patches.isAndroid || this.patches.isFirefox && this.patches.isLinux, !this.features.speechSynthesis || !this.features.speechSynthesisUtterance)
       throw new Error("Web Speech API is not available in this environment");
     this.speechSynthesis = this.features.speechSynthesis, this.speechSynthesisUtterance = this.features.speechSynthesisUtterance;
   }
@@ -1663,11 +1663,11 @@ class Jn {
     const { languages: t, maxTimeout: s, interval: i, maxLengthExceeded: a = "warn" } = e;
     this.maxLengthExceeded = a;
     try {
-      return this.voiceManager = await I.initialize({
+      return this.voiceManager = await P.initialize({
         languages: t,
         maxTimeout: s,
         interval: i
-      }), this.defaultVoice = await Ms(t, this.voices), this.initialized = !0, !0;
+      }), this.defaultVoice = await Ys(t, this.voices), this.initialized = !0, !0;
     } catch (r) {
       return console.error("Failed to initialize WebSpeechEngine:", r), this.initialized = !1, !1;
     }
@@ -1708,7 +1708,7 @@ class Jn {
   // The utterance's own voice, loading its language first when needed, else the current voice.
   async voiceForUtterance(e) {
     const t = this.unloadedOwnVoiceLanguage(e);
-    return t && (await I.initialize({ languages: [t] }), this.loadedOwnVoiceLanguages.add(t)), this.ownVoice(e) ?? this.getCurrentVoice();
+    return t && (await P.initialize({ languages: [t] }), this.loadedOwnVoiceLanguages.add(t)), this.ownVoice(e) ?? this.getCurrentVoice();
   }
   // The default voice until one is set
   getCurrentVoice() {
@@ -1720,12 +1720,12 @@ class Jn {
   toPlainText(e) {
     return e.map((t) => ({
       ...t,
-      plain: t.plain ?? (t.ssml ? H(t.ssml) : "")
+      plain: t.plain ?? (t.ssml ? _(t.ssml) : "")
     }));
   }
   // Queue Management
   loadUtterances(e, t, s) {
-    this.currentUtterances = this.toPlainText(e), this.currentUtteranceIndex = we(t ?? 0, e.length), this.playbackState = "ready", this.emitEvent({ type: "ready" });
+    this.currentUtterances = this.toPlainText(e), this.currentUtteranceIndex = Pe(t ?? 0, e.length), this.playbackState = "ready", this.emitEvent({ type: "ready" });
   }
   // Voice Configuration
   async setVoice(e) {
@@ -1735,7 +1735,7 @@ class Jn {
       s ? this.currentVoice = s : console.warn(`Voice "${e}" not found`);
     } else
       this.currentVoice = e;
-    (this.currentVoice && O(this.currentVoice)) !== (t && O(t)) && this.scheduleRestartIfSpeaking();
+    (this.currentVoice && L(this.currentVoice)) !== (t && L(t)) && this.scheduleRestartIfSpeaking();
   }
   // Read from the manager each time, as initializing it with other languages adds theirs
   get voices() {
@@ -1745,7 +1745,7 @@ class Jn {
     try {
       this.voiceManager || await this.initialize();
       const s = [...e ?? [], ...(t ?? []).flatMap((i) => this.browserVoiceLanguage(i) ?? [])];
-      return s.length && await I.initialize({ languages: s }), this.voices;
+      return s.length && await P.initialize({ languages: s }), this.voices;
     } catch {
       return [];
     }
@@ -1753,7 +1753,7 @@ class Jn {
   // Playback Control
   speak(e) {
     if (e !== void 0) {
-      if (!te(e, this.currentUtterances.length))
+      if (!ne(e, this.currentUtterances.length))
         throw new Error("Invalid utterance index");
       this.currentUtteranceIndex = e;
     }
@@ -1764,7 +1764,7 @@ class Jn {
     this.patches.isSafari && this.speakGeneration++, this.cancelCurrentSpeech();
     const t = ++this.speakGeneration;
     this.isSpeakingInternal = !0, this.isPausedInternal = !1, this.setState("playing"), this.stopResumeInfinity(), this.currentUtteranceIndex >= this.currentUtterances.length && (this.currentUtteranceIndex = 0);
-    const s = this.lastCancelAt + vr - Date.now();
+    const s = this.lastCancelAt + Nr - Date.now();
     if (this.patches.isSafari && s > 0) {
       this.speakNextTask(t, 1, s);
       return;
@@ -1795,7 +1795,7 @@ class Jn {
     }
     const s = this.currentUtterances[this.currentUtteranceIndex], i = s.plain ?? "";
     this.validateText(i);
-    const a = this.createUtterance(_s(i)), r = await this.voiceForUtterance(s);
+    const a = this.createUtterance(ii(i)), r = await this.voiceForUtterance(s);
     if (e !== this.speakGeneration)
       return;
     if (this.lacksNativePauseEvents = !1, this.speakingVoice = r, r && this.voiceManager) {
@@ -1882,21 +1882,21 @@ class Jn {
   }
   // Playback Parameters
   setRate(e) {
-    const t = fe(e, 0.1, 10, this.rate);
+    const t = pe(e, 0.1, 10, this.rate);
     t !== this.rate && (this.rate = t, this.scheduleRestartIfSpeaking());
   }
   getRate() {
     return this.rate;
   }
   setPitch(e) {
-    const t = fe(e, 0, 2, this.pitch);
+    const t = pe(e, 0, 2, this.pitch);
     t !== this.pitch && (this.pitch = t, this.scheduleRestartIfSpeaking());
   }
   getPitch() {
     return this.pitch;
   }
   setVolume(e) {
-    const t = fe(e, 0, 1, this.volume);
+    const t = pe(e, 0, 1, this.volume);
     t !== this.volume && (this.volume = t, this.scheduleRestartIfSpeaking());
   }
   getVolume() {
@@ -1921,7 +1921,7 @@ class Jn {
     return this.currentUtteranceIndex;
   }
   setCurrentUtteranceIndex(e, t) {
-    if (!te(e, this.currentUtterances.length)) {
+    if (!ne(e, this.currentUtterances.length)) {
       t?.(!1);
       return;
     }
@@ -1962,30 +1962,30 @@ class Jn {
     this.stop(), this.stopResumeInfinity(), this.events.clear(), this.currentUtterances = [], this.currentVoice = null, this.speakingVoice = null, this.voiceManager = null, this.defaultVoice = null, this.initialized = !1;
   }
 }
-function lt(n) {
+function dt(n) {
   return n.offlineAvailability === !0 || typeof navigator < "u" && navigator.onLine === !0;
 }
-class dc {
+class Mc {
   id = "webspeech";
   name = "Web Speech API";
   voiceEngine = null;
   // No cache to bypass here — local API, no network cost to re-checking.
   async getVoices() {
-    return this.voiceEngine || (this.voiceEngine = new Jn(), await this.voiceEngine.initialize()), this.voiceEngine.getAvailableVoices();
+    return this.voiceEngine || (this.voiceEngine = new hs(), await this.voiceEngine.initialize()), this.voiceEngine.getAvailableVoices();
   }
   // Offline voices keep it available without a connection.
   async isAvailable() {
-    return (await this.getVoices()).some(lt);
+    return (await this.getVoices()).some(dt);
   }
   async createEngine(e) {
-    const t = new Jn();
+    const t = new hs();
     return await t.initialize(), e && await t.setVoice(e), t;
   }
   async destroy() {
     this.voiceEngine && (await this.voiceEngine.destroy(), this.voiceEngine = null);
   }
 }
-function yr(n, e) {
+function Mr(n, e) {
   return {
     source: "server",
     label: n.name,
@@ -2000,17 +2000,17 @@ function yr(n, e) {
     controls: e
   };
 }
-function Xs(n, e, t) {
+function pi(n, e, t) {
   const s = new Map(e.providers.map((i) => [i.id, i.controls]));
-  return ei(n.map((i) => yr(i, s.get(i.provider))), t);
+  return mi(n.map((i) => Mr(i, s.get(i.provider))), t);
 }
-function ei(n, e) {
-  return e ? n.filter((t) => Yt(t, e)) : n;
+function mi(n, e) {
+  return e ? n.filter((t) => cn(t, e)) : n;
 }
-function Yt(n, e) {
+function cn(n, e) {
   return !e || n.provider !== void 0 && e.includes(n.provider);
 }
-class ze extends Error {
+class _e extends Error {
   status;
   type;
   title;
@@ -2019,26 +2019,26 @@ class ze extends Error {
     super(e), this.name = "SpeechServerError", this.status = t.status, this.type = t.type, this.title = t.title, this.instance = t.instance;
   }
 }
-class ti extends ze {
+class vi extends _e {
   constructor(e) {
     super(e, { status: 408, type: "https://readium.org/speech-server/error#stall", title: "Synthesis Stalled" }), this.name = "SpeechServerStallError";
   }
 }
-class ni extends Error {
+class yi extends Error {
   constructor(e) {
     super(e), this.name = "SpeechServerAudioDecodeError";
   }
 }
-class si extends Error {
+class Si extends Error {
   constructor(e) {
     super(e), this.name = "SpeechServerNetworkError";
   }
 }
-async function Ue(n) {
+async function Be(n) {
   if ((n.headers.get("content-type") ?? "").includes("application/problem+json"))
     try {
       const t = await n.json();
-      return new ze(t.detail || t.title || `Request failed with status ${n.status}`, {
+      return new _e(t.detail || t.title || `Request failed with status ${n.status}`, {
         status: t.status ?? n.status,
         type: t.type,
         title: t.title,
@@ -2046,13 +2046,13 @@ async function Ue(n) {
       });
     } catch {
     }
-  return new ze(`Request failed with status ${n.status}`, { status: n.status });
+  return new _e(`Request failed with status ${n.status}`, { status: n.status });
 }
-function ii(n, e) {
+function bi(n, e) {
   const t = [];
   let s = -1, i = -1;
   const a = () => {
-    s !== -1 && (t.push({ text: Sr(n, s, i), offset: n[s].offset }), s = -1, i = -1);
+    s !== -1 && (t.push({ text: zr(n, s, i), offset: n[s].offset }), s = -1, i = -1);
   };
   for (let r = 0; r < n.length; r++) {
     const o = n[r];
@@ -2065,50 +2065,50 @@ function ii(n, e) {
   }
   return a(), t;
 }
-function Sr(n, e, t) {
+function zr(n, e, t) {
   const s = n[e], i = n[t];
   return s === i ? s.text : n.slice(e, t + 1).map((a) => a.text).join("");
 }
-const Xt = new RegExp(
-  `[^${Te}]*[${Te}]+\\s*|[^${Te}]+$`,
+const un = new RegExp(
+  `[^${Ie}]*[${Ie}]+\\s*|[^${Ie}]+$`,
   "gu"
-), br = /\S+\s*|\s+/g;
-function ct(n, e, t) {
+), jr = /\S+\s*|\s+/g;
+function ft(n, e, t) {
   const s = [];
   for (const i of n.matchAll(t))
     i[0].length !== 0 && s.push({ text: i[0], offset: e + i.index, atomic: !1 });
   return s;
 }
-function vn(n, e) {
+function Pn(n, e) {
   if (n.text.length <= e || n.atomic)
     return [n];
-  const t = ct(n.text, n.offset, br);
+  const t = ft(n.text, n.offset, jr);
   if (t.length > 1)
-    return t.flatMap((r) => vn(r, e));
+    return t.flatMap((r) => Pn(r, e));
   const s = [];
   let i = n.offset, a = "";
   for (const r of n.text)
     a.length > 0 && a.length + r.length > e && (s.push({ text: a, offset: i, atomic: !1 }), i += a.length, a = ""), a += r;
   return a.length > 0 && s.push({ text: a, offset: i, atomic: !1 }), s;
 }
-function wr(n, e) {
+function Br(n, e) {
   if (n.length <= e)
     return [{ text: n, offset: 0 }];
-  const s = ct(n, 0, Xt).flatMap((i) => vn(i, e));
-  return ii(s, e);
+  const s = ft(n, 0, un).flatMap((i) => Pn(i, e));
+  return bi(s, e);
 }
-function kr(n, e) {
+function Dr(n, e) {
   if (n.length <= e)
     return [{ text: n, offset: 0 }];
   const t = [];
   let s = 0;
   for (const a of j(n))
-    a.kind === "element" && (t.push(...ct(n.slice(s, a.start), s, Xt)), t.push({ text: n.slice(a.start, a.end), offset: a.start, atomic: !0 }), s = a.end);
-  t.push(...ct(n.slice(s), s, Xt));
-  const i = t.flatMap((a) => vn(a, e));
-  return ii(i, e);
+    a.kind === "element" && (t.push(...ft(n.slice(s, a.start), s, un)), t.push({ text: n.slice(a.start, a.end), offset: a.start, atomic: !0 }), s = a.end);
+  t.push(...ft(n.slice(s), s, un));
+  const i = t.flatMap((a) => Pn(a, e));
+  return bi(i, e);
 }
-const Er = {
+const Fr = {
   wav: "audio/wav",
   mp3: "audio/mpeg",
   opus: "audio/ogg",
@@ -2118,47 +2118,47 @@ const Er = {
   webm: "audio/webm",
   m4a: "audio/mp4"
 };
-function Cr(n) {
-  return Er[n] ?? `audio/${n}`;
+function _r(n) {
+  return Fr[n] ?? `audio/${n}`;
 }
-const Rr = ["flac", "wav", "opus", "aac", "ogg", "webm", "mp3"], Ir = ["opus", "aac", "webm", "ogg", "mp3", "wav", "flac"];
-function Pr(n, e, t) {
-  const s = (o) => t(Cr(o)) !== "", i = n.formats.filter(s);
+const $r = ["flac", "wav", "opus", "aac", "ogg", "webm", "mp3"], Gr = ["opus", "aac", "webm", "ogg", "mp3", "wav", "flac"];
+function qr(n, e, t) {
+  const s = (o) => t(_r(o)) !== "", i = n.formats.filter(s);
   if (e.preferredFormat && i.includes(e.preferredFormat))
     return e.preferredFormat;
-  const a = e.strategy === "bandwidth" ? Ir : Rr, r = [...a, ...i.filter((o) => !a.includes(o))];
+  const a = e.strategy === "bandwidth" ? Gr : $r, r = [...a, ...i.filter((o) => !a.includes(o))];
   for (const o of r)
     if (i.includes(o))
       return o;
   return n.default;
 }
-const xr = /* @__PURE__ */ new Set(["wav", "flac"]), Ar = {
+const Hr = /* @__PURE__ */ new Set(["wav", "flac"]), Kr = {
   mp3: 48,
   opus: 24,
   aac: 48,
   ogg: 48,
   webm: 32
 };
-function Vr(n, e, t) {
-  return xr.has(n) || !e || !t ? void 0 : t.saveData === !0 || /2g/.test(t.effectiveType ?? "") ? Ar[n] : void 0;
+function Wr(n, e, t) {
+  return Hr.has(n) || !e || !t ? void 0 : t.saveData === !0 || /2g/.test(t.effectiveType ?? "") ? Kr[n] : void 0;
 }
-const Or = 3, Lr = 400;
-function Tr(n) {
+const Qr = 3, Jr = 400;
+function Zr(n) {
   const e = atob(n), t = new Uint8Array(e.length);
   for (let s = 0; s < e.length; s++)
     t[s] = e.charCodeAt(s);
   return t.buffer;
 }
-function Ur(n) {
-  return fe(n, 0.25, 4, 1);
+function Yr(n) {
+  return pe(n, 0.25, 4, 1);
 }
-function Je(n) {
+function nt(n) {
   return n?.plain ?? n?.ssml ?? void 0;
 }
-function Zn(n) {
-  return n instanceof ti ? { message: n.message, status: n.status, type: n.type, title: n.title, instance: n.instance, recoverable: !0 } : n instanceof ze ? { message: n.message, status: n.status, type: n.type, title: n.title, instance: n.instance, recoverable: !1 } : n instanceof ni ? { message: n.message, recoverable: !1 } : n instanceof si ? { message: n.message, recoverable: !0 } : n instanceof Error ? { message: n.message, recoverable: !1 } : { message: String(n), recoverable: !1 };
+function ds(n) {
+  return n instanceof vi ? { message: n.message, status: n.status, type: n.type, title: n.title, instance: n.instance, recoverable: !0 } : n instanceof _e ? { message: n.message, status: n.status, type: n.type, title: n.title, instance: n.instance, recoverable: !1 } : n instanceof yi ? { message: n.message, recoverable: !1 } : n instanceof Si ? { message: n.message, recoverable: !0 } : n instanceof Error ? { message: n.message, recoverable: !1 } : { message: String(n), recoverable: !1 };
 }
-class Nr {
+class Xr {
   endpoints;
   fetchImpl;
   currentVoice = null;
@@ -2172,7 +2172,7 @@ class Nr {
   isContextual;
   currentUtteranceIndex = 0;
   playbackState = "idle";
-  events = new Ge();
+  events = new Qe();
   speakGeneration = 0;
   loadGeneration = 0;
   // Rolling buffer of upcoming utterances' audio, fetched one at a time via prefetchChainTail.
@@ -2209,17 +2209,17 @@ class Nr {
   pitch = 1;
   volume = 1;
   constructor(e) {
-    this.endpoints = e.endpoints, this.fetchImpl = e.fetch ?? fetch.bind(globalThis), this.prefetchWindow = e.prefetchWindow ?? Or, this.readyBufferChars = e.readyBufferChars ?? Lr, this.overLengthText = e.overLengthText ?? "split", this.timeoutMs = e.timeoutMs, this.formatOptions = e.format ?? {}, this.voiceProviders = e.voiceProviders, this.canPlayType = typeof Audio < "u" ? (t) => new Audio().canPlayType(t) : () => "";
+    this.endpoints = e.endpoints, this.fetchImpl = e.fetch ?? fetch.bind(globalThis), this.prefetchWindow = e.prefetchWindow ?? Qr, this.readyBufferChars = e.readyBufferChars ?? Jr, this.overLengthText = e.overLengthText ?? "split", this.timeoutMs = e.timeoutMs, this.formatOptions = e.format ?? {}, this.voiceProviders = e.voiceProviders, this.canPlayType = typeof Audio < "u" ? (t) => new Audio().canPlayType(t) : () => "";
   }
   // Lets a provider that already fetched /voices seed this engine without a second request.
   setAvailableVoices(e) {
-    this.voices = ei(e, this.voiceProviders), this.voicesRequest = Promise.resolve(this.voices);
+    this.voices = mi(e, this.voiceProviders), this.voicesRequest = Promise.resolve(this.voices);
   }
   // Fetches the voices, and picks the default one by navigator.languages, as WebSpeechEngine does without languages
   async initialize() {
     this.initializing = (async () => {
       const e = await this.getAvailableVoices();
-      return this.defaultVoice = await Ms(void 0, e), !0;
+      return this.defaultVoice = await Ys(void 0, e), !0;
     })();
     try {
       return await this.initializing;
@@ -2233,17 +2233,17 @@ class Nr {
     try {
       return await this.fetchImpl(e, t);
     } catch (s) {
-      throw s instanceof TypeError ? new si(s.message) : s;
+      throw s instanceof TypeError ? new Si(s.message) : s;
     }
   }
   loadUtterances(e, t, s) {
-    this.abortLiveControllers(), this.clearPrefetchCache(), this.currentUtterances = e, this.isContextual = s, this.currentUtteranceIndex = we(t ?? 0, e.length), this.setState("loading"), this.bufferUntilReady(++this.loadGeneration);
+    this.abortLiveControllers(), this.clearPrefetchCache(), this.currentUtterances = e, this.isContextual = s, this.currentUtteranceIndex = Pe(t ?? 0, e.length), this.setState("loading"), this.bufferUntilReady(++this.loadGeneration);
   }
   // Buffers enough utterances ahead of currentUtteranceIndex to cover readyBufferChars before
   // declaring "ready", so playback doesn't catch up to an empty prefetch cache right away —
   // starting from wherever playback will actually resume, not always utterance 0.
   async bufferUntilReady(e) {
-    const t = we(this.currentUtteranceIndex, this.currentUtterances.length), s = Math.min(this.indexCoveringChars(this.readyBufferChars, t), this.ownIndexAfter(t, this.prefetchWindow)), i = [];
+    const t = Pe(this.currentUtteranceIndex, this.currentUtterances.length), s = Math.min(this.indexCoveringChars(this.readyBufferChars, t), this.ownIndexAfter(t, this.prefetchWindow)), i = [];
     for (let a = t; a <= s; a++) {
       if (this.isContextual?.(a)) continue;
       this.queuePrefetch(a);
@@ -2259,10 +2259,10 @@ class Nr {
   indexCoveringChars(e, t) {
     if (this.currentUtterances.length === 0)
       return -1;
-    const s = we(t, this.currentUtterances.length);
+    const s = Pe(t, this.currentUtterances.length);
     let i = 0;
     for (let a = s; a < this.currentUtterances.length; a++)
-      if (!this.isContextual?.(a) && (i += (Je(this.currentUtterances[a]) ?? "").length, i >= e))
+      if (!this.isContextual?.(a) && (i += (nt(this.currentUtterances[a]) ?? "").length, i >= e))
         return a;
     return this.currentUtterances.length - 1;
   }
@@ -2283,7 +2283,7 @@ class Nr {
     const s = this.currentVoice?.provider === void 0 ? this.currentVoice?.identifier : void 0;
     s && (this.currentVoice = this.voices.find((r) => r.identifier === s || r.name === s) ?? this.currentVoice);
     const a = (e?.voice ? this.voices.find((r) => r.identifier === e.voice || r.name === e.voice) : void 0) ?? this.currentVoice ?? this.defaultVoice;
-    if (t !== void 0 && a && !Yt(a, this.voiceProviders)) throw t;
+    if (t !== void 0 && a && !cn(a, this.voiceProviders)) throw t;
     return a;
   }
   setVoice(e) {
@@ -2320,9 +2320,9 @@ class Nr {
   async fetchVoices() {
     const [e, t] = await Promise.all([this.fetchNetwork(this.endpoints.voices), this.getServiceInfo()]);
     if (!e.ok)
-      throw await Ue(e);
+      throw await Be(e);
     const s = await e.json();
-    return this.voices = Xs(s, t, this.voiceProviders), this.voices;
+    return this.voices = pi(s, t, this.voiceProviders), this.voices;
   }
   // Cached after the first successful fetch; a failed fetch isn't cached, so the next
   // synthesize() call retries rather than being stuck on a transient network error.
@@ -2334,12 +2334,12 @@ class Nr {
   async fetchServiceInfo() {
     const e = await this.fetchNetwork(this.endpoints.service);
     if (!e.ok)
-      throw await Ue(e);
+      throw await Be(e);
     return e.json();
   }
   speak(e) {
     if (e !== void 0) {
-      if (!te(e, this.currentUtterances.length))
+      if (!ne(e, this.currentUtterances.length))
         throw new Error("Invalid utterance index");
       this.moveTo(e);
     }
@@ -2366,7 +2366,7 @@ class Nr {
         return;
       this.isSpeakingInternal = !1, this.setState("idle"), this.emitEvent({
         type: "error",
-        detail: Zn(s)
+        detail: ds(s)
       });
     }
   }
@@ -2417,16 +2417,16 @@ class Nr {
     this.liveControllers.forEach((e) => e.abort()), this.liveControllers.clear();
   }
   async synthesizeStream(e, t) {
-    const s = this.currentUtterances[e], i = !s.plain && !!s.ssml, a = s.language, r = Je(s) ?? "", o = i ? Ys(r).map : void 0, l = Je(this.currentUtterances[e - 1]), c = Je(this.currentUtterances[e + 1]), u = await this.getServiceInfo(), h = Pr(u.output, this.formatOptions, this.canPlayType), d = navigator.connection, f = Vr(h, this.formatOptions.adaptBitrateToNetwork ?? !1, d);
+    const s = this.currentUtterances[e], i = !s.plain && !!s.ssml, a = s.language, r = nt(s) ?? "", o = i ? gi(r).map : void 0, l = nt(this.currentUtterances[e - 1]), c = nt(this.currentUtterances[e + 1]), u = await this.getServiceInfo(), h = qr(u.output, this.formatOptions, this.canPlayType), d = navigator.connection, f = Wr(h, this.formatOptions.adaptBitrateToNetwork ?? !1, d);
     if (r.length <= u.limits.maxTextLength) {
-      const p = new AbortController();
-      return (t ? this.activeControllers : this.liveControllers).add(p), [{
-        promise: this.synthesizeChunk({ content: s, text: r, textOffset: 0, useSSML: i, ssmlMap: o, language: a, prevText: l, nextText: c, format: h, bitrate: f, controller: p }),
-        controller: p
+      const v = new AbortController();
+      return (t ? this.activeControllers : this.liveControllers).add(v), [{
+        promise: this.synthesizeChunk({ content: s, text: r, textOffset: 0, useSSML: i, ssmlMap: o, language: a, prevText: l, nextText: c, format: h, bitrate: f, controller: v }),
+        controller: v
       }];
     }
     if (this.overLengthText === "error")
-      throw new ze(
+      throw new _e(
         `Text exceeds this server's maximum length of ${u.limits.maxTextLength} characters`,
         {
           status: 413,
@@ -2434,15 +2434,15 @@ class Nr {
           title: "Payload Too Large"
         }
       );
-    const m = Math.min(u.limits.maxTextLength, this.readyBufferChars), y = i ? kr(r, m) : wr(r, m), g = [];
-    let w = Promise.resolve();
-    for (let p = 0; p < y.length; p++) {
-      const k = p === 0 ? l : y[p - 1].text, b = p === y.length - 1 ? c : y[p + 1].text, S = y[p], R = new AbortController();
-      (t ? this.activeControllers : this.liveControllers).add(R);
-      const E = w.then(
-        () => this.synthesizeChunk({ content: s, text: S.text, textOffset: S.offset, useSSML: i, ssmlMap: o, language: a, prevText: k, nextText: b, format: h, bitrate: f, controller: R })
+    const p = Math.min(u.limits.maxTextLength, this.readyBufferChars), m = i ? Dr(r, p) : Br(r, p), g = [];
+    let b = Promise.resolve();
+    for (let v = 0; v < m.length; v++) {
+      const w = v === 0 ? l : m[v - 1].text, k = v === m.length - 1 ? c : m[v + 1].text, C = m[v], S = new AbortController();
+      (t ? this.activeControllers : this.liveControllers).add(S);
+      const E = b.then(
+        () => this.synthesizeChunk({ content: s, text: C.text, textOffset: C.offset, useSSML: i, ssmlMap: o, language: a, prevText: w, nextText: k, format: h, bitrate: f, controller: S })
       );
-      g.push({ promise: E, controller: R }), w = E;
+      g.push({ promise: E, controller: S }), b = E;
     }
     return g;
   }
@@ -2450,13 +2450,13 @@ class Nr {
     const { content: t, text: s, textOffset: i, useSSML: a, ssmlMap: r, language: o, prevText: l, nextText: c, format: u, bitrate: h, controller: d } = e;
     try {
       const f = await this.voiceFor(t);
-      if (f && !Yt(f, this.voiceProviders)) throw new Error(`${f.identifier ?? f.name} isn't a voice of ${this.voiceProviders.join(", ")}`);
-      const m = await this.fetchNetwork(this.endpoints.synthesize, {
+      if (f && !cn(f, this.voiceProviders)) throw new Error(`${f.identifier ?? f.name} isn't a voice of ${this.voiceProviders.join(", ")}`);
+      const p = await this.fetchNetwork(this.endpoints.synthesize, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           id: t.id,
-          text: a ? s : _s(s),
+          text: a ? s : ii(s),
           ssml: a,
           language: o,
           voice: f?.identifier ?? f?.name,
@@ -2467,16 +2467,16 @@ class Nr {
         }),
         signal: d.signal
       });
-      if (!m.ok)
-        throw await Ue(m);
-      const y = await m.json(), g = Tr(y.audio);
-      let w;
+      if (!p.ok)
+        throw await Be(p);
+      const m = await p.json(), g = Zr(m.audio);
+      let b;
       try {
-        w = await this.ensureAudioContext().decodeAudioData(g);
+        b = await this.ensureAudioContext().decodeAudioData(g);
       } catch {
-        throw new ni("Audio playback failed");
+        throw new yi("Audio playback failed");
       }
-      return { audioBuffer: w, format: y.format, boundaries: y.boundaries, textOffset: i, ssmlMap: r };
+      return { audioBuffer: b, format: m.format, boundaries: m.boundaries, textOffset: i, ssmlMap: r };
     } finally {
       this.activeControllers.delete(d), this.liveControllers.delete(d);
     }
@@ -2499,7 +2499,7 @@ class Nr {
           c = setTimeout(l, u);
           return;
         }
-        t.abort(), o(new ti(`No audio chunk arrived within ${i.toFixed(0)}ms of the playback buffer running dry`));
+        t.abort(), o(new vi(`No audio chunk arrived within ${i.toFixed(0)}ms of the playback buffer running dry`));
       };
       let c = setTimeout(l, i);
       e.then(
@@ -2525,28 +2525,28 @@ class Nr {
     const a = this.ensureAudioContext(), r = this.playbackState === "paused";
     !r && a.state === "suspended" && a.resume().catch(() => {
     });
-    const o = this.masterGain, c = s?.controls?.speed === !0 ? 1 : Ur(this.rate);
+    const o = this.masterGain, c = s?.controls?.speed === !0 ? 1 : Yr(this.rate);
     this.scheduledChunks = [];
     const u = { type: "start", detail: { voice: s } };
     r ? this.heldStart = u : (this.setState("playing"), this.emitEvent(u));
     let h = a.currentTime, d = null;
-    const f = (m) => {
-      const y = a.createBufferSource();
-      y.buffer = m.audioBuffer, y.playbackRate.value = c, y.connect(o), y.start(h), d && (d.onended = null), y.onended = () => this.handleUtteranceEnded(t), d = y, this.scheduledChunks.push({ chunk: m, startTime: h, node: y, nextBoundaryIndex: 0, rate: c }), h += m.audioBuffer.duration / c;
+    const f = (p) => {
+      const m = a.createBufferSource();
+      m.buffer = p.audioBuffer, m.playbackRate.value = c, m.connect(o), m.start(h), d && (d.onended = null), m.onended = () => this.handleUtteranceEnded(t), d = m, this.scheduledChunks.push({ chunk: p, startTime: h, node: m, nextBoundaryIndex: 0, rate: c }), h += p.audioBuffer.duration / c;
     };
     f(i), r || this.startBoundaryPolling(t);
-    for (let m = 1; m < e.length; m++) {
-      let y;
+    for (let p = 1; p < e.length; p++) {
+      let m;
       try {
         const g = Math.max(0, (h - a.currentTime) * 1e3);
-        y = await this.awaitWithStallDeadline(e[m].promise, e[m].controller, g);
+        m = await this.awaitWithStallDeadline(e[p].promise, e[p].controller, g);
       } catch (g) {
-        t === this.speakGeneration && this.emitEvent({ type: "error", detail: Zn(g) });
+        t === this.speakGeneration && this.emitEvent({ type: "error", detail: ds(g) });
         return;
       }
       if (t !== this.speakGeneration)
         return;
-      f(y);
+      f(m);
     }
   }
   handleUtteranceEnded(e) {
@@ -2572,7 +2572,7 @@ class Nr {
         let r = a, o = i.charLength;
         if (t.chunk.ssmlMap) {
           const l = t.chunk.ssmlMap;
-          r = Me(l, a), o = Math.max(0, Me(l, a + i.charLength) - r);
+          r = Fe(l, a), o = Math.max(0, Fe(l, a + i.charLength) - r);
         }
         this.emitEvent({
           type: "boundary",
@@ -2623,21 +2623,21 @@ class Nr {
     this.speakGeneration++, this.loadGeneration++, this.stopAudio(), this.abortLiveControllers(), this.clearPrefetchCache(), this.isSpeakingInternal = !1, this.restartOnResume = !1, this.currentUtteranceIndex = 0, this.setState("idle"), this.emitEvent({ type: "stop" });
   }
   setRate(e) {
-    const t = fe(e, 0.1, 10, this.rate);
+    const t = pe(e, 0.1, 10, this.rate);
     t !== this.rate && (this.rate = t, this.clearPrefetchCache(), this.scheduleRestartIfSpeaking());
   }
   getRate() {
     return this.rate;
   }
   setPitch(e) {
-    const t = fe(e, 0, 2, this.pitch);
+    const t = pe(e, 0, 2, this.pitch);
     t !== this.pitch && (this.pitch = t, this.clearPrefetchCache(), this.scheduleRestartIfSpeaking());
   }
   getPitch() {
     return this.pitch;
   }
   setVolume(e) {
-    const t = fe(e, 0, 1, this.volume);
+    const t = pe(e, 0, 1, this.volume);
     t !== this.volume && (this.volume = t, this.masterGain && (this.masterGain.gain.value = this.volume));
   }
   getVolume() {
@@ -2661,7 +2661,7 @@ class Nr {
     return this.currentUtteranceIndex;
   }
   setCurrentUtteranceIndex(e, t) {
-    if (!te(e, this.currentUtterances.length)) {
+    if (!ne(e, this.currentUtterances.length)) {
       t?.(!1);
       return;
     }
@@ -2704,7 +2704,7 @@ class Nr {
     this.stop(), await this.audioContext?.close(), this.audioContext = null, this.masterGain = null, this.events.clear(), this.currentUtterances = [], this.currentVoice = null, this.defaultVoice = null, this.voices = [], this.voicesRequest = null;
   }
 }
-class fc {
+class zc {
   id = "speech-server";
   name = "Readium Speech Server";
   options;
@@ -2721,11 +2721,11 @@ class fc {
       this.fetchImpl(this.options.endpoints.service)
     ]);
     if (!t.ok)
-      throw await Ue(t);
+      throw await Be(t);
     if (!s.ok)
-      throw await Ue(s);
+      throw await Be(s);
     const i = await t.json(), a = await s.json();
-    return this.voices = Xs(i, a, this.options.voiceProviders), this.voices;
+    return this.voices = pi(i, a, this.options.voiceProviders), this.voices;
   }
   async isAvailable() {
     try {
@@ -2735,33 +2735,33 @@ class fc {
     }
   }
   async createEngine(e) {
-    const t = new Nr(this.options);
+    const t = new Xr(this.options);
     return this.voices && t.setAvailableVoices(this.voices), e && t.setVoice(e), t;
   }
   async destroy() {
     this.voices = null;
   }
 }
-function Mr(n) {
+function eo(n) {
   return n.detail?.recoverable === !0;
 }
-const xt = (n, e) => {
+const Ot = (n, e) => {
   const t = [...n];
-  return t.find((s) => O(s) === e) ?? t.find((s) => s.name === e);
-}, yn = (n) => {
+  return t.find((s) => L(s) === e) ?? t.find((s) => s.name === e);
+}, An = (n) => {
   const e = /* @__PURE__ */ new Map();
   return n.flat().forEach((t) => {
-    const s = O(t);
+    const s = L(t);
     e.has(s) || e.set(s, t);
   }), [...e.values()];
 };
-async function tt(n, e, t, s) {
-  const i = (await n.getVoices()).filter(lt);
+async function rt(n, e, t, s) {
+  const i = (await n.getVoices()).filter(dt);
   if (i.length === 0) return null;
-  const a = e || (typeof navigator < "u" ? navigator.language : "en"), [r] = Ct([a]), { voicesByLang: o } = Rt(i, [r]), l = o.get(r.baseLang) ?? [], c = l.length > 0 ? l : i, u = t ? dn(c, (d) => d.gender === t) : c, h = Ts(u, s);
-  return Ls(a, h);
+  const a = e || (typeof navigator < "u" ? navigator.language : "en"), [r] = Pt([a]), { voicesByLang: o } = At(i, [r]), l = o.get(r.baseLang) ?? [], c = l.length > 0 ? l : i, u = t ? kn(c, (d) => d.gender === t) : c, h = Qs(u, s);
+  return Ws(a, h);
 }
-const zr = {
+const to = {
   start: !0,
   pause: !0,
   resume: !0,
@@ -2778,8 +2778,8 @@ const zr = {
   languagefallback: !0,
   enginefallback: !0,
   enginerecovered: !0
-}, ai = (...n) => Object.keys(zr).filter((e) => !n.includes(e)), jr = 3e4, Br = ai("error", "languagefallback", "enginefallback", "enginerecovered");
-class Dr {
+}, wi = (...n) => Object.keys(to).filter((e) => !n.includes(e)), no = 3e4, so = wi("error", "languagefallback", "enginefallback", "enginerecovered");
+class io {
   activeEngine;
   primaryProvider;
   fallbackProvider;
@@ -2818,10 +2818,10 @@ class Dr {
   loadToken = 0;
   // Every voice each engine has listed, by id, kept across listings as each lists only what it was asked for.
   listedVoices = /* @__PURE__ */ new WeakMap();
-  events = new Ge();
+  events = new Qe();
   unbindActiveEngine = null;
   constructor(e) {
-    this.activeEngine = e.primaryEngine, this.primaryProvider = e.primaryProvider, this.fallbackProvider = e.fallbackProvider, this.onFailure = e.onFailure ?? "fallback", this.healthCheckIntervalMs = e.healthCheckIntervalMs ?? jr, this.lastVoiceRequest = e.primaryEngine.getCurrentVoice() ?? void 0, this.bindActiveEngine();
+    this.activeEngine = e.primaryEngine, this.primaryProvider = e.primaryProvider, this.fallbackProvider = e.fallbackProvider, this.onFailure = e.onFailure ?? "fallback", this.healthCheckIntervalMs = e.healthCheckIntervalMs ?? no, this.lastVoiceRequest = e.primaryEngine.getCurrentVoice() ?? void 0, this.bindActiveEngine();
   }
   async initialize() {
     return this.activeEngine.initialize?.();
@@ -2850,12 +2850,12 @@ class Dr {
   // On the fallback, also the primary voices it picked a voice for, and those of voiceIds.
   async getAvailableVoices(e, t) {
     const s = this.activeEngine, i = this.replacedEngine, a = [...this.replacedVoices.filter((l) => l.replacement).map((l) => l.voice), ...t ?? []], r = i ? a.flatMap((l) => this.listedVoice(i, l) ?? []) : [], o = await s.getAvailableVoices(e, t);
-    return this.recordListedVoices(s, o), yn([this.reachableVoices(o), r]);
+    return this.recordListedVoices(s, o), An([this.reachableVoices(o), r]);
   }
   // The navigator advances to the next utterance via speak(nextIndex) — the one gap where we can
   // recover without an audible glitch, so intercept it if the primary is already reachable.
   speak(e) {
-    if (e !== void 0 && !te(e, this.currentUtterances.length))
+    if (e !== void 0 && !ne(e, this.currentUtterances.length))
       throw new Error("Invalid utterance index");
     if (this.desiredIndex = e ?? this.desiredIndex, this.desiredPlaying = !0, !this.swapInFlight) {
       if (this.hasFallenBack && this.primaryReachable && this.activeEngine.getState() !== "playing") {
@@ -2914,7 +2914,7 @@ class Dr {
   // Keeps desiredIndex authoritative even while trusted, like speak() does — otherwise a seek
   // followed by a failure with no intervening speak() would resume at the stale pre-seek index.
   setCurrentUtteranceIndex(e, t) {
-    if (!te(e, this.currentUtterances.length)) {
+    if (!ne(e, this.currentUtterances.length)) {
       t?.(!1);
       return;
     }
@@ -2934,13 +2934,13 @@ class Dr {
     this.events.emit(e.type, e);
   }
   bindActiveEngine() {
-    const e = this.activeEngine, t = Br.map((s) => e.on(s, (i) => {
+    const e = this.activeEngine, t = so.map((s) => e.on(s, (i) => {
       this.emitEvent(i), this.maybeRecoverNow();
     }));
     t.push(e.on("error", (s) => this.handleError(s))), this.unbindActiveEngine = () => t.forEach((s) => s());
   }
   handleError(e) {
-    if (this.hasFallenBack || this.swapInFlight || this.onFailure === "error" || !Mr(e)) {
+    if (this.hasFallenBack || this.swapInFlight || this.onFailure === "error" || !eo(e)) {
       this.emitEvent(e);
       return;
     }
@@ -2979,8 +2979,8 @@ class Dr {
       async () => {
         await this.listUtteranceVoices(i, this.currentUtterances);
         const a = this.currentUtterances[this.desiredIndex]?.voice, r = (a ? this.listedVoice(i, a) : void 0) ?? i.getCurrentVoice() ?? (typeof this.lastVoiceRequest == "object" ? this.lastVoiceRequest : null), o = this.currentUtterances[this.desiredIndex]?.language || r?.language;
-        if (t = await tt(this.fallbackProvider, o, r?.gender, r ? Ne(r) : !0), !t) throw new Error("no offline-available fallback voice found");
-        return a && !this.currentIsContextual?.(this.desiredIndex) && (s = [{ voice: a, replacement: O(t) }]), this.fallbackProvider.createEngine(t);
+        if (t = await rt(this.fallbackProvider, o, r?.gender, r ? De(r) : !0), !t) throw new Error("no offline-available fallback voice found");
+        return a && !this.currentIsContextual?.(this.desiredIndex) && (s = [{ voice: a, replacement: L(t) }]), this.fallbackProvider.createEngine(t);
       },
       () => (this.hasFallenBack = !0, this.replacedVoices = s, this.replacedEngine = i, this.onFailure === "fallbackAndRecover" && this.startHealthCheck(), { type: "enginefallback", detail: { reason: e.detail, voice: t } }),
       () => {
@@ -3002,11 +3002,11 @@ class Dr {
     const a = await Promise.all([...i].map(async ([r, o]) => {
       const l = this.listedVoice(s, r);
       if (l) {
-        const h = await tt(this.fallbackProvider, l.language, l.gender, Ne(l)).catch(() => null);
-        return { voice: r, replacement: h ? O(h) : void 0 };
+        const h = await rt(this.fallbackProvider, l.language, l.gender, De(l)).catch(() => null);
+        return { voice: r, replacement: h ? L(h) : void 0 };
       }
-      const c = o ? await tt(this.fallbackProvider, o, void 0, !0).catch(() => null) : null, u = c && Z(c.language) === Z(o);
-      return { voice: r, replacement: u ? O(c) : void 0 };
+      const c = o ? await rt(this.fallbackProvider, o, void 0, !0).catch(() => null) : null, u = c && Y(c.language) === Y(o);
+      return { voice: r, replacement: u ? L(c) : void 0 };
     }));
     e === this.activeEngine && this.replacedVoices.push(...a.filter((r) => !this.replacementFor(r.voice)));
   }
@@ -3030,7 +3030,7 @@ class Dr {
   }
   // Sets the voice on the fallback by the same rule as an utterance's voice.
   async setFallbackVoice(e) {
-    const t = this.activeEngine, s = typeof e == "string" ? { voice: e } : { voice: O(e), language: e.language };
+    const t = this.activeEngine, s = typeof e == "string" ? { voice: e } : { voice: L(e), language: e.language };
     if (this.unmetVoices(t, [s]).length > 0 && await this.fallbackVoicesFor(t, [s]), e !== this.lastVoiceRequest || t !== this.activeEngine) return;
     const [i] = this.withEngineVoices([s], t);
     i.voice && t.setVoice(i.voice === s.voice ? e : i.voice);
@@ -3065,14 +3065,14 @@ class Dr {
     this.copyPlaybackParameters(a, o), this.unbindActiveEngine?.(), this.activeEngine = o, this.engineStarted = !1, this.bindActiveEngine(), this.emitEvent(t(o)), this.lastVoiceRequest !== void 0 && this.lastVoiceRequest !== r && this.setVoice(this.lastVoiceRequest), await this.loadReplacingVoices(o), await a.destroy();
   }
   reachableVoices(e) {
-    return e.filter(lt);
+    return e.filter(dt);
   }
   recordListedVoices(e, t) {
     const s = this.listedVoices.get(e) ?? /* @__PURE__ */ new Map();
-    t.forEach((i) => s.set(O(i), i)), this.listedVoices.set(e, s);
+    t.forEach((i) => s.set(L(i), i)), this.listedVoices.set(e, s);
   }
   listedVoice(e, t) {
-    return xt(this.listedVoices.get(e)?.values() ?? [], t);
+    return Ot(this.listedVoices.get(e)?.values() ?? [], t);
   }
   // Lists the utterances' own voices on the engine, so withEngineVoices() can tell which it can't reach.
   async listUtteranceVoices(e, t) {
@@ -3087,7 +3087,7 @@ class Dr {
       const i = this.replacementFor(s.voice);
       if (i?.replacement) return { ...s, voice: i.replacement };
       const a = this.listedVoice(t, s.voice);
-      if (!i && (!a || lt(a))) return s;
+      if (!i && (!a || dt(a))) return s;
       const { voice: r, ...o } = s;
       return o;
     });
@@ -3096,7 +3096,7 @@ class Dr {
     this.teardownEpoch++, this.healthCheckTimer !== null && (clearTimeout(this.healthCheckTimer), this.healthCheckTimer = null), this.unbindActiveEngine?.(), this.events.clear(), await this.activeEngine.destroy();
   }
 }
-class gc {
+class jc {
   id = "fallback";
   name = "Fallback";
   primary;
@@ -3127,10 +3127,10 @@ class gc {
       if (this.onFailure === "error")
         throw s;
       if (typeof e != "object") return this.fallback.createEngine(e);
-      const i = await tt(this.fallback, e.language, e.gender, Ne(e)).catch(() => null);
+      const i = await rt(this.fallback, e.language, e.gender, De(e)).catch(() => null);
       return this.fallback.createEngine(i ?? void 0);
     }
-    return new Dr({
+    return new io({
       primaryEngine: t,
       primaryProvider: this.primary,
       fallbackProvider: this.fallback,
@@ -3142,13 +3142,13 @@ class gc {
     await Promise.all([this.primary.destroy(), this.fallback.destroy()]);
   }
 }
-async function ut(n) {
+async function gt(n) {
   const e = await Promise.allSettled(n), t = e.filter((s) => s.status === "rejected");
   if (t.length > 0 && t.length === e.length) throw t[0].reason;
   return e.map((s) => s.status === "fulfilled" ? s.value : void 0);
 }
-const ri = ["enginefallback", "enginerecovered"], Fr = ai("ready", "voiceschanged", "languagefallback", ...ri);
-class _r {
+const ki = ["enginefallback", "enginerecovered"], ao = wi("ready", "voiceschanged", "languagefallback", ...ki);
+class ro {
   engines;
   currentEngine;
   // Every voice each engine has listed, by id, kept across listings as each lists only what it was asked for.
@@ -3174,18 +3174,18 @@ class _r {
   voiceToken = 0;
   // Set while a setVoice() voice is being listed: routing waits for it.
   voiceListing = null;
-  events = new Ge();
+  events = new Qe();
   unsubscribers = [];
   constructor(e) {
     if (e.engines.length === 0) throw new Error("RoutingSpeechEngine needs at least one engine");
-    this.engines = e.engines, this.currentEngine = we(e.currentEngine ?? 0, this.engines.length), this.activeEngine = this.currentEngine, this.listedVoices = this.engines.map(() => /* @__PURE__ */ new Map()), this.engines.forEach((t, s) => this.bindEngine(t, s));
+    this.engines = e.engines, this.currentEngine = Pe(e.currentEngine ?? 0, this.engines.length), this.activeEngine = this.currentEngine, this.listedVoices = this.engines.map(() => /* @__PURE__ */ new Map()), this.engines.forEach((t, s) => this.bindEngine(t, s));
   }
   async initialize() {
-    return await ut(this.engines.map(async (e) => e.initialize?.())), !0;
+    return await gt(this.engines.map(async (e) => e.initialize?.())), !0;
   }
   loadUtterances(e, t, s) {
     const i = ++this.loadToken;
-    this.utterances = e, this.isContextual = s, this.currentIndex = we(t ?? 0, e.length), this.owners = null, this.pendingPlayback = null, this.readyEmitted = !1, this.started && this.speaking && this.engines[this.activeEngine].stop(), this.resetPlayback();
+    this.utterances = e, this.isContextual = s, this.currentIndex = Pe(t ?? 0, e.length), this.owners = null, this.pendingPlayback = null, this.readyEmitted = !1, this.started && this.speaking && this.engines[this.activeEngine].stop(), this.resetPlayback();
     const a = [...new Set(e.flatMap((o) => o.voice ?? []))].filter((o) => this.ownerOf(o) === void 0);
     if (a.length === 0 && !this.voiceListing) {
       this.route(i);
@@ -3217,7 +3217,7 @@ class _r {
   }
   // A voice not listed yet is listed first, as an utterance's is.
   setVoice(e) {
-    const t = ++this.voiceToken, s = typeof e == "string" ? e : O(e);
+    const t = ++this.voiceToken, s = typeof e == "string" ? e : L(e);
     if (this.ownerOf(s) !== void 0) {
       this.voiceListing = null, this.applyVoice(e, s);
       return;
@@ -3234,19 +3234,19 @@ class _r {
     return this.engines[this.currentEngine].getCurrentVoice();
   }
   async getAvailableVoices(e, t) {
-    return yn(await this.listVoices(e, t));
+    return An(await this.listVoices(e, t));
   }
   // Each engine's voices, empty for one that failed.
   async listVoices(e, t) {
-    return (await ut(this.engines.map((i) => i.getAvailableVoices(e, t)))).map((i = [], a) => (i.forEach((r) => this.listedVoices[a].set(O(r), r)), i));
+    return (await gt(this.engines.map((i) => i.getAvailableVoices(e, t)))).map((i = [], a) => (i.forEach((r) => this.listedVoices[a].set(L(r), r)), i));
   }
   // The first engine listing the voice.
   ownerOf(e) {
-    const t = xt(this.listedVoices.flatMap((s) => [...s.values()]), e);
-    return t && this.listedVoices.findIndex((s) => s.has(O(t)));
+    const t = Ot(this.listedVoices.flatMap((s) => [...s.values()]), e);
+    return t && this.listedVoices.findIndex((s) => s.has(L(t)));
   }
   speak(e) {
-    if (e !== void 0 && !te(e, this.utterances.length))
+    if (e !== void 0 && !ne(e, this.utterances.length))
       throw new Error("Invalid utterance index");
     const t = e ?? this.currentIndex;
     if (!this.owners) {
@@ -3329,7 +3329,7 @@ class _r {
     return this.currentIndex;
   }
   setCurrentUtteranceIndex(e, t) {
-    if (!te(e, this.utterances.length)) {
+    if (!ne(e, this.utterances.length)) {
       t?.(!1);
       return;
     }
@@ -3366,14 +3366,14 @@ class _r {
   }
   bindEngine(e, t) {
     const s = () => this.owners !== null && t === this.activeEngine;
-    for (const i of Fr)
+    for (const i of ao)
       this.unsubscribers.push(e.on(i, (a) => {
         s() && ((a.type === "end" || a.type === "stop" || a.type === "error") && (this.speaking = !1), a.type === "end" && this.currentIndex === this.utterances.length - 1 && this.stopInactive(), this.emitEvent(a));
       }));
     this.unsubscribers.push(e.on("ready", (i) => {
       !s() || this.readyEmitted || (this.readyEmitted = !0, this.emitEvent(i));
     })), this.unsubscribers.push(e.on("voiceschanged", (i) => this.emitEvent(i)));
-    for (const i of ri)
+    for (const i of ki)
       this.unsubscribers.push(e.on(i, (a) => {
         this.listedVoices[t].clear(), this.emitEvent(a);
       }));
@@ -3382,7 +3382,7 @@ class _r {
     this.loadToken++, this.voiceToken++, this.voiceListing = null, this.unsubscribers.forEach((e) => e()), this.events.clear(), await Promise.allSettled(this.engines.map((e) => e.destroy()));
   }
 }
-class pc {
+class Bc {
   id = "routing";
   name = "Routing";
   providers;
@@ -3391,16 +3391,16 @@ class pc {
     this.providers = e.providers;
   }
   async getVoices(e) {
-    const t = await ut(this.providers.map((s) => s.getVoices(e)));
-    return yn(t.map((s) => s ?? []));
+    const t = await gt(this.providers.map((s) => s.getVoices(e)));
+    return An(t.map((s) => s ?? []));
   }
   async isAvailable() {
     return (await Promise.all(this.providers.map((t) => t.isAvailable?.().catch(() => !1)))).some(Boolean);
   }
   // One engine per provider, a provider whose engine fails left out; `voice` goes to the first provider listing it.
   async createEngine(e) {
-    const t = e ? await this.ownerOf(e) : 0, i = (await ut(this.providers.map((a, r) => a.createEngine(r === t ? e : void 0)))).flatMap((a, r) => a ? [{ engine: a, index: r }] : []);
-    return new _r({
+    const t = e ? await this.ownerOf(e) : 0, i = (await gt(this.providers.map((a, r) => a.createEngine(r === t ? e : void 0)))).flatMap((a, r) => a ? [{ engine: a, index: r }] : []);
+    return new ro({
       engines: i.map(({ engine: a }) => a),
       currentEngine: Math.max(0, i.findIndex(({ index: a }) => a === t))
     });
@@ -3410,31 +3410,31 @@ class pc {
   }
   // The first provider listing the voice, else the first provider.
   async ownerOf(e) {
-    const t = await Promise.all(this.providers.map((i) => i.getVoices().catch(() => []))), s = xt(t.flat(), typeof e == "string" ? e : O(e));
+    const t = await Promise.all(this.providers.map((i) => i.getVoices().catch(() => []))), s = Ot(t.flat(), typeof e == "string" ? e : L(e));
     return Math.max(0, t.findIndex((i) => s !== void 0 && i.includes(s)));
   }
 }
-function $r(n) {
-  return new Ea({
-    start: new qn(n.start),
-    end: n.end ? new qn(n.end) : void 0
+function oo(n) {
+  return new Fa({
+    start: new rs(n.start),
+    end: n.end ? new rs(n.end) : void 0
   });
 }
-function Gr(n, e = window) {
-  const { href: t, text: s, cssSelector: i, domRange: a, fragment: r } = n, o = s ? new ga(s) : void 0, l = i || a ? /* @__PURE__ */ new Map() : void 0;
-  l && (i && l.set("cssSelector", i), a && l.set("domRange", $r(a).serialize()));
-  const u = l !== void 0 || r !== void 0 ? new pa({
+function lo(n, e = window) {
+  const { href: t, text: s, cssSelector: i, domRange: a, fragment: r } = n, o = s ? new Ua(s) : void 0, l = i || a ? /* @__PURE__ */ new Map() : void 0;
+  l && (i && l.set("cssSelector", i), a && l.set("domRange", oo(a).serialize()));
+  const u = l !== void 0 || r !== void 0 ? new Na({
     fragments: r ? [r] : void 0,
     otherLocations: l
   }) : void 0;
-  return new ma({
+  return new Ma({
     href: t ?? e.location.href,
     type: "text/html",
     text: o,
     locations: u
   });
 }
-class qr extends ha {
+class co extends Oa {
   constructor(e, t, s, i = {}) {
     super(e.host, i), this.channel = e, this.wnd = t, this.decorator = s;
   }
@@ -3450,7 +3450,7 @@ class qr extends ha {
       e.map(({ id: s, style: i, ...a }) => ({
         id: s,
         style: i,
-        locator: Gr(a, this.wnd)
+        locator: lo(a, this.wnd)
       })),
       t
     );
@@ -3459,11 +3459,11 @@ class qr extends ha {
     super.destroy(), this.decorator.unmount(this.wnd, this.channel.frame), this.channel.frame.destroy();
   }
 }
-function mc(n = window, e = {}) {
-  const t = new da(), s = new fa();
-  return s.mount(n, t.frame), new qr(t, n, s, e);
+function Dc(n = window, e = {}) {
+  const t = new Ta(), s = new La();
+  return s.mount(n, t.frame), new co(t, n, s, e);
 }
-class vc {
+class Fc {
   providers = /* @__PURE__ */ new Map();
   register(e) {
     if (this.providers.has(e.id))
@@ -3503,7 +3503,7 @@ class vc {
     return t;
   }
 }
-const At = (n, e, t) => Object.freeze({ range: Object.freeze([n, e]), step: t }), ht = At(0, 5e3, 100), dt = At(0.1, 10, 0.1), ft = At(0, 2, 0.1), gt = At(0, 1, 0.05), Sn = Object.freeze(["none", "few", "some", "most", "custom"]), bn = Object.freeze(["none", "block-level", "always"]), wn = Object.freeze(["plain", "ssml"]), kn = Object.freeze(["none", "utterance", "block"]), En = Object.freeze(["structure", "sentence"]), oi = Object.freeze(["never", "inline", "after"]), Yn = Object.freeze([
+const Tt = (n, e, t) => Object.freeze({ range: Object.freeze([n, e]), step: t }), pt = Tt(0, 5e3, 100), mt = Tt(0.1, 10, 0.1), vt = Tt(0, 2, 0.1), yt = Tt(0, 1, 0.05), xn = Object.freeze(["none", "few", "some", "most", "custom"]), Vn = Object.freeze(["none", "block-level", "always"]), On = Object.freeze(["plain", "ssml"]), Tn = Object.freeze(["none", "utterance", "block"]), Ln = Object.freeze(["structure", "sentence"]), Ei = Object.freeze(["never", "inline", "after"]), fs = Object.freeze([
   "format",
   "interruptions",
   "verbosity",
@@ -3514,35 +3514,35 @@ const At = (n, e, t) => Object.freeze({ range: Object.freeze([n, e]), step: t })
   "segmentation",
   "reconstruct"
 ]);
-function Cn(n) {
+function Un(n) {
   return n == null || typeof n == "boolean" ? n : void 0;
 }
 function q(n, e) {
   return n == null || e.includes(n) ? n : void 0;
 }
-function X(n, e) {
+function ee(n, e) {
   if (n == null) return n;
   if (typeof n != "number" || Number.isNaN(n)) return;
   const t = Math.min(...e), s = Math.max(...e);
   return n >= t && n <= s ? n : void 0;
 }
-function Rn(n) {
+function Nn(n) {
   if (n == null) return n;
   if (!(typeof n != "object" || Array.isArray(n)))
     return Object.values(n).every((e) => typeof e == "string") ? { ...n } : void 0;
 }
-function li(n, e) {
+function Ci(n, e) {
   if (n == null) return n;
   if (!(typeof n != "object" || Array.isArray(n)))
     return Object.values(n).every((t) => t !== void 0 && e.includes(t)) ? { ...n } : void 0;
 }
-function ci(n) {
-  return typeof n == "string" ? n : Rn(n);
+function Ri(n) {
+  return typeof n == "string" ? n : Nn(n);
 }
-function je(n) {
+function $e(n) {
   return n == null ? n : Array.isArray(n) && n.every((e) => typeof e == "string") ? [...n] : void 0;
 }
-class Xn {
+class gs {
   format;
   interruptions;
   verbosity;
@@ -3559,10 +3559,10 @@ class Xn {
   pitch;
   volume;
   constructor(e = {}) {
-    this.format = q(e.format, wn) ?? "plain", this.interruptions = li(e.interruptions, oi) ?? {}, this.verbosity = q(e.verbosity, Sn) ?? "few", this.skip = je(e.skip) ?? [], this.contextualize = je(e.contextualize) ?? [], this.language = q(e.language, bn) ?? "block-level", this.languageOverrides = Rn(e.languageOverrides) ?? {}, this.segmentation = q(e.segmentation, En) ?? "structure", this.reconstruct = Cn(e.reconstruct) ?? !1, this.voice = ci(e.voice) ?? null, this.pauseDuration = X(e.pauseDuration, ht.range) ?? 300, this.autoPause = q(e.autoPause, kn) ?? "none", this.rate = X(e.rate, dt.range) ?? 1, this.pitch = X(e.pitch, ft.range) ?? 1, this.volume = X(e.volume, gt.range) ?? 1;
+    this.format = q(e.format, On) ?? "plain", this.interruptions = Ci(e.interruptions, Ei) ?? {}, this.verbosity = q(e.verbosity, xn) ?? "few", this.skip = $e(e.skip) ?? [], this.contextualize = $e(e.contextualize) ?? [], this.language = q(e.language, Vn) ?? "block-level", this.languageOverrides = Nn(e.languageOverrides) ?? {}, this.segmentation = q(e.segmentation, Ln) ?? "structure", this.reconstruct = Un(e.reconstruct) ?? !1, this.voice = Ri(e.voice) ?? null, this.pauseDuration = ee(e.pauseDuration, pt.range) ?? 300, this.autoPause = q(e.autoPause, Tn) ?? "none", this.rate = ee(e.rate, mt.range) ?? 1, this.pitch = ee(e.pitch, vt.range) ?? 1, this.volume = ee(e.volume, yt.range) ?? 1;
   }
 }
-class Ce {
+class Ve {
   format;
   interruptions;
   verbosity;
@@ -3579,16 +3579,16 @@ class Ce {
   pitch;
   volume;
   constructor(e = {}) {
-    this.format = q(e.format, wn), this.interruptions = li(e.interruptions, oi), this.verbosity = q(e.verbosity, Sn), this.skip = je(e.skip), this.contextualize = je(e.contextualize), this.language = q(e.language, bn), this.languageOverrides = Rn(e.languageOverrides), this.segmentation = q(e.segmentation, En), this.reconstruct = Cn(e.reconstruct), this.voice = ci(e.voice), this.pauseDuration = X(e.pauseDuration, ht.range), this.autoPause = q(e.autoPause, kn), this.rate = X(e.rate, dt.range), this.pitch = X(e.pitch, ft.range), this.volume = X(e.volume, gt.range);
+    this.format = q(e.format, On), this.interruptions = Ci(e.interruptions, Ei), this.verbosity = q(e.verbosity, xn), this.skip = $e(e.skip), this.contextualize = $e(e.contextualize), this.language = q(e.language, Vn), this.languageOverrides = Nn(e.languageOverrides), this.segmentation = q(e.segmentation, Ln), this.reconstruct = Un(e.reconstruct), this.voice = Ri(e.voice), this.pauseDuration = ee(e.pauseDuration, pt.range), this.autoPause = q(e.autoPause, Tn), this.rate = ee(e.rate, mt.range), this.pitch = ee(e.pitch, vt.range), this.volume = ee(e.volume, yt.range);
   }
   merging(e) {
     const t = { ...this };
     for (const s of Object.keys(e))
       e[s] !== void 0 && (t[s] = e[s]);
-    return new Ce(t);
+    return new Ve(t);
   }
 }
-class ge {
+class me {
   _value;
   _effectiveValue;
   _isEffective;
@@ -3617,7 +3617,7 @@ class ge {
     this._value = null, this._onChange(this._value);
   }
 }
-class Oe extends ge {
+class ze extends me {
   _supportedValues;
   constructor({
     initialValue: e = null,
@@ -3640,9 +3640,9 @@ class Oe extends ge {
     return this._supportedValues;
   }
 }
-class Hr extends ge {
+class uo extends me {
   set value(e) {
-    if (e != null && Cn(e) === void 0)
+    if (e != null && Un(e) === void 0)
       throw new Error(`Value '${String(e)}' is not a boolean.`);
     this._value = e, this._onChange(this._value);
   }
@@ -3650,9 +3650,9 @@ class Hr extends ge {
     return this._value;
   }
 }
-class es extends ge {
+class ps extends me {
   set value(e) {
-    if (e != null && je(e) === void 0)
+    if (e != null && $e(e) === void 0)
       throw new Error(`Value '${String(e)}' is not an array of strings.`);
     this._value = e, this._onChange(this._value);
   }
@@ -3660,7 +3660,7 @@ class es extends ge {
     return this._value;
   }
 }
-class Ze extends ge {
+class st extends me {
   _supportedRange;
   _step;
   _decimals;
@@ -3675,7 +3675,7 @@ class Ze extends ge {
     super({ initialValue: e, effectiveValue: t, isEffective: s, onChange: i }), this._supportedRange = a, this._step = r, this._decimals = this._step.toString().includes(".") ? this._step.toString().split(".")[1].length : 0;
   }
   set value(e) {
-    if (e != null && X(e, this._supportedRange) === void 0)
+    if (e != null && ee(e, this._supportedRange) === void 0)
       throw new Error(`Value '${String(e)}' is out of the supported range for this preference.`);
     this._value = e, this._onChange(this._value);
   }
@@ -3704,7 +3704,7 @@ class Ze extends ge {
     return e.toString();
   }
 }
-class ts {
+class ms {
   preferences;
   settings;
   // Cloned rather than aliased: edits made through this editor's setters
@@ -3712,12 +3712,12 @@ class ts {
   // once explicitly passed to submitPreferences() — discarding the editor
   // without submitting must leave the navigator untouched.
   constructor(e, t) {
-    this.preferences = new Ce({ ...e }), this.settings = t;
+    this.preferences = new Ve({ ...e }), this.settings = t;
   }
   // Explicit `null`s, not `undefined` — merging() skips `undefined` fields,
   // so only `null` actually clears them once submitted.
   clear() {
-    this.preferences = new Ce({
+    this.preferences = new Ve({
       format: null,
       interruptions: null,
       verbosity: null,
@@ -3739,16 +3739,16 @@ class ts {
     this.preferences[e] = t;
   }
   get format() {
-    return new Oe({
+    return new ze({
       initialValue: this.preferences.format,
       effectiveValue: this.settings.format,
       isEffective: this.preferences.format != null,
       onChange: (e) => this.updatePreference("format", e ?? null),
-      supportedValues: wn
+      supportedValues: On
     });
   }
   get interruptions() {
-    return new ge({
+    return new me({
       initialValue: this.preferences.interruptions,
       effectiveValue: this.settings.interruptions,
       isEffective: this.preferences.interruptions != null,
@@ -3756,16 +3756,16 @@ class ts {
     });
   }
   get verbosity() {
-    return new Oe({
+    return new ze({
       initialValue: this.preferences.verbosity,
       effectiveValue: this.settings.verbosity,
       isEffective: this.preferences.verbosity != null,
       onChange: (e) => this.updatePreference("verbosity", e ?? null),
-      supportedValues: Sn
+      supportedValues: xn
     });
   }
   get skip() {
-    return new es({
+    return new ps({
       initialValue: this.preferences.skip,
       effectiveValue: this.settings.skip,
       isEffective: this.settings.verbosity === "custom" && this.preferences.skip != null,
@@ -3773,7 +3773,7 @@ class ts {
     });
   }
   get contextualize() {
-    return new es({
+    return new ps({
       initialValue: this.preferences.contextualize,
       effectiveValue: this.settings.contextualize,
       isEffective: this.settings.verbosity === "custom" && this.preferences.contextualize != null,
@@ -3781,16 +3781,16 @@ class ts {
     });
   }
   get language() {
-    return new Oe({
+    return new ze({
       initialValue: this.preferences.language,
       effectiveValue: this.settings.language,
       isEffective: this.preferences.language != null,
       onChange: (e) => this.updatePreference("language", e ?? null),
-      supportedValues: bn
+      supportedValues: Vn
     });
   }
   get languageOverrides() {
-    return new ge({
+    return new me({
       initialValue: this.preferences.languageOverrides,
       effectiveValue: this.settings.languageOverrides,
       isEffective: this.preferences.languageOverrides != null,
@@ -3798,16 +3798,16 @@ class ts {
     });
   }
   get segmentation() {
-    return new Oe({
+    return new ze({
       initialValue: this.preferences.segmentation,
       effectiveValue: this.settings.segmentation,
       isEffective: this.preferences.segmentation != null,
       onChange: (e) => this.updatePreference("segmentation", e ?? null),
-      supportedValues: En
+      supportedValues: Ln
     });
   }
   get reconstruct() {
-    return new Hr({
+    return new uo({
       initialValue: this.preferences.reconstruct,
       effectiveValue: this.settings.reconstruct,
       isEffective: this.settings.segmentation === "sentence" && this.preferences.reconstruct != null,
@@ -3815,7 +3815,7 @@ class ts {
     });
   }
   get voice() {
-    return new ge({
+    return new me({
       initialValue: this.preferences.voice,
       effectiveValue: this.settings.voice,
       isEffective: this.preferences.voice != null,
@@ -3823,57 +3823,57 @@ class ts {
     });
   }
   get pauseDuration() {
-    return new Ze({
+    return new st({
       initialValue: this.preferences.pauseDuration,
       effectiveValue: this.settings.pauseDuration,
       isEffective: this.preferences.pauseDuration != null,
       onChange: (e) => this.updatePreference("pauseDuration", e ?? null),
-      supportedRange: ht.range,
-      step: ht.step
+      supportedRange: pt.range,
+      step: pt.step
     });
   }
   get autoPause() {
-    return new Oe({
+    return new ze({
       initialValue: this.preferences.autoPause,
       effectiveValue: this.settings.autoPause,
       isEffective: this.preferences.autoPause != null,
       onChange: (e) => this.updatePreference("autoPause", e ?? null),
-      supportedValues: kn
+      supportedValues: Tn
     });
   }
   get rate() {
-    return new Ze({
+    return new st({
       initialValue: this.preferences.rate,
       effectiveValue: this.settings.rate,
       isEffective: this.preferences.rate != null,
       onChange: (e) => this.updatePreference("rate", e ?? null),
-      supportedRange: dt.range,
-      step: dt.step
+      supportedRange: mt.range,
+      step: mt.step
     });
   }
   get pitch() {
-    return new Ze({
+    return new st({
       initialValue: this.preferences.pitch,
       effectiveValue: this.settings.pitch,
       isEffective: this.preferences.pitch != null,
       onChange: (e) => this.updatePreference("pitch", e ?? null),
-      supportedRange: ft.range,
-      step: ft.step
+      supportedRange: vt.range,
+      step: vt.step
     });
   }
   get volume() {
-    return new Ze({
+    return new st({
       initialValue: this.preferences.volume,
       effectiveValue: this.settings.volume,
       isEffective: this.preferences.volume != null,
       onChange: (e) => this.updatePreference("volume", e ?? null),
-      supportedRange: gt.range,
-      step: gt.step
+      supportedRange: yt.range,
+      step: yt.step
     });
   }
 }
-const ui = ["audio", "caption", "figure", "image", "math", "panel", "table", "video"], hi = [
-  ...ui,
+const Ii = ["audio", "caption", "figure", "image", "math", "panel", "table", "video"], Pi = [
+  ...Ii,
   "blockquote",
   "chapter",
   "cover",
@@ -3886,8 +3886,8 @@ const ui = ["audio", "caption", "figure", "image", "math", "panel", "table", "vi
   "rowheader",
   "subtitle",
   "tip"
-], Kr = [
-  ...hi,
+], ho = [
+  ...Pi,
   "abstract",
   "acknowledgments",
   "afterword",
@@ -3904,6 +3904,7 @@ const ui = ["audio", "caption", "figure", "image", "math", "panel", "table", "vi
   "credits",
   "dedication",
   "definition",
+  "description",
   "endnotes",
   "epigraph",
   "epilogue",
@@ -3934,7 +3935,7 @@ const ui = ["audio", "caption", "figure", "image", "math", "panel", "table", "vi
   "sound",
   "summary",
   "term"
-], Wr = {
+], fo = {
   none: /* @__PURE__ */ new Set([
     "aside",
     "audio",
@@ -3990,28 +3991,28 @@ const ui = ["audio", "caption", "figure", "image", "math", "panel", "table", "vi
     "toc"
   ]),
   most: /* @__PURE__ */ new Set(["landmarks", "loa", "loi", "lot", "lov", "toc"])
-}, Qr = {
+}, go = {
   none: /* @__PURE__ */ new Set(),
-  few: new Set(ui),
-  some: new Set(hi),
-  most: new Set(Kr)
-}, en = {
+  few: new Set(Ii),
+  some: new Set(Pi),
+  most: new Set(ho)
+}, hn = {
   table: { few: "inline", some: "block", most: "block" }
 };
-function Ye(n) {
+function it(n) {
   const e = {};
-  for (const t of Object.keys(en))
-    e[t] = en[t]?.[n] ?? "inline";
+  for (const t of Object.keys(hn))
+    e[t] = hn[t]?.[n] ?? "inline";
   return e;
 }
-const Jr = {
-  none: Ye("none"),
-  few: Ye("few"),
-  some: Ye("some"),
-  most: Ye("most")
-}, yc = Object.keys(en);
-function Zr(n, e) {
-  const t = n === "custom" ? {} : Jr[n];
+const po = {
+  none: it("none"),
+  few: it("few"),
+  some: it("some"),
+  most: it("most")
+}, _c = Object.keys(hn);
+function mo(n, e) {
+  const t = n === "custom" ? {} : po[n];
   if (!e) return t;
   const s = { ...t };
   for (const i of Object.keys(e)) {
@@ -4020,15 +4021,15 @@ function Zr(n, e) {
   }
   return s;
 }
-const Yr = (n, e) => {
+const vo = (n, e) => {
   if (!n || typeof n == "object" && Object.keys(n).length === 0) return e;
   if (typeof n == "string" || !e || typeof e == "string") return n;
-  const t = new Set(Object.keys(n).map(A)), s = { ...n };
+  const t = new Set(Object.keys(n).map(x)), s = { ...n };
   for (const [i, a] of Object.entries(e))
-    t.has(A(i)) || (s[i] = a);
+    t.has(x(i)) || (s[i] = a);
   return s;
 };
-class jt {
+class Kt {
   format;
   interruptions;
   verbosity;
@@ -4045,18 +4046,18 @@ class jt {
   pitch;
   volume;
   constructor(e, t) {
-    this.format = e.format ?? t.format, this.interruptions = e.interruptions ?? t.interruptions, this.verbosity = e.verbosity ?? t.verbosity, this.verbosity === "custom" ? (this.skip = e.skip ?? t.skip, this.contextualize = e.contextualize ?? t.contextualize) : (this.skip = [...Wr[this.verbosity]], this.contextualize = [...Qr[this.verbosity]]), this.language = e.language ?? t.language, this.languageOverrides = e.languageOverrides ?? t.languageOverrides, this.segmentation = e.segmentation ?? t.segmentation, this.reconstruct = e.reconstruct ?? t.reconstruct, this.voice = Yr(e.voice, t.voice), this.pauseDuration = e.pauseDuration ?? t.pauseDuration, this.autoPause = e.autoPause ?? t.autoPause, this.rate = e.rate ?? t.rate, this.pitch = e.pitch ?? t.pitch, this.volume = e.volume ?? t.volume;
+    this.format = e.format ?? t.format, this.interruptions = e.interruptions ?? t.interruptions, this.verbosity = e.verbosity ?? t.verbosity, this.verbosity === "custom" ? (this.skip = e.skip ?? t.skip, this.contextualize = e.contextualize ?? t.contextualize) : (this.skip = [...fo[this.verbosity]], this.contextualize = [...go[this.verbosity]]), this.language = e.language ?? t.language, this.languageOverrides = e.languageOverrides ?? t.languageOverrides, this.segmentation = e.segmentation ?? t.segmentation, this.reconstruct = e.reconstruct ?? t.reconstruct, this.voice = vo(e.voice, t.voice), this.pauseDuration = e.pauseDuration ?? t.pauseDuration, this.autoPause = e.autoPause ?? t.autoPause, this.rate = e.rate ?? t.rate, this.pitch = e.pitch ?? t.pitch, this.volume = e.volume ?? t.volume;
   }
 }
-const di = /* @__PURE__ */ new WeakMap();
-function Xr(n, e) {
-  di.set(n, e);
+const Ai = /* @__PURE__ */ new WeakMap();
+function yo(n, e) {
+  Ai.set(n, e);
 }
-function pt(n) {
-  return n.offsets && di.get(n.offsets);
+function St(n) {
+  return n.offsets && Ai.get(n.offsets);
 }
-const eo = (n) => /\s/.test(n);
-function to(n) {
+const So = (n) => /\s/.test(n);
+function bo(n) {
   if (n.pageText !== void 0) return n.pageText;
   const e = [], t = [];
   let s;
@@ -4071,10 +4072,10 @@ function to(n) {
   let i = "";
   return e.forEach((a, r) => {
     const o = e[r - 1], l = o ? n.measured.slice(Math.max(o.spokenEnd, a.resumedAt ?? 0), a.spokenStart) : "", c = t.filter((u) => u.block === a.block && u.start >= a.start && u.end <= a.end);
-    i += ([...l].find(eo) ?? "") + no(a, c);
+    i += ([...l].find(So) ?? "") + wo(a, c);
   }), n.pageText = i, i;
 }
-function no(n, e) {
+function wo(n, e) {
   if (e.length === 0) return n.blockText.slice(n.start, n.end);
   const t = [];
   let s = n.start;
@@ -4090,19 +4091,19 @@ function no(n, e) {
   }
   return i;
 }
-function Vt(n) {
+function Se(n) {
   return n.name.startsWith("readium:") ? n.attrs.get("id") : void 0;
 }
-function fi(n) {
+function xi(n) {
   return n.name === "sub" ? n.attrs.get("alias") : void 0;
 }
-const Be = (n) => fi(n) !== void 0, so = ({ node: n }) => n.kind === "text" ? n.text : "";
-function io(n) {
-  const e = j(n), t = Ie(e), s = /* @__PURE__ */ new Map();
+const Ge = (n) => xi(n) !== void 0, ko = ({ node: n }) => n.kind === "text" ? n.text : "";
+function Eo(n) {
+  const e = j(n), t = Le(e), s = /* @__PURE__ */ new Map();
   if (t.forEach(({ node: a }, r) => {
-    if (a.kind !== "element" || Vt(a) === void 0) return;
-    const o = t.slice(r + 1).map(so).join("").trimStart();
-    s.set(a, o.length === 0 || kt(o) ? "" : " ");
+    if (a.kind !== "element" || Se(a) === void 0) return;
+    const o = t.slice(r + 1).map(ko).join("").trimStart();
+    s.set(a, o.length === 0 || Rt(o) ? "" : " ");
   }), s.size === 0) return n.replace(/ {2,}/g, " ").trim();
   const i = (a) => {
     const r = [];
@@ -4116,39 +4117,39 @@ function io(n) {
     }
     return r;
   };
-  return Re(i(e)).replace(/ {2,}/g, " ").trim();
+  return Te(i(e)).replace(/ {2,}/g, " ").trim();
 }
-function ao(n) {
+function Co(n) {
   return n.includes("<");
 }
-function Ot(n) {
+function Lt(n) {
   if (n === void 0) return;
   const e = {};
   n.language !== void 0 && (e.language = n.language);
-  const t = n.ssml ? io(vi(n.ssml, () => !0, n.language).ssml) : "";
-  return ao(t) && (e.ssml = t), n.plain ? e.plain = n.plain : t && !e.ssml && (e.plain = H(t)), e.plain || e.ssml ? e : void 0;
+  const t = n.ssml ? Eo(Li(n.ssml, () => !0, n.language).ssml) : "";
+  return Co(t) && (e.ssml = t), n.plain ? e.plain = n.plain : t && !e.ssml && (e.plain = _(t)), e.plain || e.ssml ? e : void 0;
 }
-const ns = /* @__PURE__ */ new WeakMap();
-function ro(n) {
+const vs = /* @__PURE__ */ new WeakMap();
+function Ro(n) {
   return n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function oo(n) {
-  const e = ro(n), t = /\w/.test(n[0]) ? "(?<!\\w)" : "", s = /\w/.test(n[n.length - 1]) ? "(?!\\w)" : "";
+function Io(n) {
+  const e = Ro(n), t = /\w/.test(n[0]) ? "(?<!\\w)" : "", s = /\w/.test(n[n.length - 1]) ? "(?!\\w)" : "";
   return `${t}${e}${s}`;
 }
-function lo(n, e) {
+function Po(n, e) {
   if (typeof e == "string")
-    return { regex: new RegExp(oo(n), "g"), replace: e };
+    return { regex: new RegExp(Io(n), "g"), replace: e };
   const t = e.pattern.flags.includes("g") ? e.pattern.flags : `${e.pattern.flags}g`;
   return { regex: new RegExp(e.pattern.source, t), replace: e.replace };
 }
-function co(n) {
-  let e = ns.get(n);
-  return e || (e = Object.entries(n).flatMap(([t, s]) => s === null ? [] : [lo(t, s)]), ns.set(n, e)), e;
+function Ao(n) {
+  let e = vs.get(n);
+  return e || (e = Object.entries(n).flatMap(([t, s]) => s === null ? [] : [Po(t, s)]), vs.set(n, e)), e;
 }
-function gi(n, e) {
+function Vi(n, e) {
   const t = [];
-  for (const a of co(e))
+  for (const a of Ao(e))
     for (const r of n.matchAll(a.regex)) {
       const o = r.index, l = typeof a.replace == "string" ? a.replace : a.replace(...r);
       t.push({ start: o, end: o + r[0].length, replacement: l });
@@ -4160,18 +4161,18 @@ function gi(n, e) {
     a.start < i || (s.push(a), i = a.end);
   return s;
 }
-function uo(n, e) {
+function xo(n, e) {
   let t = "";
   const s = [];
   let i = 0;
-  for (const a of gi(n, e)) {
+  for (const a of Vi(n, e)) {
     t += n.slice(i, a.start);
     const r = t.length;
     t += a.replacement, s.push({ spoken: { start: r, end: t.length }, source: { start: a.start, end: a.end } }), i = a.end;
   }
   return { text: t + n.slice(i), replacements: s };
 }
-function ho(n, e, t) {
+function Vo(n, e, t) {
   const s = (l) => t === "start" ? l.spoken.start <= e : l.spoken.start < e;
   let i = 0, a = n.length;
   for (; i < a; ) {
@@ -4182,62 +4183,62 @@ function ho(n, e, t) {
   const { spoken: r, source: o } = n[i - 1];
   return (t === "start" ? e < r.end : e <= r.end) ? t === "start" ? o.start : o.end : e + o.end - r.end;
 }
-function fo(n, e) {
+function Oo(n, e) {
   const t = ye(n), s = t.plain, i = t.pieces.map(
-    (p) => p.kind === "element" ? p : { start: p.start, end: p.start + (p.kind === "text" ? p.text.length : 1), chain: p.chain }
-  ), a = gi(s, e), r = i.filter((p) => "start" in p), o = (p) => r.find((k) => k.start <= p && p < k.end), l = new pn();
+    (v) => v.kind === "element" ? v : { start: v.start, end: v.start + (v.kind === "text" ? v.text.length : 1), chain: v.chain }
+  ), a = Vi(s, e), r = i.filter((v) => "start" in v), o = (v) => r.find((w) => w.start <= v && v < w.end), l = new Rn();
   let c = "";
   const u = [];
   let h = 0;
-  const d = (p, k) => {
-    const b = c.length;
-    c += p.replacement, u.push({ spoken: { start: b, end: c.length }, source: { start: p.start, end: p.end } }), l.text(k, p.replacement);
+  const d = (v, w) => {
+    const k = c.length;
+    c += v.replacement, u.push({ spoken: { start: k, end: c.length }, source: { start: v.start, end: v.end } }), l.text(w, v.replacement);
   };
-  for (const p of i) {
-    if ("node" in p) {
-      l.node(p.chain, p.node);
+  for (const v of i) {
+    if ("node" in v) {
+      l.node(v.chain, v.node);
       continue;
     }
-    let k = p.start;
-    for (; k < p.end; ) {
-      const b = a[h];
-      if (b && b.start <= k) {
-        b.start === k && d(b, b.end > b.start ? Pt(p.chain, o(b.end - 1).chain) : p.chain), k = Math.min(b.end, p.end), b.end <= p.end && h++;
+    let w = v.start;
+    for (; w < v.end; ) {
+      const k = a[h];
+      if (k && k.start <= w) {
+        k.start === w && d(k, k.end > k.start ? Vt(v.chain, o(k.end - 1).chain) : v.chain), w = Math.min(k.end, v.end), k.end <= v.end && h++;
         continue;
       }
-      const S = b ? Math.min(b.start, p.end) : p.end, R = s.slice(k, S);
-      c += R, l.text(p.chain, R), k = S;
+      const C = k ? Math.min(k.start, v.end) : v.end, S = s.slice(w, C);
+      c += S, l.text(v.chain, S), w = C;
     }
   }
-  for (const p of a.slice(h)) d(p, r[r.length - 1]?.chain ?? []);
-  const f = l.flush(), m = ot(s), y = ot(c), g = (p, k) => p.at(k + 1) > p.at(k), w = u.map((p, k) => {
-    let { end: b } = p.spoken, { end: S } = p.source;
-    const R = b < c.length && u[k + 1]?.spoken.start !== b;
-    if (R && g(m, S) && !g(y, b)) {
-      for (; b > p.spoken.start && c[b - 1] === " "; ) b--;
-      b === p.spoken.start && S++;
-    } else R && g(y, b) && !g(m, S) && b++;
+  for (const v of a.slice(h)) d(v, r[r.length - 1]?.chain ?? []);
+  const f = l.flush(), p = ht(s), m = ht(c), g = (v, w) => v.at(w + 1) > v.at(w), b = u.map((v, w) => {
+    let { end: k } = v.spoken, { end: C } = v.source;
+    const S = k < c.length && u[w + 1]?.spoken.start !== k;
+    if (S && g(p, C) && !g(m, k)) {
+      for (; k > v.spoken.start && c[k - 1] === " "; ) k--;
+      k === v.spoken.start && C++;
+    } else S && g(m, k) && !g(p, C) && k++;
     return {
-      spoken: { start: y.at(p.spoken.start), end: y.at(b) },
-      source: { start: m.at(p.source.start), end: m.at(S) }
+      spoken: { start: m.at(v.spoken.start), end: m.at(k) },
+      source: { start: p.at(v.source.start), end: p.at(C) }
     };
   });
-  return { ssml: f, plain: m.text, replacements: w };
+  return { ssml: f, plain: p.text, replacements: b };
 }
-function pi(n) {
-  return [...ve(j(n))].some((e) => le(e) !== void 0);
+function Oi(n) {
+  return [...fe(j(n))].some((e) => ue(e) !== void 0);
 }
-const go = new RegExp(
-  `\\s+|[${it}]+|[${Te}]+|[^\\s${it}${Te}]+`,
+const To = new RegExp(
+  `\\s+|[${lt}]+|[${Ie}]+|[^\\s${lt}${Ie}]+`,
   "gu"
 );
-function po(n) {
+function Lo(n) {
   const e = [];
-  for (const [t] of n.matchAll(go))
-    /^\s/.test(t) ? e.push({ kind: "space" }) : nr(t) ? e.push({ kind: "open", text: t }) : kt(t) ? e.push({ kind: "close", text: t }) : e.push({ kind: "word", text: t });
+  for (const [t] of n.matchAll(To))
+    /^\s/.test(t) ? e.push({ kind: "space" }) : br(t) ? e.push({ kind: "open", text: t }) : Rt(t) ? e.push({ kind: "close", text: t }) : e.push({ kind: "word", text: t });
   return e;
 }
-function mo(n) {
+function Uo(n) {
   let e = "", t = !1;
   for (const s of n) {
     if (s.kind === "space") {
@@ -4248,67 +4249,67 @@ function mo(n) {
   }
   return e;
 }
-function vo(n) {
+function No(n) {
   let e = n.length;
   for (; e > 0 && (n[e - 1].kind === "space" || n[e - 1].kind === "open"); ) e--;
   return n.slice(e).some((t) => t.kind === "open") ? n.splice(e) : [];
 }
-function yo(n) {
+function Mo(n) {
   let e = 0;
   for (; e < n.length && (n[e].kind === "space" || n[e].kind === "close"); ) e++;
   return n.slice(0, e).some((t) => t.kind === "close") ? n.splice(0, e) : [];
 }
-function In(n, e) {
+function Mn(n, e) {
   const t = [];
-  for (const { node: r, ancestors: o } of Ie(j(n))) {
+  for (const { node: r, ancestors: o } of Le(j(n))) {
     let l = o.length - 1;
-    for (; l >= 0 && le(o[l]) === void 0; ) l--;
+    for (; l >= 0 && ue(o[l]) === void 0; ) l--;
     const c = l === -1 ? void 0 : o[l];
     if (t.length === 0 || t[t.length - 1].lang !== c) {
-      const d = o.filter((f) => le(f) !== void 0);
-      t.push({ lang: c, langs: d, writer: new pn() });
+      const d = o.filter((f) => ue(f) !== void 0);
+      t.push({ lang: c, langs: d, writer: new Rn() });
     }
     const { writer: u } = t[t.length - 1], h = o.slice(l + 1);
     r.kind === "text" ? u.text(h, r.text) : u.node(h, r);
   }
   const s = t.map(({ lang: r, langs: o, writer: l }) => ({
-    tokens: po(Zs(l.flush())),
-    language: r ? le(r) : e,
+    tokens: Lo(fi(l.flush())),
+    language: r ? ue(r) : e,
     langs: o
   })), i = (r, o) => r.langs.length > o.langs.length && o.langs.every((l, c) => r.langs[c] === l);
   for (let r = 0; r < s.length - 1; r++)
-    i(s[r + 1], s[r]) ? s[r + 1].tokens.unshift(...vo(s[r].tokens)) : i(s[r], s[r + 1]) && s[r].tokens.push(...yo(s[r + 1].tokens));
+    i(s[r + 1], s[r]) ? s[r + 1].tokens.unshift(...No(s[r].tokens)) : i(s[r], s[r + 1]) && s[r].tokens.push(...Mo(s[r + 1].tokens));
   const a = [];
   for (const r of s) {
-    const o = mo(r.tokens);
+    const o = Uo(r.tokens);
     o && a.push({ plain: o, language: r.language });
   }
   return a;
 }
-const Lt = "(?![\\u2014\\u2015\\u2E3A\\u2E3B\\uFE31\\uFE58])\\p{Pd}", So = new RegExp(`(?:[\\p{L}\\p{M}\\p{N}]|${Lt})+$`, "u"), bo = new RegExp(`^(?:[\\p{L}\\p{M}\\p{N}]|${Lt})+`, "u"), wo = new RegExp(`^${Lt}`, "u"), ko = new RegExp(`${Lt}$`, "u");
-let Eo;
-const mi = (n) => (Eo ??= new Intl.Segmenter("und", { granularity: "word" })).segment(n);
-function Co(n, e) {
-  if (!n || !e || wo.test(e)) return e;
-  if (Fs(n, e)) return "";
+const Ut = "(?![\\u2014\\u2015\\u2E3A\\u2E3B\\uFE31\\uFE58])\\p{Pd}", zo = new RegExp(`(?:[\\p{L}\\p{M}\\p{N}]|${Ut})+$`, "u"), jo = new RegExp(`^(?:[\\p{L}\\p{M}\\p{N}]|${Ut})+`, "u"), Bo = new RegExp(`^${Ut}`, "u"), Do = new RegExp(`${Ut}$`, "u");
+let Fo;
+const Ti = (n) => (Fo ??= new Intl.Segmenter("und", { granularity: "word" })).segment(n);
+function _o(n, e) {
+  if (!n || !e || Bo.test(e)) return e;
+  if (si(n, e)) return "";
   if (typeof Intl.Segmenter != "function") return e;
-  const { index: t, segment: s } = mi(n + e).containing(n.length - 1);
+  const { index: t, segment: s } = Ti(n + e).containing(n.length - 1);
   return e.slice(0, Math.max(0, t + s.length - n.length));
 }
-function Ro(n, e) {
-  if (!e || !n || ko.test(n)) return n;
-  if (Fs(n, e)) return "";
+function $o(n, e) {
+  if (!e || !n || Do.test(n)) return n;
+  if (si(n, e)) return "";
   if (typeof Intl.Segmenter != "function") return n;
-  const { index: t } = mi(n + e).containing(n.length);
+  const { index: t } = Ti(n + e).containing(n.length);
   return n.slice(Math.min(n.length, t));
 }
-function ss(n) {
-  return [...ve(j(n))].some((e) => Vt(e) !== void 0 || Be(e));
+function ys(n) {
+  return [...fe(j(n))].some((e) => Se(e) !== void 0 || Ge(e));
 }
-function vi(n, e, t) {
-  const s = j(n), { chars: i, removed: a } = Si(s, e, t), r = /* @__PURE__ */ new Set();
+function Li(n, e, t) {
+  const s = j(n), { chars: i, removed: a } = Go(s, e, t), r = /* @__PURE__ */ new Set();
   i.forEach(({ char: l, id: c }, u) => {
-    if (l === hn)
+    if (l === $s)
       for (const h of [-1, 1])
         for (let d = u + h; i[d] && (a[d] || /\s/.test(i[d].char)); d += h)
           a[d] || r.add(c);
@@ -4318,137 +4319,124 @@ function vi(n, e, t) {
     !a[h] || !c || /\s/.test(l) || (o.has(c) || o.set(c, /* @__PURE__ */ new Set()), o.get(c).add(u));
   }), o.size === 0) return { ssml: n, spaced: r };
   for (const [l, c] of o) l.text = l.text.split("").filter((u, h) => !c.has(h)).join("");
-  return { ssml: Re(yi(s)), spaced: r };
+  return { ssml: Te(Ui(s)), spaced: r };
 }
-function yi(n) {
+function Ui(n) {
   return n.flatMap((e) => {
     if (e.kind === "text") return e.text ? [e] : [];
     if (e.children.length === 0) return [e];
-    const t = yi(e.children);
+    const t = Ui(e.children);
     return t.length > 0 ? [{ ...e, children: t }] : [];
   });
 }
-function Io(n, e) {
-  const { chars: t, removed: s } = Si(j(n), () => !0, e), i = (r, o) => {
-    for (let l = r + o; l >= 0 && l < t.length; l += o) if (t[l].id === void 0 && !/\s/.test(t[l].char)) return l;
-    return -1;
-  }, a = /* @__PURE__ */ new Set();
-  return t.forEach(({ id: r }, o) => {
-    const [l, c] = [i(o, -1), i(o, 1)];
-    r !== void 0 && l !== -1 && c !== -1 && s[l] && s[c] && a.add(r);
-  }), a;
-}
-function Si(n, e, t) {
+function Go(n, e, t) {
   const s = [];
-  for (const { node: a } of Ie(n, Be)) {
+  for (const { node: a } of Le(n, Ge)) {
     if (a.kind === "text") {
       for (let o = 0; o < a.text.length; o++) s.push({ char: a.text[o], node: a, index: o });
       continue;
     }
-    const r = Vt(a);
-    (r !== void 0 || Be(a)) && s.push({ char: r !== void 0 && e(r) ? hn : "￼", id: r });
+    const r = Se(a);
+    (r !== void 0 || Ge(a)) && s.push({ char: r !== void 0 && e(r) ? $s : "￼", id: r });
   }
-  const i = Sa(s.map(({ char: a }) => a).join(""), t);
+  const i = ja(s.map(({ char: a }) => a).join(""), t);
   return { chars: s, removed: i };
 }
-function Po(n, e) {
-  return ya(`x ${hn}${n}`, e).startsWith("x ");
-}
-function xo(n, e) {
+function qo(n, e) {
   const t = [];
-  for (const { node: s, ancestors: i } of Ie(e, Be)) {
+  for (const { node: s, ancestors: i } of Le(e, Ge)) {
     if (s.kind !== "element") continue;
-    const a = Vt(s);
-    if (a !== void 0 && t.push({ start: s.start, end: s.end, placeholderId: a }), !Be(s)) continue;
+    const a = Se(s);
+    if (a !== void 0 && t.push({ start: s.start, end: s.end, placeholderId: a }), !Ge(s)) continue;
     let r = i.length;
-    for (; r > 0 && i[r - 1].children.length === 1 && !Hs(i[r - 1]); ) r--;
+    for (; r > 0 && i[r - 1].children.length === 1 && !li(i[r - 1]); ) r--;
     const o = i.slice(r);
     t.push({
       start: o[0]?.start ?? s.start,
       end: o[0]?.end ?? s.end,
-      alias: fi(s),
+      alias: xi(s),
       inner: n.slice(s.start + s.openTag.length, s.closeStart),
       wrapOpen: o.map((l) => l.openTag).join(""),
-      wrapClose: o.map(It).reverse().join("")
+      wrapClose: o.map(xt).reverse().join("")
     });
   }
   return t;
 }
-function mt(n) {
-  const e = j(n), t = Js(ye(n).pieces), s = [...ve(e)].filter((h) => !h.selfClosing), i = (h) => s.filter((d) => d.start < h && h <= d.closeStart), a = (h, d) => ({ open: i(h), close: i(d) }), r = [];
+function Ni(n) {
+  const e = j(n), t = di(ye(n).pieces), s = [...fe(e)].filter((h) => !h.selfClosing), i = (h) => s.filter((d) => d.start < h && h <= d.closeStart), a = (h, d) => ({ open: i(h), close: i(d) }), r = [];
   let o = 0, l = !1;
   const c = (h, d) => {
-    const f = n.slice(h, d), m = f.trim();
-    if (!m) return;
-    const y = h + f.length - f.trimStart().length, g = { ssml: m, ...a(y, y + m.length) };
+    const f = n.slice(h, d), p = f.trim();
+    if (!p) return;
+    const m = h + f.length - f.trimStart().length, g = { ssml: p, ...a(m, m + p.length) };
     r.push(l && !/^\s/.test(t(h, d)) ? { ...g, touchesPrevious: !0 } : g);
-  }, u = xo(n, e);
+  }, u = qo(n, e);
   return u.forEach((h, d) => {
     const f = n.slice(h.end, u[d + 1]?.start ?? n.length);
     if (h.placeholderId !== void 0) {
       c(o, h.start);
-      const E = i(h.start), V = E.map(le).filter((D) => D !== void 0).pop();
+      const E = i(h.start), I = E.map(ue).filter((B) => B !== void 0).pop();
       r.push({
         placeholderId: h.placeholderId,
         open: E,
         textBefore: t(o, h.start),
         textAfter: t(h.end, u[d + 1]?.start ?? n.length),
-        ...V && { language: V }
+        ...I && { language: I }
       }), l = !1, o = h.end;
       return;
     }
-    const m = H(h.inner), y = Ro(n.slice(o, h.start).match(So)?.[0] ?? "", m), g = Co(m, f.match(bo)?.[0] ?? ""), w = t(o, h.start - y.length);
-    c(o, h.start - y.length);
-    const p = w.trim() !== "" && !/\s$/.test(w), k = (E) => `${h.wrapOpen}${E}${h.wrapClose}`, b = (E) => k(`${y}${E}${g}`), S = a(h.start, h.end), R = pe(h.alias);
-    r.push({ ssml: b(h.inner), ...S, abbreviation: "text", ...p && { touchesPrevious: p } }), r.push({
-      ssml: b(R),
-      ...S,
+    const p = _(h.inner), m = $o(n.slice(o, h.start).match(zo)?.[0] ?? "", p), g = _o(p, f.match(jo)?.[0] ?? ""), b = t(o, h.start - m.length);
+    c(o, h.start - m.length);
+    const v = b.trim() !== "" && !/\s$/.test(b), w = (E) => `${h.wrapOpen}${E}${h.wrapClose}`, k = (E) => w(`${m}${E}${g}`), C = a(h.start, h.end), S = he(h.alias);
+    r.push({ ssml: k(h.inner), ...C, abbreviation: "text", ...v && { touchesPrevious: v } }), r.push({
+      ssml: k(S),
+      ...C,
       abbreviation: "alias",
-      abbreviationText: b(h.inner),
-      parenthesizedSsml: k(`(${R})`),
-      ...p && { touchesPrevious: p }
+      abbreviationText: k(h.inner),
+      parenthesizedSsml: w(`(${S})`),
+      ...v && { touchesPrevious: v }
     }), l = !0, o = h.end + g.length;
   }), c(o, n.length), r;
 }
-function Ao({ chars: n, replacements: e }, t, s) {
-  const i = (l, c) => e ? ho(e, l, c) : l, a = i(t, "start"), r = s > 0 ? i(t + s, "end") : a, o = (l) => Math.min(Math.max(l, 0), n.length);
+function Ho({ chars: n, replacements: e }, t, s) {
+  const i = (l, c) => e ? Vo(e, l, c) : l, a = i(t, "start"), r = s > 0 ? i(t + s, "end") : a, o = (l) => Math.min(Math.max(l, 0), n.length);
   return [o(a), o(r)];
 }
-function Vo(n, e, t) {
-  const s = pt(n);
+function Ko(n, e, t) {
+  const s = St(n);
   if (!s) return;
-  const { spoken: i, chars: a, texts: r } = s, [o, l] = Ao(s, e, t), c = t > 0 ? l : Math.min(o + 1, a.length);
+  const { spoken: i, chars: a, texts: r } = s, [o, l] = Ho(s, e, t), c = t > 0 ? l : Math.min(o + 1, a.length);
   let u = o;
   for (; u < c && a[u].offset === -1; ) u++;
   if (u === c) return;
   const { offset: h, at: d } = a[u];
   let f = u;
-  for (let S = u; S < l && (a[S].offset === h || a[S].offset === -1); S++)
-    a[S].offset === h && (f = S + 1);
-  const m = n.offsets[h];
-  if (d === -1) return { locate: m.locate, word: i.slice(u, f) };
-  const y = d;
+  for (let C = u; C < l && (a[C].offset === h || a[C].offset === -1); C++)
+    a[C].offset === h && (f = C + 1);
+  const p = n.offsets[h];
+  if (d === -1) return { locate: p.locate, word: i.slice(u, f) };
+  const m = d;
   let g = d;
-  for (let S = u; S < f; S++)
-    a[S].at >= 0 && (g = Math.max(g, a[S].at + 1));
-  const w = r[h], p = w.slice(y, g), k = m.locate.text;
+  for (let C = u; C < f; C++)
+    a[C].at >= 0 && (g = Math.max(g, a[C].at + 1));
+  const b = r[h], v = b.slice(m, g), w = p.locate.text;
   return { locate: {
-    ...m.locate,
+    ...p.locate,
     domRange: void 0,
-    text: { highlight: p, before: (k?.before ?? "") + w.slice(0, y), after: w.slice(g) + (k?.after ?? "") }
-  }, word: p };
+    text: { highlight: v, before: (w?.before ?? "") + b.slice(0, m), after: b.slice(g) + (w?.after ?? "") }
+  }, word: v };
 }
-function Sc(n) {
-  const e = pt(n);
-  return e && to(e) || void 0;
+function $c(n) {
+  const e = St(n);
+  return e && bo(e) || void 0;
 }
-function Oo(n, e) {
+function Wo(n, e) {
   return e === "sentence" && n.offsets?.length ? n.offsets.map((t) => t.locate) : n.locate ? [n.locate] : [];
 }
-function K(n) {
+function W(n) {
   return { pattern: new RegExp(`(\\d+)\\s?u${n}\\b`, "g"), replace: (e, t) => `${t}µ${n}` };
 }
-const Lo = {
+const Qo = {
   "1/4": "¼",
   "1/2": "½",
   "3/4": "¾",
@@ -4468,8 +4456,8 @@ const Lo = {
   "5/8": "⅝",
   "7/8": "⅞",
   "0/3": "↉"
-}, To = {
-  ...Lo,
+}, Jo = {
+  ...Qo,
   // Rejects "(c)" directly preceded by "(a)"/"(b)" (a lettered list, not a copyright notice).
   "(c)": { pattern: new RegExp("(?<!\\([ab]\\)\\s{0,3})\\(c\\)", "g"), replace: "©" },
   "(C)": { pattern: new RegExp("(?<!\\([AB]\\)\\s{0,3})\\(C\\)", "g"), replace: "©" },
@@ -4479,16 +4467,16 @@ const Lo = {
   "(TM)": "™",
   deg: { pattern: /(\d+)\s?deg\b/g, replace: (n, e) => `${e}°` },
   x: { pattern: /(\d+)\s?[xX]\s?(?=\d)/g, replace: (n, e) => `${e}×` },
-  ug: K("g"),
-  um: K("m"),
-  us: K("s"),
-  uL: K("L"),
-  uF: K("F"),
-  uA: K("A"),
-  uV: K("V"),
-  uW: K("W"),
-  uN: K("N"),
-  umol: K("mol"),
+  ug: W("g"),
+  um: W("m"),
+  us: W("s"),
+  uL: W("L"),
+  uF: W("F"),
+  uA: W("A"),
+  uV: W("V"),
+  uW: W("W"),
+  uN: W("N"),
+  umol: W("mol"),
   "->": "→",
   "<-": "←",
   // Reversed from every other entry: engines pattern-match the ASCII foot/inch
@@ -4496,20 +4484,20 @@ const Lo = {
   "′": "'",
   "″": '"'
 };
-function N(n) {
+function A(n) {
   return n.role ? [...n.role] : [];
 }
-const is = /* @__PURE__ */ new WeakMap();
-function Uo(n, e) {
+const Ss = /* @__PURE__ */ new WeakMap();
+function Zo(n, e) {
   if (e.selfClosing) return "";
-  const t = mn(n, (s) => s.start === e.start);
+  const t = In(n, (s) => s.start === e.start);
   return t.slice(e.start + e.openTag.length, e.closeStart + t.length - n.length);
 }
-function No(n) {
-  const e = mn(n, (r) => r.name === "p" || r.name === "s"), t = [];
-  for (const r of ve(j(e))) {
+function Yo(n) {
+  const e = In(n, (r) => r.name === "p" || r.name === "s"), t = [];
+  for (const r of fe(j(e))) {
     if (r.name !== "p" && r.name !== "s") continue;
-    const o = r.attrs.get("xml:lang"), l = o === void 0 ? void 0 : `<lang xml:lang="${$e(o)}">`;
+    const o = r.attrs.get("xml:lang"), l = o === void 0 ? void 0 : `<lang xml:lang="${We(o)}">`;
     if (r.selfClosing) {
       t.push({ start: r.start, end: r.end, text: "", opens: !1 });
       continue;
@@ -4518,7 +4506,7 @@ function No(n) {
   }
   if (!t.length) return e;
   t.sort((r, o) => r.start - o.start);
-  const s = Js(ye(e).pieces);
+  const s = di(ye(e).pieces);
   let i = "", a = 0;
   for (let r = 0; r < t.length; ) {
     let o = r + 1;
@@ -4526,45 +4514,40 @@ function No(n) {
     const l = t.slice(r, o);
     i += e.slice(a, l[0].start);
     const c = l.findIndex((d) => d.opens), [u, h] = c === -1 ? [l, []] : [l.slice(0, c), l.slice(c)];
-    a = l[l.length - 1].end, i += u.map((d) => d.text).join(""), Qs(s(0, l[0].start), s(a, e.length)) && (i += " "), i += h.map((d) => d.text).join(""), r = o;
+    a = l[l.length - 1].end, i += u.map((d) => d.text).join(""), hi(s(0, l[0].start), s(a, e.length)) && (i += " "), i += h.map((d) => d.text).join(""), r = o;
   }
   return i + e.slice(a);
 }
-function Se(n) {
+function se(n) {
   if (!n?.ssml) return n;
-  let e = is.get(n);
+  let e = Ss.get(n);
   if (!e) {
-    const t = No(n.ssml), s = j(t).filter((r) => r.kind === "element" || r.text.trim() !== ""), i = s.length === 1 && s[0].kind === "element" && s[0].name === "speak" ? s[0] : void 0, a = i ? Uo(t, i) : t;
-    e = a !== n.ssml ? new va({ plain: n.plain, ssml: a, language: n.language ?? i?.attrs.get("xml:lang") }) : n, is.set(n, e);
+    const t = Yo(n.ssml), s = j(t).filter((r) => r.kind === "element" || r.text.trim() !== ""), i = s.length === 1 && s[0].kind === "element" && s[0].name === "speak" ? s[0] : void 0, a = i ? Zo(t, i) : t;
+    e = a !== n.ssml ? new za({ plain: n.plain, ssml: a, language: n.language ?? i?.attrs.get("xml:lang") }) : n, Ss.set(n, e);
   }
   return e;
 }
-function De(n) {
-  return n.role?.has("math") ? void 0 : Se(n.text);
+function qe(n) {
+  return n.role?.has("math") ? void 0 : se(n.text);
 }
-function Tt(n) {
-  const e = Se(n.description?.text);
-  if (e)
-    return e.plain ?? (e.ssml !== void 0 ? H(e.ssml) : void 0);
+function ie(n) {
+  return n.name;
 }
-function bi(n) {
-  return Se(n.description?.text)?.language;
+function Mi(n) {
+  return n.description;
 }
-const Mo = { contextualizations: { abstract: { block: { start: "Start of the abstract.", end: "End of the abstract." } }, acknowledgments: { block: { start: "Start of the acknowledgments.", end: "End of the acknowledgments." } }, afterword: { block: { start: "Start of the afterword.", end: "End of the afterword." } }, appendix: { block: { start: "Start of the appendix.", end: "End of the appendix." } }, aside: { block: { start: "Start of the aside.", end: "End of the aside." } }, audio: { inline: { labelled: "Audio with a label: {{ description }}", unlabelled: "Audio with no label." } }, bibliography: { block: { start: "Start of the bibliography.", end: "End of the bibliography." } }, biblioref: { inline: "Bibliographic reference." }, blockquote: { inline: "Blockquote." }, bubble: { inline: "Speech bubble." }, caption: { inline: "Caption." }, cell: { inline: { withHeader: "{{ header }}: {{ value }}", withoutHeader: "{{ value }}" } }, chapter: { block: { start: "Start of the chapter.", end: "End of the chapter." } }, colophon: { inline: "Colophon." }, complementary: { block: { start: "Start of the complementary content.", end: "End of the complementary content." } }, conclusion: { block: { start: "Start of the conclusion.", end: "End of the conclusion." } }, cover: { inline: { labelled: "Cover with a label: {{ description }}", unlabelled: "Cover with no label." } }, credit: { inline: "Credit." }, credits: { block: { start: "Start of the credits.", end: "End of the credits." } }, dedication: { inline: "Dedication." }, definition: { inline: "Definition." }, details: { block: { start: "Start of the disclosure.", end: "End of the disclosure." } }, endnotes: { block: { start: "Start of the endnotes.", end: "End of the endnotes." } }, epigraph: { inline: "Epigraph." }, epilogue: { block: { start: "Start of the epilogue.", end: "End of the epilogue." } }, errata: { block: { start: "Start of the errata.", end: "End of the errata." } }, example: { block: { start: "Start of the example.", end: "End of the example." } }, figure: { inline: { labelled: "Figure: {{ description }}", unlabelled: "Figure." } }, footnote: { block: { start: "Start of the footnote.", end: "End of the footnote." } }, foreword: { block: { start: "Start of the foreword.", end: "End of the foreword." } }, glossary: { block: { start: "Start of the glossary.", end: "End of the glossary." } }, glossref: { inline: "Glossary definition.", term: "{{ term }}: {{ value }}" }, heading1: { inline: "Heading level 1." }, heading2: { inline: "Heading level 2." }, heading3: { inline: "Heading level 3." }, heading4: { inline: "Heading level 4." }, heading5: { inline: "Heading level 5." }, heading6: { inline: "Heading level 6." }, image: { inline: { labelled: "Image with a label: {{ description }}", unlabelled: "Image with no label." } }, index: { block: { start: "Start of the index.", end: "End of the index." } }, introduction: { block: { start: "Start of the introduction.", end: "End of the introduction." } }, list: { block: { start: "Start of the list.", end: "End of the list." } }, listItem: { inline: "List item." }, math: { inline: { labelled: "{{ description }}", unlabelled: "Math formula with no label." } }, notice: { inline: "Notice." }, pagebreak: { inline: "Pagebreak.", number: "Page {{ number }}" }, pagelist: { block: { start: "Start of the page list.", end: "End of the page list." } }, panel: { inline: { labelled: "{{ description }}", unlabelled: "Panel." } }, panelGroup: { inline: "Panel group." }, part: { inline: "Part." }, preface: { block: { start: "Start of the preface.", end: "End of the preface." } }, prologue: { block: { start: "Start of the prologue.", end: "End of the prologue." } }, pullquote: { inline: "Pullquote." }, qna: { block: { start: "Start of the questions and answers.", end: "End of the questions and answers." } }, row: { inline: "Row: {{ count }}" }, rowheader: { inline: { withHeader: "{{ header }}: {{ value }}", withoutHeader: "{{ value }}" } }, separator: { inline: "Separator." }, sound: { inline: "Sound:" }, subtitle: { inline: "Subtitle." }, summary: { inline: "Summary." }, table: { block: { end: "End of the table.", start: { labelled: "Table: {{ description }}. {{ lines }}. {{ columns }}.", unlabelled: "Table. {{ lines }}. {{ columns }}." } }, inline: { labelled: "Table: {{ description }}. {{ lines }}. {{ columns }}.", unlabelled: "Table. {{ lines }}. {{ columns }}." }, parts: { columns_one: "1 column", columns_other: "{{ count }} columns", lines_one: "1 line", lines_other: "{{ count }} lines" } }, term: { inline: "Term." }, tip: { inline: "Tip." }, video: { inline: { labelled: "Video with a label: {{ description }}", unlabelled: "Video with no label." } } } }, zo = {
-  speech: Mo
-}, wi = zo.speech.contextualizations, tn = { en: wi }, ki = {};
-function jo(n) {
-  return tn[n] || ki[n] ? n : "en";
-}
-async function Bo(n) {
-  const e = tn[n];
+const Xo = { contextualizations: { abstract: { block: { start: "Start of the abstract.", end: "End of the abstract." } }, accessibleDescription: "Description: {{ description }}", acknowledgments: { block: { start: "Start of the acknowledgments.", end: "End of the acknowledgments." } }, afterword: { block: { start: "Start of the afterword.", end: "End of the afterword." } }, appendix: { block: { start: "Start of the appendix.", end: "End of the appendix." } }, aside: { block: { start: "Start of the aside.", end: "End of the aside." } }, audio: { inline: { labelled: "Audio with a label: {{ name }}", unlabelled: "Audio with no label.", captioned: "Audio." } }, bibliography: { block: { start: "Start of the bibliography.", end: "End of the bibliography." } }, biblioref: { inline: "Bibliographic reference." }, blockquote: { inline: "Blockquote." }, bubble: { inline: "Speech bubble." }, caption: { inline: "Caption." }, cell: { inline: { withHeader: "{{ header }}: {{ value }}", withoutHeader: "{{ value }}" } }, chapter: { block: { start: "Start of the chapter.", end: "End of the chapter." } }, colophon: { inline: "Colophon." }, complementary: { block: { start: "Start of the complementary content.", end: "End of the complementary content." } }, conclusion: { block: { start: "Start of the conclusion.", end: "End of the conclusion." } }, cover: { inline: { labelled: "Cover with a label: {{ name }}", unlabelled: "Cover with no label.", captioned: "Cover." } }, credit: { inline: "Credit." }, credits: { block: { start: "Start of the credits.", end: "End of the credits." } }, dedication: { inline: "Dedication." }, definition: { inline: "Definition." }, description: { inline: "Description." }, details: { block: { start: "Start of the disclosure.", end: "End of the disclosure." } }, endnotes: { block: { start: "Start of the endnotes.", end: "End of the endnotes." } }, epigraph: { inline: "Epigraph." }, epilogue: { block: { start: "Start of the epilogue.", end: "End of the epilogue." } }, errata: { block: { start: "Start of the errata.", end: "End of the errata." } }, example: { block: { start: "Start of the example.", end: "End of the example." } }, figure: { inline: { labelled: "Figure: {{ name }}", unlabelled: "Figure.", captioned: "Figure." } }, footnote: { block: { start: "Start of the footnote.", end: "End of the footnote." } }, foreword: { block: { start: "Start of the foreword.", end: "End of the foreword." } }, glossary: { block: { start: "Start of the glossary.", end: "End of the glossary." } }, glossref: { inline: "Glossary definition.", term: "{{ term }}: {{ value }}" }, heading1: { inline: "Heading level 1." }, heading2: { inline: "Heading level 2." }, heading3: { inline: "Heading level 3." }, heading4: { inline: "Heading level 4." }, heading5: { inline: "Heading level 5." }, heading6: { inline: "Heading level 6." }, image: { inline: { labelled: "Image with a label: {{ name }}", unlabelled: "Image with no label.", captioned: "Image." } }, index: { block: { start: "Start of the index.", end: "End of the index." } }, introduction: { block: { start: "Start of the introduction.", end: "End of the introduction." } }, list: { block: { start: "Start of the list.", end: "End of the list." } }, listItem: { inline: "List item." }, math: { inline: { labelled: "{{ name }}", unlabelled: "Math formula with no label.", captioned: "Math formula." } }, notice: { inline: "Notice." }, pagebreak: { inline: "Pagebreak.", number: "Page {{ number }}" }, pagelist: { block: { start: "Start of the page list.", end: "End of the page list." } }, panel: { inline: { labelled: "{{ name }}", unlabelled: "Panel.", captioned: "Panel." } }, panelGroup: { inline: "Panel group." }, part: { inline: "Part." }, preface: { block: { start: "Start of the preface.", end: "End of the preface." } }, prologue: { block: { start: "Start of the prologue.", end: "End of the prologue." } }, pullquote: { inline: "Pullquote." }, qna: { block: { start: "Start of the questions and answers.", end: "End of the questions and answers." } }, row: { inline: "Row: {{ count }}" }, rowheader: { inline: { withHeader: "{{ header }}: {{ value }}", withoutHeader: "{{ value }}" } }, separator: { inline: "Separator." }, sound: { inline: "Sound:" }, subtitle: { inline: "Subtitle." }, summary: { inline: "Summary." }, table: { block: { end: "End of the table.", start: { labelled: "Table: {{ name }}. {{ lines }}. {{ columns }}.", unlabelled: "Table. {{ lines }}. {{ columns }}.", captioned: "Table. {{ lines }}. {{ columns }}." } }, inline: { labelled: "Table: {{ name }}. {{ lines }}. {{ columns }}.", unlabelled: "Table. {{ lines }}. {{ columns }}.", captioned: "Table. {{ lines }}. {{ columns }}." }, parts: { columns_one: "1 column", columns_other: "{{ count }} columns", lines_one: "1 line", lines_other: "{{ count }} lines" } }, term: { inline: "Term." }, tip: { inline: "Tip." }, video: { inline: { labelled: "Video with a label: {{ name }}", unlabelled: "Video with no label.", captioned: "Video." } } } }, el = {
+  speech: Xo
+}, zn = el.speech.contextualizations, bs = { en: zn }, tl = {};
+async function nl(n) {
+  const e = bs[n];
   if (e) return e;
-  const t = ki[n];
-  if (!t) return wi;
+  const t = tl[n];
+  if (!t) return zn;
   const s = (await t()).speech.contextualizations;
-  return tn[n] = s, s;
+  return bs[n] = s, s;
 }
-const Do = {
+const sl = {
   de: ["A.", "A.M.", "Abs.", "Abt.", "Abw.", "Adj.", "Adr.", "Akt.", "Allg.", "Alt.", "App.", "Apr.", "Art.", "Aug.", "Ausg.", "Ausschl.", "B.", "Bed.", "Ben.", "Ber.", "Best.", "Bibl.", "C.", "Ca.", "Chin.", "Chr.", "Co.", "D.", "D. h.", "Dat.", "Dez.", "Di.", "Dim.", "Dipl.-Ing.", "Dipl.-Kfm.", "Dir.", "Do.", "Dr.", "Dtzd.", "Einh.", "Erf.", "Evtl.", "F.", "F.f.", "Fa.", "Fam.", "Feb.", "Fn.", "Folg.", "Forts. f.", "Fr.", "Frl.", "G.", "Gebr.", "Gem.", "Geograph.", "Ges.", "Gesch.", "Ggf.", "Hbf.", "Hptst.", "Hr.", "Hrn.", "Hrsg.", "I.", "Inc.", "Ing.", "Inh.", "Int.", "J.", "J.D.", "Jahrh.", "Jan.", "Jr.", "Kap.", "Kfm.", "Kl.", "Konv.", "Kop.", "L.", "Ltd.", "M.", "Max.", "Mi.", "Min.", "Mind.", "Mio.", "Mo.", "Mod.", "Mrd.", "Msp.", "N.", "Nov.", "Nr.", "O.", "Obj.", "Okt.", "Op.", "P.", "P.M.", "PIN.", "Pfd.", "Phys.", "Port.", "Prot.", "Proz.", "Qu.", "R.", "Rd.", "Reg.", "Reg.-Bez.", "Rel.", "Rep.", "S.A.", "Sa.", "Schr.", "Sek.", "Sep.", "Sept.", "So.", "Spezif.", "St.", "StR.", "Std.", "Str.", "T.", "Tel.", "Temp.", "Test.", "Trans.", "Tägl.", "U.", "U. U.", "U.S.", "U.S.A.", "U.U.", "Urspr.", "Ursprüngl.", "Verf.", "Vgl.", "W.", "Wg.", "Y.", "Z.", "Z. B.", "Z. Zt.", "Ztr.", "a.D.", "a.M.", "a.Rh.", "a.a.O.", "a.a.S.", "am.", "amtl.", "b.", "beil.", "d.J.", "d.Ä.", "e.V.", "e.Wz.", "e.h.", "ehem.", "eigtl.", "einschl.", "entspr.", "erw.", "ev.", "evtl.", "exkl.", "frz.", "geb.", "gedr.", "gek.", "gesch.", "gest.", "ggf.", "ggfs.", "hpts.", "i.A.", "i.B.", "i.H.", "i.J.", "i.R.", "i.V.", "inkl.", "jew.", "jhrl.", "k. u. k.", "k.u.k.", "kath.", "kfm.", "kgl.", "led.", "m.E.", "m.W.", "mtl.", "möbl.", "n. Chr.", "n.u.Z.", "näml.", "o.A.", "o.B.", "o.g.", "od.", "p.Adr.", "r.", "röm.", "röm.-kath.", "s.", "s.a.", "schles.", "schweiz.", "schwäb.", "sog.", "südd.", "tägl.", "u.", "u. Z.", "u.A.w.g.", "u.U.", "u.a.", "u.v.a.", "u.Ä.", "u.ä.", "v. Chr.", "v. H.", "v. u. Z.", "v.Chr.", "v.H.", "v.R.w.", "v.T.", "v.u.Z.", "verh.", "verw.", "vgl.", "z.", "z.B.", "z.Hd.", "z.Z.", "zzgl.", "österr."],
   en: ["A.D.", "A.I.", "A.M.", "A.S.", "AA.", "AB.", "Abs.", "Adj.", "Adv.", "Alt.", "Approx.", "Aug.", "B.V.", "C.F.", "C.O.D.", "Capt.", "Col.", "Comm.", "Conn.", "Cont.", "D.A.", "D.C.", "DC.", "DR.", "Dec.", "Def.", "Dept.", "Diff.", "Dr.", "E.G.", "E.g.", "Ed.", "Est.", "Etc.", "Ex.", "Exec.", "Feb.", "Fn.", "Fri.", "Hon.B.A.", "I.", "I.D.", "I.T.", "I.e.", "J.B.", "J.D.", "J.K.", "Jan.", "Jun.", "K.R.", "L.A.", "L.P.", "Lev.", "Lib.", "Lt.", "Lt.Cdr.", "M.", "M.I.T.", "M.R.", "M.T.", "MR.", "Maj.", "Mar.", "Mart.", "Mb.", "Md.", "Mgr.", "Min.", "Misc.", "Mr.", "Mrs.", "Ms.", "Mt.", "N.V.", "N.Y.", "Nov.", "Nr.", "Num.", "Op.", "Org.", "P.M.", "P.O.", "P.V.", "PP.", "Ph.D.", "Phys.", "Prof.", "Pvt.", "R.L.", "R.T.", "Rep.", "Rev.", "S.A.", "S.A.R.", "S.E.", "S.p.A.", "Sep.", "Sept.", "Sgt.", "Sq.", "St.", "U.S.", "U.S.A.", "U.S.C.", "VS.", "Yr.", "a.m.", "d.", "dr.", "exec.", "pp.", "vs."],
   es: ["A.C.", "AA.", "All.", "Ant.", "Av.", "Avda.", "Bien.", "C.", "C.P.", "C.S.", "C.V.", "CA.", "Col.", "Comm.", "Corp.", "Cía.", "D.", "DC.", "Da.", "Desc.", "Desv.", "Dr.", "Dra.", "Drs.", "Dto.", "Dª.", "Dña.", "Em.", "Emm.", "Exc.", "Excma.", "Excmas.", "Excmo.", "Excmos.", "Exma.", "Exmas.", "Exmo.", "Exmos.", "FF.CC.", "Fabric.", "Fr.", "H.P.", "Id.", "Ilma.", "Ilmas.", "Ilmo.", "Ilmos.", "Inc.", "JJ.OO.", "K.", "Kit.", "Korn.", "L.", "Lcda.", "Lcdo.", "Lda.", "Ldo.", "Lic.", "Ltd.", "Ltda.", "Ltdo.", "M.", "MM.", "Mons.", "Mr.", "Mrs.", "O.M.", "PP.", "R.D.", "R.U.", "RAM.", "RR.HH.", "Rdo.", "Rdos.", "Reg.", "Rev.", "Rol.", "Rvdmo.", "Rvdmos.", "Rvdo.", "Rvdos.", "SA.", "SS.AA.", "SS.MM.", "Sdad.", "Seg.", "Sol.", "Sr.", "Sra.", "Sras.", "Sres.", "Srta.", "Srtas.", "Sta.", "Sto.", "Trab.", "U.S.", "U.S.A.", "Var.", "Vda.", "a. C.", "a. e. c.", "abr.", "afma.", "afmas.", "afmo.", "afmos.", "ago.", "bco.", "bol.", "c/c.", "cap.", "cf.", "cfr.", "col.", "d. C.", "depto.", "deptos.", "dic.", "doc.", "dom.", "dpto.", "dptos.", "dtor.", "e. c.", "e.g.", "ed.", "ej.", "ene.", "feb.", "fig.", "figs.", "fund.", "hnos.", "jue.", "jul.", "jun.", "licda.", "licdo.", "lun.", "mar.", "may.", "mié.", "ms.", "mss.", "mtro.", "nov.", "ntra.", "ntro.", "oct.", "p.ej.", "prof.", "prov.", "sept.", "sras.", "sres.", "srs.", "ss.", "sáb.", "trad.", "v.gr.", "vid.", "vie.", "vs."],
@@ -4574,39 +4557,39 @@ const Do = {
   ru: ["авг.", "апр.", "дек.", "до н. э.", "кв.", "н. э.", "н.э.", "нояб.", "окт.", "отд.", "проф.", "руб.", "сент.", "тел.", "тыс.", "ул.", "февр.", "янв."],
   th: ["ค.ศ."]
 };
-function Bt(n, e, t) {
+function Wt(n, e, t) {
   let s = t;
   for (; s > e && /\s/.test(n[s - 1]); ) s--;
   return s;
 }
-const Fo = /[\s([{"'“‘]/;
-function _o(n, e) {
+const il = /[\s([{"'“‘]/;
+function al(n, e) {
   for (const t of e) {
     if (n.length < t.length || !n.endsWith(t)) continue;
     const s = n.length - t.length - 1;
-    if (s < 0 || Fo.test(n[s])) return !0;
+    if (s < 0 || il.test(n[s])) return !0;
   }
   return !1;
 }
-function $o(n) {
+function rl(n) {
   let e = 0;
   for (const t of n)
     if (new RegExp("\\p{L}", "u").test(t) && e++, e >= 2) return !0;
   return !1;
 }
-function Go(n) {
+function ol(n) {
   return /\.{3,}$/.test(n);
 }
-function qo(n, e, t, s) {
+function ll(n, e, t, s) {
   if (s === "“") return !0;
   if (s !== '"') return !1;
   let i = 0;
   for (let a = e; a < t; a++) n[a] === '"' && i++;
   return i % 2 === 1;
 }
-const Ho = new RegExp(`[.!?][”"'’)\\]]*\\s+—\\s+(?=\\p{Lu})`, "gu");
-function Ko(n, e) {
-  const t = [...n.matchAll(Ho)].map((i) => i.index + i[0].length);
+const cl = new RegExp(`[.!?][”"'’)\\]]*\\s+—\\s+(?=\\p{Lu})`, "gu");
+function ul(n, e) {
+  const t = [...n.matchAll(cl)].map((i) => i.index + i[0].length);
   if (t.length === 0) return e;
   const s = [];
   for (const i of e) {
@@ -4617,8 +4600,8 @@ function Ko(n, e) {
   }
   return s;
 }
-const Wo = { "»": "«", "«": "»", "›": "‹", "‹": "›" };
-function Qo(n, e) {
+const hl = { "»": "«", "«": "»", "›": "‹", "‹": "›" };
+function dl(n, e) {
   const t = [], s = /* @__PURE__ */ new Map();
   let i = 0;
   const a = (r, o) => {
@@ -4630,7 +4613,7 @@ function Qo(n, e) {
     let c = o.start;
     for (; l && c < o.end; ) {
       for (; c < o.end && /\s/.test(n[c]); ) c++;
-      const u = Wo[n[c]];
+      const u = hl[n[c]];
       if (u === void 0 || a(l.end, u) <= a(l.end, n[c])) break;
       for (c++; c < o.end && /\s/.test(n[c]); ) c++;
       l.end = o.start = c;
@@ -4639,30 +4622,30 @@ function Qo(n, e) {
   }
   return t;
 }
-function Jo(n, e, t) {
-  const s = Qo(n, Ko(n, e));
+function fl(n, e, t) {
+  const s = dl(n, ul(n, e));
   for (let a = 0; a < s.length - 1; a++) {
-    const r = Bt(n, s[a].start, s[a].end);
+    const r = Wt(n, s[a].start, s[a].end);
     if (r !== s[a].end || r <= s[a].start) continue;
     const o = n[r - 1];
-    qo(n, s[a].start, r, o) && (s[a].end -= 1, s[a + 1].start -= 1);
+    ll(n, s[a].start, r, o) && (s[a].end -= 1, s[a + 1].start -= 1);
   }
   const i = [];
   for (const a of s) {
     let r = a;
     for (; i.length > 0; ) {
-      const o = i[i.length - 1], l = Bt(n, o.start, o.end), c = n.slice(o.start, l);
-      if (!_o(c, t) && $o(c) && !Go(c)) break;
+      const o = i[i.length - 1], l = Wt(n, o.start, o.end), c = n.slice(o.start, l);
+      if (!al(c, t) && rl(c) && !ol(c)) break;
       i.pop(), r = { start: o.start, end: r.end };
     }
     i.push(r);
   }
   return i.map((a) => {
-    const r = Bt(n, a.start, a.end);
+    const r = Wt(n, a.start, a.end);
     return { text: n.slice(a.start, r), start: a.start, end: a.end, contentEnd: r };
   });
 }
-function Ei(n, e, t) {
+function gl(n, e, t) {
   const s = [];
   let i;
   return e.forEach((a, r) => {
@@ -4671,38 +4654,39 @@ function Ei(n, e, t) {
     o && t(a, o) || (s.push({ text: n.slice(i.start, a.contentEnd), start: i.start, end: a.end, contentEnd: a.contentEnd }), i = void 0);
   }), s;
 }
-const as = /* @__PURE__ */ new Map();
-function Ci(n) {
-  let e = as.get(n);
+const ws = /* @__PURE__ */ new Map();
+function zi(n) {
+  let e = ws.get(n);
   if (!e) {
     try {
-      const [t, s] = P(n), i = s ? `${t}-${s}` : t;
+      const [t, s] = O(n), i = s ? `${t}-${s}` : t;
       e = { segmenter: new Intl.Segmenter(i, { granularity: "sentence" }), language: n };
     } catch {
       e = { segmenter: new Intl.Segmenter("en", { granularity: "sentence" }), language: "en" };
     }
-    as.set(n, e);
+    ws.set(n, e);
   }
   return e;
 }
-function Zo(n) {
-  return Ci(n).language;
+function pl(n) {
+  return zi(n).language;
 }
-function Ut(n, e) {
-  const t = e.segmenter === Ri ? Zo(n) : n;
-  return xs(e.segmentationSuppressions, t);
+function Nt(n, e) {
+  const t = e.segmenter === ji ? pl(n) : n;
+  return Gs(e.segmentationSuppressions, t);
 }
-async function Ri(n, e, t) {
+async function ji(n, e, t) {
   if (e === "") return [];
-  const { segmenter: s, language: i } = Ci(n), r = [...s.segment(e)].map((c) => ({ start: c.index, end: c.index + c.segment.length })), o = xs(Do, i) ?? [], l = t ? [...o, ...t] : o;
-  return Jo(e, r, l);
+  const { segmenter: s, language: i } = zi(n), r = [...s.segment(e)].map((c) => ({ start: c.index, end: c.index + c.segment.length })), o = Gs(sl, i) ?? [], l = t ? [...o, ...t] : o;
+  return fl(e, r, l);
 }
-const bc = [
+const Gc = [
   "aside",
   "audio",
   "bibliography",
   "cell",
   "columnheader",
+  "description",
   "details",
   "endnotes",
   "figure",
@@ -4720,7 +4704,7 @@ const bc = [
   "table",
   "toc",
   "video"
-], Yo = [
+], ml = [
   // Headings
   "heading1",
   "heading2",
@@ -4753,6 +4737,7 @@ const bc = [
   "panel",
   "bubble",
   "sound",
+  "description",
   // Sectioning / landmark containers
   "abstract",
   "acknowledgments",
@@ -4783,7 +4768,7 @@ const bc = [
   "section",
   "summary",
   "tip"
-], rs = {
+], ks = {
   footnote: { drops: ["aside"], unconditional: !0 },
   cover: { drops: ["image"] },
   pullquote: { drops: ["blockquote", "aside"] },
@@ -4791,54 +4776,55 @@ const bc = [
   panelGroup: { drops: "*" },
   panel: { drops: "*" },
   bubble: { drops: "*" },
-  sound: { drops: "*" }
-}, Xo = ["abbreviation", "biblioref", "glossref", "noteref", "pagebreak"], el = ["biblioref", "glossref"], tl = ["biblioref", "glossref", "noteref"], nl = ["audio", "video", "image", "figure", "math", "table", "cover", "panel"], sl = ["cell", "rowheader"], il = ["separator"], Fe = new Set(Xo), al = new Set(nl), Ii = new Set(sl), rl = new Set(il), re = new Set(el), ol = new Set(tl);
-function ll(n, e) {
-  const t = ka.createInstance();
+  sound: { drops: "*" },
+  description: { drops: "*" }
+}, vl = ["abbreviation", "biblioref", "glossref", "noteref", "pagebreak"], yl = ["biblioref", "glossref"], Sl = ["biblioref", "glossref", "noteref"], bl = ["heading1", "heading2", "heading3", "heading4", "heading5", "heading6", "cell", "columnheader", "rowheader", "noteref", "biblioref", "glossref", "backlink", "pagebreak"], wl = ["cell", "rowheader"], kl = ["separator"], jn = new Set(vl), Bi = new Set(wl), El = new Set(kl), te = new Set(yl), Mt = new Set(Sl);
+function Cl(n, e) {
+  const t = Da.createInstance();
   return t.init({
     lng: n,
     resources: { [n]: { translation: e } },
     interpolation: { escapeValue: !1 }
   }), t;
 }
-function cl(n, e, t) {
+function Rl(n, e, t) {
   if (!e) return n;
   const s = { ...n };
   for (const i of Object.keys(e))
     s[i] = t(n[i], e[i]);
   return s;
 }
-function Pi(n, e) {
+function Di(n, e) {
   if (typeof e == "string" || typeof n != "object") return e;
   const t = { ...n };
   for (const s of Object.keys(e))
-    t[s] = Pi(n[s], e[s]);
+    t[s] = Di(n[s], e[s]);
   return t;
 }
-function ul(n, e) {
-  return cl(n, e, Pi);
+function Es(n, e) {
+  return Rl(n, e, Di);
 }
-function xi(n, e = [], t = /* @__PURE__ */ new Map()) {
+function Fi(n, e = [], t = /* @__PURE__ */ new Map()) {
   for (const s of n)
-    t.set(s, e), s.children && xi(s.children, [s, ...e], t);
+    t.set(s, e), s.children && Fi(s.children, [s, ...e], t);
   return t;
 }
-function Ai(n, e = /* @__PURE__ */ new WeakSet()) {
+function _i(n, e = /* @__PURE__ */ new WeakSet()) {
   let t;
   for (let s = n.length - 1; s >= 0; s--) {
     const i = n[s];
-    N(i).includes("term") ? t && N(t).includes("definition") && e.add(i) : t = i, i.children && Ai(i.children, e);
+    A(i).includes("term") ? t && A(t).includes("definition") && e.add(i) : t = i, i.children && _i(i.children, e);
   }
   return e;
 }
-async function hl(n, e) {
-  const t = e.contextualizationLocale ?? "en", s = ul(
-    await Bo(t),
+async function Il(n, e) {
+  const t = e.contextualizationLocale ?? "en", s = Es(
+    Es(zn, await nl(t)),
     e.contextualization?.contextualizations
   );
   return {
-    i18n: ll(t, s),
-    contextualizationLanguage: jo(t),
+    i18n: Cl(t, s),
+    contextualizationLanguage: t,
     skip: new Set(e.skip ?? []),
     contextualize: new Set(e.contextualize ?? []),
     contextualizationShapes: e.contextualization?.shapes ?? {},
@@ -4854,162 +4840,144 @@ async function hl(n, e) {
     // (Intl.Segmenter has no built-in equivalent of its own) — this is only
     // the caller's own additive extras, per `SegmentationOptions.suppressions`.
     segmentationSuppressions: e.segmentation?.suppressions ?? {},
-    segmenter: e.segmentation?.segmenter ?? Ri,
+    segmenter: e.segmentation?.segmenter ?? ji,
     // Per-key override, not an additive union — each key holds one whole rule.
     substitutions: Object.fromEntries(
-      Object.entries({ ...To, ...e.substitutions }).filter(([, i]) => i !== null)
+      Object.entries({ ...Jo, ...e.substitutions }).filter(([, i]) => i !== null)
     ),
     tableRowNumbers: /* @__PURE__ */ new Map(),
     tableCellHeaders: /* @__PURE__ */ new Map(),
-    ancestorChains: xi(n),
+    ancestorChains: Fi(n),
     aliasLocates: /* @__PURE__ */ new WeakSet(),
-    blockTerms: Ai(n)
+    blockTerms: _i(n)
   };
 }
-function Vi(n) {
-  const e = j(mn(n, (i) => i.name === "lang" && le(i) !== void 0)), t = [...ve(e)].filter((i) => le(i) !== void 0);
+function $i(n) {
+  const e = j(In(n, (i) => i.name === "lang" && ue(i) !== void 0)), t = [...fe(e)].filter((i) => ue(i) !== void 0);
   if (t.length === 0) return n;
   const s = (i) => t.includes(i) && i.name === "lang";
-  for (const i of t) s(i) || Ks(i, "xml:lang", void 0);
-  return Re(Ws(e, s));
+  for (const i of t) s(i) || ci(i, "xml:lang", void 0);
+  return Te(ui(e, s));
 }
-function Pn(n, e) {
-  return n === void 0 ? void 0 : Ca(e, n) ?? n;
+function Bn(n, e) {
+  return n === void 0 ? void 0 : _a(e, n) ?? n;
 }
-function ne(n, e) {
-  return Pn(e.language === "none" ? e.contentLanguage : n ?? e.contentLanguage, e.languageOverrides);
+function Q(n, e) {
+  return Bn(e.language === "none" ? e.contentLanguage : n ?? e.contentLanguage, e.languageOverrides);
 }
-function Nt(n, e) {
-  return n === e || n !== void 0 && e !== void 0 && n.toLowerCase() === e.toLowerCase();
+function Je(n, e) {
+  if (n === void 0 || e === void 0) return n === e;
+  const [t, s] = [n, e].map((i) => i.toLowerCase().split("-")).sort((i, a) => i.length - a.length);
+  return t.every((i, a) => i === s[a]);
 }
-function nn(n, e) {
-  return P(n)[0] === P(e)[0];
+const Pl = (n, e) => e.split("-").length > n.split("-").length ? e : n;
+function Gi(n, e) {
+  return e.language === "always" && !!n.enclosingLanguage && !!n.language && !Je(n.language, n.enclosingLanguage);
 }
-function sn(n, e, t, s) {
-  const { language: i } = e;
-  return i === void 0 ? !0 : Ti(e, t) ? Ui(e) ? (n.wordless = i, !0) : !s && n.content !== void 0 && !nn(n.content, i) ? !1 : (n.entry = i, !0) : n.content !== void 0 && !Nt(n.content, i) || !s && n.entry !== void 0 && !nn(i, n.entry) ? !1 : (n.content = i, !0);
+function dn(n, e, t) {
+  const { language: s } = e;
+  return s === void 0 || t.format === "ssml" && Gi(e, t) ? !0 : Al(e) ? (n.wordless = s, !0) : n.content !== void 0 && !Je(n.content, s) ? !1 : (n.content = n.content === void 0 ? s : Pl(n.content, s), !0);
 }
-function Oi(n, e, t) {
-  const s = {};
-  for (const i of n)
-    if (!sn(s, i, e, t)) return null;
-  return s.content ?? s.entry ?? s.wordless;
+function Al(n) {
+  return !/[\p{L}\p{N}]/u.test(n.plain ?? En(n.ssml ?? ""));
 }
-function Li(n, e) {
-  return Oi(n, e, !1);
+function Ze(n, e) {
+  const t = {};
+  for (const s of n)
+    if (!dn(t, s, e)) return null;
+  return t.content ?? t.wordless;
 }
-function Ti(n, e) {
-  return !!n.synthetic && Nt(n.language, e.contextualizationLanguage);
+function qi(n, e) {
+  const t = n.ssml ?? "";
+  return Gi(n, e) ? `<lang xml:lang="${We(n.language)}">${t}</lang>` : t;
 }
-function Ui(n) {
-  return !/[\p{L}\p{N}]/u.test(n.plain ?? fn(n.ssml ?? ""));
+function xl(n, e, t) {
+  if (e)
+    for (const s of n)
+      s.enclosingLanguage = e, s.synthetic && t.language !== "always" && (s.language = e);
 }
-function Ni(n, e) {
-  return Oi(n, e, e.format === "ssml");
+function Hi(n, e) {
+  const t = [];
+  let s = 0, i = {};
+  return n.forEach((a, r) => {
+    dn(i, a, e) || (t.push([s, r]), s = r, i = {}, dn(i, a, e));
+  }), n.length > 0 && t.push([s, n.length]), t;
 }
-function Mi(n, e, t) {
-  const s = n.ssml ?? "", i = n.enclosingLanguage ?? e;
-  return !i || !n.language || !Ti(n, t) || Ui(n) || nn(n.language, i) ? s : `<lang xml:lang="${$e(n.language)}">${s}</lang>`;
-}
-function zi(n, e) {
-  const t = e.format === "ssml", s = [];
-  let i = 0, a = {};
-  return n.forEach((r, o) => {
-    sn(a, r, e, t) || (s.push([i, o]), i = o, a = {}, sn(a, r, e, t));
-  }), n.length > 0 && s.push([i, n.length]), s;
-}
-function ji(n, e) {
+function Ki(n, e) {
   const t = j(n);
   let s = !1;
-  for (const i of ve(t)) {
-    const a = le(i), r = Pn(a, e);
-    r === void 0 || r === a || (Ks(i, "xml:lang", r), s = !0);
+  for (const i of fe(t)) {
+    const a = ue(i), r = Bn(a, e);
+    r === void 0 || r === a || (ci(i, "xml:lang", r), s = !0);
   }
-  return s ? Re(t) : n;
+  return s ? Te(t) : n;
 }
-function dl(n) {
+function Vl(n) {
   const e = {};
   return n.plain !== void 0 && (e.plain = n.plain), n.ssml !== void 0 && (e.ssml = n.ssml), n.language !== void 0 && (e.language = n.language), n.locate !== void 0 && (e.locate = n.locate), e;
 }
-function os(n, e) {
+function Ol(n, e) {
   for (const t of n) t.tags && (t.tags.around = [...e, ...t.tags.around]);
 }
-function Bi(n) {
+function Wi(n) {
   const { tags: e } = n;
-  return (e ? gn(e.open) : "") + (n.ssml ?? "") + (e ? rt(e.close) : "");
+  return (e ? Cn(e.open) : "") + (n.ssml ?? "") + (e ? ut(e.close) : "");
 }
-function xn(n) {
-  !n.tags || n.ssml === void 0 || (n.ssml = Bi(n), delete n.tags);
+function Qi(n) {
+  !n.tags || n.ssml === void 0 || (n.ssml = Wi(n), delete n.tags);
 }
-function fl(n, e) {
-  return e.length === 1 && ir(e) && n.endsWith(e);
+function Tl(n, e) {
+  return e.length === 1 && kr(e) && n.endsWith(e);
 }
-function gl(n, e, t) {
-  const s = t === "spaced" || t === void 0 && !kt(e) && !sr(n) && !Ds(n, e);
+function Ll(n, e, t) {
+  const s = t === "spaced" || t === void 0 && !Rt(e) && !wr(n) && !ni(n, e);
   return !!n && s && !/\s$/.test(n) && !/^\s/.test(e);
 }
-function qe(n, e = []) {
+function Ye(n, e = []) {
   let t = "";
   const s = [];
   return n.forEach((i, a) => {
-    if (e[a] !== "touching" && fl(t, i)) {
+    if (e[a] !== "touching" && Tl(t, i)) {
       s.push({ start: t.length, end: t.length });
       return;
     }
-    gl(t, i, e[a]) && (t += " ");
+    Ll(t, i, e[a]) && (t += " ");
     const r = t.length;
     t += i, s.push({ start: r, end: t.length });
   }), { joined: t, ranges: s };
 }
-function pl(n, e, t) {
+function Ul(n, e, t) {
   const s = n.length ? e.around.indexOf(n[0]) : -1;
   let i = 0;
   if (s !== -1) for (; i < n.length && s + i < e.around.length && n[i] === e.around[s + i]; ) i++;
   return [...n.slice(0, i), ...t];
 }
-function an(n, e, t, s) {
+function fn(n, e, t, s) {
   let i = "", a = "", r = [];
   return n.forEach((o, l) => {
     const c = s[l];
     c.start > (s[l - 1]?.end ?? 0) && (a += " ");
-    const u = (t[l] && c.start === c.end ? fr(e[l]) : void 0) ?? e[l], { tags: h } = o;
+    const u = (t[l] && c.start === c.end ? Or(e[l]) : void 0) ?? e[l], { tags: h } = o;
     if (!h) {
       a += u;
       return;
     }
-    const d = pl(r, h, h.open), f = Pt(r, d).length;
-    i += rt(r.slice(f)) + a + gn(d.slice(f)) + u, a = "", r = [...d.slice(0, d.length - h.open.length), ...h.close];
-  }), i + rt(r) + a;
+    const d = Ul(r, h, h.open), f = Vt(r, d).length;
+    i += ut(r.slice(f)) + a + Cn(d.slice(f)) + u, a = "", r = [...d.slice(0, d.length - h.open.length), ...h.close];
+  }), i + ut(r) + a;
 }
-function se(n) {
-  const e = Ot(De(n));
-  return e ? e.plain ?? (e.ssml ? H(e.ssml) : "") : "";
+function $(n) {
+  const e = Lt(qe(n));
+  return e ? e.plain ?? (e.ssml ? _(e.ssml) : "") : "";
 }
-const ls = (n) => n.replace(/\s+/g, " ").trim();
-function Di(n) {
-  const e = Tt(n);
-  if (!(e === void 0 || !N(n).includes("table")))
-    return n.children?.find((t) => N(t).includes("caption") && ls(se(t)) === ls(e));
-}
-function Fi(n) {
-  return !!n.children?.length || De(n)?.ssml !== void 0;
-}
-function ml(n) {
-  const e = Di(n);
-  return e && !Fi(e) ? e : void 0;
-}
-function _i(n) {
-  const e = Di(n);
-  return e && Fi(e) ? void 0 : Tt(n);
-}
-function vl(n) {
+function Nl(n) {
   const e = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Map();
   let s = 0, i;
   return n.forEach((a, r) => {
     e.set(a, r + 1);
     const o = a.children ?? [];
     if (s = Math.max(s, o.length), o.some((l) => l.role?.has("columnheader"))) {
-      i = o.map(se);
+      i = o.map($);
       return;
     }
     i && o.forEach((l, c) => {
@@ -5019,59 +4987,81 @@ function vl(n) {
     });
   }), { lines: n.length, columns: s, rowNumbers: e, cellHeaders: t };
 }
-const An = -1, $i = -2, $ = (n) => "map" in n;
-function Vn(n, e) {
-  return (n.spans ?? []).map((s) => $(s) || s.length !== void 0 ? s : { ...s, length: G(n, e).length });
+const Dn = -1, Ji = -2, D = (n) => "map" in n, Fn = (n) => n.end === n.start;
+function zt(n, e) {
+  return (n.spans ?? []).map((s) => D(s) || s.length !== void 0 ? s : { ...s, length: U(n, e).length });
 }
-function ee(n, e) {
+function H(n, e) {
   e.length > 0 && (n.spans = e);
 }
-function yl(n, e, t, s) {
-  ee(n, [{ node: e, at: 0, alias: s, ...t }]);
+function Zi(n, e, t, s) {
+  H(n, [{ node: e, at: 0, alias: s, ...t }]);
 }
-const Xe = (n, e) => Array.from({ length: e - n }, (t, s) => n + s);
-function Sl(n, e, t, s) {
-  if (t !== se(e)) {
-    ee(n, [{ node: e, ownText: t, at: s, map: Xe(0, t.length), quotedOnly: !0 }]);
+const Qt = (n, e) => Array.from({ length: e - n }, (t, s) => n + s);
+function Ml(n, e, t, s, i) {
+  if (F(e)) {
+    const f = ve(e, i);
+    f && H(n, [{ node: e, at: s, start: 0, end: $(e).length, alias: f, length: t.length }]);
     return;
   }
-  const i = bl(e), a = i.filter(({ child: u }) => Gi(u)).map(({ start: u, end: h }) => ({ start: u, end: h })), r = i.filter(({ child: u }) => Q(u));
-  if (r.length === 0) {
-    ee(n, [{ node: e, ownText: t, at: s, map: Xe(0, t.length), offPage: a }]);
+  if (t !== _n(e)) {
+    H(n, [{ node: e, ownText: t, at: s, map: Qt(0, t.length), quotedOnly: !0 }]);
     return;
   }
-  const o = (u, h) => Xe(u, h).map((d) => rn(t[d]) ? An : d), l = [];
-  let c = 0;
-  for (const { child: u, start: h, end: d } of r)
-    h > c && l.push({ node: e, ownText: t, at: s + c, map: o(c, h), offPage: a }), l.push({ node: u, ownText: t.slice(h, d), at: s + h, map: Xe(0, d - h), block: { node: e, at: h } }), c = d;
-  c < t.length && l.push({ node: e, ownText: t, at: s + c, map: o(c, t.length), offPage: a }), ee(n, l);
+  const a = $(e), r = jt(e), o = r.filter(({ child: f }) => be(f)).map(({ start: f, end: p }) => ({ start: f, end: p })), l = r.filter(({ child: f }) => Yi(f));
+  if (l.length === 0) {
+    H(n, [{ node: e, ownText: t, at: s, map: Qt(0, t.length), offPage: o }]);
+    return;
+  }
+  const c = (f, p) => Qt(f, p).map((m) => He(a[m]) ? Dn : m), u = [];
+  let h = 0, d = s;
+  for (const { child: f, start: p, end: m } of l) {
+    p > h && u.push({ node: e, ownText: a, at: d, map: c(h, p), offPage: o }), d += p - h;
+    const g = Xi(a, p, m, ie(f)), b = ve(f, i);
+    b && u.push({ node: f, at: d, start: 0, end: m - p, alias: b, length: g.length, block: { node: e, at: p } }), d += g.length, h = m;
+  }
+  h < a.length && u.push({ node: e, ownText: a, at: d, map: c(h, a.length), offPage: o }), H(n, u);
 }
-function bl(n) {
-  const e = Se(n.text)?.ssml;
+const Yi = (n) => F(n) && !be(n);
+function Xi(n, e, t, s) {
+  if (t > e) return s;
+  const i = e > 0 && !He(n[e - 1]) ? " " : "", a = t < n.length && !He(n[t]) ? " " : "";
+  return i + s + a;
+}
+function _n(n) {
+  if (F(n)) return ie(n);
+  const e = $(n);
+  let t = "", s = 0;
+  for (const { child: i, start: a, end: r } of jt(n))
+    Yi(i) && (t += e.slice(s, a) + Xi(e, a, r, i.name), s = r);
+  return t + e.slice(s);
+}
+function jt(n) {
+  const e = se(n.text)?.ssml;
   if (!e) return [];
-  const t = new Map((n.children ?? []).map((a) => [a.id, a])), s = Tn(n), i = [];
-  for (const a of mt(e)) {
+  const t = new Map((n.children ?? []).map((a) => [a.id, a])), s = $n(n), i = [];
+  for (const a of Ni(e)) {
     if (a.abbreviation === "alias") continue;
     const r = a.placeholderId === void 0 ? void 0 : t.get(a.placeholderId);
     if (r) {
       i.push(s.embed(r));
       continue;
     }
-    const o = H(a.ssml ?? "");
+    const o = _(a.ssml ?? "");
     if (o && !s.place(o)) return [];
   }
   return s.finish(), i.flatMap(({ child: a, range: r }) => r ? [{ child: a, ...r }] : []);
 }
-function On(n) {
-  return N(n).some((e) => Fe.has(e) && !re.has(e));
+function be(n) {
+  return A(n).some((e) => jn.has(e) && !te.has(e));
 }
-const Gi = (n) => Q(n) || On(n), qi = (n) => $(n) ? n.map.length : n.length;
-function Ln(n, e, t) {
+const ea = (n) => D(n) ? n.map.length : n.length;
+function Bt(n, e, t) {
   const s = [];
   for (const i of n) {
-    const a = i.at + qi(i);
+    const a = i.at + ea(i);
     if (a <= e || i.at >= t) continue;
-    if (!$(i)) {
+    if (!D(i)) {
       s.push({ ...i, at: i.at - e });
       continue;
     }
@@ -5080,41 +5070,41 @@ function Ln(n, e, t) {
   }
   return s;
 }
-function Hi(n, e, t) {
+function ta(n, e, t) {
   return n.flatMap(
-    (s, i) => Ln(Vn(s, t), 0, e[i].end - e[i].start).map((a) => ({ ...a, at: a.at + e[i].start }))
+    (s, i) => Bt(zt(s, t), 0, e[i].end - e[i].start).map((a) => ({ ...a, at: a.at + e[i].start }))
   );
 }
-const rn = (n) => /\s/.test(n), wl = (n) => /[\p{Ps}\p{Pe}\p{Pi}\p{Pf}"']/u.test(n);
-function Tn(n) {
-  const e = se(n);
+const He = (n) => /\s/.test(n), zl = (n) => /[\p{Ps}\p{Pe}\p{Pi}\p{Pf}"']/u.test(n);
+function $n(n) {
+  const e = $(n);
   let t = 0, s = [];
   const i = (r, o) => {
     const l = new Array(r.length);
     let c = o, u = -1;
     for (let h = 0; h < r.length; h++) {
-      if (rn(r[h])) {
-        l[h] = An;
+      if (He(r[h])) {
+        l[h] = Dn;
         continue;
       }
-      for (; c < e.length && rn(e[c]); ) c++;
+      for (; c < e.length && He(e[c]); ) c++;
       if (e[c] === r[h])
         l[h] = c, u = ++c;
-      else if (wl(r[h])) l[h] = $i;
+      else if (zl(r[h])) l[h] = Ji;
       else return;
     }
-    return u === -1 ? void 0 : { map: l, end: u };
+    return u === -1 ? r === "" ? void 0 : { map: l, end: o } : { map: l, end: u };
   }, a = () => {
     const r = [];
     for (const o of s) {
-      const l = r.length ? r[r.length - 1].end : t;
-      if (On(o.child)) {
+      const l = r.length ? r[r.length - 1].end : t, c = $(o.child);
+      if (be(o.child) || !/\S/.test(c)) {
         r.push({ embedding: o, range: { start: l, end: l }, end: l });
         continue;
       }
-      const c = se(o.child), u = i(c, l);
+      const u = i(c, l);
       if (!u) continue;
-      const h = u.map.findIndex((m) => m >= 0), d = u.map[h] - h, f = e.slice(d, d + c.length) === c;
+      const h = u.map.findIndex((p) => p >= 0), d = u.map[h] - h, f = e.slice(d, d + c.length) === c;
       r.push({ embedding: o, range: f ? { start: d, end: d + c.length } : void 0, end: u.end });
     }
     return s = [], r;
@@ -5138,109 +5128,228 @@ function Tn(n) {
     }
   };
 }
-function kl(n, e, t, s) {
+function jl(n, e, t, s) {
   n.spans = n.spans?.map((i) => {
     const a = i.block ?? { node: i.node, at: 0 };
     return a.node === e ? { ...i, block: { node: t, at: s + a.at } } : i;
   });
 }
-function El(n, e, t) {
-  const s = t.flatMap(({ child: i, range: a }) => a && Gi(i) ? [a] : []);
+function Bl(n, e, t) {
+  const s = t.flatMap(({ child: i, range: a }) => a && be(i) ? [a] : []);
   if (s.length !== 0)
-    for (const i of n) i.spans = i.spans?.map((a) => a.node === e && $(a) ? { ...a, offPage: s } : a);
+    for (const i of n) i.spans = i.spans?.map((a) => a.node === e && D(a) ? { ...a, offPage: s } : a);
 }
-function cs(n) {
+function Cs(n) {
   let e = 1 / 0, t = -1;
   for (const s of n)
-    if (!(!s || !$(s)))
+    if (!(!s || !D(s)))
       for (const i of s.map)
         i < 0 || (i < e && (e = i), i + 1 > t && (t = i + 1));
   return t === -1 ? void 0 : { start: e, end: t };
 }
-function us(n, e, t) {
-  const s = Tn(e);
+function Rs(n, e, t) {
+  const s = $n(e);
   for (const i of n) {
-    const a = s.place(G(i, t));
-    a && ee(i, [a]);
+    const a = s.place(U(i, t));
+    a && H(i, [a]);
   }
 }
-function Cl(n) {
+function Dl(n) {
   if (n.ownText === "") return [{ start: 0, end: 0 }];
   const e = [];
   let t = -1;
   return n.map.forEach((s, i) => {
     if (s < 0) return;
     const a = e[e.length - 1];
-    a && n.ownText.slice(a.end, s).trim() === "" && n.map.slice(t + 1, i).every((o) => o === An) ? a.end = s + 1 : e.push({ start: s, end: s + 1 }), t = i;
+    a && n.ownText.slice(a.end, s).trim() === "" && n.map.slice(t + 1, i).every((o) => o === Dn) ? a.end = s + 1 : e.push({ start: s, end: s + 1 }), t = i;
   }), e;
 }
-function Rl(n, e, t, s, i) {
+function na(n, e, t, s, i) {
   if (i && e === 0 && t === n.ownText.length && s.own && !n.quotedOnly) return s.ref;
-  const a = He(s.ref, n.ownText.slice(e, t)), r = n.offPage ?? [], o = Math.max(0, ...r.filter((c) => c.end <= e).map((c) => c.end)), l = Math.min(n.ownText.length, ...r.filter((c) => c.start >= t).map((c) => c.start));
+  const a = Xe(s.ref, n.ownText.slice(e, t)), r = n.offPage ?? [], o = Math.max(0, ...r.filter((c) => c.end <= e).map((c) => c.end)), l = Math.min(n.ownText.length, ...r.filter((c) => c.start >= t).map((c) => c.start));
   return e > o && (a.text = { ...a.text, before: n.ownText.slice(o, e) }), t < l && (a.text = { ...a.text, after: n.ownText.slice(t, l) }), a;
 }
-function Il(n, e) {
-  const t = Vn(n, e), s = t.map((u) => {
-    const h = z(u.node, e.ancestorChains);
-    return $(u) ? Cl(u).map((d) => ({ span: u, nodeRef: h, ...d })) : [{ span: u, nodeRef: h, start: u.start, end: u.end }];
-  }), i = s.flat().filter((u) => !!u.nodeRef), a = G(n, e), r = i.length === 1 ? i[0].span : void 0, o = !!r && $(r) && r.at === 0 && r.map.length === a.length && !r.map.includes($i), l = Array.from({ length: a.length }, () => ({ offset: -1, at: -1 })), c = i.map(({ span: u, nodeRef: h, start: d, end: f }, m) => {
-    if (!$(u)) {
-      for (let g = u.at; g < Math.min(u.at + u.length, a.length); g++) l[g] = { offset: m, at: -1 };
-      return { start: d, end: f, locate: u.alias };
+function Fl(n) {
+  const e = n[0] && (n[0].block?.node ?? n[0].node);
+  if (!e) return;
+  let t = 1 / 0, s = -1;
+  for (const l of n) {
+    const c = l.node === e ? 0 : l.block?.node === e ? l.block.at : void 0;
+    if (c === void 0) return;
+    const u = D(l) ? l.map.filter((h) => h >= 0) : Fn(l) ? [] : [l.start, l.end - 1];
+    for (const h of u)
+      t = Math.min(t, c + h), s = Math.max(s, c + h + 1);
+  }
+  if (s === -1) return;
+  const i = $(e), a = jt(e).filter(({ child: l }) => be(l)), r = (l, c) => {
+    for (let u = l; u < c; ) {
+      const h = String.fromCodePoint(i.codePointAt(u));
+      if (/[\p{L}\p{N}]/u.test(h) && !a.some((d) => u >= d.start && u < d.end)) return !0;
+      u += h.length;
     }
-    const y = Q(u.node) ? Pe(u.node, e) : void 0;
-    return u.map.forEach((g, w) => {
-      g >= d && g < f && u.at + w < a.length && (l[u.at + w] = { offset: m, at: y ? -1 : g - d });
-    }), { start: d, end: f, locate: y ?? Rl(u, d, f, h, o) };
+    return !1;
+  }, o = a.find((l) => l.start > t && l.start < s)?.start;
+  return { node: e, start: t, end: s, partial: r(0, t) || r(s, i.length), markerAt: o };
+}
+function sa(n, e) {
+  const t = Fl(n);
+  if (t)
+    return t.partial ? Gn(t.node, t.start, t.markerAt ?? t.end, e) : Ke(M(t.node, e.ancestorChains), $(t.node));
+}
+function Gn(n, e, t, s) {
+  const i = M(n, s.ancestorChains);
+  if (!i) return;
+  const a = jt(n).filter(({ child: r }) => be(r)).map(({ start: r, end: o }) => ({ start: r, end: o }));
+  return na({ ownText: $(n), offPage: a }, e, t, i, !1);
+}
+function _l(n, e) {
+  if (!(!n.block || Fn(n) || M(n.node, e.ancestorChains)?.own))
+    return Gn(n.block.node, n.block.at + n.start, n.block.at + n.end, e);
+}
+function $l(n, e) {
+  const t = zt(n, e), s = t.map((u) => {
+    const h = M(u.node, e.ancestorChains);
+    return D(u) ? Dl(u).map((d) => ({ span: u, nodeRef: h, ...d })) : [{ span: u, nodeRef: h, start: u.start, end: u.end }];
+  }), i = s.flat().filter((u) => !!u.nodeRef), a = U(n, e), r = i.length === 1 ? i[0].span : void 0, o = !!r && D(r) && r.at === 0 && r.map.length === a.length && !r.map.includes(Ji), l = Array.from({ length: a.length }, () => ({ offset: -1, at: -1 })), c = i.map(({ span: u, nodeRef: h, start: d, end: f }, p) => {
+    if (!D(u)) {
+      for (let m = u.at; m < Math.min(u.at + u.length, a.length); m++) l[m] = { offset: p, at: -1 };
+      return { start: d, end: f, locate: _l(u, e) ?? u.alias };
+    }
+    return u.map.forEach((m, g) => {
+      m >= d && m < f && u.at + g < a.length && (l[u.at + g] = { offset: p, at: m - d });
+    }), { start: d, end: f, locate: na(u, d, f, h, o) };
   });
   if (c.length > 0) {
-    const u = i.map(({ span: m, start: y, end: g }) => $(m) ? m.ownText.slice(y, g) : ""), h = e.format === "ssml" ? ot(a) : void 0, d = h ? h.text : a, f = xl(t, s, e);
-    Xr(c, { spoken: d, measured: a, runs: f, texts: u, chars: h ? h.kept.map((m) => l[m]) : l });
+    const u = i.map(({ span: p, start: m, end: g }) => D(p) ? p.ownText.slice(m, g) : ""), h = e.format === "ssml" ? ht(a) : void 0, d = h ? h.text : a, f = ql(t, s, e);
+    yo(c, { spoken: d, measured: a, runs: f, texts: u, chars: h ? h.kept.map((p) => l[p]) : l });
   }
   return c;
 }
-function Pl(n, e, t) {
-  return (t.ancestorChains.get(n) ?? []).filter((i) => N(i).some((a) => ol.has(a))).every((i) => e.every((a) => a.node === i || t.ancestorChains.get(a.node)?.includes(i)));
+function Gl(n, e, t) {
+  return (t.ancestorChains.get(n) ?? []).filter((i) => A(i).some((a) => Mt.has(a))).every((i) => e.every((a) => a.node === i || t.ancestorChains.get(a.node)?.includes(i)));
 }
-function xl(n, e, t) {
+function ql(n, e, t) {
   return n.map((i, a) => a).sort((i, a) => n[i].at - n[a].at).flatMap((i) => {
-    const a = n[i], { node: r } = a, o = a.at + qi(a);
-    if (!Pl(r, n, t) || $(a) && a.quotedOnly) return [{ offPage: !0, spokenEnd: o }];
-    const { node: l, at: c } = a.block ?? { node: r, at: 0 }, u = l === r && $(a) ? a.ownText : se(l);
-    return Q(r) ? [{ offPage: !0, spokenEnd: o, ...a.block && { block: l, start: c, end: c + se(r).length } }] : $(a) ? e[i].flatMap(({ start: h, end: d }) => {
-      const f = a.map.flatMap((m, y) => m >= h && m < d ? [a.at + y] : []);
+    const a = n[i], { node: r } = a, o = a.at + ea(a);
+    if (!Gl(r, n, t) || D(a) && a.quotedOnly) return [{ offPage: !0, spokenEnd: o }];
+    const { node: l, at: c } = a.block ?? { node: r, at: 0 }, u = l === r && D(a) ? a.ownText : $(l);
+    return D(a) ? e[i].flatMap(({ start: h, end: d }) => {
+      const f = a.map.flatMap((p, m) => p >= h && p < d ? [a.at + m] : []);
       return f.length === 0 ? [] : [{ block: l, blockText: u, start: c + h, end: c + d, spokenStart: f[0], spokenEnd: f[f.length - 1] + 1 }];
-    }) : [{ block: l, blockText: u, start: c + a.start, end: c + a.end, spokenStart: a.at, spokenEnd: o }];
+    }) : Fn(a) ? [] : [{ block: l, blockText: u, start: c + a.start, end: c + a.end, spokenStart: a.at, spokenEnd: o }];
   });
 }
-function me(n, e) {
+const Hl = new Set(bl), ia = (n) => [...fe(j(n))].filter((e) => Se(e) !== void 0);
+function qn(n) {
+  const e = se(n.text)?.ssml;
+  if (!e) return [];
+  const t = new Set(ia(e).map(Se));
+  return (n.children ?? []).filter((s) => s.id !== void 0 && t.has(s.id));
+}
+function Dt(n) {
+  return A(n).some((e) => Mt.has(e)) ? qn(n) : n.children ?? [];
+}
+function aa(n) {
+  return Dt(n).some(
+    (e) => A(e).some((t) => Mt.has(t) || t === "pagebreak") || aa(e)
+  );
+}
+function ra(n) {
+  if (n.name === void 0) return !1;
+  const e = A(n);
+  return e.length === 0 || e.some((t) => Hl.has(t));
+}
+function F(n) {
+  return ra(n) && !aa(n);
+}
+function ve(n, e) {
+  const t = M(n, e.ancestorChains);
+  if (!t) return;
+  const s = $(n);
+  return t.own || !s ? t.ref : Xe(t.ref, s);
+}
+function Ft(n, e, t) {
+  const s = se(e.text)?.language;
+  if (s !== void 0) return s;
+  const i = _t(n, e, t);
+  return i ? se(i.text)?.language : void 0;
+}
+function Hn(n, e) {
+  const t = ie(n), s = e.format === "ssml" ? { ssml: he(t) } : { plain: t }, i = Q(Ft(t, n, e), e);
+  i && (s.language = i);
+  const a = ve(n, e);
+  return a ? (Zi(s, n, { start: 0, end: $(n).length }, a), s.locate = a, s.edgeLocates = { leading: a, trailing: a }, [s]) : [s];
+}
+const Is = (n) => n.replace(/\s+/g, " ").trim();
+function Kl(n) {
+  let e = 57344;
+  for (; n.includes(String.fromCharCode(e)); ) e++;
+  return String.fromCharCode(e);
+}
+function gn(n) {
+  const e = se(n.text), t = n.children ?? [], s = new Set(qn(n));
+  let i = e?.plain ?? "";
+  if (e?.ssml) {
+    const r = new Map(t.map((d) => [d.id, d])), o = ia(e.ssml), l = Kl(_(e.ssml));
+    let c = e.ssml;
+    for (const d of [...o].reverse()) c = c.slice(0, d.start) + l + c.slice(d.end);
+    const [u, ...h] = _(c).split(l);
+    i = u + h.map((d, f) => {
+      const p = r.get(Se(o[f]));
+      return (p ? gn(p) : "") + d;
+    }).join("");
+  }
+  const a = Dt(n).filter((r) => !s.has(r)).map(gn);
+  return [i, ...a].filter((r) => r !== "").join(" ");
+}
+function oa(n, e) {
+  const t = e.ancestorChains.get(n)?.[0];
+  return t && A(t).includes("figure") ? [n, t] : [n];
+}
+const Kn = (n, e) => Is(gn(n)) === Is(e), la = (n, e) => !A(n).includes("math") && Kn(n, e);
+function ca(n, e) {
+  return A(n).some((t) => Mt.has(t)) ? !1 : (n.children ?? []).some((t) => la(t, e) || ca(t, e));
+}
+function Ps(n, e, t) {
+  return oa(e, t).some((s) => la(s, n) || ca(s, n));
+}
+function ua(n) {
+  return !!n.children?.length || qe(n)?.ssml !== void 0;
+}
+const ha = (n, e) => oa(n, e).flatMap((t) => (t.children ?? []).filter((s) => A(s).includes("caption")));
+function _t(n, e, t) {
+  return ha(e, t).find((s) => !ua(s) && Kn(s, n));
+}
+function Wl(n, e, t) {
+  return ha(e, t).some((s) => ua(s) && Kn(s, n));
+}
+function Ql(n, e, t) {
+  const s = [n, ...A(n).includes("figure") ? n.children ?? [] : []].filter(t);
+  for (const i of s) {
+    const a = ie(i), r = a === void 0 ? void 0 : _t(a, i, e);
+    if (r && n.children?.includes(r)) return r;
+  }
+}
+function Oe(n, e) {
   let t = 0;
   for (; t < n.length - 1 && n[t + 1].start <= e; ) t++;
   return t;
 }
-function Pe(n, e) {
-  const t = ba(n), s = z(n, e.ancestorChains)?.ref;
-  if (t) {
-    const i = { cssSelector: t };
-    return s?.href !== void 0 && (i.href = s.href), i;
-  }
-  return s;
-}
-function hs(n, e, t) {
+function As(n, e, t) {
   if (n.edgeLocates) return n.edgeLocates[e];
   const { source: s } = n;
-  if (!(!s || Array.isArray(s) || !Q(s)))
-    return Pe(s, t);
+  if (!(!s || Array.isArray(s) || !F(s)))
+    return ve(s, t);
 }
-function Al(n, e) {
+function Jl(n, e) {
   const t = n.map((o) => {
     if (o.locate) return o.locate;
     if (o.synthetic) return;
     const { source: l } = o;
     if (!l || Array.isArray(l)) return;
-    const c = G(o, e);
+    const c = U(o, e);
     if (c)
-      return Q(l) ? z(l, e.ancestorChains) && Pe(l, e) : vt(z(l, e.ancestorChains), c);
+      return Ke(M(l, e.ancestorChains), c);
   }), s = t.findIndex((o) => o !== void 0);
   if (s === -1) return;
   let i = t.length - 1;
@@ -5248,552 +5357,659 @@ function Al(n, e) {
   if (s === i) return t[s];
   const a = n[s].source, r = n[i].source;
   if (a && r && !Array.isArray(a) && !Array.isArray(r)) {
-    const o = z(a, e.ancestorChains), l = z(r, e.ancestorChains);
-    return Mn(o, l, t[s]);
+    const o = M(a, e.ancestorChains), l = M(r, e.ancestorChains);
+    return Jn(o, l, t[s]);
   }
   return t[s];
 }
-function Un(n, e) {
+function Wn(n, e) {
+  if (n.some((d) => d.interruptions)) return;
   const t = n.filter((d) => e.format === "ssml" ? d.ssml : d.plain);
   if (t.length === 0) return;
-  const s = Ni(t, e);
+  const s = Ze(t, e);
   if (s === null) return;
-  const i = t.map((d) => G(d, e)), { joined: a, ranges: r } = qe(i, t.map((d) => d.spacing)), o = e.format === "ssml" ? an(t, t.map((d) => Mi(d, s, e)), i, r) : a, l = e.format === "ssml" ? { ssml: o } : { plain: o };
-  s && (l.language = s), n.some((d) => d.synthetic) && (l.synthetic = !0), ee(l, Hi(t, r, e));
-  const c = Al(t, e);
+  const i = t.map((d) => U(d, e)), { joined: a, ranges: r } = Ye(i, t.map((d) => d.spacing)), o = e.format === "ssml" ? fn(t, t.map((d) => qi(d, e)), i, r) : a, l = e.format === "ssml" ? { ssml: o } : { plain: o };
+  s && (l.language = s), n.some((d) => d.synthetic) && (l.synthetic = !0), H(l, ta(t, r, e));
+  const c = sa(l.spans ?? [], e) ?? Jl(t, e);
   c && (l.locate = c);
-  const u = hs(t[0], "leading", e), h = hs(t[t.length - 1], "trailing", e);
+  const u = As(t[0], "leading", e), h = As(t[t.length - 1], "trailing", e);
   return (u || h) && (l.edgeLocates = { leading: u, trailing: h }), l;
 }
-function Nn(n, e, t, s, i) {
-  if (t === "plain" && s !== "block-level" && s !== "none" && e.ssml && pi(e.ssml)) {
-    const o = In(e.ssml, e.language).map((l) => {
-      const c = { plain: l.plain }, u = ne(l.language, i);
+function Qn(n, e, t, s, i) {
+  if (t === "plain" && s !== "block-level" && s !== "none" && e.ssml && Oi(e.ssml)) {
+    const o = Mn(e.ssml, e.language).map((l) => {
+      const c = { plain: l.plain }, u = Q(l.language, i);
       return u && (c.language = u), c;
     });
-    return us(o, n, i), o;
+    return Rs(o, n, i), o;
   }
-  const a = {}, r = ne(e.language, i);
-  return r && (a.language = r), t === "ssml" ? a.ssml = e.ssml ? ji(e.ssml, i.languageOverrides) : pe(e.plain ?? "") : a.plain = e.plain ?? H(e.ssml ?? ""), (s === "block-level" || s === "none") && a.ssml && (a.ssml = Vi(a.ssml)), us([a], n, i), [a];
+  const a = {}, r = Q(e.language, i);
+  return r && (a.language = r), t === "ssml" ? a.ssml = e.ssml ? Ki(e.ssml, i.languageOverrides) : he(e.plain ?? "") : a.plain = e.plain ?? _(e.ssml ?? ""), (s === "block-level" || s === "none") && a.ssml && (a.ssml = $i(a.ssml)), Rs([a], n, i), [a];
 }
-function Mt(n, e) {
-  return e === "ssml" ? Zs(n) : n;
+function $t(n, e) {
+  return e === "ssml" ? fi(n) : n;
 }
-function G(n, e) {
-  return Mt(e.format === "ssml" ? Bi(n) : n.plain ?? "", e.format);
+function U(n, e) {
+  return $t(e.format === "ssml" ? Wi(n) : n.plain ?? "", e.format);
 }
-function He(n, e) {
+function Xe(n, e) {
   const t = n.cssSelector ?? n.domRange?.start.cssSelector;
   if (!t) return { ...n, text: { highlight: e } };
   const s = { cssSelector: t, text: { highlight: e } };
   return n.href !== void 0 && (s.href = n.href), s;
 }
-function z(n, e) {
-  const t = Gn(n);
+function M(n, e) {
+  const t = as(n);
   if (t) return { own: !0, ref: t };
-  for (const s of e.get(n) ?? []) {
-    const i = Gn(s);
-    if (i) return { own: !1, ref: i };
+  let s = n;
+  for (const i of e.get(n) ?? []) {
+    if (!Dt(i).includes(s)) return;
+    const a = as(i);
+    if (a) return { own: !1, ref: a };
+    s = i;
   }
 }
-function vt(n, e) {
+function Ke(n, e) {
   if (n)
-    return n.own ? n.ref : He(n.ref, e);
+    return n.own ? n.ref : Xe(n.ref, e);
 }
-function Mn(n, e, t) {
-  return (n && e ? wa(n.ref, e.ref) : void 0) ?? t;
+function Jn(n, e, t) {
+  return (n && e ? Ba(n.ref, e.ref) : void 0) ?? t;
 }
-function Vl(n, e) {
+function Zl(n, e) {
   const { ancestorChains: t } = e;
   return n.map((s) => {
-    const i = Il(s, e), a = dl(s);
+    const i = $l(s, e), a = Vl(s);
     if (i.length > 0 && (a.offsets = i), s.locate) return a;
-    const { source: r } = s, o = s.plain ?? Mt(s.ssml ?? "", "ssml");
+    const { source: r } = s, o = s.plain ?? $t(s.ssml ?? "", "ssml");
     if (Array.isArray(r)) {
-      const [h, d] = r, f = z(h, t), m = z(d, t), y = Mn(f, m, vt(f, o));
-      return y ? { ...a, locate: y } : a;
+      const [c, u] = r, h = M(c, t), d = M(u, t), f = Jn(h, d, Ke(h, o));
+      return f ? { ...a, locate: f } : a;
     }
-    const l = r ? z(r, t) : void 0;
-    if (!l) return a;
-    if (s.synthetic) return { ...a, locate: l.ref };
-    if (i.length === 1) return { ...a, locate: i[0].locate };
-    const c = r && Q(r) ? Pe(r, e) : void 0, u = i.length > 0 ? He(l.ref, o) : vt(l, o);
-    return { ...a, locate: c ?? u };
+    const l = r ? M(r, t) : void 0;
+    return l ? s.synthetic ? { ...a, locate: l.ref } : i.length === 1 ? { ...a, locate: i[0].locate } : i.length === 0 ? { ...a, locate: Ke(l, o) } : { ...a, locate: sa(zt(s, e), e) ?? Xe(l.ref, o) } : a;
   });
 }
-function Ki(n, e) {
-  const t = e.format === "ssml" ? { ssml: pe(n) } : { plain: n };
+function da(n, e) {
+  const t = e.format === "ssml" ? { ssml: he(n) } : { plain: n };
   return t.synthetic = !0, t;
 }
-function W(n, e) {
-  const t = Ki(n, e), s = e.language === "none" ? ne(void 0, e) : e.contextualizationLanguage;
+function J(n, e) {
+  const t = da(n, e), s = e.language === "none" ? Q(void 0, e) : e.contextualizationLanguage;
   return s && (t.language = s), t;
 }
-function Wi(n, e, t) {
-  const s = Ki(n, t), i = ne(bi(e), t);
+function Zn(n, e, t) {
+  const s = da(n, e), i = Q(t, e);
   return i && (s.language = i), s;
 }
-function B(n, e, t) {
+function N(n, e, t) {
   for (const s of t) s.source = e;
   n.push(...t);
 }
-function zn(n, e, t, s) {
-  s ? (t.some((i) => i.blockStart) && (s.blockStart = !0), B(n, t[0]?.source ?? e, [s])) : n.push(...t);
+function Yn(n, e, t, s) {
+  s ? (t.some((i) => i.blockStart) && (s.blockStart = !0), N(n, t[0]?.source ?? e, [s])) : n.push(...t);
 }
-function jn(n, e, t, s) {
-  for (const [i, a] of zi(s, e)) {
-    const r = s.slice(i, a), o = r.length > 1 ? Un(r, e) : void 0;
-    o || r.forEach(xn), zn(n, t, r, o);
+function Xn(n, e, t, s) {
+  for (const [i, a] of Hi(s, e)) {
+    const r = s.slice(i, a), o = r.length > 1 ? Wn(r, e) : void 0;
+    o || r.forEach(Qi), Yn(n, t, r, o);
   }
 }
-function ie(n, e, t, s) {
-  const i = t ? `${e}.${t}` : void 0;
-  if (i && n.i18n.exists(i)) return n.i18n.t(i, s);
-  if (n.i18n.exists(e)) return n.i18n.t(e, s);
+function Z(n, e, t, s) {
+  if (t && n.i18n.exists(`${e}.${t}`)) return n.i18n.t(`${e}.${t}`, s);
+  if (typeof n.i18n.t(e, { returnObjects: !0 }) == "string" && n.i18n.exists(e)) return n.i18n.t(e, s);
 }
-function Bn(n, e) {
-  return Ii.has(n) ? !0 : e.contextualize.has(n);
+function es(n, e) {
+  return Bi.has(n) ? !0 : e.contextualize.has(n);
 }
-function Qi(n, e, t) {
+function ts(n, e, t) {
   return e.some((s) => {
-    const i = rs[s], a = i?.drops === "*" ? rs[n]?.drops !== "*" : i?.drops.includes(n);
-    return !i || s === n || !a ? !1 : i.unconditional || Bn(s, t);
+    const i = ks[s], a = i?.drops === "*" ? ks[n]?.drops !== "*" : i?.drops.includes(n);
+    return !i || s === n || !a ? !1 : i.unconditional || es(s, t);
   });
 }
-function yt(n, e, t, s, i) {
+function pn(n, e, t, s, i) {
   if (e === void 0 || e < 0) return;
-  const a = z(s, i.ancestorChains);
-  a && (Sl(n, s, t, e), n.locate = a.own ? a.ref : He(a.ref, t));
+  const a = M(s, i.ancestorChains);
+  a && (Ml(n, s, t, e, i), n.locate = F(s) ? ve(s, i) : a.own ? a.ref : Xe(a.ref, t));
 }
-function Dt(n, e, t, s, i, a) {
-  const r = a?.value;
-  if (r !== void 0 && r === se(t)) {
-    const l = ne(Se(t.text)?.language, s);
-    l && (n.language = l), delete n.synthetic, yt(n, fs(s, e, a, "value"), r, t, s);
+function fa(n, e, t, s, i) {
+  const a = i?.value;
+  if (a !== void 0 && a === _n(t)) {
+    const l = Q(se(t.text)?.language, s);
+    l && (n.language = l), delete n.synthetic, pn(n, mn(s, e, i, "value"), a, t, s);
     return;
   }
-  const o = a?.description;
-  o !== void 0 && o === Tt(t) && (i === "figure" || i === "table") && yt(n, fs(s, e, a, "description"), o, t, s);
+  const r = i?.name;
+  if (r === void 0 || r !== ie(t)) return;
+  const o = _t(r, t, s);
+  o && pn(n, mn(s, e, i, "name"), r, o, s);
 }
-function ds(n, e, t, s, i, a, r) {
-  if (!Bn(s, t)) return;
-  if ((t.i18n.exists(`${s}.block.start`) || t.i18n.exists(`${s}.block.end`)) && t.contextualizationShapes[s] !== "inline") {
-    const l = i === "before" ? `${s}.block.start` : `${s}.block.end`;
-    B(n, e, gs(l, a, r, e, s, t));
-    return;
+function xs(n, e, t, s, i, a, r) {
+  if (es(s, t)) {
+    if (ga(s, t)) {
+      const o = i === "before" ? `${s}.block.start` : `${s}.block.end`;
+      N(n, e, Vs(o, a, r, e, t));
+      return;
+    }
+    i === "before" && N(n, e, Vs(`${s}.inline`, a, r, e, t));
   }
-  i === "before" && B(n, e, gs(`${s}.inline`, a, r, e, s, t));
 }
-const St = "\0";
-function fs(n, e, t, s) {
-  const i = ie(n, e.base, e.variantKey, { ...t, [s]: St })?.indexOf(St);
+function ga(n, e) {
+  return (e.i18n.exists(`${n}.block.start`) || e.i18n.exists(`${n}.block.end`)) && e.contextualizationShapes[n] !== "inline";
+}
+const bt = "\0";
+function mn(n, e, t, s) {
+  const i = Z(n, e.base, e.variantKey, { ...t, [s]: bt })?.indexOf(bt);
   return i === void 0 || i === -1 ? void 0 : i;
 }
-function gs(n, e, t, s, i, a) {
-  const r = ie(a, n, e, t);
-  if (!r) return [];
-  const o = t?.description, l = a.language !== "none" && o !== void 0 && o === Tt(s) ? ne(bi(s), a) : void 0, c = l ? ie(a, n, e, { ...t, description: St })?.split(St) : void 0;
-  if (!l || !c || c.length < 2) {
-    const d = W(r, a);
-    return Dt(d, { base: n, variantKey: e }, s, a, i, t), [d];
-  }
-  if (P(l)[0] === P(a.contextualizationLanguage)[0]) {
-    const d = W(r, a);
-    return d.language = l, Dt(d, { base: n, variantKey: e }, s, a, i, t), [d];
-  }
-  const u = `<lang xml:lang="${$e(l)}">${pe(o)}</lang>`, h = c.map((d) => pe(d)).join(u);
+function Yl(n, e, t) {
+  const { variantKey: s, params: i } = vn(n, e, t), a = ga(n, t) ? `${n}.block.start` : `${n}.inline`;
+  return mn(t, { base: a, variantKey: s }, i, "name") !== void 0;
+}
+function pa(n, e, t, s, i, a) {
+  const r = t?.[s];
+  if (a.language !== "always" || r === void 0 || r !== (s === "name" ? ie(i) : Mi(i))) return;
+  const o = Ft(r, i, a), l = Q(o, a);
+  if (!l || Je(l, a.contextualizationLanguage)) return;
+  const c = Z(a, e.base, e.variantKey, { ...t, [s]: bt })?.split(bt);
+  if (!c || c.length < 2) return;
+  const u = c.map((d) => he(d)).join(`<lang xml:lang="${We(l)}">${he(r)}</lang>`);
   if (a.format === "ssml") {
-    const d = W(r, a);
-    return d.ssml = h, Dt(d, { base: n, variantKey: e }, s, a, i, t), [d];
+    const d = J(n, a);
+    return d.ssml = u, fa(d, e, i, a, t), [d];
   }
-  return In(h, a.contextualizationLanguage).map((d) => {
-    if (d.language !== l) return W(d.plain, a);
-    const f = Wi(d.plain, s, a);
-    return (i === "figure" || i === "table") && yt(f, d.plain.indexOf(o), o, s, a), f;
+  const h = _t(r, i, a);
+  return Mn(u, a.contextualizationLanguage).map((d) => {
+    if (d.language !== l) return J(d.plain, a);
+    const f = Zn(d.plain, a, o);
+    return h && pn(f, d.plain.indexOf(r), r, h, a), f;
   });
 }
-function ps(n, e, t, s) {
+function Vs(n, e, t, s, i) {
+  const a = Z(i, n, e, t);
+  if (!a) return [];
+  const r = pa(a, { base: n, variantKey: e }, t, "name", s, i);
+  if (r) return r;
+  const o = J(a, i);
+  return fa(o, { base: n, variantKey: e }, s, i, t), [o];
+}
+function Xl(n, e, t, s) {
+  const i = t ? Z(s, "accessibleDescription", void 0, { description: n }) : void 0;
+  return i === void 0 ? [Zn(n, s, Ft(n, e, s))] : pa(i, { base: "accessibleDescription" }, { description: n }, "description", e, s) ?? [J(i, s)];
+}
+function Os(n, e, t, s) {
   const i = `${e}.parts.${t}`;
   return n.i18n.exists(i, { count: s }) ? n.i18n.t(i, { count: s }) : String(s);
 }
-function Ol(n) {
-  const e = _i(n);
-  return e === void 0 ? { variantKey: "unlabelled" } : { variantKey: "labelled", params: { description: e } };
+function ec(n, e) {
+  const t = ie(n);
+  return t === void 0 ? { variantKey: "unlabelled" } : { variantKey: Wl(t, n, e) ? "captioned" : "labelled", params: { name: t } };
 }
-function ms(n, e) {
+function Ts(n, e) {
   const t = e.tableCellHeaders.get(n);
   return {
     variantKey: t !== void 0 ? "withHeader" : "withoutHeader",
-    params: { header: t ?? "", value: se(n) }
+    params: { header: t ?? "", value: _n(n) }
   };
 }
-const Ll = {
+const tc = {
   table: (n, e) => {
-    const t = (n.children ?? []).filter((i) => i.role?.has("row")), s = vl(t);
+    const t = (n.children ?? []).filter((i) => i.role?.has("row")), s = Nl(t);
     for (const [i, a] of s.rowNumbers) e.tableRowNumbers.set(i, a);
     for (const [i, a] of s.cellHeaders) e.tableCellHeaders.set(i, a);
     return {
       params: {
-        lines: ps(e, "table", "lines", s.lines),
-        columns: ps(e, "table", "columns", s.columns)
+        lines: Os(e, "table", "lines", s.lines),
+        columns: Os(e, "table", "columns", s.columns)
       }
     };
   },
   row: (n, e) => ({ params: { count: String(e.tableRowNumbers.get(n) ?? "") } }),
-  cell: ms,
-  rowheader: ms
+  cell: Ts,
+  rowheader: Ts
 };
-function vs(n, e, t) {
-  const s = Ol(e);
+function vn(n, e, t) {
+  const s = ec(e, t);
   let i = s.variantKey, a = s.params;
-  const r = Ll[n]?.(e, t);
+  const r = tc[n]?.(e, t);
   r && (r.variantKey && (i = r.variantKey), a = { ...a, ...r.params });
   const o = t.contextualizationParams?.(n, e);
   return o && (a = { ...a, ...o }), { variantKey: i, params: a };
 }
-const ys = "[\\u0391-\\u03A9\\u03B1-\\u03C9\\u03D8-\\u03E1]", Tl = "[\\u0374\\u02B9\\u0384']", Ft = "[\\u05D0-\\u05EA]", Ss = "[\\u0400-\\u0481\\u048A-\\u04FF]", Ul = [
+const Ls = "[\\u0391-\\u03A9\\u03B1-\\u03C9\\u03D8-\\u03E1]", nc = "[\\u0374\\u02B9\\u0384']", Jt = "[\\u05D0-\\u05EA]", Us = "[\\u0400-\\u0481\\u048A-\\u04FF]", sc = [
   new RegExp("^\\p{Nd}+$", "u"),
   new RegExp("^\\p{Nl}+$", "u"),
   /^(?=[MDCLXVI])M{0,4}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/i,
   /^[〇零一二三四五六七八九十百千万]+$/u,
   /^[፩-፼]+$/u,
-  new RegExp(`^${Ft}[\\u05F3']$`, "u"),
-  new RegExp(`^${Ft}+[\\u05F4"]${Ft}$`, "u"),
-  new RegExp(`^(?:\\u0375${ys})*${ys}+${Tl}$`, "u"),
+  new RegExp(`^${Jt}[\\u05F3']$`, "u"),
+  new RegExp(`^${Jt}+[\\u05F4"]${Jt}$`, "u"),
+  new RegExp(`^(?:\\u0375${Ls})*${Ls}+${nc}$`, "u"),
   /^(?:[Ա-Ֆա-և]̅)+$/u,
-  new RegExp(`^\\u0482?${Ss}+\\u0483${Ss}*$`, "u")
+  new RegExp(`^\\u0482?${Us}+\\u0483${Us}*$`, "u")
 ];
-function Nl(n) {
+function ic(n) {
   const e = n.trim();
-  return e.length > 0 && Ul.some((t) => t.test(e));
+  return e.length > 0 && sc.some((t) => t.test(e));
 }
-const Ml = new Set(Yo);
-function bt(n, e) {
-  return e.blockTerms.has(n) || N(n).some((t) => Ml.has(t));
+const ac = new Set(ml);
+function wt(n, e) {
+  return e.blockTerms.has(n) || A(n).some((t) => ac.has(t));
 }
-function Ji(n, e) {
+function ma(n, e) {
   return Array.isArray(n) ? n[e === "leading" ? 0 : 1] : n;
 }
-function wt(n, e, t) {
+function kt(n, e, t) {
   if (!n) return;
-  const s = Ji(n, e);
-  return [s, ...t.ancestorChains.get(s) ?? []].find((i) => bt(i, t));
+  const s = ma(n, e);
+  return [s, ...t.ancestorChains.get(s) ?? []].find((i) => wt(i, t));
 }
-function ce(n) {
-  return n.placement?.kind === "alias";
+function Et(n, e, t) {
+  n.set(e, [...n.get(e) ?? [], ...t]);
 }
-async function Zi(n, e, t, s, i, a, r) {
-  return on(await Yi(n, e, i, a, r), n, t, s);
+function K(n, e, t) {
+  t.push(...n.get(e) ?? []), n.delete(e);
 }
-async function Yi(n, e, t, s, i) {
-  const a = [], r = [];
-  e.forEach((c, u) => {
-    const h = ce(n[u]) ? n[u].placement.abbreviation : c;
-    h && (a.push(u), r.push(h));
-  });
-  const { joined: o, ranges: l } = qe(r, a.map((c) => n[c].spacing));
-  return { boundaries: await i.segmenter(t, o, s), textRanges: l, included: a };
-}
-function on({ boundaries: n, textRanges: e, included: t }, s, i, a, r) {
-  const o = (u, h) => {
-    let d = me(e, u);
-    h && d > 0 && u === e[d].start && d--;
-    const f = t[d], m = u - e[d].start, y = e[d].end - e[d].start;
-    if (m === 0 || m < y && !ce(s[f])) return a[f].start + m;
-    if (m > y && !h) return d + 1 < t.length ? a[t[d + 1]].start : i.length;
-    let g = f;
-    for (; g + 1 < s.length && !t.includes(g + 1); ) g++;
-    return a[g].end;
-  }, l = (u) => {
-    const h = me(e, u), d = u - e[h].start;
-    return ce(s[t[h]]) && d > 0 && d < e[h].end - e[h].start;
-  }, c = [];
-  for (const u of n) {
-    const h = o(u.start, !1), d = Math.max(h, o(u.contentEnd, !0)), f = Math.max(d, o(u.end, !1)), m = c[c.length - 1];
-    m && l(u.start) ? (m.contentEnd = Math.max(m.contentEnd, d), m.end = Math.max(m.end, f), m.text = i.slice(m.start, m.contentEnd)) : c.push({ text: i.slice(h, d), start: h, end: f, contentEnd: d });
-  }
-  return c;
-}
-const ln = new RegExp("\\p{Sentence_Terminal}$", "u"), zl = /^[\s\p{Pe}\p{Pf}\p{Pi}"']*$/u;
-function jl(n) {
-  return ln.test(n);
-}
-function Dn(n, e, t, s, i) {
-  let a = !1;
-  return n.forEach((r, o) => {
-    if (!ce(r)) return;
-    const l = r.placement.abbreviation?.match(ln)?.[0];
-    if (!l) return;
-    const { start: c, end: u } = t[o];
-    s.some((h) => h.start < u && h.contentEnd >= u && zl.test(e.slice(u, h.contentEnd))) && (ln.test(e.slice(c, u)) || (r.plain !== void 0 && (r.plain += l), r.ssml !== void 0 && (r.ssml += l), a = !0));
-  }), a;
-}
-function Bl(n, e) {
-  const t = G(n, e), s = { start: 0, end: t.length };
-  Dn([n], t, [s], [{ text: t, ...s, contentEnd: t.length }]);
-}
-async function Dl(n, e) {
-  const t = [];
-  let s = 0;
-  for (; s < n.length; ) {
-    const i = n[s].placement?.node;
+function va(n) {
+  const e = [], t = [];
+  for (const s of n) {
+    const [i, ...a] = s.interruptions ?? [];
     if (!i) {
-      t.push(n[s]), s++;
+      e.push(s);
       continue;
     }
-    let a = s;
-    for (; a + 1 < n.length && n[a + 1].placement?.node === i; ) a++;
-    const r = n.slice(s, a + 1), o = Li(r, e), l = (o === null ? r[0].language : o) ?? "en", c = wt(i, "trailing", e), u = a + 1 < n.length && c && wt(n[a + 1].source, "leading", e) === c ? [...r, n[a + 1]] : r, h = u.map((y) => G(y, e)), { joined: d, ranges: f } = qe(h, u.map((y) => y.spacing)), m = await Zi(u, h, d, f, l, Ut(l, e), e);
-    Dn(r, d, f, m), jn(t, e, i, r), s = a + 1;
+    const r = { ...s };
+    a.length > 0 ? r.interruptions = a : delete r.interruptions;
+    const o = t[t.length - 1];
+    o?.tag === i && o.at === e.length ? o.pieces.push(r) : t.push({ tag: i, at: e.length, pieces: [r] });
   }
+  return { host: e, runs: t };
+}
+function ya(n, e) {
+  if (n.tag.kind === "after")
+    return e[n.at - 1]?.placement?.node === n.tag.node ? n.at - 1 : void 0;
+}
+function Sa(n, e) {
+  let t = n.at;
+  if (n.tag.kind === "after") for (; e[t - 1]?.source === n.tag.node && !e[t - 1].placement; ) t--;
   return t;
 }
-function bs(n, e) {
-  return e.skip.size > 0 && n.some((t) => e.skip.has(t) && !Fe.has(t) && !Qi(t, n, e));
+function de(n) {
+  return n.placement?.kind === "alias";
 }
-function Fn(n, e) {
-  const t = n.find((s) => Fe.has(s));
+async function ba(n, e, t, s, i, a, r) {
+  return yn(await wa(n, e, i, a, r), n, t, s);
+}
+async function wa(n, e, t, s, i) {
+  const a = [], r = [];
+  e.forEach((c, u) => {
+    const h = de(n[u]) ? n[u].placement.abbreviation : c;
+    h && (a.push(u), r.push(h));
+  });
+  const { joined: o, ranges: l } = Ye(r, a.map((c) => n[c].spacing));
+  return { boundaries: await i.segmenter(t, o, s), textRanges: l, included: a };
+}
+function yn({ boundaries: n, textRanges: e, included: t }, s, i, a) {
+  const r = (c, u) => {
+    let h = Oe(e, c);
+    u && h > 0 && c === e[h].start && h--;
+    const d = t[h], f = c - e[h].start, p = e[h].end - e[h].start;
+    if (f === 0 || f < p && !de(s[d])) return a[d].start + f;
+    if (f > p && !u) return h + 1 < t.length ? a[t[h + 1]].start : i.length;
+    let m = d;
+    for (; m + 1 < s.length && !t.includes(m + 1); ) m++;
+    return a[m].end;
+  }, o = (c) => {
+    const u = Oe(e, c), h = c - e[u].start;
+    return de(s[t[u]]) && h > 0 && h < e[u].end - e[u].start;
+  }, l = [];
+  for (const c of n) {
+    const u = r(c.start, !1), h = Math.max(u, r(c.contentEnd, !0)), d = Math.max(h, r(c.end, !1)), f = l[l.length - 1];
+    f && o(c.start) ? (f.contentEnd = Math.max(f.contentEnd, h), f.end = Math.max(f.end, d), f.text = i.slice(f.start, f.contentEnd)) : l.push({ text: i.slice(u, h), start: u, end: d, contentEnd: h });
+  }
+  return l;
+}
+const Sn = new RegExp("\\p{Sentence_Terminal}$", "u"), rc = /^[\s\p{Pe}\p{Pf}\p{Pi}"']*$/u;
+function oc(n) {
+  return Sn.test(n);
+}
+function ns(n, e, t, s) {
+  let i = !1;
+  return n.forEach((a, r) => {
+    if (!de(a)) return;
+    const o = a.placement.abbreviation?.match(Sn)?.[0];
+    if (!o) return;
+    const { start: l, end: c } = t[r];
+    s.some((u) => u.start < c && u.contentEnd >= c && rc.test(e.slice(c, u.contentEnd))) && (Sn.test(e.slice(l, c)) || (a.plain !== void 0 && (a.plain += o), a.ssml !== void 0 && (a.ssml += o), i = !0));
+  }), i;
+}
+function lc(n, e) {
+  const t = U(n, e), s = { start: 0, end: t.length };
+  ns([n], t, [s], [{ text: t, ...s, contentEnd: t.length }]);
+}
+async function bn(n, e) {
+  const { host: t, runs: s } = va(n), i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map();
+  for (const l of s) {
+    const c = l.tag.node;
+    let u = ya(l, t);
+    if (u === void 0) {
+      Et(i, Sa(l, t), await bn(l.pieces, e));
+      continue;
+    }
+    for (; u + 1 < t.length && t[u + 1].placement?.node === c; ) u++;
+    Et(a, u, await bn(l.pieces, e));
+  }
+  const r = [];
+  let o = 0;
+  for (; o < t.length; ) {
+    K(i, o, r);
+    const l = t[o].placement?.node;
+    if (!l) {
+      r.push(t[o]), K(a, o, r), o++;
+      continue;
+    }
+    let c = o;
+    for (; c + 1 < t.length && t[c + 1].placement?.node === l && !i.has(c + 1); ) c++;
+    const u = t.slice(o, c + 1), h = Ze(u, e), d = (h === null ? u[0].language : h) ?? "en", f = kt(l, "trailing", e), p = c + 1 < t.length && f && kt(t[c + 1].source, "leading", e) === f ? [...u, t[c + 1]] : u, m = p.map((w) => U(w, e)), { joined: g, ranges: b } = Ye(m, p.map((w) => w.spacing)), v = await ba(p, m, g, b, d, Nt(d, e), e);
+    ns(u, g, b, v), Xn(r, e, l, u);
+    for (let w = o; w <= c; w++) K(a, w, r);
+    o = c + 1;
+  }
+  return K(i, t.length, r), r;
+}
+function Zt(n, e) {
+  return e.skip.size > 0 && n.some((t) => e.skip.has(t) && !jn.has(t) && !ts(t, n, e));
+}
+function Ns(n, e) {
+  const t = A(n);
+  return t.some(
+    (s) => e.contextualize.has(s) && !ts(s, t, e) && Yl(s, n, e)
+  );
+}
+function Ct(n, e) {
+  const t = n.find((s) => jn.has(s));
   return t === void 0 ? void 0 : e.interruptions[t] ?? "after";
 }
-function Fl(n, e) {
-  const t = Ot(Se(n.text));
-  if (!t) return [];
-  const s = t.plain ?? H(t.ssml ?? "");
-  if (Nl(s)) {
-    const i = ie(e, "pagebreak.number", void 0, { number: s.trim() });
-    if (i !== void 0) return [W(i, e)];
+function cc(n, e) {
+  const t = Lt(se(n.text)), s = ie(n) ?? t?.plain ?? _(t?.ssml ?? "");
+  if (!s) return [];
+  if (ic(s)) {
+    const i = Z(e, "pagebreak.number", void 0, { number: s.trim() });
+    if (i !== void 0) return [J(i, e)];
   }
-  return Nn(n, t, e.format, e.language, e);
+  return F(n) ? Hn(n, e) : t ? Qn(n, t, e.format, e.language, e) : [];
 }
-function ws(n) {
+function Ms(n) {
   n.plain !== void 0 && (n.plain += "."), n.ssml !== void 0 && (n.ssml += ".");
 }
-function _l(n, e) {
-  const t = Fl(n, e);
+function uc(n, e) {
+  const t = cc(n, e);
   if (!e.contextualize.has("pagebreak")) return t;
-  const s = e.i18n.exists("pagebreak.block.start") ? "pagebreak.block.start" : "pagebreak.inline", i = ie(e, s);
+  const s = e.i18n.exists("pagebreak.block.start") ? "pagebreak.block.start" : "pagebreak.inline", i = Z(e, s);
   if (i === void 0) return t;
-  const a = W(i, e);
+  const a = J(i, e);
   if (t.length === 0) return [a];
   for (const o of t) o.source = n;
-  const r = Un([a, ...t], e);
-  return r ? (ws(r), [r]) : (ws(t[t.length - 1]), [a, ...t]);
+  const r = Wn([a, ...t], e);
+  return r ? (Ms(r), [r]) : (Ms(t[t.length - 1]), [a, ...t]);
 }
-function $l(n, e) {
-  const t = Ot(De(n));
-  return t ? Nn(n, t, e.format, e.language, e) : [];
+function hc(n, e) {
+  if (F(n)) return Hn(n, e);
+  const t = Lt(qe(n));
+  return t ? Qn(n, t, e.format, e.language, e) : [];
 }
-const _t = "", et = "";
-function _n(n) {
-  return N(n).includes("term") || (n.children ?? []).some(_n);
+const Yt = "", at = "";
+function ss(n) {
+  return A(n).includes("term") || (n.children ?? []).some(ss);
 }
-const cn = /* @__PURE__ */ new Set();
-function Xi(n) {
-  return _n(n) ? [n, ...(n.children ?? []).flatMap(Xi)] : [];
+const wn = /* @__PURE__ */ new Set();
+function ka(n) {
+  return ss(n) ? [n, ...(n.children ?? []).flatMap(ka)] : [];
 }
-function ea(n, e, t, s, i, a) {
+function Ea(n, e, t, s, i, a) {
   if (e.length === 0) return;
-  const r = N(n).find((g) => re.has(g)), o = e.length > 1 ? e.find(_n) : void 0, l = e.filter((g) => g !== o), c = r && s.contextualize.has(r) ? ie(s, `${r}.inline`) : void 0, u = r && a && o ? ie(s, `${r}.term`, void 0, { term: _t, value: et }) : void 0, h = a ? e : l;
+  const r = A(n).find((g) => te.has(g)), o = e.length > 1 ? e.find(ss) : void 0, l = e.filter((g) => g !== o), c = r && s.contextualize.has(r) ? Z(s, `${r}.inline`) : void 0, u = r && a && o ? Z(s, `${r}.term`, void 0, { term: Yt, value: at }) : void 0, h = a ? e : l;
   if (c === void 0 && !u) {
-    oe(h, t, s, i);
+    ce(h, t, s, i);
     return;
   }
-  const d = bt(h[0], s) && !i, f = [];
-  c !== void 0 && B(f, n, [W(c, s)]);
-  const m = i || d, y = [...h, ...o ? Xi(o) : []];
-  y.forEach((g) => cn.add(g));
-  for (const g of (u ?? et).split(new RegExp(`(${_t}|${et})`)))
-    g === _t ? oe([o], f, s, m) : g === et ? oe(l, f, s, m) : g && B(f, n, [W(g, s)]);
-  y.forEach((g) => cn.delete(g)), d && f.length > 0 && (f[0].blockStart = !0), jn(t, s, n, f);
+  const d = wt(h[0], s) && !i, f = [];
+  c !== void 0 && N(f, n, [J(c, s)]);
+  const p = i || d, m = [...h, ...o ? ka(o) : []];
+  m.forEach((g) => wn.add(g));
+  for (const g of (u ?? at).split(new RegExp(`(${Yt}|${at})`)))
+    g === Yt ? ce([o], f, s, p) : g === at ? ce(l, f, s, p) : g && N(f, n, [J(g, s)]);
+  m.forEach((g) => wn.delete(g)), d && f.length > 0 && (f[0].blockStart = !0), Xn(t, s, n, f);
 }
-function ta(n, e, t, s) {
-  n.forEach((i, a) => {
-    const r = a === 0 ? s : !1;
-    "ref" in i ? ea(i.ref, i.targets, e, t, r, !0) : _e(i.node, e, t, r);
-  });
+function dc(n, e, t, s, i) {
+  const a = t.length;
+  A(n).some((r) => te.has(r)) ? n.children?.length && Ea(n, n.children, t, s, i, e.kind === "after") : Gt(n, t, s, i);
+  for (const r of t.slice(a)) r.interruptions = [e, ...r.interruptions ?? []];
 }
-function nt(n, e) {
-  const t = Fn(N(n), e);
-  return t !== void 0 && t !== "inline";
+function fc(n, e, t, s) {
+  const i = Gn(t, e.start, e.end, s);
+  if (i) {
+    s.aliasLocates.add(i);
+    for (const a of n)
+      a.locate = i, Zi(a, t, e, i), a.edgeLocates = { leading: i, trailing: i };
+  }
 }
-function Gl(n, e, t, s, i) {
-  const a = z(s, i.ancestorChains);
-  if (!a) return;
-  const r = He(a.ref, e);
-  i.aliasLocates.add(r);
-  for (const o of n)
-    o.locate = r, yl(o, s, t, r), o.edgeLocates = { leading: r, trailing: r };
+function zs(n, e, t) {
+  const { tags: s, ssml: i } = n;
+  if (i === void 0) return;
+  const a = U(n, t);
+  if (e === "leading") {
+    const [l] = i.match(/^(?:\s|<\/[^>]+>)*/);
+    n.ssml = i.slice(l.length).replace(/^((?:<[^/!?][^>]*>)*)\s+/, "$1"), s && (n.tags = { ...s, open: s.open.slice(0, s.open.length - (l.split("</").length - 1)) });
+  } else {
+    const [l] = i.match(new RegExp("(?:\\s|<[^/!?][^>]*(?<!\\/)>)*$"));
+    n.ssml = i.slice(0, i.length - l.length).replace(/\s+((?:<\/[^>]+>)*)$/, "$1"), s && (n.tags = { ...s, close: s.close.slice(0, s.close.length - (l.split("<").length - 1)) });
+  }
+  const r = U(n, t), o = e === "leading" ? a.length - r.length : 0;
+  n.spans && (n.spans = Bt(n.spans, o, o + r.length));
 }
-function ql(n, e, t, s, i, a) {
-  const r = Se(n.text)?.language, o = ne(r, s), l = new Map((n.children ?? []).map((v) => [v.id, v])), c = [], u = [], h = /* @__PURE__ */ new Set(), d = /* @__PURE__ */ new Set(), f = /* @__PURE__ */ new Map(), m = /* @__PURE__ */ new Set(), y = s.segmentation === "sentence", g = s.interruptions.abbreviation === "never", w = s.interruptions.abbreviation === "inline", p = Tn(n), k = [];
-  let b;
-  const S = (v, C) => {
-    if (v.abbreviation === "alias") return;
-    const L = c.slice(C).map((T) => {
-      const x = p.place(G(T, s));
-      return x && ee(T, [x]), x;
+const gc = new RegExp(`^(?:[  ]*[${Ie}])+`, "u");
+function pc(n, e, t) {
+  const s = e.match(gc)?.[0], i = s?.trimStart(), a = n[t.format];
+  if (!i || a === void 0) return;
+  const [r] = t.format === "ssml" ? a.match(new RegExp("^(?:<[^/!?][^>]*(?<!\\/)>)*")) : [""];
+  if (!a.startsWith(i, r.length)) return;
+  const o = [...r.matchAll(/<([^\s/>]+)/g)].map(([, u]) => `</${u}>`).reverse().join("");
+  let l = r + a.slice(r.length + i.length);
+  for (let u = l; (u = l.replace(/^((?:<[^/!?][^>]*>)*)<([^\s/>]+)[^>]*><\/\2>/, "$1")) !== l; ) l = u;
+  n[t.format] = l.replace(/^((?:<[^/!?][^>]*>)*)\s+/, "$1");
+  const c = { ...n, [t.format]: r + i + o, spacing: s === i ? "touching" : "spaced" };
+  return n.tags && (c.tags = { open: n.tags.open, close: n.tags.open, around: [] }), c;
+}
+function mc(n, e, t, s, i, a) {
+  const r = se(n.text)?.language, o = Q(r, s), l = new Map((n.children ?? []).map((y) => [y.id, y])), c = [];
+  let u = 0, h;
+  const d = /* @__PURE__ */ new Map(), f = /* @__PURE__ */ new Set(), p = s.segmentation === "sentence", m = s.interruptions.abbreviation === "never", g = s.interruptions.abbreviation === "inline", b = $n(n), v = [];
+  let w;
+  const k = (y, R) => {
+    if (y.abbreviation === "alias") return;
+    const T = c.slice(R).map((V) => {
+      const oe = b.place(U(V, s));
+      return oe && H(V, [oe]), oe;
     });
-    v.abbreviation === "text" && (b = cs(L));
-  }, R = (v, C) => {
-    if (v.abbreviation !== "alias") return;
-    const L = c.slice(C), T = H(v.abbreviationText), x = w ? cs([p.place(T)]) : b;
-    x && Gl(L, T, x, n, s);
-    const _ = w ? T : void 0;
-    L.forEach((be, M) => f.set(be, M === 0 ? _ : void 0));
-  }, E = (v, C) => {
-    const L = !w && f.has(c[C - 1]) && !new RegExp("^(?!\\p{Ps})\\p{P}", "u").test(H(v.ssml ?? ""));
-    v.touchesPrevious && C > 0 && c.length > C && !L && (c[C].spacing = "touching");
-  }, V = (v) => {
-    v.spacing !== "touching" && (v.spacing = "spaced");
-  }, D = /* @__PURE__ */ new Map();
-  for (const { placeholderId: v } of mt(e)) {
-    const C = v === void 0 ? void 0 : l.get(v);
-    if (!C || nt(C, s) || !N(C).some((T) => Fe.has(T))) continue;
-    const L = [];
-    _e(C, L, s, i), D.set(v, L);
-  }
-  const ue = (v) => {
-    const C = l.get(v);
-    return D.get(v)?.length === 0 ? !0 : C !== void 0 && nt(C, s) && !N(C).some((L) => re.has(L));
+    y.abbreviation === "text" && (w = Cs(T));
+  }, C = (y, R) => {
+    if (y.abbreviation !== "alias") return;
+    const T = c.slice(R), V = _(y.abbreviationText), oe = g ? Cs([b.place(V)]) : w;
+    oe && fc(T, oe, n, s);
+    const z = g ? V : void 0;
+    T.forEach((we, ke) => d.set(we, ke === 0 ? z : void 0));
+  }, S = (y, R) => {
+    const T = !g && d.has(c[R - 1]) && !new RegExp("^(?!\\p{Ps})\\p{P}", "u").test(_(y.ssml ?? ""));
+    y.touchesPrevious && R > 0 && c.length > R && !T && (c[R].spacing = "touching");
+  }, E = (y) => {
+    y.spacing !== "touching" && (y.spacing = "spaced");
+  }, I = (y) => {
+    const R = l.get(y);
+    if (!R) return !1;
+    const T = A(R);
+    return Ct(T, s) !== void 0 && !T.some((V) => te.has(V));
   };
-  let F;
-  const xe = (v) => {
-    const C = c[v];
-    !F || !C || (F.spaceAcross ? V(C) : F.touching && (C.spacing = "touching"), F = void 0);
-  }, J = vi(e, ue, r), { spaced: We } = J;
-  let he = J.ssml;
-  s.format === "ssml" && (he = ji(he, s.languageOverrides), (s.language === "block-level" || s.language === "none") && (he = Vi(he)));
-  const Ae = Io(he, r);
-  for (let v of mt(he)) {
-    if (v.abbreviation && (v.abbreviation === "text" ? w : g)) continue;
-    if (v.abbreviation === "alias" && !w && (v = { ...v, ssml: v.parenthesizedSsml, touchesPrevious: !1 }), v.placeholderId !== void 0) {
-      const x = l.get(v.placeholderId);
-      if (!x) continue;
-      const _ = c.length, be = p.embed(x);
-      if (ue(v.placeholderId) ? F = { spaceAcross: We.has(v.placeholderId) } : F = void 0, nt(x, s)) {
-        const M = N(x), U = M.some((Qe) => re.has(Qe));
-        U && B(c, x, $l(x, s));
-        const $n = U ? Fn(M, s) === "never" || !x.children?.length ? [] : [{ ref: x, targets: x.children }] : [{ node: x }];
-        for (const Qe of $n)
-          if (u.push(Qe), y) {
-            const ca = c.length;
-            ta([Qe], c, s, u.length === 1 && (i || a)), c.slice(ca).forEach((ua) => d.add(ua));
-          }
+  let B;
+  const G = (y) => {
+    const R = c[y];
+    !B || !R || (B.spaceAcross && E(R), B = void 0);
+  }, Ue = (y) => {
+    if (!h) return !0;
+    const R = pc(y, h.textAfter, s);
+    if (R) {
+      c.splice(h.at, 0, R), R.source = n;
+      const T = b.place(U(R, s));
+      T && H(R, [T]);
+    }
+    return h = void 0, !!U(y, s);
+  }, Ne = Li(e, I, r), { spaced: ae } = Ne;
+  let re = Ne.ssml;
+  s.format === "ssml" && (re = Ki(re, s.languageOverrides), (s.language === "block-level" || s.language === "none") && (re = $i(re)));
+  for (let y of Ni(re)) {
+    if (y.abbreviation && (y.abbreviation === "text" ? g : m)) continue;
+    if (y.abbreviation === "alias" && !g && (y = { ...y, ssml: y.parenthesizedSsml, touchesPrevious: !1 }), y.placeholderId !== void 0) {
+      const z = l.get(y.placeholderId);
+      if (!z) continue;
+      const we = c.length, ke = b.embed(z);
+      B = I(y.placeholderId) ? { spaceAcross: ae.has(y.placeholderId) } : void 0;
+      const Ee = h;
+      h = void 0;
+      const is = A(z), Ce = Ct(is, s);
+      if (Ce === void 0) {
+        const le = c.length;
+        Gt(z, c, s, i);
+        const Re = c.slice(le).filter((tt) => !tt.interruptions);
+        Ol(Re, y.open), Re.forEach((tt) => tt.placement && f.add(tt)), Re.length > 0 && (/\s$/.test(y.textBefore) && E(Re[0]), B = { spaceAcross: /^\s/.test(y.textAfter) });
       } else {
-        const M = c.length;
-        if (N(x).some((U) => Fe.has(U))) {
-          if (c.push(...D.get(v.placeholderId).map((U) => ({ ...U, tags: U.tags && { ...U.tags } }))), c.slice(M).forEach((U) => h.add(U)), v.language && c.slice(M).forEach((U) => U.enclosingLanguage = v.language), os(c.slice(M), v.open), c.length > M) {
-            const U = Ae.has(v.placeholderId);
-            /\s$/.test(v.textBefore) || !U && new RegExp("\\S\\p{Pi}$", "u").test(v.textBefore) ? V(c[M]) : U && (c[M].spacing = "touching"), F = { spaceAcross: /^\s/.test(v.textAfter) && Po(v.textAfter.trimStart(), r), touching: U };
-          }
-        } else
-          _e(x, c, s, i, u), os(c.slice(M), v.open), c.slice(M).forEach((U) => U.placement && m.add(U)), c.length > M && (/\s$/.test(v.textBefore) && V(c[M]), F = { spaceAcross: /^\s/.test(v.textAfter) });
+        if (is.some((le) => te.has(le)) && N(c, z, hc(z, s)), Ce !== "never") {
+          const le = c[c.length - 1];
+          Ce === "inline" && le?.source === n && !le.interruptions && (zs(le, "trailing", s), U(le, s) || c.pop()), Ce === "inline" && (h = { at: Ee?.at ?? c.length, textAfter: y.textAfter });
+          const Re = u++ === 0 && (i || a);
+          dc(z, { kind: Ce, node: n }, c, s, Re);
+        }
+        Ce !== "inline" && Ee && I(y.placeholderId) && (h = { at: Ee.at, textAfter: y.textAfter });
       }
-      k.push({ embedding: be, pieces: c.slice(_) });
+      v.push({ embedding: ke, pieces: c.slice(we) });
       continue;
     }
-    if (!v.ssml) continue;
-    const C = c.length, L = gn(v.open ?? []) + v.ssml + rt(v.close ?? []);
-    if (s.format === "plain" && s.language !== "block-level" && s.language !== "none" && pi(L)) {
-      for (const x of In(L, r)) {
-        const _ = { plain: x.plain }, be = ne(x.language, s);
-        be && (_.language = be), B(c, n, [_]);
-      }
-      S(v, C), xe(C), R(v, C), E(v, C);
+    if (!y.ssml) continue;
+    let R = c.length;
+    const T = Cn(y.open ?? []) + y.ssml + ut(y.close ?? []);
+    if (s.format === "plain" && s.language !== "block-level" && s.language !== "none" && Oi(T)) {
+      const z = Mn(T, r).map((we) => {
+        const ke = { plain: we.plain }, Ee = Q(we.language, s);
+        return Ee && (ke.language = Ee), ke;
+      });
+      z.length === 0 ? h = void 0 : Ue(z[0]) || z.shift(), R = c.length, N(c, n, z), k(y, R), G(R), C(y, R), S(y, R);
       continue;
     }
-    const T = {};
-    o && (T.language = o), s.format === "ssml" ? (T.ssml = v.ssml, (v.open?.length || v.close?.length) && (T.tags = { open: v.open, close: v.close, around: [] })) : T.plain = H(L), B(c, n, [T]), S(v, C), xe(C), R(v, C), E(v, C);
+    const V = {};
+    o && (V.language = o), s.format === "ssml" ? (V.ssml = y.ssml, (y.open?.length || y.close?.length) && (V.tags = { open: y.open, close: y.close, around: [] }), h && zs(V, "leading", s)) : V.plain = _(T);
+    const oe = Ue(V);
+    R = c.length, oe && (N(c, n, [V]), k(y, R), G(R), C(y, R), S(y, R));
   }
-  p.finish();
-  for (const { embedding: { child: v, range: C }, pieces: L } of k)
-    C && !On(v) && L.forEach((T) => kl(T, v, n, C.start));
-  El(c, n, k.map(({ embedding: v }) => v));
-  const ae = !y && (m.size > 0 || c.some((v) => jl(f.get(v) ?? "")));
-  return y && u.length + h.size + f.size + m.size > 0 || ae ? (c.forEach((v) => {
-    const C = h.has(v) ? { kind: "inline" } : d.has(v) ? { kind: "after" } : f.has(v) ? { kind: "alias", abbreviation: f.get(v) } : m.has(v) ? v.placement : void 0;
-    v.placement = { ...C, node: n };
-  }), zn(t, n, c, void 0), y ? [] : u) : (jn(t, s, n, c), u);
+  b.finish();
+  for (const { embedding: { child: y, range: R }, pieces: T } of v)
+    R && !be(y) && T.forEach((V) => jl(V, y, n, R.start));
+  Bl(c, n, v.map(({ embedding: y }) => y));
+  const qt = c.some((y) => y.interruptions), et = !p && (qt || f.size > 0 || c.some((y) => oc(d.get(y) ?? "")));
+  if (p && (qt || d.size + f.size > 0) || et) {
+    c.forEach((y) => {
+      if (y.interruptions) {
+        y.interruptions[0].node = n;
+        return;
+      }
+      const R = d.has(y) ? { kind: "alias", abbreviation: d.get(y) } : f.has(y) ? y.placement : void 0;
+      y.placement = { ...R, node: n };
+    }), Yn(t, n, c, void 0);
+    return;
+  }
+  Xn(t, s, n, c);
 }
-function _e(n, e, t, s, i, a = !1) {
-  const r = N(n), o = _i(n), l = Fn(r, t) === "never", c = l && r.some((g) => re.has(g));
-  if (bs(r, t) || l && !c) return;
-  const u = bt(n, t), h = u && !s, d = e.length, f = r.filter((g) => !Qi(g, r, t)), m = cn.has(n) ? [] : f.filter((g) => g !== "footnote" && g !== "pagebreak" && !re.has(g));
-  for (const g of m) {
-    const { variantKey: w, params: p } = vs(g, n, t);
-    ds(e, n, t, g, "before", w, p);
+function Gt(n, e, t, s, i = !1) {
+  const a = A(n), r = ie(n), o = Ct(a, t) === "never", l = o && a.some((g) => te.has(g));
+  if (Zt(a, t) || o && !l) return;
+  const c = wt(n, t), u = c && !s, h = e.length, d = a.filter((g) => !ts(g, a, t)), f = wn.has(n) ? [] : d.filter((g) => g !== "footnote" && g !== "pagebreak" && !te.has(g));
+  for (const g of f) {
+    const { variantKey: b, params: v } = vn(g, n, t);
+    xs(e, n, t, g, "before", b, v);
   }
-  const y = f.some((g) => al.has(g) && t.contextualize.has(g));
-  if (o !== void 0 && !y) {
-    const g = Wi(o, n, t);
-    (r.includes("figure") || r.includes("table")) && yt(g, 0, o, n, t), B(e, n, [g]);
+  const p = d.some((g) => t.contextualize.has(g));
+  r !== void 0 && (p || a.includes("math")) && !ra(n) && !Ns(n, t) && !Ps(r, n, t) && N(e, n, [Zn(r, t, Ft(r, n, t))]);
+  const m = Mi(n);
+  if (m !== void 0 && p && !Ps(m, n, t)) {
+    const g = f.some((b) => t.contextualize.has(b));
+    N(e, n, Xl(m, n, g, t));
   }
-  if (r.includes("noteref"))
+  if (a.includes("noteref"))
     for (const g of n.children ?? []) {
-      const w = N(g);
-      if (!bs(w, t))
-        if (w.includes("footnote")) {
-          const p = t.contextualize.has("footnote"), k = t.i18n.exists("footnote.block.start") || t.i18n.exists("footnote.block.end"), b = bt(g, t) && !s && t.interruptions.noteref !== "inline", S = p ? ie(t, k ? "footnote.block.start" : "footnote.inline") : void 0, R = p && (S !== void 0 || k), E = [];
-          S !== void 0 && B(E, g, [W(S, t)]);
-          const V = [];
-          if (oe([g], V, t, s || b), b && V.length > 0 && (V[0].blockStart = !0), E.push(...V), R && k) {
-            const ue = ie(t, "footnote.block.end");
-            ue !== void 0 && B(E, g, [W(ue, t)]);
+      const b = A(g);
+      if (!Zt(b, t))
+        if (b.includes("footnote")) {
+          const v = t.contextualize.has("footnote"), w = t.i18n.exists("footnote.block.start") || t.i18n.exists("footnote.block.end"), k = wt(g, t) && !s, C = v ? Z(t, w ? "footnote.block.start" : "footnote.inline") : void 0, S = v && (C !== void 0 || w), E = [];
+          C !== void 0 && N(E, g, [J(C, t)]);
+          const I = [];
+          if (ce([g], I, t, s || k), E.push(...I), k && I.length > 0 && (E[0].blockStart = !0), S && w) {
+            const G = Z(t, "footnote.block.end");
+            G !== void 0 && N(E, g, [J(G, t)]);
           }
-          const D = R && E.length > 1 ? Un(E, t) : void 0;
-          zn(e, g, E, D);
+          xl(E.filter((G) => !I.includes(G)), Ze(I, t) ?? void 0, t);
+          const B = S && E.length > 1 ? Wn(E, t) : void 0;
+          Yn(e, g, E, B);
         } else
-          oe([g], e, t, s);
+          ce([g], e, t, s);
     }
-  else if (!r.some((g) => rl.has(g))) {
-    const g = De(n)?.ssml, w = a || f.some((p) => Ii.has(p) && Bn(p, t));
-    if (g && ss(g) && !w) {
-      const p = ql(n, g, e, t, s, u);
-      if (i)
-        i.push(...p);
-      else if (p.length > 0) {
-        const k = s || u && e.length > d;
-        ta(p, e, t, k);
-      }
-    } else if (r.includes("pagebreak")) {
-      if (B(e, n, _l(n, t)), n.children) {
-        const p = s || u && e.length > d;
-        oe(n.children, e, t, p);
+  else if (!a.some((g) => El.has(g))) {
+    const g = F(n) ? void 0 : qe(n)?.ssml, b = i || d.some((v) => Bi.has(v) && es(v, t));
+    if (g && ys(g) && !b)
+      mc(n, g, e, t, s, c);
+    else if (a.includes("pagebreak")) {
+      if (N(e, n, uc(n, t)), n.children) {
+        const v = s || c && e.length > h;
+        ce(n.children, e, t, v);
       }
     } else {
-      const p = w ? void 0 : Ot(De(n));
-      if (p && B(e, n, Nn(n, p, t.format, t.language, t)), n.children && !c) {
-        const k = s || u && e.length > d;
-        if (r.some((b) => re.has(b)))
-          ea(n, n.children, e, t, k, nt(n, t));
-        else if (w && g && ss(g)) {
-          const b = new Set(mt(g).flatMap((S) => S.placeholderId ?? []));
-          n.children.forEach((S, R) => {
-            const E = N(S), V = S.id !== void 0 && b.has(S.id) && (E.length === 0 || E.some((D) => re.has(D)));
-            _e(S, e, t, R === 0 ? k : !1, void 0, V);
+      if (!b && F(n))
+        N(e, n, Hn(n, t));
+      else {
+        const k = b ? void 0 : Lt(qe(n));
+        k && N(e, n, Qn(n, k, t.format, t.language, t));
+      }
+      const v = F(n) ? new Set(Dt(n)) : void 0, w = v ? n.children?.filter((k) => !v.has(k)) : n.children;
+      if (w && !l) {
+        const k = s || c && e.length > h;
+        if (a.some((C) => te.has(C)))
+          Ea(n, w, e, t, k, Ct(a, t) === "after");
+        else if (b && g && ys(g)) {
+          const C = new Set(qn(n));
+          w.forEach((S, E) => {
+            const I = A(S), B = C.has(S) && (I.length === 0 || I.some((G) => te.has(G)));
+            Gt(S, e, t, E === 0 ? k : !1, B);
           });
         } else {
-          const b = ml(n);
-          oe(b ? n.children.filter((S) => S !== b) : n.children, e, t, k);
+          const C = Ql(n, t, (S) => !Zt(A(S), t) && Ns(S, t));
+          ce(C ? w.filter((S) => S !== C) : w, e, t, k);
         }
       }
     }
   }
-  h && e.length > d && (e[d].blockStart = !0);
-  for (const g of m) {
-    const { variantKey: w, params: p } = vs(g, n, t);
-    ds(e, n, t, g, "after", w, p);
+  u && e.length > h && (e[h].blockStart = !0);
+  for (const g of f) {
+    const { variantKey: b, params: v } = vn(g, n, t);
+    xs(e, n, t, g, "after", b, v);
   }
 }
-function oe(n, e, t, s) {
-  n.forEach((i, a) => _e(i, e, t, a === 0 ? s : !1));
+function ce(n, e, t, s) {
+  n.forEach((i, a) => Gt(i, e, t, a === 0 ? s : !1));
 }
-async function na(n, e, t, s) {
+async function Ca(n, e, t, s) {
   const { plain: i, pieces: a } = ye(n);
   if (!i) return;
-  const r = sa(i, a, await t(e, i, s));
+  const r = Ra(i, a, await t(e, i, s));
   if (r.length <= 1) return;
-  const o = [], l = new pn();
+  const o = [], l = new Rn();
   let c = 0;
   for (const h of a) {
     if (h.kind === "separator") continue;
@@ -5804,40 +6020,40 @@ async function na(n, e, t, s) {
     let d = h.start;
     const f = h.start + h.text.length;
     for (; d < f; ) {
-      const m = r[c], y = Math.min(f, m.end), g = y >= m.end && c < r.length - 1;
-      let w = h.text.slice(d - h.start, y - h.start);
-      g && (w = w.replace(/[ \t\r\n]+$/, "")), l.text(h.chain, w), d = y, g && (o.push(l.flush()), c++);
+      const p = r[c], m = Math.min(f, p.end), g = m >= p.end && c < r.length - 1;
+      let b = h.text.slice(d - h.start, m - h.start);
+      g && (b = b.replace(/[ \t\r\n]+$/, "")), l.text(h.chain, b), d = m, g && (o.push(l.flush()), c++);
     }
   }
   const u = l.flush().replace(/[ \t\r\n]+$/, "");
   return u && o.push(u), o;
 }
-function sa(n, e, t) {
+function Ra(n, e, t) {
   const s = /* @__PURE__ */ new Map();
   for (const i of e) {
     if (i.kind !== "text") continue;
-    const a = i.chain.find(Hs);
+    const a = i.chain.find(li);
     if (!a) continue;
     const r = i.start + i.text.length, o = s.get(a);
     o ? o.end = r : s.set(a, { start: i.start, end: r });
   }
-  return s.size ? Ei(n, t, (i, a) => [...s.values()].some((r) => r.start < i.contentEnd && r.end > a.start)) : t;
+  return s.size ? gl(n, t, (i, a) => [...s.values()].some((r) => r.start < i.contentEnd && r.end > a.start)) : t;
 }
-function ia(n, e) {
+function Ia(n, e) {
   const { plain: t, pieces: s } = ye(n);
-  return sa(t, s, e);
+  return Ra(t, s, e);
 }
-async function Hl(n, e) {
-  const t = n.language ?? "en", s = Ut(t, e), i = e.format === "ssml" ? n.ssml : n.plain;
+async function vc(n, e) {
+  const t = n.language ?? "en", s = Nt(t, e), i = e.format === "ssml" ? n.ssml : n.plain;
   if (!i) return;
-  const a = await e.segmenter(t, Mt(i, e.format), s);
+  const a = await e.segmenter(t, $t(i, e.format), s);
   if (a.length <= 1) return;
   if (e.format !== "ssml") return a.map((l) => ({ text: l.text, start: l.start, end: l.contentEnd }));
-  const r = ia(i, a), o = r.length > 1 ? await na(i, t, async () => r) : void 0;
+  const r = Ia(i, a), o = r.length > 1 ? await Ca(i, t, async () => r) : void 0;
   if (o)
     return r.map((l, c) => ({ text: o[c], start: l.start, end: l.contentEnd }));
 }
-const ks = /* @__PURE__ */ new Set([
+const js = /* @__PURE__ */ new Set([
   "cell",
   "rowheader",
   "columnheader",
@@ -5852,222 +6068,198 @@ const ks = /* @__PURE__ */ new Set([
   "heading5",
   "heading6"
 ]);
-function Es(n) {
-  return n ? N(Array.isArray(n) ? n[1] : n) : [];
+function Bs(n) {
+  return n ? A(Array.isArray(n) ? n[1] : n) : [];
 }
-function Cs(n, e, t) {
-  const s = Ji(n, e);
-  return (t.ancestorChains.get(s) ?? []).filter((i) => N(i).some((a) => a !== "presentation"));
+function Ds(n, e, t) {
+  const s = ma(n, e);
+  return (t.ancestorChains.get(s) ?? []).filter((i) => A(i).some((a) => a !== "presentation"));
 }
-function Kl(n, e) {
+function yc(n, e) {
   return n.length === e.length && n.every((t, s) => t === e[s]);
 }
-function Rs(n, e, t) {
+function Fs(n, e, t) {
   const s = n.edgeLocates?.[e];
   if (s && !t.aliasLocates.has(s)) return !0;
   const { source: i } = n;
-  return !!i && !Array.isArray(i) && Q(i);
+  return !!i && !Array.isArray(i) && F(i);
 }
-function Ke(n) {
-  return n.placement?.kind === "inline";
-}
-function Wl(n) {
-  return n.placement?.kind === "after";
-}
-function aa(n, e, t) {
-  t.push(...n.get(e) ?? []), n.delete(e);
-}
-function un(n, e) {
+function Sc(n, e) {
   const t = n.placement?.node;
   return t !== void 0 && t === e.placement?.node;
 }
-function Ql(n, e, t) {
+function bc(n, e, t) {
   const s = t.format === "ssml" ? n.ssml : n.plain, i = t.format === "ssml" ? e.ssml : e.plain;
   if (!s || !i) return !1;
-  if (un(n, e)) return !0;
-  if (!Nt(n.language ?? "en", e.language ?? "en") || n.synthetic || e.synthetic) return !1;
+  if (Sc(n, e)) return !0;
+  if (!Je(n.language ?? "en", e.language ?? "en") || n.synthetic || e.synthetic) return !1;
   const a = n.source, r = e.source;
-  return !(!a || !r || !t.segmentationReconstruct && wt(a, "trailing", t) !== wt(r, "leading", t) || Es(a).some((o) => ks.has(o)) || Es(r).some((o) => ks.has(o)) || !Kl(Cs(a, "trailing", t), Cs(r, "leading", t)) || Rs(n, "trailing", t) || Rs(e, "leading", t));
+  return !(!a || !r || !t.segmentationReconstruct && kt(a, "trailing", t) !== kt(r, "leading", t) || Bs(a).some((o) => js.has(o)) || Bs(r).some((o) => js.has(o)) || !yc(Ds(a, "trailing", t), Ds(r, "leading", t)) || Fs(n, "trailing", t) || Fs(e, "leading", t));
 }
-async function Is(n, e, t) {
-  xn(n);
-  const s = n.synthetic || ce(n) ? void 0 : await Hl(n, e);
+async function wc(n, e, t) {
+  Qi(n);
+  const s = n.synthetic || de(n) ? void 0 : await vc(n, e);
   if (!s) {
-    ce(n) && Bl(n, e), t.push(n);
+    de(n) && lc(n, e), t.push(n);
     return;
   }
-  const { source: i } = n, a = Array.isArray(i) ? void 0 : i, r = a ? z(a, e.ancestorChains) : void 0, o = a && Q(a) ? Pe(a, e) : void 0, l = n.edgeLocates, c = Vn(n, e);
+  const { source: i } = n, a = Array.isArray(i) ? void 0 : i, r = a ? M(a, e.ancestorChains) : void 0, o = a && F(a) ? ve(a, e) : void 0, l = n.edgeLocates, c = zt(n, e);
   s.forEach(({ text: u, start: h, end: d }, f) => {
-    const m = { [e.format]: u, source: i };
-    n.language !== void 0 && (m.language = n.language), n.locate && !r && (m.locate = n.locate), ee(m, Ln(c, h, d));
-    const y = (f === 0 ? l?.leading : void 0) ?? (f === s.length - 1 ? l?.trailing : void 0) ?? o;
-    y && r && (m.locate = y), n.blockStart && f === 0 && (m.blockStart = !0), t.push(m);
+    const p = { [e.format]: u, source: i };
+    n.language !== void 0 && (p.language = n.language), n.locate && !r && (p.locate = n.locate), H(p, Bt(c, h, d));
+    const m = (f === 0 ? l?.leading : void 0) ?? (f === s.length - 1 ? l?.trailing : void 0) ?? o;
+    m && r && (p.locate = m), n.blockStart && f === 0 && (p.blockStart = !0), t.push(p);
   });
 }
-async function Jl(n, e, t, s, i, a, r) {
-  return n.some(ce) ? Zi(n, e, t, s, i, a, r) : r.segmenter(i, t, a);
+async function kc(n, e, t, s, i, a, r) {
+  return n.some(de) ? ba(n, e, t, s, i, a, r) : r.segmenter(i, t, a);
 }
-async function ra(n, e) {
-  const t = oa(n, e), s = Ut(t, e), i = n.map((c) => G(c, e)), { joined: a, ranges: r } = qe(i, n.map((c) => c.spacing)), o = await Jl(n, i, a, r, t, s, e), l = new Array(n.length - 1).fill(!1);
+async function Pa(n, e) {
+  const t = Aa(n, e), s = Nt(t, e), i = n.map((c) => U(c, e)), { joined: a, ranges: r } = Ye(i, n.map((c) => c.spacing)), o = await kc(n, i, a, r, t, s, e), l = new Array(n.length - 1).fill(!1);
   for (const c of o) {
-    const u = me(r, c.start), h = c.end > c.start ? me(r, c.end - 1) : u;
+    const u = Oe(r, c.start), h = c.end > c.start ? Oe(r, c.end - 1) : u;
     for (let d = u; d < h; d++) l[d] = !0;
   }
   return l;
 }
-function Zl(n, e) {
-  const t = [...e];
-  return n.forEach((s, i) => {
-    if (!Ke(s)) return;
-    const a = i > 0 && un(n[i - 1], s), r = i < n.length - 1 && un(s, n[i + 1]);
-    a && !t[i - 1] ? t[i - 1] = !0 : r && (t[i] = !0);
-  }), t;
+function Ec(n, e, t, s, i, a) {
+  const r = ta(n.slice(s, i + 1), e.slice(s, i + 1), a);
+  return Bt(r, t.start, t.contentEnd);
 }
-function Yl(n, e, t, s) {
-  const i = (a) => Ke(t[me(s, a)]);
-  return Ei(n, e, (a, r) => i(a.contentEnd - 1) || i(r.start));
+function Aa(n, e) {
+  const t = Ze(n, e);
+  return t !== null ? t ?? "en" : n[0].language ?? "en";
 }
-function Xl(n, e, t, s, i, a) {
-  const r = Hi(n.slice(s, i + 1), e.slice(s, i + 1), a);
-  return Ln(r, t.start, t.contentEnd);
-}
-function oa(n, e) {
-  const t = Li(n, e);
-  return t !== null ? t ?? "en" : n.find((s) => !Ke(s))?.language ?? n[0].language ?? "en";
-}
-function ec(n, e, t, s, i) {
-  const a = me(t, n.start), r = n.end > n.start ? me(t, n.end - 1) : a, o = zi(e.slice(a, r + 1), i);
+function Cc(n, e, t, s, i) {
+  const a = Oe(t, n.start), r = n.end > n.start ? Oe(t, n.end - 1) : a, o = Hi(e.slice(a, r + 1), i);
   return o.map(([l, c], u) => {
-    const h = a + l, d = a + c - 1, f = u === o.length - 1, m = u === 0 ? n.start : t[h].start, y = f ? n.contentEnd : t[d].end, g = f ? n.end : t[d + 1].start, w = Ni(e.slice(h, d + 1), i) ?? void 0, p = { text: s.slice(m, y), start: m, end: g, contentEnd: y }, k = o.length > 1 && h === d && Ke(e[h]);
-    return { boundary: p, startIdx: h, endIdx: d, language: w, sentenceEnd: f ? n.end : void 0, isolated: k };
+    const h = a + l, d = a + c - 1, f = u === o.length - 1, p = u === 0 ? n.start : t[h].start, m = f ? n.contentEnd : t[d].end, g = f ? n.end : t[d + 1].start, b = Ze(e.slice(h, d + 1), i) ?? void 0;
+    return { boundary: { text: s.slice(p, m), start: p, end: g, contentEnd: m }, startIdx: h, endIdx: d, language: b, sentenceEnd: f ? n.end : void 0 };
   });
 }
-async function tc(n, e, t, s) {
-  const i = n.map((S) => S.source), a = n.map((S) => S.spacing), r = oa(n, e), o = Ut(r, e), l = () => {
-    const S = n.map((R) => G(R, e));
-    return { plainParts: S, ...qe(S, a) };
+function Rc(n, e, t, s) {
+  const i = [];
+  let a = n;
+  for (const r of e) {
+    if (r <= a.startIdx || r > a.endIdx) continue;
+    const { start: o } = a.boundary, l = t[r - 1].end;
+    i.push({ ...a, boundary: { text: s.slice(o, l), start: o, end: t[r].start, contentEnd: l }, endIdx: r - 1, sentenceEnd: void 0 });
+    const c = { ...a.boundary, text: s.slice(t[r].start, a.boundary.contentEnd), start: t[r].start };
+    a = { ...a, boundary: c, startIdx: r };
+  }
+  return i.push(a), i;
+}
+async function Ic(n, e, t, s, i) {
+  const a = n.map((S) => S.source), r = n.map((S) => S.spacing), o = Aa(n, e), l = Nt(o, e), c = () => {
+    const S = n.map((E) => U(E, e));
+    return { plainParts: S, ...Ye(S, r) };
   };
-  let { plainParts: c, joined: u, ranges: h } = l(), d;
-  if (!n.some(ce)) d = await e.segmenter(r, u, o);
+  let { plainParts: u, joined: h, ranges: d } = c(), f;
+  if (!n.some(de)) f = await e.segmenter(o, h, l);
   else {
-    const S = await Yi(n, c, r, o, e);
-    d = on(S, n, u, h), Dn(n, u, h, d) && ({ plainParts: c, joined: u, ranges: h } = l(), d = on(S, n, u, h));
+    const S = await wa(n, u, o, l, e);
+    f = yn(S, n, h, d), ns(n, h, d, f) && ({ plainParts: u, joined: h, ranges: d } = c(), f = yn(S, n, h, d));
   }
-  const f = Yl(u, d, n, h), m = e.format === "ssml" ? ia(an(n, n.map((S) => S.ssml ?? ""), c, h), f) : f, g = (m.length > 0 ? m : [{ text: u, start: 0, end: u.length, contentEnd: u.length }]).flatMap((S) => ec(S, n, h, u, e));
-  let w, p;
+  const p = e.format === "ssml" ? Ia(fn(n, n.map((S) => S.ssml ?? ""), u, d), f) : f, m = p.length > 0 ? p : [{ text: h, start: 0, end: h.length, contentEnd: h.length }], g = [...i.keys()].sort((S, E) => S - E), b = m.flatMap((S) => Cc(S, n, d, h, e)).flatMap((S) => Rc(S, g, d, h));
+  let v, w;
   if (e.format === "ssml") {
-    const S = /* @__PURE__ */ new Map();
-    for (const E of g) for (let V = E.startIdx; V <= E.endIdx; V++) S.set(V, E.language);
-    p = an(n, n.map((E, V) => Mi(E, S.get(V), e)), c, h);
-    const R = g.map((E) => E.boundary);
-    w = g.length > 1 ? await na(p, r, async () => R, o) : void 0;
+    w = fn(n, n.map((E) => qi(E, e)), u, d);
+    const S = b.map((E) => E.boundary);
+    v = b.length > 1 ? await Ca(w, o, async () => S, l) : void 0;
   }
-  const k = new Set(n.filter((S) => S.blockStart)), b = (S, R) => {
+  const k = new Set(n.filter((S) => S.blockStart)), C = (S, E) => {
     if (S !== void 0)
-      for (let E = 0; E < n.length; E++)
-        (h[E].end <= S || R === g.length - 1) && aa(s, E, t);
+      for (let I = 0; I < n.length; I++)
+        (d[I].end <= S || E === b.length - 1) && K(s, I, t);
   };
-  g.forEach(({ boundary: S, startIdx: R, endIdx: E, language: V, sentenceEnd: D, isolated: ue }, F) => {
-    if (ue) {
-      xn(n[R]), t.push(n[R]), b(D, F);
-      return;
-    }
-    const xe = e.format === "ssml" ? w ? w[F] : p : S.text, J = { [e.format]: xe }, We = e.language === "none" ? ne(void 0, e) : V ?? "en";
-    We && (J.language = We), n.slice(R, E + 1).filter((_) => k.delete(_)).length > 0 && (J.blockStart = !0), ee(J, Xl(n, h, S, R, E, e));
-    const Ae = [...Array(E - R + 1).keys()].map((_) => R + _).filter((_) => !Ke(n[_])), ae = Ae[0] ?? R, v = Ae[Ae.length - 1] ?? E, C = z(i[ae], e.ancestorChains), L = i[ae], T = (Q(L) ? Pe(L, e) : void 0) ?? vt(C, Mt(xe, e.format)), x = ae !== v ? Mn(C, z(i[v], e.ancestorChains), T) : T;
-    x && (J.locate = x), J.source = ae === v ? i[ae] : [i[ae], i[v]], t.push(J), b(D, F);
+  b.forEach(({ boundary: S, startIdx: E, endIdx: I, language: B, sentenceEnd: G }, Ue) => {
+    for (const V of g) d[V].start <= S.start && K(i, V, t);
+    const Ne = e.format === "ssml" ? v ? v[Ue] : w : S.text, ae = { [e.format]: Ne }, re = e.language === "none" ? Q(void 0, e) : B ?? "en";
+    re && (ae.language = re), n.slice(E, I + 1).filter((V) => k.delete(V)).length > 0 && (ae.blockStart = !0), H(ae, Ec(n, d, S, E, I, e));
+    const et = M(a[E], e.ancestorChains), y = a[E], R = (F(y) ? ve(y, e) : void 0) ?? Ke(et, $t(Ne, e.format)), T = E !== I ? Jn(et, M(a[I], e.ancestorChains), R) : R;
+    T && (ae.locate = T), ae.source = E === I ? a[E] : [a[E], a[I]], t.push(ae), C(G, Ue);
   });
+  for (const S of g) K(i, S, t);
 }
-async function nc(n, e) {
+async function xa(n, e) {
   if (e.segmentation !== "sentence") return n;
-  const t = [];
-  let s = 0;
-  for (; s < n.length; ) {
-    let i = s;
-    for (; i + 1 < n.length && Ql(n[i], n[i + 1], e); ) i++;
-    if (i === s) {
-      await Is(n[s], e, t), s = i + 1;
-      continue;
-    }
-    const a = [], r = /* @__PURE__ */ new Map();
-    for (let u = s; u <= i; u++)
-      if (!Wl(n[u]))
-        a.push(n[u]);
-      else if (a.length === 0)
-        t.push(n[u]);
-      else {
-        const h = a.length - 1;
-        r.set(h, [...r.get(h) ?? [], n[u]]);
-      }
-    if (a.length === 0) {
-      s = i + 1;
-      continue;
-    }
-    const o = await ra(a, e), l = Zl(a, o);
-    let c = 0;
-    for (let u = 0; u < a.length; u++)
-      if (!(u < a.length - 1 && l[u])) {
-        if (c === u)
-          await Is(a[c], e, t), aa(r, c, t);
-        else {
-          const h = /* @__PURE__ */ new Map();
-          for (let d = c; d <= u; d++) r.has(d) && h.set(d - c, r.get(d));
-          await tc(a.slice(c, u + 1), e, t, h);
-        }
-        c = u + 1;
-      }
-    s = i + 1;
+  const { host: t, runs: s } = va(n), i = /* @__PURE__ */ new Map(), a = /* @__PURE__ */ new Map();
+  for (const c of s) {
+    const u = await xa(c.pieces, e), h = ya(c, t);
+    h === void 0 ? Et(i, Sa(c, t), u) : Et(a, h, u);
   }
-  return t;
+  const r = (c, u, h) => new Map([...c].filter(([d]) => d >= u && d <= h).map(([d, f]) => [d - u, f])), o = [];
+  let l = 0;
+  for (; l < t.length; ) {
+    K(i, l, o);
+    let c = l;
+    for (; c + 1 < t.length && bc(t[c], t[c + 1], e); ) c++;
+    const u = t.slice(l, c + 1), h = u.length > 1 ? await Pa(u, e) : [];
+    let d = 0;
+    for (let f = 0; f < u.length; f++)
+      if (!(f < u.length - 1 && h[f])) {
+        if (K(i, l + d, o), d === f)
+          await wc(u[d], e, o), K(a, l + d, o);
+        else {
+          const p = [l + d, l + f];
+          await Ic(u.slice(d, f + 1), e, o, r(a, ...p), r(i, ...p));
+          for (let m = l + d; m <= l + f; m++)
+            a.delete(m), i.delete(m);
+        }
+        d = f + 1;
+      }
+    l = c + 1;
+  }
+  return K(i, t.length, o), o;
 }
-function sc(n, e) {
+function Pc(n, e) {
   return Object.keys(e.substitutions).length === 0 ? n : n.map((t) => {
     if (t.ssml) {
-      const { ssml: o, replacements: l } = fo(t.ssml, e.substitutions);
+      const { ssml: o, replacements: l } = Oo(t.ssml, e.substitutions);
       if (o === t.ssml) return t;
-      const c = pt(t);
+      const c = St(t);
       return c && (c.replacements = l), { ...t, ssml: o };
     }
     const s = t.plain;
     if (!s) return t;
-    const { text: i, replacements: a } = uo(s, e.substitutions);
+    const { text: i, replacements: a } = xo(s, e.substitutions);
     if (i === s) return t;
-    const r = pt(t);
+    const r = St(t);
     return r && (r.replacements = a), { ...t, plain: i };
   });
 }
-async function ic(n, e) {
+async function Ac(n, e) {
   const t = n.map(() => !1), s = (i) => {
     const a = n[i - 1], r = n[i];
-    return !r.blockStart && !Nt(a.language, r.language) && !!G(a, e).trim() && !!G(r, e).trim();
+    return !r.blockStart && !Je(a.language, r.language) && !!U(a, e).trim() && !!U(r, e).trim();
   };
   for (let i = 0; i < n.length; ) {
     let a = i + 1;
     for (; a < n.length && s(a); ) a++;
-    a - i > 1 && (await ra(n.slice(i, a), e)).forEach((o, l) => t[i + l + 1] = o), i = a;
+    a - i > 1 && (await Pa(n.slice(i, a), e)).forEach((o, l) => t[i + l + 1] = o), i = a;
   }
   return t;
 }
-async function wc(n, e = {}) {
-  return (await la(n, e)).utterances;
+async function qc(n, e = {}) {
+  return (await Va(n, e)).utterances;
 }
-async function la(n, e = {}) {
-  const t = [], s = await hl(n, e);
-  oe(n, t, s, !1);
-  const i = s.segmentation === "sentence" ? t : await Dl(t, s), a = await nc(i, s), r = await ic(a, s);
+async function Va(n, e = {}) {
+  const t = [], s = await Il(n, e);
+  ce(n, t, s, !1);
+  const i = s.segmentation === "sentence" ? t : await bn(t, s), a = await xa(i, s), r = await Ac(a, s);
   return {
-    utterances: sc(Vl(a, s), s),
+    utterances: Pc(Zl(a, s), s),
     sources: a.map((o) => o.source),
     blockStarts: a.map((o) => !!o.blockStart),
     continuations: r
   };
 }
-const Le = (n, e) => Object.entries(n).find(([t]) => A(t) === e)?.[1];
-function Ps(n) {
-  const e = new Set(n.map(Ne)), t = new Set(n.map((s) => Ht(s.source)));
+const je = (n, e) => Object.entries(n).find(([t]) => x(t) === e)?.[1];
+function _s(n) {
+  const e = new Set(n.map(De)), t = new Set(n.map((s) => nn(s.source)));
   return { boundary: e.size === 1 ? [...e][0] : !0, source: t.size === 1 ? [...t][0] : void 0 };
 }
-class ac {
+class xc {
   constructor(e, t, s) {
     this.engine = e, this.preference = t, this.mainLanguages = s;
   }
@@ -6093,15 +6285,15 @@ class ac {
     const s = this.availablePreference();
     if (typeof s == "string") return s;
     if (!e) return;
-    const i = s ?? {}, a = A(e), r = Z(e), o = Le(i, a);
+    const i = s ?? {}, a = x(e), r = Y(e), o = je(i, a);
     if (o) return o;
     const l = this.regionalOf(e);
     if (l) return this.voiceFor(l, t);
     if (a !== r) {
-      const c = Le(i, r), u = c && this.voices.find((h) => O(h) === c);
-      if (u && A(u.language) === a) return c;
+      const c = je(i, r), u = c && this.voices.find((h) => L(h) === c);
+      if (u && x(u.language) === a) return c;
     }
-    return Le(t, a) ?? Le(i, r) ?? Le(t, r);
+    return je(t, a) ?? je(i, r) ?? je(t, r);
   }
   // The picks content in their tag is read with, e.g. not an en-US pick when an en-US voice is preferred for en.
   pickedRecord() {
@@ -6113,7 +6305,7 @@ class ac {
     const e = {};
     for (const t of /* @__PURE__ */ new Set([...this.mainLanguages(), ...this.contentLanguages])) {
       const s = this.pickedVoice(t);
-      s && (e[this.pickedVoiceKey(t, s)] ??= O(s));
+      s && (e[this.pickedVoiceKey(t, s)] ??= L(s));
     }
     return e;
   }
@@ -6137,36 +6329,36 @@ class ac {
   }
   // Lists the engine's voices for the main and content languages, and picks one for each, the main language first.
   async pick() {
-    const e = this.mainLanguages(), t = [...new Set([...e, ...this.contentLanguages].map((a) => A(a)).filter(Boolean))];
+    const e = this.mainLanguages(), t = [...new Set([...e, ...this.contentLanguages].map((a) => x(a)).filter(Boolean))];
     let s = this.engine.getAvailableVoices(t, this.preferredVoiceIds());
     this.listing = s;
     let i = await s;
     for (; s !== this.listing; )
       s = this.listing, i = await s;
-    (i.length !== this.voices.length || i.some((a) => !this.voiceIds.has(O(a)))) && (this.voices = i, this.voiceIds = new Set(i.map((a) => O(a))), this.picked.clear(), this.picking.clear()), e[0] && await this.pickVoice(e[0]), await Promise.all(t.filter((a) => !this.regionalOf(a)).map((a) => this.pickVoice(a)));
+    (i.length !== this.voices.length || i.some((a) => !this.voiceIds.has(L(a)))) && (this.voices = i, this.voiceIds = new Set(i.map((a) => L(a))), this.picked.clear(), this.picking.clear()), e[0] && await this.pickVoice(e[0]), await Promise.all(t.filter((a) => !this.regionalOf(a)).map((a) => this.pickVoice(a)));
   }
   // The content's region a bare language that isn't a main one is read as, e.g. `en-GB` for `en`; it gets no pick of its own.
   regionalOf(e) {
-    const t = A(e), s = Z(e), i = this.mainLanguages();
-    if (!(t !== s || i.some((a) => A(a) === t)))
-      return [...i, ...this.contentLanguages].find((a) => Z(a) === s && A(a) !== s);
+    const t = x(e), s = Y(e), i = this.mainLanguages();
+    if (!(t !== s || i.some((a) => x(a) === t)))
+      return [...i, ...this.contentLanguages].find((a) => Y(a) === s && x(a) !== s);
   }
   // The main language's voice prefers boundary events, from any source; the others match its boundary support and kind of source.
   // Without a main language, all match what the preference's voices share.
   voiceMatch(e) {
     const [t] = this.mainLanguages();
-    if (!t) return Ps(this.preferredVoices());
-    if (A(e) === A(t)) return { boundary: !0 };
-    const s = this.picked.get(this.pickKey(t, { boundary: !0 })), i = this.voiceFor(t, s ? { [this.pickedVoiceKey(t, s)]: O(s) } : {});
-    return Ps(this.voices.filter((a) => O(a) === i));
+    if (!t) return _s(this.preferredVoices());
+    if (x(e) === x(t)) return { boundary: !0 };
+    const s = this.picked.get(this.pickKey(t, { boundary: !0 })), i = this.voiceFor(t, s ? { [this.pickedVoiceKey(t, s)]: L(s) } : {});
+    return _s(this.voices.filter((a) => L(a) === i));
   }
   // The preference's voices the engine lists.
   preferredVoices() {
     const e = this.availablePreference();
-    return (typeof e == "string" ? [e] : Object.values(e ?? {})).flatMap((s) => this.voices.filter((i) => O(i) === s));
+    return (typeof e == "string" ? [e] : Object.values(e ?? {})).flatMap((s) => this.voices.filter((i) => L(i) === s));
   }
   pickKey(e, t) {
-    return `${A(e)}:${t.boundary}:${t.source ?? ""}`;
+    return `${x(e)}:${t.boundary}:${t.source ?? ""}`;
   }
   // `undefined` until picked
   pickedVoice(e) {
@@ -6178,7 +6370,7 @@ class ac {
     let i = this.picking.get(s);
     if (!i) {
       const a = this.voices;
-      i = Ns(e, a, t.boundary, t.source).then((r) => {
+      i = Zs(e, a, t.boundary, t.source).then((r) => {
         this.voices === a && this.picked.set(s, r);
       }).finally(() => this.picking.delete(s)), this.picking.set(s, i);
     }
@@ -6191,23 +6383,23 @@ class ac {
   }
   listedVoiceId(e) {
     if (this.voices.length === 0) return e;
-    const t = xt(this.voices, e);
-    return t && O(t);
+    const t = Ot(this.voices, e);
+    return t && L(t);
   }
   // A pick is for the language's region only when the voice is of it, else for its base language.
   pickedVoiceKey(e, t) {
-    const [s, i] = P(e);
-    return i && P(t.language)[1] === i ? e : Z(s) === Z(e) ? s : e;
+    const [s, i] = O(e);
+    return i && O(t.language)[1] === i ? e : Y(s) === Y(e) ? s : e;
   }
 }
-class kc {
+class Hc {
   engine;
   languages;
   // null until loaded, so the engine's "ready" for the previous content is told apart from empty content.
   contentQueue = null;
   // `contentQueue` as loaded, before `voice` stamped it — re-stamped when that changes.
   loadedQueue = [];
-  events = new Ge();
+  events = new Qe();
   // Navigator owns the state, not the engine
   navigatorState = "idle";
   // Scheduled by the "end" handler's pauseDuration delay — cleared on
@@ -6254,7 +6446,7 @@ class kc {
   // "waiting" was told and nothing has ended it yet.
   waiting = !1;
   constructor(e, t = {}) {
-    this.engine = e, this._defaults = new Xn(t.defaults), this._preferences = new Ce(t.preferences), this._settings = new jt(this._preferences, this._defaults), this.contextualizationOverrides = t.contextualizationOverrides, this.segmentationOverrides = t.segmentationOverrides, this.substitutions = t.substitutions, this.languages = t.languages ?? [], this.voiceSelection = new ac(e, () => this._settings.voice, () => this.spokenLanguages()), this.setupEngineListeners(), this.applyEngineParameters(), this.notifiedVoice = this.spokenVoice(), this.initializeEngine();
+    this.engine = e, this._defaults = new gs(t.defaults), this._preferences = new Ve(t.preferences), this._settings = new Kt(this._preferences, this._defaults), this.contextualizationOverrides = t.contextualizationOverrides, this.segmentationOverrides = t.segmentationOverrides, this.substitutions = t.substitutions, this.languages = t.languages ?? [], this.voiceSelection = new xc(e, () => this._settings.voice, () => this.spokenLanguages()), this.setupEngineListeners(), this.applyEngineParameters(), this.notifiedVoice = this.spokenVoice(), this.initializeEngine();
   }
   // Unlike pauseDuration/autoPause (read live off settings), the engine owns rate/pitch/volume and must be pushed.
   applyEngineParameters() {
@@ -6269,7 +6461,7 @@ class kc {
   }
   // The languages voices are picked for ahead: the configured ones, as `languageOverrides` speaks them, else the content's.
   spokenLanguages() {
-    return (this.languages.length > 0 ? this.languages : this.contentLanguage ? [this.contentLanguage] : []).map((t) => Pn(t, this._settings.languageOverrides) ?? t);
+    return (this.languages.length > 0 ? this.languages : this.contentLanguage ? [this.contentLanguage] : []).map((t) => Bn(t, this._settings.languageOverrides) ?? t);
   }
   // Picks again, re-stamping loaded content whose voice that changes, and tells when the spoken voices change.
   async refreshVoices() {
@@ -6334,7 +6526,7 @@ class kc {
         this.setNavigatorState("ready"), this.emitEvent({ type: "ready" });
       }
     }), this.engine.on("boundary", (e) => {
-      const { charIndex: t, charLength: s } = e.detail ?? {}, i = this.loadedQueue[this.getCurrentUtteranceIndex()], a = i && typeof t == "number" && typeof s == "number" ? Vo(i, t, s) : void 0;
+      const { charIndex: t, charLength: s } = e.detail ?? {}, i = this.loadedQueue[this.getCurrentUtteranceIndex()], a = i && typeof t == "number" && typeof s == "number" ? Ko(i, t, s) : void 0;
       this.emitEvent(a ? { ...e, detail: { ...e.detail, ...a } } : e);
     }), this.engine.on("mark", (e) => {
       this.emitEvent(e);
@@ -6378,7 +6570,7 @@ class kc {
     if (!(this.voiceSelection.voices.length === 0 || this.voiceSelection.unpicked().length > 0))
       for (const t of e) {
         if (t.voice || !t.language) continue;
-        const s = A(t.language);
+        const s = x(t.language);
         this.reportedLanguageFallbacks.has(s) || (this.reportedLanguageFallbacks.add(s), this.emitEvent({ type: "languagefallback", detail: { language: t.language, reason: "no-matching-voice" } }));
       }
   }
@@ -6396,14 +6588,14 @@ class kc {
   // Re-runs extraction from `this.source`, resuming near the old position if playback was underway.
   async reextract() {
     if (!this.source) return;
-    const { index: e, state: t } = this.resumeTarget(), s = this.contentSources, { utterances: i, sources: a, blockStarts: r, continuations: o } = await la(this.source, {
+    const { index: e, state: t } = this.resumeTarget(), s = this.contentSources, { utterances: i, sources: a, blockStarts: r, continuations: o } = await Va(this.source, {
       format: this._settings.format,
       interruptions: this._settings.interruptions,
       skip: this._settings.skip,
       contextualize: this._settings.contextualize,
       contextualization: {
         contextualizations: this.contextualizationOverrides?.contextualizations,
-        shapes: Zr(this._settings.verbosity, this.contextualizationOverrides?.shapes),
+        shapes: mo(this._settings.verbosity, this.contextualizationOverrides?.shapes),
         params: this.contextualizationOverrides?.params
       },
       language: this._settings.language,
@@ -6487,7 +6679,7 @@ class kc {
   }
   skipToPosition(e, t = !1) {
     const s = this.getCurrentUtteranceIndex();
-    return te(e, this.contentQueue?.length ?? 0) ? (e === s || (this.clearPendingAdvance(), this.navigatorState === "paused" && !t ? (this.pendingAutoPauseIndex !== null && (this.pendingAutoPauseIndex = e), this.engine.setCurrentUtteranceIndex(e, (i) => {
+    return ne(e, this.contentQueue?.length ?? 0) ? (e === s || (this.clearPendingAdvance(), this.navigatorState === "paused" && !t ? (this.pendingAutoPauseIndex !== null && (this.pendingAutoPauseIndex = e), this.engine.setCurrentUtteranceIndex(e, (i) => {
       if (i) {
         const a = this.getCurrentContent();
         a && this.emitUtteranceBoundary(a), this.emitEvent({
@@ -6533,7 +6725,7 @@ class kc {
   // LocatorOptions there — and the same "resolve, then skip if there's nothing
   // to show" shape, since there's no raw engine event to fall back to unenriched.
   emitUtteranceBoundary(e) {
-    const t = this._settings.segmentation, s = Oo(e, t);
+    const t = this._settings.segmentation, s = Wo(e, t);
     if (!s.length) return;
     const i = t === "sentence" ? "sentence" : "structure";
     this.emitEvent({
@@ -6550,25 +6742,25 @@ class kc {
   }
   // `picks` are the voice defaults; the preference's voices the engine doesn't have give way to them.
   settingsWith(e) {
-    return new jt(
-      this._preferences.merging(new Ce({ voice: this.voiceSelection.availablePreference() })),
-      new Xn({ ...this._defaults, voice: e })
+    return new Kt(
+      this._preferences.merging(new Ve({ voice: this.voiceSelection.availablePreference() })),
+      new gs({ ...this._defaults, voice: e })
     );
   }
   // Rebuilt, staged edits kept, once the spoken voices change, e.g. when they're picked after being read.
   get preferencesEditor() {
     const e = this.spokenVoice();
-    return (this._preferencesEditor === null || !this.sameSettingValue(e, this.preferencesEditorVoice)) && (this._preferencesEditor = new ts(this._preferencesEditor?.preferences ?? this._preferences, this.settings), this.preferencesEditorVoice = e), this._preferencesEditor;
+    return (this._preferencesEditor === null || !this.sameSettingValue(e, this.preferencesEditorVoice)) && (this._preferencesEditor = new ms(this._preferencesEditor?.preferences ?? this._preferences, this.settings), this.preferencesEditorVoice = e), this._preferencesEditor;
   }
   async submitPreferences(e) {
-    !this.source && (this.contentQueue?.length ?? 0) > 0 && Yn.some((t) => e[t] !== void 0) && console.warn(
+    !this.source && (this.contentQueue?.length ?? 0) > 0 && fs.some((t) => e[t] !== void 0) && console.warn(
       "submitPreferences(): extraction-affecting preferences (format, interruptions, verbosity, skip, contextualize, language, languageOverrides, segmentation, reconstruct) have no effect on content loaded via loadContent() — use loadGndContent() to re-extract on submission."
     ), this._preferences = this._preferences.merging(e), await this.applyPreferences();
   }
   async applyPreferences() {
     const e = this._settings;
-    if (this._settings = new jt(this._preferences, this._defaults), this.applyEngineParameters(), (!this.sameSettingValue(e.voice, this._settings.voice) || !this.sameSettingValue(e.languageOverrides, this._settings.languageOverrides)) && await this.voiceSelection.pick().catch(() => {
-    }), this._preferencesEditor !== null && (this._preferencesEditor = new ts(this._preferences, this.settings)), Yn.some((t) => !this.sameSettingValue(this.extractionValue(e, t), this.extractionValue(this._settings, t))))
+    if (this._settings = new Kt(this._preferences, this._defaults), this.applyEngineParameters(), (!this.sameSettingValue(e.voice, this._settings.voice) || !this.sameSettingValue(e.languageOverrides, this._settings.languageOverrides)) && await this.voiceSelection.pick().catch(() => {
+    }), this._preferencesEditor !== null && (this._preferencesEditor = new ms(this._preferences, this.settings)), fs.some((t) => !this.sameSettingValue(this.extractionValue(e, t), this.extractionValue(this._settings, t))))
       await this.reextract();
     else if (this.loadedQueue.length > 0 && !this.sameSettingValue(e.voice, this._settings.voice)) {
       const { index: t, state: s } = this.resumeTarget();
@@ -6595,85 +6787,85 @@ class kc {
   }
 }
 export {
-  Hr as BooleanPreference,
-  Oe as EnumPreference,
-  gc as FallbackEngineProvider,
-  Dr as FallbackSpeechEngine,
-  Ic as Locator,
-  Pc as LocatorLocations,
-  xc as LocatorText,
-  ge as Preference,
-  Ze as RangePreference,
-  qr as ReadiumSpeechDecorationController,
-  kc as ReadiumSpeechNavigator,
-  vc as ReadiumSpeechProviderRegistry,
-  pc as RoutingEngineProvider,
-  _r as RoutingSpeechEngine,
-  Xn as SpeechDefaults,
-  Ce as SpeechPreferences,
-  ts as SpeechPreferencesEditor,
-  ni as SpeechServerAudioDecodeError,
-  Nr as SpeechServerEngine,
-  fc as SpeechServerEngineProvider,
-  ze as SpeechServerError,
-  si as SpeechServerNetworkError,
-  ti as SpeechServerStallError,
-  jt as SpeechSettings,
-  es as StringArrayPreference,
-  Jn as WebSpeechEngine,
-  dc as WebSpeechEngineProvider,
-  I as WebSpeechVoiceManager,
-  kn as autoPauseScopes,
-  Yo as blockLevelRoles,
-  To as builtInSubstitutions,
-  Do as builtInSuppressions,
-  ke as chineseVariantMap,
-  Vs as compareAlphabetically,
-  As as compareByPreferredRegion,
-  Jr as contextualizationShapesAtVerbosity,
-  Qr as contextualizedAtVerbosity,
-  Ee as createJsonOrderMap,
-  Gr as createLocator,
-  wi as defaultContextualizations,
-  P as extractLangRegionFromBCP47,
-  wc as extractUtterances,
-  wn as extractionFormats,
-  Yn as extractionPreferenceKeys,
-  Ts as filterByBoundarySupport,
-  Ba as filterByLanguages,
-  La as filterBySource,
-  Qt as filterOutNoveltyVoices,
-  Jt as filterOutVeryLowQualityVoices,
-  Gt as getLanguageDisplayName,
-  st as getQualityValue,
-  O as getVoiceId,
-  Rt as groupVoicesByLanguage,
-  Xo as interruptionRoles,
-  oi as interruptionValues,
-  Kt as isNoveltyVoice,
-  Mr as isRecoverableFailure,
-  Wt as isVeryLowQualityVoice,
-  bn as languageModes,
-  ht as pauseDurationRangeConfig,
-  Ls as pickBestVoiceByRegion,
-  Ms as pickDefaultVoice,
-  Ns as pickLanguageVoice,
-  ft as pitchRangeConfig,
-  dt as rateRangeConfig,
-  Vo as resolveBoundaryLocate,
-  Oo as resolveUtteranceLocate,
-  Sc as resolveUtteranceSourceText,
-  En as segmentationModes,
-  mc as setupDecorations,
-  yc as shapeableRoles,
-  bc as skippableRoles,
-  Wr as skippedAtVerbosity,
-  qt as sortAlphabetically,
-  Oa as sortByPreferredRegion,
-  de as sortByQuality,
-  Os as sortVoicesByRegions,
-  Ca as valueForLanguage,
-  Sn as verbosityPresets,
-  Ht as voiceSourceKind,
-  gt as volumeRangeConfig
+  uo as BooleanPreference,
+  ze as EnumPreference,
+  jc as FallbackEngineProvider,
+  io as FallbackSpeechEngine,
+  Jc as Locator,
+  Zc as LocatorLocations,
+  Yc as LocatorText,
+  me as Preference,
+  st as RangePreference,
+  co as ReadiumSpeechDecorationController,
+  Hc as ReadiumSpeechNavigator,
+  Fc as ReadiumSpeechProviderRegistry,
+  Bc as RoutingEngineProvider,
+  ro as RoutingSpeechEngine,
+  gs as SpeechDefaults,
+  Ve as SpeechPreferences,
+  ms as SpeechPreferencesEditor,
+  yi as SpeechServerAudioDecodeError,
+  Xr as SpeechServerEngine,
+  zc as SpeechServerEngineProvider,
+  _e as SpeechServerError,
+  Si as SpeechServerNetworkError,
+  vi as SpeechServerStallError,
+  Kt as SpeechSettings,
+  ps as StringArrayPreference,
+  hs as WebSpeechEngine,
+  Mc as WebSpeechEngineProvider,
+  P as WebSpeechVoiceManager,
+  Tn as autoPauseScopes,
+  ml as blockLevelRoles,
+  Jo as builtInSubstitutions,
+  sl as builtInSuppressions,
+  Ae as chineseVariantMap,
+  Hs as compareAlphabetically,
+  qs as compareByPreferredRegion,
+  po as contextualizationShapesAtVerbosity,
+  go as contextualizedAtVerbosity,
+  xe as createJsonOrderMap,
+  lo as createLocator,
+  zn as defaultContextualizations,
+  O as extractLangRegionFromBCP47,
+  qc as extractUtterances,
+  On as extractionFormats,
+  fs as extractionPreferenceKeys,
+  Qs as filterByBoundarySupport,
+  sr as filterByLanguages,
+  Ja as filterBySource,
+  rn as filterOutNoveltyVoices,
+  on as filterOutVeryLowQualityVoices,
+  en as getLanguageDisplayName,
+  ot as getQualityValue,
+  L as getVoiceId,
+  At as groupVoicesByLanguage,
+  vl as interruptionRoles,
+  Ei as interruptionValues,
+  sn as isNoveltyVoice,
+  eo as isRecoverableFailure,
+  an as isVeryLowQualityVoice,
+  Vn as languageModes,
+  pt as pauseDurationRangeConfig,
+  Ws as pickBestVoiceByRegion,
+  Ys as pickDefaultVoice,
+  Zs as pickLanguageVoice,
+  vt as pitchRangeConfig,
+  mt as rateRangeConfig,
+  Ko as resolveBoundaryLocate,
+  Wo as resolveUtteranceLocate,
+  $c as resolveUtteranceSourceText,
+  Ln as segmentationModes,
+  Dc as setupDecorations,
+  _c as shapeableRoles,
+  Gc as skippableRoles,
+  fo as skippedAtVerbosity,
+  tn as sortAlphabetically,
+  Qa as sortByPreferredRegion,
+  ge as sortByQuality,
+  Ks as sortVoicesByRegions,
+  _a as valueForLanguage,
+  xn as verbosityPresets,
+  nn as voiceSourceKind,
+  yt as volumeRangeConfig
 };

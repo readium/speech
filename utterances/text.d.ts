@@ -6,6 +6,7 @@ export interface ResolvedNodeText {
     ssml?: string;
     language?: string;
 }
+export declare function placeholderIdOf(element: SsmlElement): string | undefined;
 /**
  * Resolves a `GuidedNavigationObject.text` value (a `GuidedNavigationText`
  * carrying separate plain/SSML variants) into the shape an utterance needs.
@@ -81,8 +82,6 @@ export declare function removeEmptiedPairs(ssml: string, isDropped: (id: string)
     ssml: string;
     spaced: Set<string>;
 };
-export declare function enclosedPlaceholders(ssml: string, language: string | undefined): Set<string>;
-export declare function keepsSpaceBefore(text: string, language: string | undefined): boolean;
 /**
  * Splits a raw (pre-`stripPlaceholders`) SSML string on its embedded
  * `<readium:TAG id="...">` placeholders and `<sub alias>` abbreviations, for `interruptions`: each

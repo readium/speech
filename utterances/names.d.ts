@@ -1,0 +1,15 @@
+import { GuidedNavigationObject } from '@readium/shared';
+import { LocatorOptions } from '../decorator/createLocator.js';
+import { Piece } from './piece.js';
+import { WalkContext } from './walkContext.js';
+export declare function embeddedChildren(node: GuidedNavigationObject): GuidedNavigationObject[];
+export declare function contentChildren(node: GuidedNavigationObject): GuidedNavigationObject[];
+export declare function namedFromContent(node: GuidedNavigationObject): boolean;
+export declare function nameReplacesText(node: GuidedNavigationObject): boolean;
+export declare function nameLocate(node: GuidedNavigationObject, ctx: WalkContext): LocatorOptions | undefined;
+export declare function labelLanguageOf(label: string, node: GuidedNavigationObject, ctx: WalkContext): string | undefined;
+export declare function namePieces(node: GuidedNavigationObject, ctx: WalkContext): Piece[];
+export declare function contentPrints(text: string, node: GuidedNavigationObject, ctx: WalkContext): boolean;
+export declare function childPrintingName(name: string, node: GuidedNavigationObject, ctx: WalkContext): GuidedNavigationObject | undefined;
+export declare function captionReadsName(name: string, node: GuidedNavigationObject, ctx: WalkContext): boolean;
+export declare function childSaidByAnnouncement(node: GuidedNavigationObject, ctx: WalkContext, foldsName: (node: GuidedNavigationObject) => boolean): GuidedNavigationObject | undefined;

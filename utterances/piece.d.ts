@@ -7,8 +7,12 @@ import { SourceTrace } from './walkContext.js';
 export type PieceSpacing = "touching" | "spaced" | undefined;
 export interface Placement {
     node: GuidedNavigationObject;
-    kind?: "inline" | "after" | "alias";
+    kind?: "alias";
     abbreviation?: string;
+}
+export interface InterruptionTag {
+    kind: "inline" | "after";
+    node: GuidedNavigationObject;
 }
 export interface PieceTags {
     open: SsmlElement[];
@@ -25,6 +29,7 @@ export interface Piece {
     synthetic?: boolean;
     blockStart?: boolean;
     placement?: Placement;
+    interruptions?: InterruptionTag[];
     spacing?: PieceSpacing;
     tags?: PieceTags;
     enclosingLanguage?: string;

@@ -32,7 +32,8 @@ export declare function setAliasSpan(piece: Piece, node: GuidedNavigationObject,
     start: number;
     end: number;
 }, alias: LocatorOptions): void;
-export declare function setQuotedSpan(utterance: Piece, node: GuidedNavigationObject, ownText: string, at: number): void;
+export declare function setQuotedSpan(utterance: Piece, node: GuidedNavigationObject, ownText: string, at: number, ctx: WalkContext): void;
+export declare function spokenOwnTextOf(node: GuidedNavigationObject): string;
 type Range = {
     start: number;
     end: number;
@@ -60,5 +61,7 @@ export declare function ownRange(spans: (SourceSpan | undefined)[]): {
     end: number;
 } | undefined;
 export declare function placeInOwnText(pieces: Piece[], node: GuidedNavigationObject, ctx: WalkContext): void;
+export declare function ownTextLocate(spans: SourceSpan[], ctx: WalkContext): LocatorOptions | undefined;
+export declare function locateInOwnText(node: GuidedNavigationObject, start: number, end: number, ctx: WalkContext): LocatorOptions | undefined;
 export declare function buildOffsets(utterance: Piece, ctx: WalkContext): UtteranceOffset[];
 export {};

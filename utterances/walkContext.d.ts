@@ -29,7 +29,6 @@ export interface WalkContext {
 }
 export type SourceTrace = (GuidedNavigationObject | [GuidedNavigationObject, GuidedNavigationObject] | undefined)[];
 export declare const interruptionRoleSet: ReadonlySet<GndRole>;
-export declare const descriptionFoldingRoleSet: ReadonlySet<GndRole>;
 export declare const valueFoldingRoleSet: ReadonlySet<GndRole>;
 export declare const contentlessRoleSet: ReadonlySet<GndRole>;
 export declare const textReferenceRoleSet: ReadonlySet<GndRole>;
