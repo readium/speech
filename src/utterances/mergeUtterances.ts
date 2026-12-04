@@ -7,7 +7,7 @@ import { hasLangTag, splitOnLangTags, type ResolvedNodeText } from "./text.js";
 import { stripSsmlTags, stripSsmlTagsKeepSpacing } from "./plainText.js";
 import type { ExtractionFormat, LanguageMode } from "./types.js";
 import { preciseLocateFor, resolveNodeLocate, spanLocate } from "./locate.js";
-import { joinedSpans, locateInOwnText, ownTextPart, placeInOwnText, setSpans } from "./sourceSpans.js";
+import { joinedSpans, ownTextLocate, placeInOwnText, setSpans } from "./sourceSpans.js";
 import type { WalkContext } from "./walkContext.js";
 import { balancedSsml, joinPieceSsml, joinPieceTexts, type Piece } from "./piece.js";
 
@@ -71,8 +71,7 @@ export function mergeUtterances(pieces: Piece[], ctx: WalkContext): Piece | unde
   if (language) merged.language = language;
   if (pieces.some((piece) => piece.synthetic)) merged.synthetic = true;
   setSpans(merged, joinedSpans(used, ranges, ctx));
-  const part = ownTextPart(merged.spans ?? []);
-  const locate = (part && locateInOwnText(part.node, part.start, part.end, ctx)) ?? buildMergeLocate(used, ctx);
+  const locate = ownTextLocate(merged.spans ?? [], ctx) ?? buildMergeLocate(used, ctx);
   if (locate) merged.locate = locate;
   const leading = substitutedLocateAt(used[0], "leading", ctx);
   const trailing = substitutedLocateAt(used[used.length - 1], "trailing", ctx);

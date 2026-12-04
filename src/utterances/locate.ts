@@ -5,7 +5,7 @@ import type { ReadiumSpeechUtterance } from "../utterance.js";
 import type { WalkContext } from "./walkContext.js";
 import { toUtterance, type Piece } from "./piece.js";
 import { plainOf } from "./mergeUtterances.js";
-import { buildOffsets, locateInOwnText, ownTextPart, spansOf } from "./sourceSpans.js";
+import { buildOffsets, ownTextLocate, spansOf } from "./sourceSpans.js";
 
 // Anchors just `quoteText` within the node via a text-quote, since a
 // character-offset domRange would need its internal text-node layout.
@@ -78,7 +78,6 @@ export function attachLocate(pieces: Piece[], ctx: WalkContext): ReadiumSpeechUt
     if (u.synthetic) return { ...result, locate: resolved.ref };
     if (offsets.length === 1) return { ...result, locate: offsets[0].locate };
     if (offsets.length === 0) return { ...result, locate: preciseLocateFor(resolved, text) };
-    const part = ownTextPart(spansOf(u, ctx));
-    return { ...result, locate: (part && locateInOwnText(part.node, part.start, part.end, ctx)) ?? subLocateFor(resolved.ref, text) };
+    return { ...result, locate: ownTextLocate(spansOf(u, ctx), ctx) ?? subLocateFor(resolved.ref, text) };
   });
 }

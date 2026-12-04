@@ -23,6 +23,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Fixed
 
+- An utterance starting with an inline element, e.g. `<p><a href="#ref">here</a> is the answer.</p>`, is located on its paragraph, `{ cssSelector: "p" }`, instead of on that element's text alone, `highlight: "here"`.
 - A contextualization entry without the variant a node picks, e.g. a custom `{ inline: { labelled: "Note: {{ name }}" } }` for an unnamed node, says nothing, instead of reading i18next's "returned an object instead of string" message.
 - With `autoPause: "block"`, a footnote whose announcement is read apart from its text, e.g. a footnote holding a page break, pauses before "Start of the footnote.", not between it and the footnote's text.
 - A custom contextualization entry without `{{ name }}` for an `audio`, `cover`, `figure`, `image`, `math`, `panel`, `table` or `video` no longer drops the node's name: `<img alt="A cat face">` with `contextualizations: { image: { inline: "Picture." } }` reads "Picture." then "A cat face", and a caption printing the name is read as content.

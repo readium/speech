@@ -3,6 +3,8 @@ import test from "ava";
 import { parseMarkup } from "@readium/guided-navigation";
 import { GuidedNavigationObject } from "@readium/shared";
 import { extractUtterances } from "../../src/utterances/extractUtterances.js";
+import { resolveBoundaryLocate } from "../../src/utterances/boundaryLocate.js";
+import { resolveUtteranceSourceText } from "../../src/utterances/utteranceLocate.js";
 
 function parse(html: string): GuidedNavigationObject[] {
   const doc = new DOMParser().parseFromString(html, "text/html");
@@ -94,4 +96,40 @@ test("a heading holding a noteref is read as written, its aria-label left out", 
     const utterances = await extractUtterances(nodes, { format: "plain", contextualize: ["heading1"] });
     t.deepEqual(utterances.map((u) => u.plain), ["Heading level 1.", "Chapter 1", "The note."]);
   }
+});
+
+test("a paragraph starting with a link is located on the paragraph, whether or not the link is labelled", async (t) => {
+  for (const link of [`<a href="#ref">here</a>`, `<a href="#ref" aria-label="This link">here</a>`]) {
+    const gnd = parseMarkup(`<p>${link} is the answer.</p>`, undefined, { textrefs: true });
+    const [utterance] = await extractUtterances(gnd, { format: "plain" });
+    t.deepEqual(utterance.locate, { cssSelector: "p" }, link);
+  }
+});
+
+test("an icon link's label is read with the words around it and leaves the page text as printed", async (t) => {
+  const gnd = parse(`<body><p>Go to <a href="/" aria-label="Home"><img src="home.png" alt=""></a> now. Then stop.</p></body>`);
+  const [utterance] = await extractUtterances(gnd, { format: "plain", segmentation: { mode: "sentence" } });
+  t.is(utterance.plain, "Go to Home now.");
+  t.is(resolveUtteranceSourceText(utterance), "Go to now.");
+  t.deepEqual(utterance.locate?.text, { highlight: "Go to now.", after: " Then stop." });
+});
+
+test("an icon link's label is read in a table cell's value as in running text, and highlights the link", async (t) => {
+  const gnd = parseMarkup(`<table><tr><th>Site</th></tr><tr><td>See <a href="/" aria-label="Home"><img src="home.png" alt=""></a> here</td></tr></table>`, undefined, {
+    textrefs: true,
+  });
+  const utterances = await extractUtterances(gnd, { format: "plain" });
+  const cell = utterances.find((u) => u.plain?.startsWith("Site:"))!;
+  t.is(cell.plain, "Site: See Home here");
+  t.deepEqual(resolveBoundaryLocate(cell, cell.plain!.indexOf("Home"), "Home".length)?.locate, { cssSelector: "a" });
+});
+
+test("a sentence cut by an inline note after a leading icon link is located on its own words", async (t) => {
+  const gnd = parse(
+    `<body><p><a href="/" aria-label="Home"><img src="home.png" alt=""></a> Start text<a href="#n1" role="doc-noteref">1</a> more text.</p>` +
+      `<aside id="n1" role="doc-footnote"><p>The note.</p></aside></body>`,
+  );
+  const utterances = await extractUtterances(gnd, { format: "plain", interruptions: { noteref: "inline" } });
+  t.is(utterances[0].plain, "Home Start text");
+  t.is(utterances[0].locate?.text?.highlight, "Start text");
 });
