@@ -592,10 +592,11 @@ test("punctuation after an inline note is read with the text before the note whe
   t.deepEqual(utterances.map((u) => u.plain), ["Built in 1698.", "Note.", "The", "château", "still stands."]);
 });
 
-test("text cut by an inline note is located on the stretch of its element it reads", async (t) => {
+test("text cut by an inline note is located on the stretch of its element it reads, up to the note", async (t) => {
   const html = '<p>Built in 1698<a role="doc-noteref" href="#n">1</a>. Then more.</p><aside id="n" role="doc-footnote">Note.</aside>';
   const [first] = await extractUtterances(parseMarkup(html, undefined, { textrefs: true }), { format: "plain", interruptions: { noteref: "inline" } });
-  t.deepEqual(first.locate?.text, { highlight: "Built in 1698.", after: " Then more." });
+  t.is(first.plain, "Built in 1698.");
+  t.deepEqual(first.locate?.text, { highlight: "Built in 1698" });
 });
 
 test("a dropped note's emptied brackets are left out of the text quotes locating its sentence", async (t) => {

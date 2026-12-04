@@ -224,7 +224,9 @@ export function ownTextAligner(node: GuidedNavigationObject): OwnTextAligner {
       } else if (isDroppable(text[i])) map[i] = DROPPED;
       else return undefined;
     }
-    return end === -1 ? undefined : { map, end };
+    // Only spaces and dropped brackets, e.g. ") (" between two notes, read none of the own text.
+    if (end === -1) return text === "" ? undefined : { map, end: from };
+    return { map, end };
   };
   // The embedded children's text the node holds, each from where the previous one found ends.
   const skipEmbedded = () => {
@@ -345,8 +347,11 @@ function runLocate(span: TextSpan, start: number, end: number, nodeRef: NonNulla
 }
 
 // The node whose own text all of `spans` read, text embedded in it counted where it's embedded, the stretch they read,
-// and whether they leave other words of it unread.
-function ownTextPart(spans: SourceSpan[]): { node: GuidedNavigationObject; start: number; end: number; partial: boolean } | undefined {
+// whether they leave other words of it unread, and the first marker the text leaves out inside the stretch, where the
+// stretch stops being one stretch of the page.
+function ownTextPart(
+  spans: SourceSpan[],
+): { node: GuidedNavigationObject; start: number; end: number; partial: boolean; markerAt?: number } | undefined {
   const node = spans[0] && (spans[0].block?.node ?? spans[0].node);
   if (!node) return undefined;
   let start = Infinity;
@@ -371,15 +376,17 @@ function ownTextPart(spans: SourceSpan[]): { node: GuidedNavigationObject; start
     }
     return false;
   };
-  return { node, start, end, partial: leftUnread(0, start) || leftUnread(end, ownText.length) };
+  const markerAt = markers.find((marker) => marker.start > start && marker.start < end)?.start;
+  return { node, start, end, partial: leftUnread(0, start) || leftUnread(end, ownText.length), markerAt };
 }
 
-// Where `spans` reading one node's own text are: the stretch they read, quoted with the text around it, or, when they
-// read all of it, the node, its text quoted when its textref is an ancestor's.
+// Where `spans` reading one node's own text are: the stretch they read, quoted with the text around it up to any marker
+// inside it, e.g. "Built in 1698" of "Built in 1698." read before a note, or, when they read all of it, the node, its
+// text quoted when its textref is an ancestor's.
 export function ownTextLocate(spans: SourceSpan[], ctx: WalkContext): LocatorOptions | undefined {
   const part = ownTextPart(spans);
   if (!part) return undefined;
-  if (part.partial) return locateInOwnText(part.node, part.start, part.end, ctx);
+  if (part.partial) return locateInOwnText(part.node, part.start, part.markerAt ?? part.end, ctx);
   return preciseLocateFor(resolveNodeLocate(part.node, ctx.ancestorChains), plainTextOf(part.node));
 }
 
