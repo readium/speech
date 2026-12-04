@@ -580,6 +580,12 @@ test("punctuation set against an inline note, or after it across a no-break spac
   }
 });
 
+test("punctuation after an inline note and a page break read after it is read with the text before the note", async (t) => {
+  const html = '<p>Built in 1698<a role="doc-noteref" href="#n">1</a><span role="doc-pagebreak" aria-label="5"></span>. Then more.</p><aside id="n" role="doc-footnote">Note.</aside>';
+  const utterances = await extractUtterances(parseMarkup(html), { format: "plain", interruptions: { noteref: "inline", pagebreak: "after" } });
+  t.deepEqual(utterances.map((u) => u.plain), ["Built in 1698.", "Note.", "Then more.", "Page 5"]);
+});
+
 test("punctuation after an inline note is read with the text before the note when a language change follows, with language: always", async (t) => {
   const html = '<p>Built in 1698<a role="doc-noteref" href="#n">1</a>. The <i lang="fr">château</i> still stands.</p><aside id="n" role="doc-footnote">Note.</aside>';
   const utterances = await extractUtterances(parseMarkup(html), { format: "plain", language: "always", interruptions: { noteref: "inline" } });

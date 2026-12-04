@@ -366,6 +366,8 @@ function emitWithPlaceholders(
           const interruptionSuppress = interruptionCount++ === 0 && (suppress || isBlockRole);
           walkInterruption(child, { kind: interruption, node }, pieces, ctx, interruptionSuppress);
         }
+        // One leaving no words in the text keeps the cut before it.
+        if (interruption !== "inline" && cutBefore && isDropped(segment.placeholderId)) cut = { at: cutBefore.at, textAfter: segment.textAfter! };
       }
       embeddedPieces.push({ embedding, pieces: pieces.slice(embeddedFrom) });
       continue;
