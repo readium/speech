@@ -12,6 +12,14 @@ test("a name is read after its node's announcement, before its content", async (
   t.deepEqual(utterances.map((u) => u.plain), ["Start of the aside.", "Lighthouse facts", "The tallest stands 106 m.", "End of the aside."]);
 });
 
+test("a labelled table row reads its name after its announcement, then its cells", async (t) => {
+  const nodes = parseMarkup('<table><tr><th>Item</th><th>Qty</th></tr><tr aria-label="Totals"><td>10</td><td>20</td></tr></table>');
+  const unannounced = await extractUtterances(nodes, {});
+  t.deepEqual(unannounced.map((u) => u.plain), ["Item", "Qty", "Item: 10", "Qty: 20"]);
+  const announced = await extractUtterances(nodes, { contextualize: ["row"] });
+  t.deepEqual(announced.map((u) => u.plain), ["Row: 1", "Item", "Qty", "Row: 2", "Totals", "Item: 10", "Qty: 20"]);
+});
+
 test("a panel group labelled as an image reads its label after its announcement, which drops the image's", async (t) => {
   const nodes = parseMarkup('<div epub:type="panel-group" role="img" aria-label="The lamp flickers, then goes dark."><p epub:type="balloon">Oh no!</p></div>');
   const utterances = await extractUtterances(nodes, { contextualize: ["panelGroup", "image"] });
