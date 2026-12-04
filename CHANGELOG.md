@@ -13,6 +13,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - An abbreviation's `locate` in an element without a textref of its own, like a link, was quoted in that element's text alone, so of two links reading the same abbreviation in a paragraph, both highlighted the first. It's now quoted with the paragraph's text around it.
 - An utterance's `locate` reading part of a paragraph without a textref of its own, under its section's, like a sentence, quoted the text spoken with no text around it. With an abbreviation's expansion read in it, nothing on the page matched, and of two sentences reading the same text (`Go <a>home</a>. Go <a>home</a>.`), both highlighted the first. It now quotes the page's text the utterance reads, with the text around it.
 - An `offsets` entry for part of an element whose own textref quotes the element's text with a prefix or suffix (`:~:text=sea.-,Call%20me%20Ishmael.,-Bye`), and its words, left that prefix or suffix out of `before`/`after` where they reach the element's start or end.
+- When an element's own textref quotes its text with a text directive without a range (`:~:text=` with no end), its `locate`, and its `offsets` entry when read whole, highlighted the polyfill's lowercased, accent-stripped quote: `10 print "hello"` for `<pre>10 PRINT "HELLO"</pre>`, which a consumer matching quotes may not find. They're now located on the element's selector, or, without one, on the directive, as their `fragment`.
 
 ## [0.26.0] - 2026-12-04
 

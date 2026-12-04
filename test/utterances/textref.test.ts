@@ -71,12 +71,19 @@ test("a link as a block's sole content falls back to the block's own cssSelector
   t.is(utterance.locate?.cssSelector, "p");
 });
 
-test("extractUtterances attaches an exact-match highlight when the text is unique in the document", async (t) => {
+test("a paragraph whose textref has a selector and a text directive is located on its selector, not the directive's lowercased quote", async (t) => {
   const gnd = parseMarkup("<p>A unique sentence.</p>", undefined, { textrefs: { roles: true, textFragment: true } });
   const [utterance] = await extractUtterances(gnd, { format: "plain" });
-  // Case-normalized by the polyfill's exact-match path — see the equivalent
-  // @readium/guided-navigation textref.test.ts case for why.
-  t.is(utterance.locate?.text?.highlight, "a unique sentence.");
+  t.is(gnd[0].textref, "#css(p):~:text=a%20unique%20sentence.");
+  t.deepEqual(utterance.locate, { cssSelector: "p" });
+});
+
+test("a paragraph whose textref is only a text directive is located on the directive", async (t) => {
+  const gnd = [
+    GuidedNavigationObject.deserialize({ role: ["paragraph"], textref: "#:~:text=a%20unique%20sentence.", text: { plain: "A unique sentence." } })!,
+  ];
+  const [utterance] = await extractUtterances(gnd, { format: "plain" });
+  t.is(utterance.locate?.fragment, ":~:text=a%20unique%20sentence.");
 });
 
 test("a language-split fragment gets its own locate/offsets, not the whole node's", async (t) => {
@@ -97,20 +104,15 @@ test("a language-split fragment gets its own locate/offsets, not the whole node'
   t.deepEqual(after.offsets?.[0], { start: 14, end: 20, locate: after.locate });
 });
 
-test("extractUtterances disambiguates recurring text with prefix/suffix context", async (t) => {
-  const gnd = parseMarkup(
-    "<p>Before one context</p><p>Repeated text</p><p>Middle marker</p><p>Repeated text</p><p>After two context</p>",
-    undefined,
-    { textrefs: { roles: true, textFragment: true } },
-  );
+test("two paragraphs reading the same text, with only text directives as textrefs, are each located on their own directive", async (t) => {
+  const gnd = GuidedNavigationObject.deserializeArray([
+    { role: ["paragraph"], textref: "#:~:text=one-,repeated%20text,-Middle", text: { plain: "Repeated text" } },
+    { role: ["paragraph"], textref: "#:~:text=marker-,repeated%20text,-After", text: { plain: "Repeated text" } },
+  ])!;
   const utterances = await extractUtterances(gnd, { format: "plain" });
-  t.is(utterances.length, 5);
-  const [, first, , second] = utterances;
-  t.true(first.locate?.text?.before !== undefined || first.locate?.text?.after !== undefined);
-  t.true(second.locate?.text?.before !== undefined || second.locate?.text?.after !== undefined);
-  t.not(
-    JSON.stringify([first.locate?.text?.before, first.locate?.text?.after]),
-    JSON.stringify([second.locate?.text?.before, second.locate?.text?.after]),
+  t.deepEqual(
+    utterances.map((utterance) => utterance.locate?.fragment),
+    [":~:text=one-,repeated%20text,-Middle", ":~:text=marker-,repeated%20text,-After"],
   );
 });
 

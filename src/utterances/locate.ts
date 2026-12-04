@@ -7,6 +7,7 @@ import { toUtterance, type Piece } from "./piece.js";
 import { plainOf } from "./mergeUtterances.js";
 import { buildOffsets, ownTextLocate, spansOf } from "./sourceSpans.js";
 import { contentChildren } from "./names.js";
+import { plainTextOf } from "./tableStructure.js";
 
 type Quote = { highlight: string; before?: string; after?: string };
 type ResolvedLocate = { own: boolean; ref: DecodedTextref; owner: GuidedNavigationObject };
@@ -25,8 +26,9 @@ export function subLocateFor(ref: DecodedTextref, quote: Quote): LocatorOptions 
 // stretches that aren't the page's.
 export type QuotePlace = { node: GuidedNavigationObject; text: string; at: number; offPage: { start: number; end: number }[] };
 
-// Text fragments match regardless of case and whitespace.
-const sameText = (a: string, b: string) => a.replace(/\s+/g, " ").trim().toLowerCase() === b.replace(/\s+/g, " ").trim().toLowerCase();
+// A text directive's text as the polyfill normalises it: whitespace collapsed, accents stripped, lowercased.
+const normalised = (text: string) => text.normalize("NFKD").replace(/\s+/g, " ").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+const sameText = (a: string, b: string) => normalised(a) === normalised(b);
 
 // `[start, end)` of the place's text, quoted with the text around it up to where it isn't the page's. Where that reaches
 // an edge of the text, the textref's own quote of it gives the context beyond.
@@ -42,6 +44,20 @@ export function quoteLocate(ref: DecodedTextref, place: QuotePlace, start: numbe
   return subLocateFor(ref, { highlight: text.slice(start, end), ...(before && { before }), ...(after && { after }) });
 }
 
+// A node's textref, located without its exact text directive's quote, which the polyfill normalises: by its selector, else
+// by the directive itself, as a `fragment`. The quote, for quoting parts of the node, takes the node's text; the
+// directive's prefix and suffix are the page's, kept only when it quotes just that text: they don't border it otherwise,
+// e.g. past a note. A consumer searches within the selector, so they're of use only without one.
+function pageTextref(node: GuidedNavigationObject): DecodedTextref | undefined {
+  const ref = decodeTextref(node);
+  if (!ref?.text || !node.textref) return ref;
+  const { text: quote, ...rest } = ref;
+  if (rest.cssSelector !== undefined || rest.domRange !== undefined) return rest;
+  const text = plainTextOf(node);
+  const fragment = node.textref.slice(node.textref.indexOf(":~:"));
+  return { ...rest, fragment, text: sameText(quote.highlight ?? "", text) ? { ...quote, highlight: text } : { highlight: text } };
+}
+
 // Decodes each utterance's source node textref (if any) into `locate`, for
 // a consumer to spread straight into createLocator()/decorate() to drive DOM
 // highlighting — see @readium/guided-navigation's textrefFragment.ts. Falls
@@ -52,12 +68,12 @@ export function quoteLocate(ref: DecodedTextref, place: QuotePlace, start: numbe
 // since the result describes that ancestor's whole extent, not just this node. Never a reference's, from its target,
 // which is printed elsewhere.
 export function resolveNodeLocate(node: GuidedNavigationObject, ancestorChains: Map<GuidedNavigationObject, GuidedNavigationObject[]>): ResolvedLocate | undefined {
-  const ref = decodeTextref(node);
+  const ref = pageTextref(node);
   if (ref) return { own: true, ref, owner: node };
   let child = node;
   for (const ancestor of ancestorChains.get(node) ?? []) {
     if (!contentChildren(ancestor).includes(child)) return undefined;
-    const ancestorRef = decodeTextref(ancestor);
+    const ancestorRef = pageTextref(ancestor);
     if (ancestorRef) return { own: false, ref: ancestorRef, owner: ancestor };
     child = ancestor;
   }

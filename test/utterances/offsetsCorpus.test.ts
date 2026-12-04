@@ -1,7 +1,7 @@
 import "../domSetup.js";
 import test from "ava";
 import { parseMarkup } from "@readium/guided-navigation";
-import type { GuidedNavigationObject } from "@readium/shared";
+import { GuidedNavigationObject } from "@readium/shared";
 import { loadFixtureInput, loadManifest } from "../testUtils.js";
 import { extractUtterances } from "../../src/utterances/extractUtterances.js";
 import { resolveBoundaryLocate } from "../../src/utterances/boundaryLocate.js";
@@ -10,6 +10,7 @@ import { stripSsmlTags } from "../../src/utterances/plainText.js";
 import { plainTextOf } from "../../src/utterances/tableStructure.js";
 import type { ExtractUtterancesOptions } from "../../src/utterances/types.js";
 import type { LocatorOptions } from "../../src/decorator/createLocator.js";
+import { decodeTextFragmentDirective, processTextFragmentDirective } from "@readium/helpers";
 
 const optionSets: Record<string, ExtractUtterancesOptions> = {
   structure: {},
@@ -59,7 +60,8 @@ const mediaTypeOf = (input: string) =>
 const collapse = (text: string) => text.replace(/\s+/g, " ").trim();
 
 // The text `locate` highlights in `doc`, anchored as navigator-html-injectables' rangeFromLocator does: its domRange,
-// else its quote within its element (exactly, whitespace aside), else that element. Undefined if it anchors nowhere.
+// else its text directive, else its quote within its element (exactly, whitespace aside), else that element. Undefined if
+// it anchors nowhere.
 function anchoredText(doc: Document, locate: LocatorOptions): string | undefined {
   if (locate.domRange) {
     const point = ({ cssSelector, textNodeIndex, charOffset }: { cssSelector: string; textNodeIndex: number; charOffset?: number }) => {
@@ -77,8 +79,11 @@ function anchoredText(doc: Document, locate: LocatorOptions): string | undefined
       return range.toString();
     }
   }
-  const element = locate.cssSelector ? doc.querySelector(locate.cssSelector) : doc.body;
+  const element = locate.cssSelector ? doc.querySelector(locate.cssSelector) : (doc.body ?? doc.documentElement);
   if (!element) return undefined;
+  const directive = decodeTextFragmentDirective(locate.fragment);
+  const [range] = directive ? processTextFragmentDirective(directive, doc, element) : [];
+  if (range) return range.toString();
   if (!locate.text?.highlight) return element.textContent ?? "";
   const page = collapse(element.textContent ?? "");
   const highlight = collapse(locate.text.highlight);
@@ -92,7 +97,18 @@ function anchoredText(doc: Document, locate: LocatorOptions): string | undefined
   return found === undefined ? undefined : highlight;
 }
 
-const textrefForms = { css: true, roles: { roles: true }, domRange: { roles: true, domRange: true } } as const;
+const textFragment = { roles: true, textFragment: true } as const;
+const textrefForms = { css: true, roles: { roles: true }, domRange: { roles: true, domRange: true }, textFragment, textDirectiveOnly: textFragment } as const;
+
+// Textrefs as another producer may write them: the text directive alone, with no selector.
+const keepTextDirectiveOnly = (nodes: GuidedNavigationObject[]): GuidedNavigationObject[] =>
+  GuidedNavigationObject.deserializeArray(
+    JSON.parse(JSON.stringify(nodes.map((node) => node.serialize())), (key, value) => {
+      if (key !== "textref") return value;
+      const directive = value.match(/:~:text=.*$/)?.[0];
+      return directive && `#${directive}`;
+    }),
+  )!;
 
 // guided-navigation's output for these doesn't match the page: it moves the <math> out of `OE<math>c</math>D` and
 // writes <sub>OED</sub>, and gives `<abbr><dfn>Dr</dfn>.</abbr>`'s term the text "Dr." but the <dfn>'s textref.
@@ -104,7 +120,8 @@ for (const entry of loadManifest().filter(({ id }) => !unanchorableFixtures.has(
     const input = loadFixtureInput(entry);
     const doc = new DOMParser().parseFromString(input, mediaTypeOf(input));
     for (const [form, textrefs] of Object.entries(textrefForms)) {
-      const gnd = parseMarkup(doc.body ?? doc.documentElement, undefined, { textrefs });
+      const parsed = parseMarkup(doc.body ?? doc.documentElement, undefined, { textrefs });
+      const gnd = form === "textDirectiveOnly" ? keepTextDirectiveOnly(parsed) : parsed;
       for (const [name, options] of Object.entries(optionSets)) {
         for (const format of ["plain", "ssml"] as const) {
           for (const utterance of await extractUtterances(gnd, { ...options, format })) {
