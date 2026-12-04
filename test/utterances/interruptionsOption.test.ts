@@ -690,6 +690,16 @@ test("without sentence segmentation, a custom segmenter tells whether an inline 
   t.deepEqual(utterances.map((u) => u.plain), ["She joined the World Health Organization. Then she left."]);
 });
 
+test("a table cell's page break and note keep their labels out of its value", async (t) => {
+  const html =
+    '<table><tr><th>Year</th><th>Price</th></tr>' +
+    '<tr><td><span role="doc-pagebreak" aria-label="5"></span>1698</td>' +
+    '<td>42<a role="doc-noteref" href="#n" aria-label="Note 1">1</a></td></tr></table>' +
+    '<aside id="n" role="doc-footnote">Estimated.</aside>';
+  const utterances = await extractUtterances(parseMarkup(html), { format: "plain" });
+  t.deepEqual(utterances.map((u) => u.plain), ["Year", "Price", "Year: 1698", "Page 5", "Price: 42", "Estimated."]);
+});
+
 test("a table cell reads its links' and glossrefs' words once, in its value, then what they embed", async (t) => {
   const html =
     '<table><tr><th>Keeper</th><th>Year</th></tr>' +

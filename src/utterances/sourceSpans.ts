@@ -109,7 +109,7 @@ export function spokenOwnTextOf(node: GuidedNavigationObject): string {
   let spoken = "";
   let from = 0;
   for (const { child, start, end } of embeddedRanges(node)) {
-    if (!nameReplacesText(child)) continue;
+    if (!nameReplacesText(child) || holdsMarker(child)) continue;
     spoken += page.slice(from, start) + child.name;
     from = end;
   }
