@@ -67,6 +67,24 @@ test("a heading's aria-label is read in place of its text and the links in it", 
   }
 });
 
+test("a link's aria-label is read in place of the image it holds", async (t) => {
+  const gnd = parse(`<body><p>See <a href="/" aria-label="Home"><img src="logo.png" alt="Logo"></a> for more.</p></body>`);
+  for (const nodes of [gnd, roundTrip(gnd)]) {
+    const utterances = await extractUtterances(nodes, { format: "plain", contextualize: ["image"] });
+    t.deepEqual(utterances.map((u) => u.plain), ["See Home for more."]);
+  }
+});
+
+test("a link holding a paragraph with a page break is read as written, its aria-label left out", async (t) => {
+  const gnd = parse(
+    `<body><a href="/story" aria-label="Read the story"><div><p>A lighthouse keeper<span role="doc-pagebreak" aria-label="12"></span> stays.</p></div></a></body>`,
+  );
+  for (const nodes of [gnd, roundTrip(gnd)]) {
+    const utterances = await extractUtterances(nodes, { format: "plain" });
+    t.deepEqual(utterances.map((u) => u.plain), ["A lighthouse keeper stays.", "Page 12"]);
+  }
+});
+
 test("a heading holding a noteref is read as written, its aria-label left out", async (t) => {
   const gnd = parse(
     `<body><h1 aria-label="Chapter One">Chapter 1<a href="#n1" role="doc-noteref">*</a></h1>` +

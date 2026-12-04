@@ -27,7 +27,7 @@ import {
 import { applyFormat, mergeUtterances, pieceText } from "./mergeUtterances.js";
 import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, locateInOwnText, setAliasSpan, setSpans, sliceSpans, type Embedding } from "./sourceSpans.js";
 import { isPageNumber } from "./pageNumber.js";
-import { childSaidByAnnouncement, contentPrints, embeddedChildren, labelLanguageOf, namedFromContent, namePieces, nameReplacesText } from "./names.js";
+import { childSaidByAnnouncement, contentChildren, contentPrints, embeddedChildren, labelLanguageOf, namedFromContent, namePieces, nameReplacesText } from "./names.js";
 import { formatContentText, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
 import { endsWithSentenceTerminator } from "./abbreviationAlias.js";
 import { nestTags, type InterruptionTag, type Piece } from "./piece.js";
@@ -559,7 +559,7 @@ function walkNode(
         const resolved = foldsValue ? undefined : resolveNodeText(spokenText(node));
         if (resolved) push(out, node, applyFormat(node, resolved, ctx.format, ctx.language, ctx));
       }
-      const named = nameReplacesText(node) ? new Set(embeddedChildren(node)) : undefined;
+      const named = nameReplacesText(node) ? new Set(contentChildren(node)) : undefined;
       const children = named ? node.children?.filter((child) => !named.has(child)) : node.children;
       if (children && !skipsTarget) {
         const childSuppress = suppress || (isBlockRole && out.length > beforeLength);

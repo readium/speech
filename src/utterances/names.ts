@@ -26,9 +26,14 @@ export function embeddedChildren(node: GuidedNavigationObject): GuidedNavigation
   return (node.children ?? []).filter((child) => child.id !== undefined && ids.has(child.id));
 }
 
-// Whether `node`'s text embeds what a name can't say: a reference's target or a page break, read on their own.
+// The children that are `node`'s content: all of them, but for a reference, whose other children are its targets.
+export function contentChildren(node: GuidedNavigationObject): GuidedNavigationObject[] {
+  return nodeRoles(node).some((role) => embeddedTargetRoleSet.has(role)) ? embeddedChildren(node) : (node.children ?? []);
+}
+
+// Whether `node`'s content holds what a name can't say: a reference's target or a page break, read on their own.
 function nameLosesContent(node: GuidedNavigationObject): boolean {
-  return embeddedChildren(node).some(
+  return contentChildren(node).some(
     (child) => nodeRoles(child).some((role) => embeddedTargetRoleSet.has(role) || role === "pagebreak") || nameLosesContent(child),
   );
 }
@@ -41,7 +46,7 @@ export function namedFromContent(node: GuidedNavigationObject): boolean {
   return roles.length === 0 || roles.some((role) => nameReplacingRoleSet.has(role));
 }
 
-// Whether `node`'s name is read in place of its text and the children that text embeds: not when that loses content.
+// Whether `node`'s name is read in place of its content: not when that loses what a name can't say.
 export function nameReplacesText(node: GuidedNavigationObject): boolean {
   return namedFromContent(node) && !nameLosesContent(node);
 }
@@ -101,8 +106,7 @@ function fullTextOf(node: GuidedNavigationObject): string {
       return (child ? fullTextOf(child) : "") + after;
     }).join("");
   }
-  const targets = nodeRoles(node).some((role) => embeddedTargetRoleSet.has(role));
-  const blocks = targets ? [] : children.filter((child) => !embedded.has(child)).map(fullTextOf);
+  const blocks = contentChildren(node).filter((child) => !embedded.has(child)).map(fullTextOf);
   return [own, ...blocks].filter((part) => part !== "").join(" ");
 }
 
