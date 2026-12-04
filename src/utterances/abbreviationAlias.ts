@@ -4,7 +4,7 @@ import { joinPieceTexts, type Piece } from "./piece.js";
 import { callerSuppressions, type SentenceBoundary } from "./sentenceSegmenter.js";
 import { pushMergedRuns } from "./utteranceOutput.js";
 import { blockOf } from "./blocks.js";
-import { addAt, hostPieceBefore, pushAt, separateInterruptions, type PiecesAt } from "./interruptions.js";
+import { addAt, hostPieceBefore, pushAt, readBeforeAt, separateInterruptions, type PiecesAt } from "./interruptions.js";
 import type { WalkContext } from "./walkContext.js";
 
 export function isAlias(piece: Piece): boolean {
@@ -134,7 +134,7 @@ export async function mergeIntoStructureUtterances(walked: Piece[], ctx: WalkCon
     const node = run.tag.node;
     let after = hostPieceBefore(run, out);
     if (after === undefined) {
-      addAt(readBefore, run.at, await mergeIntoStructureUtterances(run.pieces, ctx));
+      addAt(readBefore, readBeforeAt(run, out), await mergeIntoStructureUtterances(run.pieces, ctx));
       continue;
     }
     while (after + 1 < out.length && out[after + 1].placement?.node === node) after++;

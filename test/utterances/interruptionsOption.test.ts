@@ -715,3 +715,11 @@ test("a page break at the start of a paragraph is read before it", async (t) => 
   const sentences = await extractUtterances(parseMarkup(html), { format: "plain", segmentation: { mode: "sentence" } });
   t.deepEqual(sentences.map((u) => u.plain), ["Page 5", "First sentence.", "Second."]);
 });
+
+test("a page break at the start of an announced heading is read before its announcement", async (t) => {
+  const html = '<h1><span role="doc-pagebreak" aria-label="5"></span>Title here</h1>';
+  for (const mode of ["structure", "sentence"] as const) {
+    const utterances = await extractUtterances(parseMarkup(html), { format: "plain", contextualize: ["heading1"], segmentation: { mode } });
+    t.deepEqual(utterances.map((u) => u.plain), ["Page 5", "Heading level 1.", "Title here"], mode);
+  }
+});

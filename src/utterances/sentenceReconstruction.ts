@@ -17,7 +17,7 @@ import { joinedSpans, setSpans, sliceSpans, spansOf, type SourceSpan } from "./s
 import { preciseLocateFor, resolveNodeLocate, spanLocate } from "./locate.js";
 import { callerSuppressions, type SentenceBoundary } from "./sentenceSegmenter.js";
 import { blockOf, edgeNode } from "./blocks.js";
-import { addAt, hostPieceBefore, pushAt, separateInterruptions, type PiecesAt } from "./interruptions.js";
+import { addAt, hostPieceBefore, pushAt, readBeforeAt, separateInterruptions, type PiecesAt } from "./interruptions.js";
 import type { WalkContext } from "./walkContext.js";
 import { encloseOwnTags, joinPieceSsml, joinPieceTexts, type Piece } from "./piece.js";
 
@@ -344,7 +344,7 @@ export async function splitIntoSentenceUtterances(out: Piece[], ctx: WalkContext
   for (const run of runs) {
     const pieces = await splitIntoSentenceUtterances(run.pieces, ctx);
     const after = hostPieceBefore(run, host);
-    if (after === undefined) addAt(readBefore, run.at, pieces);
+    if (after === undefined) addAt(readBefore, readBeforeAt(run, host), pieces);
     else addAt(placedAfter, after, pieces);
   }
   // The entries of `map` keyed `from`..`to`, rekeyed from 0.

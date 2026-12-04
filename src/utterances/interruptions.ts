@@ -45,3 +45,10 @@ export function hostPieceBefore(run: InterruptionRun, host: Piece[]): number | u
   if (run.tag.kind !== "after") return undefined;
   return host[run.at - 1]?.placement?.node === run.tag.node ? run.at - 1 : undefined;
 }
+
+// Where an interruption with nothing of its node's text before it is read: before its node's own announcement when read "after".
+export function readBeforeAt(run: InterruptionRun, host: Piece[]): number {
+  let at = run.at;
+  if (run.tag.kind === "after") while (host[at - 1]?.source === run.tag.node && !host[at - 1].placement) at--;
+  return at;
+}
