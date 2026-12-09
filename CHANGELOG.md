@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `tableHead`, `tableBody` and `tableFooter` roles: block-level. `tableFooter` is announced "Footer:" from `"some"`.
+- `header` and `data` variants for the `row` contextualization entry: a header row, holding a `columnheader`, is announced "Header:" instead of "Row: 1".
+
+### Changed
+
+- A table's rows are found inside its `tableHead`, `tableBody` and `tableFooter`, so a table with sections no longer counts 0 lines and loses its headers.
+- Cells are matched to their column header through their `colspan` and `rowspan`, from the Guided Navigation Table extension: a header spanning two columns is the header of both, and a cell spanning rows moves the cells after it in those rows to the next column.
+- A `rowheader` spanning several rows is read again in each of them, located on itself: `<th scope="row" rowspan="2">Bakery</th>` reads "Bakery" in both rows, after its column header if it has one.
+- Cells in a `tableFooter` get no column header: `<tfoot><tr><th>Totals</th><td>21,000</td></tr></tfoot>` reads "Totals" then "21,000".
+
 ## [0.26.0] - 2026-12-04
 
 ### Added

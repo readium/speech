@@ -1,4 +1,4 @@
-import type { GuidedNavigationObject } from "@readium/shared";
+import { getColspan, getRowspan, type GuidedNavigationObject } from "@readium/shared";
 import { spokenText } from "./nodeFields.js";
 import { resolveNodeText } from "./text.js";
 import { stripSsmlTags } from "./plainText.js";
@@ -14,32 +14,95 @@ export interface TableStructure {
   columns: number;
   rowNumbers: Map<GuidedNavigationObject, number>;
   cellHeaders: Map<GuidedNavigationObject, string>;
+  // Only for rows a rowheader spans into from above: their children, with that rowheader at its column.
+  rowChildren: Map<GuidedNavigationObject, GuidedNavigationObject[]>;
 }
 
-// GND publishes no colspan/rowspan, so header association is purely
-// positional: a header row's Nth cell governs every later row's Nth cell.
-export function computeTableStructure(rows: GuidedNavigationObject[]): TableStructure {
+const sectionRoles = ["tableHead", "tableBody", "tableFooter"];
+
+interface TableRow {
+  row: GuidedNavigationObject;
+  // The section holding the row, or the table: a rowspan ends with it.
+  group: GuidedNavigationObject;
+  inFooter: boolean;
+}
+
+// The table's rows, through its sections and any other wrapper, but not a nested table's.
+function tableRows(node: GuidedNavigationObject, group = node, inFooter = false): TableRow[] {
+  return (node.children ?? []).flatMap((child) => {
+    if (child.role?.has("row")) return [{ row: child, group, inFooter }];
+    if (child.role?.has("table")) return [];
+    const section = sectionRoles.some((role) => child.role?.has(role));
+    return tableRows(child, section ? child : group, inFooter || !!child.role?.has("tableFooter"));
+  });
+}
+
+export function isHeaderRow(row: GuidedNavigationObject): boolean {
+  return (row.children ?? []).some((cell) => cell.role?.has("columnheader"));
+}
+
+interface Slot {
+  cell: GuidedNavigationObject;
+  // The row the cell is in, which a rowspan carries it down from.
+  origin: number;
+}
+
+// Lays cells out on the HTML table grid: each fills the first free column of its row, over its colspan and rowspan.
+// A header row's slots name their columns for every later row outside the footer.
+export function computeTableStructure(table: GuidedNavigationObject): TableStructure {
+  const rows = tableRows(table);
   const rowNumbers = new Map<GuidedNavigationObject, number>();
   const cellHeaders = new Map<GuidedNavigationObject, string>();
-  let columns = 0;
+  const rowChildren = new Map<GuidedNavigationObject, GuidedNavigationObject[]>();
+  const grid: Slot[][] = rows.map(() => []);
+  const columnOf = new Map<GuidedNavigationObject, number>();
   let activeHeader: string[] | undefined;
 
-  rows.forEach((row, index) => {
-    rowNumbers.set(row, index + 1);
-    const cells = row.children ?? [];
-    columns = Math.max(columns, cells.length);
+  rows.forEach(({ row, group }, index) => {
+    let groupEnd = index + 1;
+    while (rows[groupEnd]?.group === group) groupEnd++;
+    let column = 0;
+    for (const cell of row.children ?? []) {
+      while (grid[index][column]) column++;
+      columnOf.set(cell, column);
+      const colspan = getColspan(cell) ?? 1;
+      const rowspan = Math.min(getRowspan(cell) ?? 1, groupEnd - index);
+      for (let r = index; r < index + rowspan; r++) {
+        for (let c = column; c < column + colspan; c++) grid[r][c] = { cell, origin: index };
+      }
+      column += colspan;
+    }
+  });
 
-    if (cells.some((cell) => cell.role?.has("columnheader"))) {
-      activeHeader = cells.map(plainTextOf);
+  rows.forEach(({ row, inFooter }, index) => {
+    rowNumbers.set(row, index + 1);
+    const slots = grid[index];
+    const cells = row.children ?? [];
+
+    const carried = slots.filter((slot, column) => slot.origin < index && slot.cell.role?.has("rowheader") && columnOf.get(slot.cell) === column);
+    if (carried.length > 0) {
+      const children = [...cells];
+      for (const { cell } of carried) {
+        const column = columnOf.get(cell)!;
+        const at = children.findIndex((child) => (columnOf.get(child) ?? Infinity) > column);
+        children.splice(at === -1 ? children.length : at, 0, cell);
+      }
+      rowChildren.set(row, children);
+    }
+
+    if (inFooter) return;
+    if (isHeaderRow(row)) {
+      activeHeader = Array.from(slots, (slot) => (slot ? plainTextOf(slot.cell) : ""));
       return;
     }
     if (!activeHeader) return;
-    cells.forEach((cell, position) => {
+    cells.forEach((cell) => {
       if (!cell.role?.has("cell") && !cell.role?.has("rowheader")) return;
-      const header = activeHeader![position];
+      const header = activeHeader![columnOf.get(cell)!];
       if (header) cellHeaders.set(cell, header);
     });
   });
 
-  return { lines: rows.length, columns, rowNumbers, cellHeaders };
+  const columns = Math.max(0, ...grid.map((slots) => slots.length));
+  return { lines: rows.length, columns, rowNumbers, cellHeaders, rowChildren };
 }

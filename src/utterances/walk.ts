@@ -560,7 +560,7 @@ function walkNode(
         if (resolved) push(out, node, applyFormat(node, resolved, ctx.format, ctx.language, ctx));
       }
       const named = nameReplacesText(node) ? new Set(contentChildren(node)) : undefined;
-      const children = named ? node.children?.filter((child) => !named.has(child)) : node.children;
+      const children = named ? node.children?.filter((child) => !named.has(child)) : (ctx.tableRowChildren.get(node) ?? node.children);
       if (children && !skipsTarget) {
         const childSuppress = suppress || (isBlockRole && out.length > beforeLength);
         if (roles.some((role) => textReferenceRoleSet.has(role))) {

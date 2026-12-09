@@ -7,7 +7,7 @@ import { descriptionOf, nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
 import { splitOnLangTags } from "./text.js";
-import { computeTableStructure } from "./tableStructure.js";
+import { computeTableStructure, isHeaderRow } from "./tableStructure.js";
 import { captionReadsName, childPrintingName, labelLanguageOf, nameLocate, nameReplacesText } from "./names.js";
 import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
@@ -202,10 +202,10 @@ function cellOrRowheaderParams(node: GuidedNavigationObject, ctx: WalkContext): 
 // Structural data only computable by walking the table, for the roles that need it.
 const builtInContextualizationParamProviders: Partial<Record<GndRole, ContextualizationParamsProvider>> = {
   table: (node, ctx) => {
-    const rows = (node.children ?? []).filter((child) => child.role?.has("row"));
-    const structure = computeTableStructure(rows);
+    const structure = computeTableStructure(node);
     for (const [row, count] of structure.rowNumbers) ctx.tableRowNumbers.set(row, count);
     for (const [cell, header] of structure.cellHeaders) ctx.tableCellHeaders.set(cell, header);
+    for (const [row, children] of structure.rowChildren) ctx.tableRowChildren.set(row, children);
     return {
       params: {
         lines: resolvePluralPart(ctx, "table", "lines", structure.lines),
@@ -213,7 +213,7 @@ const builtInContextualizationParamProviders: Partial<Record<GndRole, Contextual
       },
     };
   },
-  row: (node, ctx) => ({ params: { count: String(ctx.tableRowNumbers.get(node) ?? "") } }),
+  row: (node, ctx) => ({ variantKey: isHeaderRow(node) ? "header" : "data", params: { count: String(ctx.tableRowNumbers.get(node) ?? "") } }),
   cell: cellOrRowheaderParams,
   rowheader: cellOrRowheaderParams,
 };

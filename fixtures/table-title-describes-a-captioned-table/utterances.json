@@ -1873,7 +1873,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -1963,7 +1963,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Quarter"
@@ -2391,7 +2391,7 @@
           "language": "en"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -2565,7 +2565,7 @@
           "plain": "Description: A tooltip"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Quarter"
@@ -3176,7 +3176,7 @@
           "language": "en"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -3406,7 +3406,7 @@
           "plain": "Description: A tooltip"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Quarter"
@@ -3626,7 +3626,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -3725,7 +3725,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Quarter"
@@ -6164,7 +6164,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -6264,7 +6264,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Quarter"
@@ -6794,7 +6794,7 @@
           "language": "en"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -6996,7 +6996,7 @@
           "plain": "Description: A tooltip"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Quarter"
@@ -7709,7 +7709,7 @@
           "language": "en"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -7967,7 +7967,7 @@
           "plain": "Description: A tooltip"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Quarter"
@@ -8235,7 +8235,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -8344,7 +8344,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Quarter"
@@ -10800,7 +10800,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -10902,7 +10902,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Row: 2"
@@ -11432,7 +11432,7 @@
           "language": "en"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -11636,7 +11636,7 @@
           "plain": "Description: A tooltip"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Row: 2"
@@ -12349,7 +12349,7 @@
           "language": "en"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -12609,7 +12609,7 @@
           "plain": "Description: A tooltip"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Row: 2"
@@ -12877,7 +12877,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -12988,7 +12988,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Row: 2"
@@ -33781,7 +33781,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -33881,7 +33881,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Row: 2"
@@ -34441,7 +34441,7 @@
           "language": "en"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -34649,7 +34649,7 @@
           "plain": "Description: A tooltip"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Row: 2"
@@ -35392,7 +35392,7 @@
           "language": "en"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -35656,7 +35656,7 @@
           "plain": "Description: A tooltip"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Row: 2"
@@ -35936,7 +35936,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1",
+          "plain": "Header:",
           "language": "en"
         },
         {
@@ -36045,7 +36045,7 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Row: 1"
+          "plain": "Header:"
         },
         {
           "plain": "Row: 2"
@@ -60138,7 +60138,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -60228,7 +60228,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Quarter"
@@ -60656,7 +60656,7 @@
           "language": "en"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -60830,7 +60830,7 @@
           "ssml": "Description: A tooltip"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Quarter"
@@ -61441,7 +61441,7 @@
           "language": "en"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -61671,7 +61671,7 @@
           "ssml": "Description: A tooltip"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Quarter"
@@ -61891,7 +61891,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -61990,7 +61990,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Quarter"
@@ -64429,7 +64429,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -64529,7 +64529,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Quarter"
@@ -65059,7 +65059,7 @@
           "language": "en"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -65261,7 +65261,7 @@
           "ssml": "Description: A tooltip"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Quarter"
@@ -65974,7 +65974,7 @@
           "language": "en"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -66232,7 +66232,7 @@
           "ssml": "Description: A tooltip"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Quarter"
@@ -66500,7 +66500,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -66609,7 +66609,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Quarter"
@@ -69065,7 +69065,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -69167,7 +69167,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Row: 2"
@@ -69697,7 +69697,7 @@
           "language": "en"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -69901,7 +69901,7 @@
           "ssml": "Description: A tooltip"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Row: 2"
@@ -70614,7 +70614,7 @@
           "language": "en"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -70874,7 +70874,7 @@
           "ssml": "Description: A tooltip"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Row: 2"
@@ -71142,7 +71142,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -71253,7 +71253,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Row: 2"
@@ -92046,7 +92046,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -92146,7 +92146,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Row: 2"
@@ -92706,7 +92706,7 @@
           "language": "en"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -92914,7 +92914,7 @@
           "ssml": "Description: A tooltip"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Row: 2"
@@ -93657,7 +93657,7 @@
           "language": "en"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -93921,7 +93921,7 @@
           "ssml": "Description: A tooltip"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Row: 2"
@@ -94201,7 +94201,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1",
+          "ssml": "Header:",
           "language": "en"
         },
         {
@@ -94310,7 +94310,7 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Row: 1"
+          "ssml": "Header:"
         },
         {
           "ssml": "Row: 2"
