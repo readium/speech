@@ -110,6 +110,6 @@ export function computeTableStructure(table: GuidedNavigationObject): TableStruc
     });
   });
 
-  const columns = Math.max(0, ...grid.map((slots) => slots.length));
+  const columns = grid.reduce((widest, slots) => Math.max(widest, slots.length), 0);
   return { lines: rows.length, columns, rowNumbers, cellHeaders, rowChildren };
 }
