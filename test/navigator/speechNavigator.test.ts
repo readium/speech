@@ -694,27 +694,28 @@ test("resuming falls back to the nearest earlier node still present when the cur
   t.is(engine.getCurrentUtteranceIndex(), 0, "falls back to the start — nothing earlier to land on");
 });
 
+const rowheaderSpanningTwoRowsTree = gnd([
+  {
+    role: ["table"],
+    children: [
+      {
+        role: ["row"],
+        children: [
+          { role: ["rowheader"], text: { language: "en", plain: "Bakery" }, [TABLE_ROWSPAN]: 2 },
+          { role: ["cell"], text: { language: "en", plain: "Bread" } },
+        ],
+      },
+      { role: ["row"], children: [{ role: ["cell"], text: { language: "en", plain: "Cake" } }] },
+    ],
+  },
+]);
+
 test("an extraction-affecting change while a rowheader is read in its second row resumes in that row", async (t) => {
-  const tree = gnd([
-    {
-      role: ["table"],
-      children: [
-        {
-          role: ["row"],
-          children: [
-            { role: ["rowheader"], text: { language: "en", plain: "Bakery" }, [TABLE_ROWSPAN]: 2 },
-            { role: ["cell"], text: { language: "en", plain: "Bread" } },
-          ],
-        },
-        { role: ["row"], children: [{ role: ["cell"], text: { language: "en", plain: "Cake" } }] },
-      ],
-    },
-  ]);
   const queue = ["Table. 2 lines. 2 columns.", "Row: 1", "Bakery", "Bread", "Row: 2", "Bakery", "Cake", "End of the table."];
   const engine = new MockEngine();
   const navigator = new ReadiumSpeechNavigator(engine);
   await navigator.submitPreferences(new SpeechPreferences({ verbosity: "some" }));
-  await navigator.loadGndContent(tree);
+  await navigator.loadGndContent(rowheaderSpanningTwoRowsTree);
   engine.emit({ type: "ready" });
   navigator.play();
   t.deepEqual(navigator.getContentQueue().map((u) => u.plain), queue);
@@ -725,6 +726,23 @@ test("an extraction-affecting change while a rowheader is read in its second row
 
   t.deepEqual(navigator.getContentQueue().map((u) => u.plain), queue);
   t.is(engine.getCurrentUtteranceIndex(), 5);
+});
+
+test("turning row announcements on while a rowheader is read right after its first reading resumes on that second reading", async (t) => {
+  const engine = new MockEngine();
+  const navigator = new ReadiumSpeechNavigator(engine);
+  await navigator.submitPreferences(new SpeechPreferences({ verbosity: "custom", skip: ["cell"], contextualize: [] }));
+  await navigator.loadGndContent(rowheaderSpanningTwoRowsTree);
+  engine.emit({ type: "ready" });
+  navigator.play();
+  t.deepEqual(navigator.getContentQueue().map((u) => u.plain), ["Bakery", "Bakery"]);
+  navigator.jumpTo(1, true);
+
+  await navigator.submitPreferences(new SpeechPreferences({ verbosity: "custom", skip: ["cell"], contextualize: ["row"] }));
+  engine.emit({ type: "ready" });
+
+  t.deepEqual(navigator.getContentQueue().map((u) => u.plain), ["Row: 1", "Bakery", "Row: 2", "Bakery"]);
+  t.is(engine.getCurrentUtteranceIndex(), 3);
 });
 
 test("setContentQueue does not call engine.stop() when the navigator is idle", async (t) => {
