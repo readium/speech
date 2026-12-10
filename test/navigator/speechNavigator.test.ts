@@ -728,20 +728,31 @@ test("an extraction-affecting change while a rowheader is read in its second row
   t.is(engine.getCurrentUtteranceIndex(), 5);
 });
 
+// `<table><tr><th scope="row" rowspan="2">Bakery</th><td></td></tr><tr><td>Cake</td></tr></table>`: the blank cell is dropped.
+const rowheaderOverBlankRowTree = gnd([
+  {
+    role: ["table"],
+    children: [
+      { role: ["row"], children: [{ role: ["rowheader"], text: { language: "en", plain: "Bakery" }, [TABLE_ROWSPAN]: 2 }] },
+      { role: ["row"], children: [{ role: ["cell"], text: { language: "en", plain: "Cake" } }] },
+    ],
+  },
+]);
+
 test("turning row announcements on while a rowheader is read right after its first reading resumes on that second reading", async (t) => {
   const engine = new MockEngine();
   const navigator = new ReadiumSpeechNavigator(engine);
-  await navigator.submitPreferences(new SpeechPreferences({ verbosity: "custom", skip: ["cell"], contextualize: [] }));
-  await navigator.loadGndContent(rowheaderSpanningTwoRowsTree);
+  await navigator.submitPreferences(new SpeechPreferences({ verbosity: "custom", contextualize: [] }));
+  await navigator.loadGndContent(rowheaderOverBlankRowTree);
   engine.emit({ type: "ready" });
   navigator.play();
-  t.deepEqual(navigator.getContentQueue().map((u) => u.plain), ["Bakery", "Bakery"]);
+  t.deepEqual(navigator.getContentQueue().map((u) => u.plain), ["Bakery", "Bakery", "Cake"]);
   navigator.jumpTo(1, true);
 
-  await navigator.submitPreferences(new SpeechPreferences({ verbosity: "custom", skip: ["cell"], contextualize: ["row"] }));
+  await navigator.submitPreferences(new SpeechPreferences({ verbosity: "custom", contextualize: ["row"] }));
   engine.emit({ type: "ready" });
 
-  t.deepEqual(navigator.getContentQueue().map((u) => u.plain), ["Row: 1", "Bakery", "Row: 2", "Bakery"]);
+  t.deepEqual(navigator.getContentQueue().map((u) => u.plain), ["Row: 1", "Bakery", "Row: 2", "Bakery", "Cake"]);
   t.is(engine.getCurrentUtteranceIndex(), 3);
 });
 
