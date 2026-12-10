@@ -49,16 +49,6 @@ function isSkipped(roles: GndRole[], ctx: WalkContext): boolean {
   );
 }
 
-// A row's children, with the rowheaders carried into it from rows above, but not one inside a skipped node.
-function rowChildren(row: GuidedNavigationObject, ctx: WalkContext): GuidedNavigationObject[] | undefined {
-  const children = ctx.tableRowChildren.get(row);
-  if (!children) return row.children;
-  const shared = new Set(ctx.ancestorChains.get(row));
-  return children.filter((child) =>
-    (ctx.ancestorChains.get(child) ?? []).every((ancestor) => shared.has(ancestor) || !isSkipped(nodeRoles(ancestor), ctx)),
-  );
-}
-
 // The roles whose catalog entries `walkNode()` speaks around the node: footnotes, page breaks and text references
 // say theirs on their own paths.
 function announcedRoles(node: GuidedNavigationObject, ctx: WalkContext): GndRole[] {
@@ -575,7 +565,7 @@ function walkNode(
         if (resolved) push(out, node, applyFormat(node, resolved, ctx.format, ctx.language, ctx));
       }
       const named = nameReplacesText(node) ? new Set(contentChildren(node)) : undefined;
-      const children = named ? node.children?.filter((child) => !named.has(child)) : rowChildren(node, ctx);
+      const children = named ? node.children?.filter((child) => !named.has(child)) : (ctx.tableRowChildren.get(node) ?? node.children);
       if (children && !skipsTarget) {
         const childSuppress = suppress || (isBlockRole && out.length > beforeLength);
         if (roles.some((role) => textReferenceRoleSet.has(role))) {
