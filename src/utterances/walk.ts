@@ -59,12 +59,19 @@ function rowChildren(row: GuidedNavigationObject, ctx: WalkContext): GuidedNavig
   );
 }
 
+// The roles whose catalog entries `walkNode()` speaks around the node: footnotes, page breaks and text references
+// say theirs on their own paths.
+function announcedRoles(node: GuidedNavigationObject, ctx: WalkContext): GndRole[] {
+  if (announcedTargets.has(node)) return [];
+  const roles = nodeRoles(node);
+  return roles.filter(
+    (role) => !isDroppedByAnotherRole(role, roles, ctx) && role !== "footnote" && role !== "pagebreak" && !textReferenceRoleSet.has(role),
+  );
+}
+
 // Whether a firing role folds the node's name into its own announcement.
 function foldsNameOf(node: GuidedNavigationObject, ctx: WalkContext): boolean {
-  const roles = nodeRoles(node);
-  return roles.some(
-    (role) => ctx.contextualize.has(role) && !isDroppedByAnotherRole(role, roles, ctx) && entryReadsName(role, node, ctx),
-  );
+  return announcedRoles(node, ctx).some((role) => ctx.contextualize.has(role) && entryReadsName(role, node, ctx));
 }
 
 // The `interruptions` setting of a node's interruption role, undefined when it has none.
@@ -484,9 +491,7 @@ function walkNode(
   // Footnote and pagebreak are handled specially below (merged with their
   // own content/label), text references with their deferred target, so they're excluded from the generic loop here.
   const keptRoles = roles.filter((role) => !isDroppedByAnotherRole(role, roles, ctx));
-  const contextualizedRoles = announcedTargets.has(node)
-    ? []
-    : keptRoles.filter((role) => role !== "footnote" && role !== "pagebreak" && !textReferenceRoleSet.has(role));
+  const contextualizedRoles = announcedRoles(node, ctx);
 
   // Every role this node carries gets looked up in the contextualization
   // catalog and its "before" half spoken now, whatever shape that entry

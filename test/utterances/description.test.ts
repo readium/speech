@@ -131,6 +131,15 @@ test("an aside's name in custom kind wording is read once, in its announcement",
   t.deepEqual(utterances.map((u) => u.plain), ["Start of the aside.", "Tip.", "Body.", "End of the aside."]);
 });
 
+test("a named footnote read at its noteref reads its name when custom kind wording says it", async (t) => {
+  const nodes = parseMarkup(
+    '<p>Built in 1698<a epub:type="noteref" href="#n1">1</a>.</p><aside epub:type="footnote" id="n1" aria-label="Sources"><p>Town records.</p></aside>',
+  );
+  const contextualization = { contextualizations: { footnote: { kind: { labelled: "{{ name }}." } } } };
+  const utterances = await extractUtterances(nodes, { format: "plain", contextualize: ["footnote"], contextualization });
+  t.deepEqual(utterances.map((u) => u.plain), ["Built in 1698.", "Start of the footnote. Sources Town records. End of the footnote."]);
+});
+
 test("custom wording for an entry replaces it whole in any locale", async (t) => {
   const nodes = parseMarkup('<p><img src="a.png" alt="A cat face"></p>');
   const contextualization = { contextualizations: { image: { inline: "Picture: {{ name }}" } } };
