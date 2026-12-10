@@ -45,7 +45,7 @@ function scopeToQuote(utterance: Piece, at: number | undefined, quoteText: strin
   const resolved = resolveNodeLocate(node, ctx.ancestorChains);
   if (!resolved) return;
   setQuotedSpan(utterance, node, quoteText, at, ctx);
-  utterance.locate = nameReplacesText(node) ? nameLocate(node, ctx) : resolved.own ? resolved.ref : subLocateFor(resolved.ref, quoteText);
+  utterance.locate = nameReplacesText(node) ? nameLocate(node, ctx) : resolved.own ? resolved.ref : subLocateFor(resolved.ref, { highlight: quoteText });
 }
 
 // `value` is always real DOM text, scoped to the node's own content. `name` is scoped as a quote within the child printing it, if any.

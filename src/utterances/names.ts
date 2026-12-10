@@ -57,7 +57,7 @@ export function nameLocate(node: GuidedNavigationObject, ctx: WalkContext): Loca
   const resolved = resolveNodeLocate(node, ctx.ancestorChains);
   if (!resolved) return undefined;
   const pageText = plainTextOf(node);
-  return resolved.own || !pageText ? resolved.ref : subLocateFor(resolved.ref, pageText);
+  return resolved.own || !pageText ? resolved.ref : subLocateFor(resolved.ref, { highlight: pageText });
 }
 
 // The language declared for `node`'s name or description `label`, which GND gives none: its node's text's, else that

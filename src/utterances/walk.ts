@@ -25,7 +25,7 @@ import {
   resolveEntryText,
 } from "./contextualization.js";
 import { applyFormat, mergeUtterances, pieceText } from "./mergeUtterances.js";
-import { holdsMarker, markOffPage, ownRange, ownTextAligner, placeInBlock, locateInOwnText, setAliasSpan, setSpans, sliceSpans, type Embedding } from "./sourceSpans.js";
+import { holdsMarker, markOffPage, offPageOf, ownRange, ownTextAligner, placeInBlock, locateInOwnText, setAliasSpan, setSpans, sliceSpans, type Embedding } from "./sourceSpans.js";
 import { isPageNumber } from "./pageNumber.js";
 import { childSaidByAnnouncement, contentChildren, contentPrints, embeddedChildren, labelLanguageOf, namedFromContent, namePieces, nameReplacesText } from "./names.js";
 import { formatContentText, formatEntryText, push, pushMergedRuns, pushPiecesOrMerged } from "./utteranceOutput.js";
@@ -423,11 +423,12 @@ function emitWithPlaceholders(
     markTouching(segment, before);
   }
   aligner.finish();
+  const offPage = offPageOf(embeddedPieces);
   for (const { embedding: { child, range }, pieces: childPieces } of embeddedPieces) {
     // A marker's text isn't in this node's, so nothing read from it is placed there.
-    if (range && !holdsMarker(child)) childPieces.forEach((piece) => placeInBlock(piece, child, node, range.start));
+    if (range && !holdsMarker(child)) childPieces.forEach((piece) => placeInBlock(piece, child, node, range.start, offPage));
   }
-  markOffPage(pieces, node, embeddedPieces.map(({ embedding }) => embedding));
+  markOffPage(pieces, node, offPage);
   const interrupted = pieces.some((piece) => piece.interruptions);
   // Without sentence segmentation, a node whose inline alias may end a sentence is merged once segmented (see `mergeIntoStructureUtterances()`).
   const awaitsSegmentation =
