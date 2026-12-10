@@ -7,7 +7,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 ### Added
 
 - `tableHead`, `tableBody` and `tableFooter` roles: block-level.
-- A `kind` entry in the contextualization catalog, said right after a role's `inline` or `block.start` announcement, except for a footnote read at its reference, a page break or a text reference. `row.kind` announces a row in a `tableHead` or holding a `columnheader` as "Header:", and a row in a `tableFooter` as "Footer:", after its "Row: N".
+- A `kind` entry in the contextualization catalog, said right after a role's `inline` or `block.start` announcement, except for a footnote read at its reference, a page break, a text reference, or a definition or bibliography entry read at a reference whose own wording is read. `row.kind` announces a row in a `tableHead` or holding a `columnheader` as "Header:", and a row in a `tableFooter` as "Footer:", after its "Row: N".
 
 ### Changed
 

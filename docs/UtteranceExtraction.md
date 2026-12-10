@@ -513,7 +513,7 @@ A role can have either one or both. `table` has both — see [`contextualization
 
 ### `kind`
 
-Spoken as its own utterance right after `inline` or `block.start`, through the variant the node picks, except for a footnote read at its reference, a page break or a text reference. A header row reads "Row: 1", then "Header:".
+Spoken as its own utterance right after `inline` or `block.start`, through the variant the node picks, except for a footnote read at its reference, a page break, a text reference, or a definition or bibliography entry read at a reference whose own wording is read. A header row reads "Row: 1", then "Header:".
 
 ### Variants
 

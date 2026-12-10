@@ -167,7 +167,7 @@ test("an aside's name in custom kind wording is read once, in its announcement",
   t.deepEqual(utterances.map((u) => u.plain), ["Start of the aside.", "Tip.", "Body.", "End of the aside."]);
 });
 
-test("a named footnote read at its noteref reads its name when custom kind wording says it", async (t) => {
+test("a named footnote read at its noteref reads its name, not its custom kind wording", async (t) => {
   const nodes = parseMarkup(
     '<p>Built in 1698<a epub:type="noteref" href="#n1">1</a>.</p><aside epub:type="footnote" id="n1" aria-label="Sources"><p>Town records.</p></aside>',
   );
