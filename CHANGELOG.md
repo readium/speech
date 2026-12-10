@@ -2,12 +2,12 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.27.0] - 2026-12-10
 
 ### Added
 
 - `tableHead`, `tableBody` and `tableFooter` roles: block-level.
-- A `kind` entry in the contextualization catalog, said right after a role's `inline` or `block.start` announcement. `row.kind` announces a row holding a `columnheader` as "Header:", and a row in a `tableFooter` as "Footer:", after its "Row: N".
+- A `kind` entry in the contextualization catalog, said right after a role's `inline` or `block.start` announcement, except for a footnote read at its reference, a page break or a text reference. `row.kind` announces a row holding a `columnheader` as "Header:", and a row in a `tableFooter` as "Footer:", after its "Row: N".
 
 ### Changed
 
