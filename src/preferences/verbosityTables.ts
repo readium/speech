@@ -20,7 +20,6 @@ const some: readonly GndRole[] = [
   "row",
   "rowheader",
   "subtitle",
-  "tableFooter",
   "tip",
 ];
 

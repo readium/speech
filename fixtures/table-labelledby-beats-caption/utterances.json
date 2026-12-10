@@ -2033,6 +2033,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -2124,6 +2128,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -2349,6 +2356,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -2453,6 +2464,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -2771,6 +2785,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -2901,6 +2919,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -3126,6 +3147,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -3226,6 +3251,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -3473,6 +3501,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -3586,6 +3618,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -3926,6 +3961,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -4065,6 +4104,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -6635,6 +6677,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -6736,6 +6782,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -7009,6 +7058,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -7123,6 +7176,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -7489,6 +7545,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -7631,6 +7691,9 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1"
+        },
+        {
           "plain": "Header:"
         },
         {
@@ -7902,920 +7965,8 @@
           "plain": "Quarterly revenue"
         },
         {
-          "plain": "Header:",
+          "plain": "Row: 1",
           "language": "en"
-        },
-        {
-          "plain": "Quarter"
-        },
-        {
-          "plain": "Revenue"
-        },
-        {
-          "plain": "Row: 2",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Revenue by quarter"
-        },
-        {
-          "plain": "Caption."
-        },
-        {
-          "plain": "Quarterly revenue"
-        },
-        {
-          "plain": "Header:"
-        },
-        {
-          "plain": "Quarter"
-        },
-        {
-          "plain": "Revenue"
-        },
-        {
-          "plain": "Row: 2"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Revenue by quarter"
-        },
-        {
-          "plain": "Table: Revenue by quarter. 2 lines. 2 columns.",
-          "language": "en"
-        },
-        {
-          "plain": "Caption.",
-          "language": "en"
-        },
-        {
-          "plain": "Quarterly revenue"
-        },
-        {
-          "plain": "Header:",
-          "language": "en"
-        },
-        {
-          "plain": "Quarter"
-        },
-        {
-          "plain": "Revenue"
-        },
-        {
-          "plain": "Row: 2",
-          "language": "en"
-        },
-        {
-          "plain": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Revenue by quarter"
-        },
-        {
-          "plain": "Table: Revenue by quarter. 2 lines. 2 columns."
-        },
-        {
-          "plain": "Caption."
-        },
-        {
-          "plain": "Quarterly revenue"
-        },
-        {
-          "plain": "Header:"
-        },
-        {
-          "plain": "Quarter"
-        },
-        {
-          "plain": "Revenue"
-        },
-        {
-          "plain": "Row: 2"
-        },
-        {
-          "plain": "End of the table."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "plain",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "plain": "Revenue by quarter"
-        },
-        {
-          "plain": "Table: Revenue by quarter. 2 lines. 2 columns.",
-          "language": "en"
-        },
-        {
-          "plain": "Caption.",
-          "language": "en"
-        },
-        {
-          "plain": "Quarterly revenue"
         },
         {
           "plain": "Header:",
@@ -8841,6 +7992,936 @@
             "cell"
           ],
           "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Revenue by quarter"
+        },
+        {
+          "plain": "Caption."
+        },
+        {
+          "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Header:"
+        },
+        {
+          "plain": "Quarter"
+        },
+        {
+          "plain": "Revenue"
+        },
+        {
+          "plain": "Row: 2"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Revenue by quarter"
+        },
+        {
+          "plain": "Table: Revenue by quarter. 2 lines. 2 columns.",
+          "language": "en"
+        },
+        {
+          "plain": "Caption.",
+          "language": "en"
+        },
+        {
+          "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Header:",
+          "language": "en"
+        },
+        {
+          "plain": "Quarter"
+        },
+        {
+          "plain": "Revenue"
+        },
+        {
+          "plain": "Row: 2",
+          "language": "en"
+        },
+        {
+          "plain": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Revenue by quarter"
+        },
+        {
+          "plain": "Table: Revenue by quarter. 2 lines. 2 columns."
+        },
+        {
+          "plain": "Caption."
+        },
+        {
+          "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
+        },
+        {
+          "plain": "Header:"
+        },
+        {
+          "plain": "Quarter"
+        },
+        {
+          "plain": "Revenue"
+        },
+        {
+          "plain": "Row: 2"
+        },
+        {
+          "plain": "End of the table."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "plain": "Revenue by quarter"
+        },
+        {
+          "plain": "Table: Revenue by quarter. 2 lines. 2 columns.",
+          "language": "en"
+        },
+        {
+          "plain": "Caption.",
+          "language": "en"
+        },
+        {
+          "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
+          "plain": "Header:",
+          "language": "en"
+        },
+        {
+          "plain": "Quarter"
+        },
+        {
+          "plain": "Revenue"
+        },
+        {
+          "plain": "Row: 2",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "plain",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
             "table",
             "caption",
             "row"
@@ -8967,6 +9048,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -11561,6 +11645,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -11664,6 +11752,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -11937,6 +12028,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -12053,6 +12148,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -12419,6 +12517,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -12561,6 +12663,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -12834,6 +12939,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -12946,6 +13055,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -13241,6 +13353,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -13366,6 +13482,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -13754,6 +13873,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -13905,6 +14028,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -34805,6 +34931,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -34906,6 +35036,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -35191,6 +35324,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -35305,6 +35442,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -35683,6 +35823,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -35823,6 +35967,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -36108,6 +36255,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -36218,6 +36369,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -36525,6 +36679,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -36648,6 +36806,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -37048,6 +37209,10 @@
           "plain": "Quarterly revenue"
         },
         {
+          "plain": "Row: 1",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -37197,6 +37362,9 @@
         },
         {
           "plain": "Quarterly revenue"
+        },
+        {
+          "plain": "Row: 1"
         },
         {
           "plain": "Header:"
@@ -61456,6 +61624,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -61547,6 +61719,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -61772,6 +61947,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -61876,6 +62055,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -62194,6 +62376,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -62324,6 +62510,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -62549,6 +62738,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -62649,6 +62842,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -62896,6 +63092,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -63009,6 +63209,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -63349,6 +63552,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -63488,6 +63695,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -66058,6 +66268,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -66159,6 +66373,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -66432,6 +66649,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -66546,6 +66767,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -66912,6 +67136,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -67054,6 +67282,9 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1"
+        },
+        {
           "ssml": "Header:"
         },
         {
@@ -67325,920 +67556,8 @@
           "ssml": "Quarterly revenue"
         },
         {
-          "ssml": "Header:",
+          "ssml": "Row: 1",
           "language": "en"
-        },
-        {
-          "ssml": "Quarter"
-        },
-        {
-          "ssml": "Revenue"
-        },
-        {
-          "ssml": "Row: 2",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Revenue by quarter"
-        },
-        {
-          "ssml": "Caption."
-        },
-        {
-          "ssml": "Quarterly revenue"
-        },
-        {
-          "ssml": "Header:"
-        },
-        {
-          "ssml": "Quarter"
-        },
-        {
-          "ssml": "Revenue"
-        },
-        {
-          "ssml": "Row: 2"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ]
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ]
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Revenue by quarter"
-        },
-        {
-          "ssml": "Table: Revenue by quarter. 2 lines. 2 columns.",
-          "language": "en"
-        },
-        {
-          "ssml": "Caption.",
-          "language": "en"
-        },
-        {
-          "ssml": "Quarterly revenue"
-        },
-        {
-          "ssml": "Header:",
-          "language": "en"
-        },
-        {
-          "ssml": "Quarter"
-        },
-        {
-          "ssml": "Revenue"
-        },
-        {
-          "ssml": "Row: 2",
-          "language": "en"
-        },
-        {
-          "ssml": "End of the table.",
-          "language": "en"
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "language": "none",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Revenue by quarter"
-        },
-        {
-          "ssml": "Table: Revenue by quarter. 2 lines. 2 columns."
-        },
-        {
-          "ssml": "Caption."
-        },
-        {
-          "ssml": "Quarterly revenue"
-        },
-        {
-          "ssml": "Header:"
-        },
-        {
-          "ssml": "Quarter"
-        },
-        {
-          "ssml": "Revenue"
-        },
-        {
-          "ssml": "Row: 2"
-        },
-        {
-          "ssml": "End of the table."
-        }
-      ]
-    },
-    {
-      "options": [
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "always",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level"
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence"
-          }
-        },
-        {
-          "format": "ssml",
-          "skip": [
-            "cell"
-          ],
-          "contextualize": [
-            "table",
-            "caption",
-            "row",
-            "cell"
-          ],
-          "contextualization": {
-            "shapes": {
-              "table": "inline"
-            }
-          },
-          "language": "block-level",
-          "segmentation": {
-            "mode": "sentence",
-            "reconstruct": true
-          }
-        }
-      ],
-      "utterances": [
-        {
-          "ssml": "Revenue by quarter"
-        },
-        {
-          "ssml": "Table: Revenue by quarter. 2 lines. 2 columns.",
-          "language": "en"
-        },
-        {
-          "ssml": "Caption.",
-          "language": "en"
-        },
-        {
-          "ssml": "Quarterly revenue"
         },
         {
           "ssml": "Header:",
@@ -68264,6 +67583,936 @@
             "cell"
           ],
           "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Revenue by quarter"
+        },
+        {
+          "ssml": "Caption."
+        },
+        {
+          "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Header:"
+        },
+        {
+          "ssml": "Quarter"
+        },
+        {
+          "ssml": "Revenue"
+        },
+        {
+          "ssml": "Row: 2"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ]
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ]
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Revenue by quarter"
+        },
+        {
+          "ssml": "Table: Revenue by quarter. 2 lines. 2 columns.",
+          "language": "en"
+        },
+        {
+          "ssml": "Caption.",
+          "language": "en"
+        },
+        {
+          "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Header:",
+          "language": "en"
+        },
+        {
+          "ssml": "Quarter"
+        },
+        {
+          "ssml": "Revenue"
+        },
+        {
+          "ssml": "Row: 2",
+          "language": "en"
+        },
+        {
+          "ssml": "End of the table.",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "language": "none",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Revenue by quarter"
+        },
+        {
+          "ssml": "Table: Revenue by quarter. 2 lines. 2 columns."
+        },
+        {
+          "ssml": "Caption."
+        },
+        {
+          "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
+        },
+        {
+          "ssml": "Header:"
+        },
+        {
+          "ssml": "Quarter"
+        },
+        {
+          "ssml": "Revenue"
+        },
+        {
+          "ssml": "Row: 2"
+        },
+        {
+          "ssml": "End of the table."
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "always",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level"
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence"
+          }
+        },
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
+            "table",
+            "caption",
+            "row",
+            "cell"
+          ],
+          "contextualization": {
+            "shapes": {
+              "table": "inline"
+            }
+          },
+          "language": "block-level",
+          "segmentation": {
+            "mode": "sentence",
+            "reconstruct": true
+          }
+        }
+      ],
+      "utterances": [
+        {
+          "ssml": "Revenue by quarter"
+        },
+        {
+          "ssml": "Table: Revenue by quarter. 2 lines. 2 columns.",
+          "language": "en"
+        },
+        {
+          "ssml": "Caption.",
+          "language": "en"
+        },
+        {
+          "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
+          "ssml": "Header:",
+          "language": "en"
+        },
+        {
+          "ssml": "Quarter"
+        },
+        {
+          "ssml": "Revenue"
+        },
+        {
+          "ssml": "Row: 2",
+          "language": "en"
+        }
+      ]
+    },
+    {
+      "options": [
+        {
+          "format": "ssml",
+          "skip": [
+            "cell"
+          ],
+          "contextualize": [
             "table",
             "caption",
             "row"
@@ -68390,6 +68639,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -70984,6 +71236,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -71087,6 +71343,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -71360,6 +71619,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -71476,6 +71739,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -71842,6 +72108,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -71984,6 +72254,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -72257,6 +72530,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -72369,6 +72646,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -72664,6 +72944,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -72789,6 +73073,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -73177,6 +73464,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -73328,6 +73619,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -94228,6 +94522,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -94329,6 +94627,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -94614,6 +94915,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -94728,6 +95033,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -95106,6 +95414,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -95246,6 +95558,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -95531,6 +95846,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -95641,6 +95960,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -95948,6 +96270,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -96071,6 +96397,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"
@@ -96471,6 +96800,10 @@
           "ssml": "Quarterly revenue"
         },
         {
+          "ssml": "Row: 1",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -96620,6 +96953,9 @@
         },
         {
           "ssml": "Quarterly revenue"
+        },
+        {
+          "ssml": "Row: 1"
         },
         {
           "ssml": "Header:"

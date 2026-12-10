@@ -7,7 +7,7 @@ import { descriptionOf, nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
 import { splitOnLangTags } from "./text.js";
-import { computeTableStructure, isHeaderRow } from "./tableStructure.js";
+import { computeTableStructure, isFooterRow, isHeaderRow } from "./tableStructure.js";
 import { captionReadsName, childPrintingName, labelLanguageOf, nameLocate, nameReplacesText } from "./names.js";
 import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
@@ -90,11 +90,10 @@ export function pushRoleContextualization(
   if (readsBlock(role, ctx)) {
     const base = phase === "before" ? `${role}.block.start` : `${role}.block.end`;
     push(out, node, entryUtterances(base, variantKey, params, node, ctx));
-    return;
-  }
-  if (phase === "before") {
+  } else if (phase === "before") {
     push(out, node, entryUtterances(`${role}.inline`, variantKey, params, node, ctx));
   }
+  if (phase === "before") push(out, node, entryUtterances(`${role}.kind`, variantKey, params, node, ctx));
 }
 
 function readsBlock(role: string, ctx: WalkContext): boolean {
@@ -213,7 +212,10 @@ const builtInContextualizationParamProviders: Partial<Record<GndRole, Contextual
       },
     };
   },
-  row: (node, ctx) => ({ variantKey: isHeaderRow(node) ? "header" : "data", params: { count: String(ctx.tableRowNumbers.get(node) ?? "") } }),
+  row: (node, ctx) => ({
+    variantKey: isFooterRow(ctx.ancestorChains.get(node) ?? []) ? "footer" : isHeaderRow(node) ? "header" : undefined,
+    params: { count: String(ctx.tableRowNumbers.get(node) ?? "") },
+  }),
   cell: cellOrRowheaderParams,
   rowheader: cellOrRowheaderParams,
 };

@@ -496,6 +496,10 @@ Each entry is keyed by `GndRole` and resolved through [i18next](https://www.i18n
       "unlabelled": "Table. {{ lines }}. {{ columns }}."
     },
     "parts": { "lines_one": "1 line", "lines_other": "{{ count }} lines", ... }
+  },
+  "row": {
+    "inline": "Row: {{ count }}",
+    "kind": { "header": "Header:", "footer": "Footer:" }
   }
 }
 ```
@@ -507,12 +511,16 @@ Each entry is keyed by `GndRole` and resolved through [i18next](https://www.i18n
 
 A role can have either one or both. `table` has both — see [`contextualization.shapes`](#contextualizationshapes) above for how that choice is made.
 
+### `kind`
+
+Spoken as its own utterance right after `inline` or `block.start`, through the variant the node picks. A header row reads "Row: 1", then "Header:".
+
 ### Variants
 
-A catalog value can be a plain string, or a small object of named variants — `labelled`/`unlabelled`/`captioned`, `header`/`data`, `withHeader`/`withoutHeader` — that the extractor picks between based on the node:
+A catalog value can be a plain string, or a small object of named variants — `labelled`/`unlabelled`/`captioned`, `header`/`footer`, `withHeader`/`withoutHeader` — that the extractor picks between based on the node:
 
 - Any role picks `labelled` when the node has a name, `unlabelled` otherwise. It picks `captioned` when a caption that reads the name holds more than text, e.g. a noteref or emphasis: the caption is read as content, so the announcement leaves the name out. An entry without the variant a node picks says nothing.
-- `row` picks `header` for a header row, one holding a `columnheader`, `data` otherwise.
+- `row` picks `footer` for a row in a `tableFooter`, `header` for any other row holding a `columnheader`, with or without a `tableHead`.
 - `cell`/`rowheader` pick `withHeader` when a column header was found for that cell, `withoutHeader` otherwise. Cells are laid out by their `colspan` and `rowspan` ([Table extension](https://readium.org/guided-navigation/extensions/table)), a rowspan ending with its `tableHead`, `tableBody` or `tableFooter`. A row with a `columnheader` is the header row for the rows after it, until the next one. A cell's header is the text of the header row's cell over its first column, if not empty. Cells before the first header row, and in a `tableFooter`, have none.
 
 ### `parts`

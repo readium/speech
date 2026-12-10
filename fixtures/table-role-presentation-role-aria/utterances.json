@@ -251,6 +251,10 @@
       ],
       "utterances": [
         {
+          "plain": "Row: ",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -330,6 +334,9 @@
         }
       ],
       "utterances": [
+        {
+          "plain": "Row: "
+        },
         {
           "plain": "Header:"
         },
@@ -837,6 +844,10 @@
       ],
       "utterances": [
         {
+          "plain": "Row: ",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -930,6 +941,9 @@
         }
       ],
       "utterances": [
+        {
+          "plain": "Row: "
+        },
         {
           "plain": "Header:"
         },
@@ -1444,6 +1458,10 @@
       ],
       "utterances": [
         {
+          "plain": "Row: ",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -1538,6 +1556,9 @@
         }
       ],
       "utterances": [
+        {
+          "plain": "Row: "
+        },
         {
           "plain": "Header:"
         },
@@ -4496,6 +4517,10 @@
       ],
       "utterances": [
         {
+          "plain": "Row: ",
+          "language": "en"
+        },
+        {
           "plain": "Header:",
           "language": "en"
         },
@@ -4592,6 +4617,9 @@
         }
       ],
       "utterances": [
+        {
+          "plain": "Row: "
+        },
         {
           "plain": "Header:"
         },
@@ -4851,6 +4879,10 @@
       ],
       "utterances": [
         {
+          "ssml": "Row: ",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -4930,6 +4962,9 @@
         }
       ],
       "utterances": [
+        {
+          "ssml": "Row: "
+        },
         {
           "ssml": "Header:"
         },
@@ -5437,6 +5472,10 @@
       ],
       "utterances": [
         {
+          "ssml": "Row: ",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -5530,6 +5569,9 @@
         }
       ],
       "utterances": [
+        {
+          "ssml": "Row: "
+        },
         {
           "ssml": "Header:"
         },
@@ -6044,6 +6086,10 @@
       ],
       "utterances": [
         {
+          "ssml": "Row: ",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -6138,6 +6184,9 @@
         }
       ],
       "utterances": [
+        {
+          "ssml": "Row: "
+        },
         {
           "ssml": "Header:"
         },
@@ -9096,6 +9145,10 @@
       ],
       "utterances": [
         {
+          "ssml": "Row: ",
+          "language": "en"
+        },
+        {
           "ssml": "Header:",
           "language": "en"
         },
@@ -9192,6 +9245,9 @@
         }
       ],
       "utterances": [
+        {
+          "ssml": "Row: "
+        },
         {
           "ssml": "Header:"
         },

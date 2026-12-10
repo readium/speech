@@ -41,6 +41,11 @@ export function isHeaderRow(row: GuidedNavigationObject): boolean {
   return (row.children ?? []).some((cell) => cell.role?.has("columnheader"));
 }
 
+// `ancestors` nearest first. A row of a table nested in a footer isn't a footer row.
+export function isFooterRow(ancestors: GuidedNavigationObject[]): boolean {
+  return !!ancestors.find((ancestor) => ancestor.role?.has("tableFooter") || ancestor.role?.has("table"))?.role?.has("tableFooter");
+}
+
 interface Slot {
   cell: GuidedNavigationObject;
   // The row the cell is in, which a rowspan carries it down from.

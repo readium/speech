@@ -17,7 +17,7 @@ test("a labelled table row reads its name after its announcement, then its cells
   const unannounced = await extractUtterances(nodes, {});
   t.deepEqual(unannounced.map((u) => u.plain), ["Item", "Qty", "Item: 10", "Qty: 20"]);
   const announced = await extractUtterances(nodes, { contextualize: ["row"] });
-  t.deepEqual(announced.map((u) => u.plain), ["Header:", "Item", "Qty", "Row: 2", "Totals", "Item: 10", "Qty: 20"]);
+  t.deepEqual(announced.map((u) => u.plain), ["Row: 1", "Header:", "Item", "Qty", "Row: 2", "Totals", "Item: 10", "Qty: 20"]);
 });
 
 test("a panel group labelled as an image reads its label after its announcement, which drops the image's", async (t) => {

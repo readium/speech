@@ -149,10 +149,8 @@
                 "block": { "start": "Start of the questions and answers.", "end": "End of the questions and answers." }
             },
             "row": {
-                "inline": {
-                    "header": "Header:",
-                    "data": "Row: {{ count }}"
-                }
+                "inline": "Row: {{ count }}",
+                "kind": { "header": "Header:", "footer": "Footer:" }
             },
             "rowheader": {
                 "inline": {
@@ -185,7 +183,6 @@
                     "lines_other": "{{ count }} lines"
                 }
             },
-            "tableFooter": { "inline": "Footer:" },
             "term": { "inline": "Term." },
             "tip": { "inline": "Tip." },
             "video": {

@@ -105,7 +105,6 @@ A contextualized role gets an announcement from the [contextualization catalog](
 | `subtitle` | inline |  | ✓ | ✓ |
 | `summary` | inline |  |  | ✓ |
 | `table` | inline/block | inline | block | block |
-| `tableFooter` | inline |  | ✓ | ✓ |
 | `term` | inline |  |  | ✓ |
 | `tip` | inline |  | ✓ | ✓ |
 | `video` | inline | ✓ | ✓ | ✓ |

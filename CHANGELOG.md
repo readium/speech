@@ -6,8 +6,8 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 ### Added
 
-- `tableHead`, `tableBody` and `tableFooter` roles: block-level. `tableFooter` is announced "Footer:" from `"some"`.
-- `header` and `data` variants for the `row` contextualization entry: a header row, holding a `columnheader`, is announced "Header:" instead of "Row: 1".
+- `tableHead`, `tableBody` and `tableFooter` roles: block-level.
+- A `kind` entry in the contextualization catalog, said right after a role's `inline` or `block.start` announcement. `row.kind` announces a row holding a `columnheader` as "Header:", and a row in a `tableFooter` as "Footer:", after its "Row: N".
 
 ### Changed
 
