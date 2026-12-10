@@ -1,5 +1,6 @@
 import "../domSetup.js";
 import test from "ava";
+import { GuidedNavigationObject, TABLE_ROWSPAN } from "@readium/shared";
 import { parseMarkup } from "@readium/guided-navigation";
 import { extractUtterances } from "../../src/utterances/extractUtterances.js";
 
@@ -19,4 +20,28 @@ test("skipping aside still speaks a footnote aside, which drops its aside role",
 
 test("skipping footnote and noteref skips the note, not the sidebar", async (t) => {
   t.deepEqual(await plain(["footnote", "noteref"]), ["Text with a note.", "A sidebar."]);
+});
+
+// Highly unlikely from HTML, which hardly puts a second role on a `<tr>`: this takes a GND written that way.
+test("a rowheader spanning down from a skipped row is not read in the rows below", async (t) => {
+  const text = (plain: string) => ({ language: "en", plain });
+  const nodes = GuidedNavigationObject.deserializeArray([
+    {
+      role: ["table"],
+      children: [
+        {
+          role: ["row", "aside"],
+          children: [
+            { role: ["rowheader"], text: text("Bakery"), [TABLE_ROWSPAN]: 2 },
+            { role: ["cell"], text: text("Bread") },
+          ],
+        },
+        { role: ["row"], children: [{ role: ["cell"], text: text("Cake") }] },
+      ],
+    },
+  ])!;
+  const read = await extractUtterances(nodes, { format: "plain" });
+  t.deepEqual(read.map((u) => u.plain), ["Bakery", "Bread", "Bakery", "Cake"]);
+  const skipped = await extractUtterances(nodes, { format: "plain", skip: ["aside"] });
+  t.deepEqual(skipped.map((u) => u.plain), ["Cake"]);
 });
