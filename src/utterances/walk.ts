@@ -488,8 +488,8 @@ function walkNode(
   // is (see `pushRoleContextualization` and `contextualizations.ts`) — a
   // no-op for the vast majority of roles, which have no entry at all.
   for (const role of contextualizedRoles) {
-    const { variantKey, params } = contextualizationParamsFor(role, node, ctx);
-    pushRoleContextualization(out, node, ctx, role, "before", variantKey, params);
+    const { variantKey, kindVariantKey, params } = contextualizationParamsFor(role, node, ctx);
+    pushRoleContextualization(out, node, ctx, role, "before", variantKey, params, kindVariantKey);
   }
 
   // Names and descriptions are said only where the verbosity announces the node. Math is read only through its name.

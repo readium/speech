@@ -85,6 +85,7 @@ export function pushRoleContextualization(
   phase: "before" | "after",
   variantKey?: string,
   params?: Record<string, string>,
+  kindVariantKey?: string,
 ): void {
   if (!isRoleContextualized(role, ctx)) return;
   if (readsBlock(role, ctx)) {
@@ -93,7 +94,7 @@ export function pushRoleContextualization(
   } else if (phase === "before") {
     push(out, node, entryUtterances(`${role}.inline`, variantKey, params, node, ctx));
   }
-  if (phase === "before") push(out, node, entryUtterances(`${role}.kind`, variantKey, params, node, ctx));
+  if (phase === "before") push(out, node, entryUtterances(`${role}.kind`, kindVariantKey ?? variantKey, params, node, ctx));
 }
 
 function readsBlock(role: string, ctx: WalkContext): boolean {
@@ -111,9 +112,12 @@ function paramAt(ctx: WalkContext, entry: { base: string; variantKey?: string },
 
 // Whether the entries `role` speaks before `node` say its name: a custom one may leave it out, to be read on its own.
 export function entryReadsName(role: string, node: GuidedNavigationObject, ctx: WalkContext): boolean {
-  const { variantKey, params } = contextualizationParamsFor(role, node, ctx);
-  const bases = [readsBlock(role, ctx) ? `${role}.block.start` : `${role}.inline`, `${role}.kind`];
-  return bases.some((base) => paramAt(ctx, { base, variantKey }, params, "name") !== undefined);
+  const { variantKey, kindVariantKey, params } = contextualizationParamsFor(role, node, ctx);
+  const entries = [
+    { base: readsBlock(role, ctx) ? `${role}.block.start` : `${role}.inline`, variantKey },
+    { base: `${role}.kind`, variantKey: kindVariantKey ?? variantKey },
+  ];
+  return entries.some((entry) => paramAt(ctx, entry, params, "name") !== undefined);
 }
 
 // With inline language changes honored, an entry quoting the node's name or description in that text's language (see
@@ -179,7 +183,7 @@ export function resolvePluralPart(ctx: WalkContext, role: string, name: string, 
   return ctx.i18n.exists(key, { count }) ? ctx.i18n.t(key, { count }) : String(count);
 }
 
-type ContextualizationParams = { variantKey?: string; params?: Record<string, string> };
+type ContextualizationParams = { variantKey?: string; kindVariantKey?: string; params?: Record<string, string> };
 type ContextualizationParamsProvider = (node: GuidedNavigationObject, ctx: WalkContext) => ContextualizationParams;
 
 // Any node with a `name` gets `{{ name }}` interpolated,
@@ -213,7 +217,7 @@ const builtInContextualizationParamProviders: Partial<Record<GndRole, Contextual
     };
   },
   row: (node, ctx) => ({
-    variantKey: isFooterRow(ctx.ancestorChains.get(node) ?? []) ? "footer" : isHeaderRow(node) ? "header" : undefined,
+    kindVariantKey: isFooterRow(ctx.ancestorChains.get(node) ?? []) ? "footer" : isHeaderRow(node) ? "header" : undefined,
     params: { count: String(ctx.tableRowNumbers.get(node) ?? "") },
   }),
   cell: cellOrRowheaderParams,
@@ -232,5 +236,5 @@ export function contextualizationParamsFor(role: string, node: GuidedNavigationO
   }
   const custom = ctx.contextualizationParams?.(role, node);
   if (custom) params = { ...params, ...custom };
-  return { variantKey, params };
+  return { variantKey, kindVariantKey: structural?.kindVariantKey, params };
 }
