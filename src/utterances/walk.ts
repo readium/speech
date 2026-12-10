@@ -70,6 +70,13 @@ function interruptionOf(roles: GndRole[], ctx: WalkContext): Interruption | unde
   return role === undefined ? undefined : (ctx.interruptions[role] ?? "after");
 }
 
+// A rowheader read again in a row it spans into: its notes, page breaks and reference targets were read in its own row.
+function carriedContext(ctx: WalkContext): WalkContext {
+  const interruptions = { ...ctx.interruptions };
+  for (const role of interruptionRoleSet) if (role !== "abbreviation") interruptions[role] = "never";
+  return { ...ctx, interruptions };
+}
+
 // A bare page-number label is always spoken as "Page N", contextualized or not.
 function buildPagebreakLabel(node: GuidedNavigationObject, ctx: WalkContext): Piece[] {
   const resolved = resolveNodeText(nodeText(node.text));
@@ -582,7 +589,12 @@ function walkNode(
           });
         } else {
           const said = childSaidByAnnouncement(node, ctx, (n) => !isSkipped(nodeRoles(n), ctx) && foldsNameOf(n, ctx));
-          walk(said ? children.filter((child) => child !== said) : children, out, ctx, childSuppress);
+          const walked = said ? children.filter((child) => child !== said) : children;
+          const carried = ctx.tableRowChildren.has(node) ? carriedContext(ctx) : undefined;
+          walked.forEach((child, index) => {
+            const childCtx = carried && !node.children?.includes(child) ? carried : ctx;
+            walkNode(child, out, childCtx, index === 0 ? childSuppress : false);
+          });
         }
       }
     }
