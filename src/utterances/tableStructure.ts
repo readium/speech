@@ -14,7 +14,7 @@ export interface TableStructure {
   columns: number;
   rowNumbers: Map<GuidedNavigationObject, number>;
   cellHeaders: Map<GuidedNavigationObject, string>;
-  // Only for rows a rowheader spans into from above: their children, with that rowheader at its column.
+  // Only for non-header rows a rowheader spans into from above: their children, with that rowheader at its column.
   rowChildren: Map<GuidedNavigationObject, GuidedNavigationObject[]>;
 }
 
@@ -89,8 +89,9 @@ export function computeTableStructure(table: GuidedNavigationObject, ancestorCha
     rowNumbers.set(row, index + 1);
     const slots = grid[index];
     const cells = row.children ?? [];
+    const header = !inFooter && isHeaderRow(row, ancestorChains.get(row) ?? []);
 
-    const carried = slots.filter((slot, column) => slot.origin < index && slot.cell.role?.has("rowheader") && columnOf.get(slot.cell) === column);
+    const carried = header ? [] : slots.filter((slot, column) => slot.origin < index && slot.cell.role?.has("rowheader") && columnOf.get(slot.cell) === column);
     if (carried.length > 0) {
       const children = [...cells];
       for (const { cell } of carried) {
@@ -102,7 +103,7 @@ export function computeTableStructure(table: GuidedNavigationObject, ancestorCha
     }
 
     if (inFooter) return;
-    if (isHeaderRow(row, ancestorChains.get(row) ?? [])) {
+    if (header) {
       activeHeader = Array.from(slots, (slot) => (slot ? plainTextOf(slot.cell) : ""));
       return;
     }

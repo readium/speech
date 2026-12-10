@@ -56,6 +56,20 @@ test("a table head's second row names the columns under it", async (t) => {
   ]);
 });
 
+test("a table head header spanning into the next head row is read once", async (t) => {
+  const nodes = parseMarkup(
+    '<table><thead><tr><th colspan="3">Sales</th></tr><tr><th rowspan="2">Region</th><th colspan="2">2024</th></tr><tr><th>Q1</th><th>Q2</th></tr></thead>' +
+      '<tbody><tr><th scope="row">North</th><td>12</td><td>15</td></tr></tbody></table>',
+  );
+  const utterances = await extractUtterances(nodes, { contextualize: ["row"] });
+  t.deepEqual(utterances.map((u) => u.plain), [
+    "Row: 1", "Header:", "Sales",
+    "Row: 2", "Header:", "Region", "2024",
+    "Row: 3", "Header:", "Q1", "Q2",
+    "Row: 4", "Region: North", "Q1: 12", "Q2: 15",
+  ]);
+});
+
 test("a panel group labelled as an image reads its label after its announcement, which drops the image's", async (t) => {
   const nodes = parseMarkup('<div epub:type="panel-group" role="img" aria-label="The lamp flickers, then goes dark."><p epub:type="balloon">Oh no!</p></div>');
   const utterances = await extractUtterances(nodes, { contextualize: ["panelGroup", "image"] });
