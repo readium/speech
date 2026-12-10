@@ -63,9 +63,9 @@ export function computeTableStructure(table: GuidedNavigationObject): TableStruc
   const columnOf = new Map<GuidedNavigationObject, number>();
   let activeHeader: string[] | undefined;
 
+  let groupEnd = 0;
   rows.forEach(({ row, group }, index) => {
-    let groupEnd = index + 1;
-    while (rows[groupEnd]?.group === group) groupEnd++;
+    if (index === groupEnd) while (rows[groupEnd]?.group === group) groupEnd++;
     let column = 0;
     for (const cell of row.children ?? []) {
       while (grid[index][column]) column++;
