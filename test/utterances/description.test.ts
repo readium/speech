@@ -27,6 +27,22 @@ test("a header row is announced by custom row wording with labelled and unlabell
   t.deepEqual(utterances.map((u) => u.plain), ["Row 1", "Header:", "Item", "Qty", "Row 2", "Item: 10", "Qty: 20"]);
 });
 
+test("a rowheader spanning rows reads its description only in its first row", async (t) => {
+  const nodes = parseMarkup(
+    '<table><tr><th>Dept</th><th>Item</th></tr>' +
+      '<tr><th scope="row" rowspan="2" aria-describedby="d">Bakery</th><td>Bread</td></tr>' +
+      '<tr><td>Cake</td></tr></table>' +
+      '<p id="d">Baked in store.</p>',
+  );
+  const utterances = await extractUtterances(nodes, { contextualize: ["rowheader"] });
+  t.deepEqual(utterances.map((u) => u.plain), [
+    "Dept", "Item",
+    "Dept: Bakery", "Description: Baked in store.", "Item: Bread",
+    "Dept: Bakery", "Item: Cake",
+    "Baked in store.",
+  ]);
+});
+
 test("a table head's second row names the columns under it", async (t) => {
   const nodes = parseMarkup(
     '<table><thead><tr><th rowspan="2">Region</th><th colspan="2">2024</th></tr><tr><th>Q1</th><th>Q2</th></tr></thead>' +

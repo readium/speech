@@ -14,7 +14,7 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - `@readium/guided-navigation` is `~1.7.0`, which produces table sections and spans, `@readium/shared` `~2.11.0` and `@readium/decorator` `~1.4.6`.
 - A table's rows are found inside its `tableHead`, `tableBody` and `tableFooter`.
 - Cells are matched to their column header through their `colspan` and `rowspan`, from the Guided Navigation Table extension: a header spanning two columns is the header of both, and a cell spanning rows moves the cells after it in those rows to the next column.
-- A `rowheader` spanning several rows is read again in each of them, located on itself: `<th scope="row" rowspan="2">Bakery</th>` reads "Bakery" in both rows, after its column header if it has one. Its notes, page breaks and glossary or bibliography targets are read only in its first row.
+- A `rowheader` spanning several rows is read again in each of them, located on itself: `<th scope="row" rowspan="2">Bakery</th>` reads "Bakery" in both rows, after its column header if it has one. Its description, notes, page breaks and glossary or bibliography targets are read only in its first row.
 - Every row in a `tableHead` is a header row: with `<thead><tr><th rowspan="2">Region</th><th colspan="2">2024</th></tr><tr><th>Q1</th><th>Q2</th></tr></thead>`, a body cell under "Q1" reads "Q1: 12", not "2024: 12".
 - Cells in a `tableFooter` get no column header: `<tfoot><tr><th>Totals</th><td>21,000</td></tr></tfoot>` reads "Totals" then "21,000".
 
