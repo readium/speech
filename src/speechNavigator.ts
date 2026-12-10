@@ -20,6 +20,11 @@ import { VoiceSelection } from "./voices/voiceSelection.js";
 import { EventEmitter } from "./utils/eventEmitter.js";
 import { isIndexInRange } from "./utils/array.js";
 
+// Where each run of consecutive entries for `node` starts.
+function runStarts(sources: SourceTrace, node: GuidedNavigationObject): number[] {
+  return sources.flatMap((source, index) => (source === node && sources[index - 1] !== node ? [index] : []));
+}
+
 // Set once at construction, never through `submitPreferences()` — none of
 // this changes at runtime the way a preference does.
 export interface ContextualizationOverrides {
@@ -425,12 +430,17 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
   // A reconstructed-sentence span (a `[first, last]` tuple) is a fresh array
   // each extraction, so it never matches by identity — skipped in favor of
   // the next plain single-node entry further back.
+  // A node read more than once, like a rowheader in each row it spans, resumes at the same reading
+  // when both extractions read it as often, else at its first.
   private resolveResumeIndex(oldSources: SourceTrace, oldIndex: number, newSources: SourceTrace): number | null {
     for (let i = Math.min(oldIndex, oldSources.length - 1); i >= 0; i--) {
       const node = oldSources[i];
       if (node === undefined || Array.isArray(node)) continue;
-      const found = newSources.indexOf(node);
-      if (found !== -1) return found;
+      const newRuns = runStarts(newSources, node);
+      if (newRuns.length === 0) continue;
+      const oldRuns = runStarts(oldSources, node);
+      const run = oldRuns.filter((start) => start <= i).length - 1;
+      return newRuns[oldRuns.length === newRuns.length ? run : 0];
     }
     return null;
   }
