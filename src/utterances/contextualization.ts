@@ -109,11 +109,11 @@ function paramAt(ctx: WalkContext, entry: { base: string; variantKey?: string },
   return at === undefined || at === -1 ? undefined : at;
 }
 
-// Whether the entry `role` speaks before `node` says its name: a custom one may leave it out, to be read on its own.
+// Whether the entries `role` speaks before `node` say its name: a custom one may leave it out, to be read on its own.
 export function entryReadsName(role: string, node: GuidedNavigationObject, ctx: WalkContext): boolean {
   const { variantKey, params } = contextualizationParamsFor(role, node, ctx);
-  const base = readsBlock(role, ctx) ? `${role}.block.start` : `${role}.inline`;
-  return paramAt(ctx, { base, variantKey }, params, "name") !== undefined;
+  const bases = [readsBlock(role, ctx) ? `${role}.block.start` : `${role}.inline`, `${role}.kind`];
+  return bases.some((base) => paramAt(ctx, { base, variantKey }, params, "name") !== undefined);
 }
 
 // With inline language changes honored, an entry quoting the node's name or description in that text's language (see
