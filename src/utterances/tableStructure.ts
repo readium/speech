@@ -37,13 +37,17 @@ function tableRows(node: GuidedNavigationObject, group = node, inFooter = false)
   });
 }
 
-export function isHeaderRow(row: GuidedNavigationObject): boolean {
-  return (row.children ?? []).some((cell) => cell.role?.has("columnheader"));
+// `ancestors` nearest first. A row of a table nested in a section isn't in that section.
+function inSection(ancestors: GuidedNavigationObject[], section: string): boolean {
+  return !!ancestors.find((ancestor) => ancestor.role?.has(section) || ancestor.role?.has("table"))?.role?.has(section);
 }
 
-// `ancestors` nearest first. A row of a table nested in a footer isn't a footer row.
+export function isHeaderRow(row: GuidedNavigationObject, ancestors: GuidedNavigationObject[]): boolean {
+  return inSection(ancestors, "tableHead") || (row.children ?? []).some((cell) => cell.role?.has("columnheader"));
+}
+
 export function isFooterRow(ancestors: GuidedNavigationObject[]): boolean {
-  return !!ancestors.find((ancestor) => ancestor.role?.has("tableFooter") || ancestor.role?.has("table"))?.role?.has("tableFooter");
+  return inSection(ancestors, "tableFooter");
 }
 
 interface Slot {
@@ -54,7 +58,7 @@ interface Slot {
 
 // Lays cells out on the HTML table grid: each fills the first free column of its row, over its colspan and rowspan.
 // A header row's slots name their columns for every later row outside the footer.
-export function computeTableStructure(table: GuidedNavigationObject): TableStructure {
+export function computeTableStructure(table: GuidedNavigationObject, ancestorChains: Map<GuidedNavigationObject, GuidedNavigationObject[]>): TableStructure {
   const rows = tableRows(table);
   const rowNumbers = new Map<GuidedNavigationObject, number>();
   const cellHeaders = new Map<GuidedNavigationObject, string>();
@@ -98,7 +102,7 @@ export function computeTableStructure(table: GuidedNavigationObject): TableStruc
     }
 
     if (inFooter) return;
-    if (isHeaderRow(row)) {
+    if (isHeaderRow(row, ancestorChains.get(row) ?? [])) {
       activeHeader = Array.from(slots, (slot) => (slot ? plainTextOf(slot.cell) : ""));
       return;
     }

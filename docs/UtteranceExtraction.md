@@ -520,8 +520,8 @@ Spoken as its own utterance right after `inline` or `block.start`, through the v
 A catalog value can be a plain string, or a small object of named variants — `labelled`/`unlabelled`/`captioned`, `header`/`footer`, `withHeader`/`withoutHeader` — that the extractor picks between based on the node:
 
 - Any role picks `labelled` when the node has a name, `unlabelled` otherwise. It picks `captioned` when a caption that reads the name holds more than text, e.g. a noteref or emphasis: the caption is read as content, so the announcement leaves the name out. An entry without the variant a node picks says nothing.
-- `row.kind` picks `footer` for a row in a `tableFooter`, `header` for any other row holding a `columnheader`, with or without a `tableHead`.
-- `cell`/`rowheader` pick `withHeader` when a column header was found for that cell, `withoutHeader` otherwise. Cells are laid out by their `colspan` and `rowspan` ([Table extension](https://readium.org/guided-navigation/extensions/table)), a rowspan ending with its `tableHead`, `tableBody` or `tableFooter`. A row with a `columnheader` is the header row for the rows after it, until the next one. A cell's header is the text of the header row's cell over its first column, if not empty. Cells before the first header row, and in a `tableFooter`, have none.
+- `row.kind` picks `footer` for a row in a `tableFooter`, `header` for any other row in a `tableHead` or holding a `columnheader`.
+- `cell`/`rowheader` pick `withHeader` when a column header was found for that cell, `withoutHeader` otherwise. Cells are laid out by their `colspan` and `rowspan` ([Table extension](https://readium.org/guided-navigation/extensions/table)), a rowspan ending with its `tableHead`, `tableBody` or `tableFooter`. A row in a `tableHead` or with a `columnheader` is the header row for the rows after it, until the next one. A cell's header is the text of the header row's cell over its first column, if not empty. Cells before the first header row, and in a `tableFooter`, have none.
 
 ### `parts`
 
