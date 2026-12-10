@@ -15,6 +15,26 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - An `offsets` entry for part of an element whose own textref quotes the element's text with a prefix or suffix (`:~:text=sea.-,Call%20me%20Ishmael.,-Bye`), and its words, left that prefix or suffix out of `before`/`after` where they reach the element's start or end.
 - When an element's own textref quotes its text with a text directive without a range (`:~:text=` with no end), its `locate`, and its `offsets` entry when read whole, highlighted the polyfill's lowercased, accent-stripped quote: `10 print "hello"` for `<pre>10 PRINT "HELLO"</pre>`, which a consumer matching quotes may not find. They're now located on the element's selector, or, without one, on the directive, as their `fragment`.
 
+## [0.27.0] - 2026-12-10
+
+### Added
+
+- `tableHead`, `tableBody` and `tableFooter` roles: block-level.
+- A `kind` entry in the contextualization catalog, said right after a role's `inline` or `block.start` announcement, except for a footnote read at its reference, a page break, a text reference, or a definition or bibliography entry read at a reference whose own wording is read. `row.kind` announces a row in a `tableHead` or holding a `columnheader` as "Header:", and a row in a `tableFooter` as "Footer:", after its "Row: N".
+
+### Changed
+
+- `@readium/guided-navigation` is `~1.7.0`, which produces table sections and spans, `@readium/shared` `~2.11.0` and `@readium/decorator` `~1.4.6`.
+- A table's rows are found inside its `tableHead`, `tableBody` and `tableFooter`.
+- Cells are matched to their column header through their `colspan` and `rowspan`, from the Guided Navigation Table extension: a header spanning two columns is the header of both, and a cell spanning rows moves the cells after it in those rows to the next column.
+- A `rowheader` spanning several rows is read again in each of them, located on itself: `<th scope="row" rowspan="2">Bakery</th>` reads "Bakery" in both rows, after its column header if it has one. Its description, notes, page breaks and glossary or bibliography targets are read only in its first row.
+- Every row in a `tableHead` is a header row: with `<thead><tr><th rowspan="2">Region</th><th colspan="2">2024</th></tr><tr><th>Q1</th><th>Q2</th></tr></thead>`, a body cell under "Q1" reads "Q1: 12", not "2024: 12".
+- Cells in a `tableFooter` get no column header: `<tfoot><tr><th>Totals</th><td>21,000</td></tr></tfoot>` reads "Totals" then "21,000".
+
+### Fixed
+
+- An extraction-affecting preference changed while a node read in several parts is past its first resumes at that part, if the new extraction reads the node in as many parts, instead of at its first: with `interruptions: { noteref: "inline" }`, `<p>Built in 1698<a role="doc-noteref">1</a>. It still stands.</p>` resumes at "It still stands.", not "Built in 1698.", and a table's "End of the table." resumes there, not at the table's announcement.
+
 ## [0.26.0] - 2026-12-04
 
 ### Added

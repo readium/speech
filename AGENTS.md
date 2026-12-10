@@ -40,6 +40,19 @@ Readium Speech is a standalone library for any webpage. It covers utterance extr
 - Compare against the commit before the task, not HEAD, and report what broke as well as what was fixed.
 - Check every documented contract the change touches.
 
+## Reviewing
+
+The sections above are for writing a change. A review finding has a higher bar:
+
+- It needs a realistic trigger, named in the finding: markup real publications contain, or the GND produced from it; a shipped verbosity preset; options a reader or an app would actually choose.
+- These are not defects:
+  - A GND shape no realistic markup leads to, e.g. a second structural role on a `<tr>`.
+  - A `"custom"` combination that contradicts itself, e.g. skipping `cell` but not `rowheader`.
+  - Custom catalog wording using a parameter its entry doesn't document.
+  - Behaviour `docs/` or `CHANGELOG.md` describes as intended.
+- Hostile input is a finding only when it hangs, crashes or exhausts memory.
+- Anything else gets one line, as a note, not a change request.
+
 ## Docs and changelog
 
 - `docs/*.md` documents consumer-facing API only. Trace the code before writing any behaviour claim.
