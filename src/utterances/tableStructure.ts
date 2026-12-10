@@ -70,10 +70,12 @@ export function computeTableStructure(table: GuidedNavigationObject): TableStruc
     for (const cell of row.children ?? []) {
       while (grid[index][column]) column++;
       columnOf.set(cell, column);
-      const colspan = getColspan(cell) ?? 1;
+      // HTML caps colspan at 1000.
+      const colspan = Math.min(getColspan(cell) ?? 1, 1000);
       const rowspan = Math.min(getRowspan(cell) ?? 1, groupEnd - index);
+      const slot = { cell, origin: index };
       for (let r = index; r < index + rowspan; r++) {
-        for (let c = column; c < column + colspan; c++) grid[r][c] = { cell, origin: index };
+        for (let c = column; c < column + colspan; c++) grid[r][c] = slot;
       }
       column += colspan;
     }
