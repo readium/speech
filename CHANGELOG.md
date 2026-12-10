@@ -17,6 +17,10 @@ All notable changes to this project are documented here. Format follows [Keep a 
 - A `rowheader` spanning several rows is read again in each of them, located on itself: `<th scope="row" rowspan="2">Bakery</th>` reads "Bakery" in both rows, after its column header if it has one.
 - Cells in a `tableFooter` get no column header: `<tfoot><tr><th>Totals</th><td>21,000</td></tr></tfoot>` reads "Totals" then "21,000".
 
+### Fixed
+
+- An extraction-affecting preference changed while a node read in several parts is past its first resumes at that part, if the new extraction reads the node in as many parts, instead of at its first: with `interruptions: { noteref: "inline" }`, `<p>Built in 1698<a role="doc-noteref">1</a>. It still stands.</p>` resumes at "It still stands.", not "Built in 1698.", and a table's "End of the table." resumes there, not at the table's announcement.
+
 ## [0.26.0] - 2026-12-04
 
 ### Added

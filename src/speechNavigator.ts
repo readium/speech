@@ -431,8 +431,8 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
   // A reconstructed-sentence span (a `[first, last]` tuple) is a fresh array
   // each extraction, so it never matches by identity — skipped in favor of
   // the next plain single-node entry further back.
-  // A node read more than once, like a rowheader in each row it spans, resumes at the same reading
-  // when both extractions read it as often, else at its first.
+  // A node read in several runs, like a rowheader in each row it spans or a paragraph around a note read inline,
+  // resumes at the same run when both extractions have as many, else at its first.
   private resolveResumeIndex(
     oldSources: SourceTrace,
     oldBlockStarts: boolean[],
