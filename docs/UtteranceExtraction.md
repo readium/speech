@@ -535,7 +535,7 @@ Each placeholder below is filled in automatically — no `contextualization.para
 - `{{ description }}` — the node's `description`, in `accessibleDescription` only.
 - `{{ lines }}` / `{{ columns }}` — `table`'s row count, header and footer rows included, and its column count, spans included.
 - `{{ count }}` — a `row`'s 1-based position.
-- `{{ header }}` / `{{ value }}` — a `cell`/`rowheader`'s column-header text and content, the header matched by position (see [Variants](#variants)).
+- `{{ header }}` / `{{ value }}` — a `cell`/`rowheader`'s column-header text and content, the header over the cell's first column (see [Variants](#variants)).
 
 Any other placeholder — one not in this list, or on a role of your own — needs a [`contextualization.params`](#contextualizationparams) entry.
 
