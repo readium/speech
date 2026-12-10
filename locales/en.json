@@ -148,7 +148,10 @@
             "qna": {
                 "block": { "start": "Start of the questions and answers.", "end": "End of the questions and answers." }
             },
-            "row": { "inline": "Row: {{ count }}" },
+            "row": {
+                "inline": "Row: {{ count }}",
+                "kind": { "header": "Header:", "footer": "Footer:" }
+            },
             "rowheader": {
                 "inline": {
                     "withHeader": "{{ header }}: {{ value }}",

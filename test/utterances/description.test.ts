@@ -17,7 +17,57 @@ test("a labelled table row reads its name after its announcement, then its cells
   const unannounced = await extractUtterances(nodes, {});
   t.deepEqual(unannounced.map((u) => u.plain), ["Item", "Qty", "Item: 10", "Qty: 20"]);
   const announced = await extractUtterances(nodes, { contextualize: ["row"] });
-  t.deepEqual(announced.map((u) => u.plain), ["Row: 1", "Item", "Qty", "Row: 2", "Totals", "Item: 10", "Qty: 20"]);
+  t.deepEqual(announced.map((u) => u.plain), ["Row: 1", "Header:", "Item", "Qty", "Row: 2", "Totals", "Item: 10", "Qty: 20"]);
+});
+
+test("a header row is announced by custom row wording with labelled and unlabelled variants", async (t) => {
+  const nodes = parseMarkup("<table><tr><th>Item</th><th>Qty</th></tr><tr><td>10</td><td>20</td></tr></table>");
+  const contextualization = { contextualizations: { row: { inline: { labelled: "Row {{ count }}: {{ name }}", unlabelled: "Row {{ count }}" } } } };
+  const utterances = await extractUtterances(nodes, { contextualize: ["row"], contextualization });
+  t.deepEqual(utterances.map((u) => u.plain), ["Row 1", "Header:", "Item", "Qty", "Row 2", "Item: 10", "Qty: 20"]);
+});
+
+test("a rowheader spanning rows reads its description only in its first row", async (t) => {
+  const nodes = parseMarkup(
+    '<table><tr><th>Dept</th><th>Item</th></tr>' +
+      '<tr><th scope="row" rowspan="2" aria-describedby="d">Bakery</th><td>Bread</td></tr>' +
+      '<tr><td>Cake</td></tr></table>' +
+      '<p id="d">Baked in store.</p>',
+  );
+  const utterances = await extractUtterances(nodes, { contextualize: ["rowheader"] });
+  t.deepEqual(utterances.map((u) => u.plain), [
+    "Dept", "Item",
+    "Dept: Bakery", "Description: Baked in store.", "Item: Bread",
+    "Dept: Bakery", "Item: Cake",
+    "Baked in store.",
+  ]);
+});
+
+test("a table head's second row names the columns under it", async (t) => {
+  const nodes = parseMarkup(
+    '<table><thead><tr><th rowspan="2">Region</th><th colspan="2">2024</th></tr><tr><th>Q1</th><th>Q2</th></tr></thead>' +
+      '<tbody><tr><th scope="row">North</th><td>12</td><td>15</td></tr></tbody></table>',
+  );
+  const utterances = await extractUtterances(nodes, { contextualize: ["row", "cell", "rowheader"] });
+  t.deepEqual(utterances.map((u) => u.plain), [
+    "Row: 1", "Header:", "Region", "2024",
+    "Row: 2", "Header:", "Q1", "Q2",
+    "Row: 3", "Region: North", "Q1: 12", "Q2: 15",
+  ]);
+});
+
+test("a table head header spanning into the next head row is read once", async (t) => {
+  const nodes = parseMarkup(
+    '<table><thead><tr><th colspan="3">Sales</th></tr><tr><th rowspan="2">Region</th><th colspan="2">2024</th></tr><tr><th>Q1</th><th>Q2</th></tr></thead>' +
+      '<tbody><tr><th scope="row">North</th><td>12</td><td>15</td></tr></tbody></table>',
+  );
+  const utterances = await extractUtterances(nodes, { contextualize: ["row"] });
+  t.deepEqual(utterances.map((u) => u.plain), [
+    "Row: 1", "Header:", "Sales",
+    "Row: 2", "Header:", "Region", "2024",
+    "Row: 3", "Header:", "Q1", "Q2",
+    "Row: 4", "Region: North", "Q1: 12", "Q2: 15",
+  ]);
 });
 
 test("a panel group labelled as an image reads its label after its announcement, which drops the image's", async (t) => {
@@ -122,6 +172,22 @@ test("an aside's name in custom wording is read once, in its announcement", asyn
   const contextualization = { contextualizations: { aside: { block: { start: { labelled: "Aside: {{ name }}.", unlabelled: "Aside." } } } } };
   const utterances = await extractUtterances(nodes, { contextualize: ["aside"], contextualization });
   t.deepEqual(utterances.map((u) => u.plain), ["Aside: Tip.", "Body.", "End of the aside."]);
+});
+
+test("an aside's name in custom kind wording is read once, in its announcement", async (t) => {
+  const nodes = parseMarkup('<aside aria-label="Tip"><p>Body.</p></aside>');
+  const contextualization = { contextualizations: { aside: { kind: { labelled: "{{ name }}." } } } };
+  const utterances = await extractUtterances(nodes, { contextualize: ["aside"], contextualization });
+  t.deepEqual(utterances.map((u) => u.plain), ["Start of the aside.", "Tip.", "Body.", "End of the aside."]);
+});
+
+test("a named footnote read at its noteref reads its name, not its custom kind wording", async (t) => {
+  const nodes = parseMarkup(
+    '<p>Built in 1698<a epub:type="noteref" href="#n1">1</a>.</p><aside epub:type="footnote" id="n1" aria-label="Sources"><p>Town records.</p></aside>',
+  );
+  const contextualization = { contextualizations: { footnote: { kind: { labelled: "{{ name }}." } } } };
+  const utterances = await extractUtterances(nodes, { format: "plain", contextualize: ["footnote"], contextualization });
+  t.deepEqual(utterances.map((u) => u.plain), ["Built in 1698.", "Start of the footnote. Sources Town records. End of the footnote."]);
 });
 
 test("custom wording for an entry replaces it whole in any locale", async (t) => {

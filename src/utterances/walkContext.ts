@@ -51,6 +51,9 @@ export interface WalkContext {
   // its rows/cells are walked.
   tableRowNumbers: Map<GuidedNavigationObject, number>;
   tableCellHeaders: Map<GuidedNavigationObject, string>;
+  tableRowChildren: Map<GuidedNavigationObject, GuidedNavigationObject[]>;
+  // A rowheader read again in a row it spans into: its descriptions, notes, page breaks and reference targets were read in its own row.
+  repeated?: boolean;
   // Every node's own ancestors (nearest first) — see `resolveNodeLocate()`.
   ancestorChains: Map<GuidedNavigationObject, GuidedNavigationObject[]>;
   // An abbreviation's alias locates: substituted like an aria label's, but prose that joins its sentence.
@@ -163,6 +166,7 @@ export async function makeWalkContext(nodes: GuidedNavigationObject[], options: 
     ),
     tableRowNumbers: new Map(),
     tableCellHeaders: new Map(),
+    tableRowChildren: new Map(),
     ancestorChains: buildAncestorChains(nodes),
     aliasLocates: new WeakSet(),
     blockTerms: findBlockTerms(nodes),

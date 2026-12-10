@@ -55,6 +55,9 @@ export const blockLevelRoles: GndRole[] = [
   "listItem",
   // Tables
   "table",
+  "tableHead",
+  "tableBody",
+  "tableFooter",
   "row",
   "cell",
   "columnheader",

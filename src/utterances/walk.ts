@@ -49,18 +49,27 @@ function isSkipped(roles: GndRole[], ctx: WalkContext): boolean {
   );
 }
 
+// The roles whose catalog entries `walkNode()` speaks around the node: footnotes, page breaks and text references
+// say theirs on their own paths.
+function announcedRoles(node: GuidedNavigationObject, ctx: WalkContext): GndRole[] {
+  if (announcedTargets.has(node)) return [];
+  const roles = nodeRoles(node);
+  return roles.filter(
+    (role) => !isDroppedByAnotherRole(role, roles, ctx) && role !== "footnote" && role !== "pagebreak" && !textReferenceRoleSet.has(role),
+  );
+}
+
 // Whether a firing role folds the node's name into its own announcement.
 function foldsNameOf(node: GuidedNavigationObject, ctx: WalkContext): boolean {
-  const roles = nodeRoles(node);
-  return roles.some(
-    (role) => ctx.contextualize.has(role) && !isDroppedByAnotherRole(role, roles, ctx) && entryReadsName(role, node, ctx),
-  );
+  return announcedRoles(node, ctx).some((role) => ctx.contextualize.has(role) && entryReadsName(role, node, ctx));
 }
 
 // The `interruptions` setting of a node's interruption role, undefined when it has none.
 function interruptionOf(roles: GndRole[], ctx: WalkContext): Interruption | undefined {
   const role = roles.find((r) => interruptionRoleSet.has(r));
-  return role === undefined ? undefined : (ctx.interruptions[role] ?? "after");
+  if (role === undefined) return undefined;
+  if (ctx.repeated && role !== "abbreviation") return "never";
+  return ctx.interruptions[role] ?? "after";
 }
 
 // A bare page-number label is always spoken as "Page N", contextualized or not.
@@ -474,17 +483,15 @@ function walkNode(
   // Footnote and pagebreak are handled specially below (merged with their
   // own content/label), text references with their deferred target, so they're excluded from the generic loop here.
   const keptRoles = roles.filter((role) => !isDroppedByAnotherRole(role, roles, ctx));
-  const contextualizedRoles = announcedTargets.has(node)
-    ? []
-    : keptRoles.filter((role) => role !== "footnote" && role !== "pagebreak" && !textReferenceRoleSet.has(role));
+  const contextualizedRoles = announcedRoles(node, ctx);
 
   // Every role this node carries gets looked up in the contextualization
   // catalog and its "before" half spoken now, whatever shape that entry
   // is (see `pushRoleContextualization` and `contextualizations.ts`) — a
   // no-op for the vast majority of roles, which have no entry at all.
   for (const role of contextualizedRoles) {
-    const { variantKey, params } = contextualizationParamsFor(role, node, ctx);
-    pushRoleContextualization(out, node, ctx, role, "before", variantKey, params);
+    const { variantKey, kindVariantKey, params } = contextualizationParamsFor(role, node, ctx);
+    pushRoleContextualization(out, node, ctx, role, "before", variantKey, params, kindVariantKey);
   }
 
   // Names and descriptions are said only where the verbosity announces the node. Math is read only through its name.
@@ -500,7 +507,7 @@ function walkNode(
     push(out, node, [formatContentText(name, ctx, labelLanguageOf(name, node, ctx))]);
   }
   const description = descriptionOf(node);
-  if (description !== undefined && announced && !contentPrints(description, node, ctx)) {
+  if (description !== undefined && announced && !ctx.repeated && !contentPrints(description, node, ctx)) {
     const contextualized = contextualizedRoles.some((role) => ctx.contextualize.has(role));
     push(out, node, descriptionUtterance(description, node, contextualized, ctx));
   }
@@ -560,7 +567,7 @@ function walkNode(
         if (resolved) push(out, node, applyFormat(node, resolved, ctx.format, ctx.language, ctx));
       }
       const named = nameReplacesText(node) ? new Set(contentChildren(node)) : undefined;
-      const children = named ? node.children?.filter((child) => !named.has(child)) : node.children;
+      const children = named ? node.children?.filter((child) => !named.has(child)) : (ctx.tableRowChildren.get(node) ?? node.children);
       if (children && !skipsTarget) {
         const childSuppress = suppress || (isBlockRole && out.length > beforeLength);
         if (roles.some((role) => textReferenceRoleSet.has(role))) {
@@ -577,7 +584,12 @@ function walkNode(
           });
         } else {
           const said = childSaidByAnnouncement(node, ctx, (n) => !isSkipped(nodeRoles(n), ctx) && foldsNameOf(n, ctx));
-          walk(said ? children.filter((child) => child !== said) : children, out, ctx, childSuppress);
+          const walked = said ? children.filter((child) => child !== said) : children;
+          const carried = ctx.tableRowChildren.has(node) ? { ...ctx, repeated: true } : undefined;
+          walked.forEach((child, index) => {
+            const childCtx = carried && !node.children?.includes(child) ? carried : ctx;
+            walkNode(child, out, childCtx, index === 0 ? childSuppress : false);
+          });
         }
       }
     }

@@ -7,7 +7,7 @@ import { descriptionOf, nameOf, nodeText } from "./nodeFields.js";
 import { roleDropOverrides } from "./roles.js";
 import { setQuotedSpan, spokenOwnTextOf } from "./sourceSpans.js";
 import { splitOnLangTags } from "./text.js";
-import { computeTableStructure } from "./tableStructure.js";
+import { computeTableStructure, isFooterRow, isHeaderRow } from "./tableStructure.js";
 import { captionReadsName, childPrintingName, labelLanguageOf, nameLocate, nameReplacesText } from "./names.js";
 import { formatContentText, formatEntryText, push } from "./utteranceOutput.js";
 import { valueFoldingRoleSet, type WalkContext } from "./walkContext.js";
@@ -85,16 +85,16 @@ export function pushRoleContextualization(
   phase: "before" | "after",
   variantKey?: string,
   params?: Record<string, string>,
+  kindVariantKey?: string,
 ): void {
   if (!isRoleContextualized(role, ctx)) return;
   if (readsBlock(role, ctx)) {
     const base = phase === "before" ? `${role}.block.start` : `${role}.block.end`;
     push(out, node, entryUtterances(base, variantKey, params, node, ctx));
-    return;
-  }
-  if (phase === "before") {
+  } else if (phase === "before") {
     push(out, node, entryUtterances(`${role}.inline`, variantKey, params, node, ctx));
   }
+  if (phase === "before") push(out, node, entryUtterances(`${role}.kind`, kindVariantKey ?? variantKey, params, node, ctx));
 }
 
 function readsBlock(role: string, ctx: WalkContext): boolean {
@@ -110,11 +110,14 @@ function paramAt(ctx: WalkContext, entry: { base: string; variantKey?: string },
   return at === undefined || at === -1 ? undefined : at;
 }
 
-// Whether the entry `role` speaks before `node` says its name: a custom one may leave it out, to be read on its own.
+// Whether the entries `role` speaks before `node` say its name: a custom one may leave it out, to be read on its own.
 export function entryReadsName(role: string, node: GuidedNavigationObject, ctx: WalkContext): boolean {
-  const { variantKey, params } = contextualizationParamsFor(role, node, ctx);
-  const base = readsBlock(role, ctx) ? `${role}.block.start` : `${role}.inline`;
-  return paramAt(ctx, { base, variantKey }, params, "name") !== undefined;
+  const { variantKey, kindVariantKey, params } = contextualizationParamsFor(role, node, ctx);
+  const entries = [
+    { base: readsBlock(role, ctx) ? `${role}.block.start` : `${role}.inline`, variantKey },
+    { base: `${role}.kind`, variantKey: kindVariantKey ?? variantKey },
+  ];
+  return entries.some((entry) => paramAt(ctx, entry, params, "name") !== undefined);
 }
 
 // With inline language changes honored, an entry quoting the node's name or description in that text's language (see
@@ -180,7 +183,7 @@ export function resolvePluralPart(ctx: WalkContext, role: string, name: string, 
   return ctx.i18n.exists(key, { count }) ? ctx.i18n.t(key, { count }) : String(count);
 }
 
-type ContextualizationParams = { variantKey?: string; params?: Record<string, string> };
+type ContextualizationParams = { variantKey?: string; kindVariantKey?: string; params?: Record<string, string> };
 type ContextualizationParamsProvider = (node: GuidedNavigationObject, ctx: WalkContext) => ContextualizationParams;
 
 // Any node with a `name` gets `{{ name }}` interpolated,
@@ -201,11 +204,12 @@ function cellOrRowheaderParams(node: GuidedNavigationObject, ctx: WalkContext): 
 
 // Structural data only computable by walking the table, for the roles that need it.
 const builtInContextualizationParamProviders: Partial<Record<GndRole, ContextualizationParamsProvider>> = {
+  // Recomputed on each lookup for the table (a few per table); not cached, as one pass is cheap.
   table: (node, ctx) => {
-    const rows = (node.children ?? []).filter((child) => child.role?.has("row"));
-    const structure = computeTableStructure(rows);
+    const structure = computeTableStructure(node, ctx.ancestorChains);
     for (const [row, count] of structure.rowNumbers) ctx.tableRowNumbers.set(row, count);
     for (const [cell, header] of structure.cellHeaders) ctx.tableCellHeaders.set(cell, header);
+    for (const [row, children] of structure.rowChildren) ctx.tableRowChildren.set(row, children);
     return {
       params: {
         lines: resolvePluralPart(ctx, "table", "lines", structure.lines),
@@ -213,7 +217,10 @@ const builtInContextualizationParamProviders: Partial<Record<GndRole, Contextual
       },
     };
   },
-  row: (node, ctx) => ({ params: { count: String(ctx.tableRowNumbers.get(node) ?? "") } }),
+  row: (node, ctx) => ({
+    kindVariantKey: isFooterRow(ctx.ancestorChains.get(node) ?? []) ? "footer" : isHeaderRow(node, ctx.ancestorChains.get(node) ?? []) ? "header" : undefined,
+    params: { count: String(ctx.tableRowNumbers.get(node) ?? "") },
+  }),
   cell: cellOrRowheaderParams,
   rowheader: cellOrRowheaderParams,
 };
@@ -230,5 +237,5 @@ export function contextualizationParamsFor(role: string, node: GuidedNavigationO
   }
   const custom = ctx.contextualizationParams?.(role, node);
   if (custom) params = { ...params, ...custom };
-  return { variantKey, params };
+  return { variantKey, kindVariantKey: structural?.kindVariantKey, params };
 }

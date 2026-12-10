@@ -20,6 +20,11 @@ import { VoiceSelection } from "./voices/voiceSelection.js";
 import { EventEmitter } from "./utils/eventEmitter.js";
 import { isIndexInRange } from "./utils/array.js";
 
+// Where each run of consecutive entries for `node` starts, a block start opening a new one.
+function runStarts(sources: SourceTrace, blockStarts: boolean[], node: GuidedNavigationObject): number[] {
+  return sources.flatMap((source, index) => (source === node && (sources[index - 1] !== node || blockStarts[index]) ? [index] : []));
+}
+
 // Set once at construction, never through `submitPreferences()` — none of
 // this changes at runtime the way a preference does.
 export interface ContextualizationOverrides {
@@ -391,6 +396,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
     if (!this.source) return;
     const { index: oldIndex, state: resumeState } = this.resumeTarget();
     const oldSources = this.contentSources;
+    const oldBlockStarts = this.contentBlockStarts;
 
     const { utterances, sources, blockStarts, continuations } = await extractUtterancesWithSources(this.source, {
       format: this._settings.format,
@@ -417,7 +423,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
     this.contentBlockStarts = blockStarts;
     this.contentContinuations = continuations;
 
-    const resumeIndex = resumeState && oldIndex !== null ? this.resolveResumeIndex(oldSources, oldIndex, sources) : null;
+    const resumeIndex = resumeState && oldIndex !== null ? this.resolveResumeIndex(oldSources, oldBlockStarts, oldIndex, sources, blockStarts) : null;
     await this.setContentQueue(utterances, resumeIndex, resumeState);
   }
 
@@ -425,12 +431,23 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
   // A reconstructed-sentence span (a `[first, last]` tuple) is a fresh array
   // each extraction, so it never matches by identity — skipped in favor of
   // the next plain single-node entry further back.
-  private resolveResumeIndex(oldSources: SourceTrace, oldIndex: number, newSources: SourceTrace): number | null {
+  // A node read in several runs, like a rowheader in each row it spans or a paragraph around a note read inline,
+  // resumes at the same run when both extractions have as many, else at its first.
+  private resolveResumeIndex(
+    oldSources: SourceTrace,
+    oldBlockStarts: boolean[],
+    oldIndex: number,
+    newSources: SourceTrace,
+    newBlockStarts: boolean[],
+  ): number | null {
     for (let i = Math.min(oldIndex, oldSources.length - 1); i >= 0; i--) {
       const node = oldSources[i];
       if (node === undefined || Array.isArray(node)) continue;
-      const found = newSources.indexOf(node);
-      if (found !== -1) return found;
+      const newRuns = runStarts(newSources, newBlockStarts, node);
+      if (newRuns.length === 0) continue;
+      const oldRuns = runStarts(oldSources, oldBlockStarts, node);
+      const run = oldRuns.filter((start) => start <= i).length - 1;
+      return newRuns[oldRuns.length === newRuns.length ? run : 0];
     }
     return null;
   }

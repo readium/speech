@@ -701,6 +701,18 @@ test("a table cell's page break and note keep their labels out of its value", as
   t.deepEqual(utterances.map((u) => u.plain), ["Year", "Price", "Year: 1698", "Page 5", "Price: 42", "Estimated."]);
 });
 
+test("a rowheader spanning rows reads its note only in its first row", async (t) => {
+  const html =
+    '<table><tr><th>Dept</th><th>Item</th></tr>' +
+    '<tr><th scope="row" rowspan="2">Bakery<sup><a epub:type="noteref" href="#n1">1</a></sup></th><td>Bread</td></tr>' +
+    '<tr><td>Cake</td></tr></table>' +
+    '<aside epub:type="footnote" id="n1"><p>Baked in store.</p></aside>';
+  for (const noteref of ["after", "inline"] as const) {
+    const utterances = await extractUtterances(parseMarkup(html), { format: "plain", interruptions: { noteref } });
+    t.deepEqual(utterances.map((u) => u.plain), ["Dept", "Item", "Dept: Bakery", "Baked in store.", "Item: Bread", "Dept: Bakery", "Item: Cake"], noteref);
+  }
+});
+
 test("a table cell reads its links' and glossrefs' words once, in its value, then what they embed", async (t) => {
   const html =
     '<table><tr><th>Keeper</th><th>Year</th></tr>' +
