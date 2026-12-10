@@ -23,6 +23,8 @@ export interface WalkContext {
     substitutions: SubstitutionTable;
     tableRowNumbers: Map<GuidedNavigationObject, number>;
     tableCellHeaders: Map<GuidedNavigationObject, string>;
+    tableRowChildren: Map<GuidedNavigationObject, GuidedNavigationObject[]>;
+    repeated?: boolean;
     ancestorChains: Map<GuidedNavigationObject, GuidedNavigationObject[]>;
     aliasLocates: WeakSet<LocatorOptions>;
     blockTerms: WeakSet<GuidedNavigationObject>;

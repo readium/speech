@@ -5,5 +5,8 @@ export interface TableStructure {
     columns: number;
     rowNumbers: Map<GuidedNavigationObject, number>;
     cellHeaders: Map<GuidedNavigationObject, string>;
+    rowChildren: Map<GuidedNavigationObject, GuidedNavigationObject[]>;
 }
-export declare function computeTableStructure(rows: GuidedNavigationObject[]): TableStructure;
+export declare function isHeaderRow(row: GuidedNavigationObject, ancestors: GuidedNavigationObject[]): boolean;
+export declare function isFooterRow(ancestors: GuidedNavigationObject[]): boolean;
+export declare function computeTableStructure(table: GuidedNavigationObject, ancestorChains: Map<GuidedNavigationObject, GuidedNavigationObject[]>): TableStructure;
