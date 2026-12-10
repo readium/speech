@@ -204,6 +204,7 @@ function cellOrRowheaderParams(node: GuidedNavigationObject, ctx: WalkContext): 
 
 // Structural data only computable by walking the table, for the roles that need it.
 const builtInContextualizationParamProviders: Partial<Record<GndRole, ContextualizationParamsProvider>> = {
+  // Recomputed on each lookup for the table (a few per table); not cached, as one pass is cheap.
   table: (node, ctx) => {
     const structure = computeTableStructure(node, ctx.ancestorChains);
     for (const [row, count] of structure.rowNumbers) ctx.tableRowNumbers.set(row, count);
