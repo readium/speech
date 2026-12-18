@@ -1816,7 +1816,7 @@ const structuresNavigator = async (preferences: ConstructorParameters<typeof Spe
     navigator.jumpTo(from);
     return navigator[direction]() ? engine.getCurrentUtteranceIndex() : null;
   };
-  return { navigator, move };
+  return { navigator, engine, move };
 };
 
 test("next() and previous() move by utterance and enter no structure by default", async (t) => {
@@ -1908,4 +1908,73 @@ test("a footnote read in a table cell is part of the table, and an escapable asi
   t.is(engine.getCurrentUtteranceIndex(), 3);
   navigator.next();
   t.is(engine.getCurrentUtteranceIndex(), 4);
+});
+
+test("jumpTo(), next() and previous() move without speaking before play(), which speaks from there", async (t) => {
+  const engine = new MockEngine();
+  const navigator = new ReadiumSpeechNavigator(engine);
+  navigator.loadContent([
+    { plain: "First.", language: "en" },
+    { plain: "Second.", language: "en" },
+    { plain: "Third.", language: "en" },
+  ]);
+  await settled();
+  engine.emit({ type: "ready" });
+
+  t.true(navigator.jumpTo(2));
+  t.true(navigator.previous());
+  t.is(engine.speakCalls.length, 0);
+  t.is(navigator.getState(), "ready");
+  t.is(engine.getCurrentUtteranceIndex(), 1);
+
+  navigator.play();
+  t.is(engine.speakCalls.length, 1);
+  t.is(engine.getCurrentUtteranceIndex(), 1);
+});
+
+test("next() with forcePlay speaks before play()", async (t) => {
+  const engine = new MockEngine();
+  const navigator = new ReadiumSpeechNavigator(engine);
+  navigator.loadContent([
+    { plain: "First.", language: "en" },
+    { plain: "Second.", language: "en" },
+  ]);
+  await settled();
+  engine.emit({ type: "ready" });
+  navigator.next(true);
+  t.is(navigator.getState(), "playing");
+  t.is(engine.speakCalls.length, 1);
+});
+
+test("jumpTo() the queue's length is after the last utterance: previous() moves back into the content from there", async (t) => {
+  const { navigator, engine, move } = await structuresNavigator({ escapable: ["aside"] });
+  t.true(navigator.jumpTo(10));
+  t.true(navigator.previous());
+  t.is(engine.getCurrentUtteranceIndex(), 9);
+  t.is(move("next", 9), null);
+
+  const blocks = await structuresNavigator({ previousStep: "block", escapable: ["aside"] });
+  t.true(blocks.navigator.jumpTo(10));
+  t.true(blocks.navigator.previous());
+  t.is(blocks.engine.getCurrentUtteranceIndex(), 8);
+});
+
+test("jumpTo() the queue's length enters a structure the content ends with at its start, and play() from there starts over", async (t) => {
+  const engine = new MockEngine();
+  const navigator = new ReadiumSpeechNavigator(engine);
+  await navigator.submitPreferences(new SpeechPreferences({ verbosity: "custom", skip: [], contextualize: [], escapable: ["table"] }));
+  await navigator.loadGndContent(gnd([
+    { role: ["paragraph"], text: { language: "en", plain: "Before." } },
+    { role: ["table"], children: [{ role: ["row"], children: [{ role: ["cell"], text: { language: "en", plain: "A." } }, { role: ["cell"], text: { language: "en", plain: "B." } }] }] },
+  ]));
+  engine.emit({ type: "ready" });
+  t.true(navigator.jumpTo(3));
+  t.true(navigator.previous());
+  t.is(engine.getCurrentUtteranceIndex(), 1);
+
+  t.true(navigator.jumpTo(3));
+  navigator.play();
+  t.is(engine.getCurrentUtteranceIndex(), 0);
+  t.is(navigator.getState(), "playing");
+  t.false(navigator.jumpTo(3));
 });

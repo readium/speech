@@ -43,6 +43,14 @@ interface ReadiumSpeechNavigatorContract {
 }
 ```
 
+### Navigation
+
+`next()`, `previous()` and `jumpTo()` speak from where they move while playing. Otherwise, before `play()` or while paused, only the position moves, and `play()` speaks from there. Their `forcePlay` argument speaks in every state.
+
+`jumpTo()` also takes the queue's length, while not playing: the position after the last utterance, from which `previous()` moves back into the content as from what follows it. `play()` from there starts over, as once the content has been read through.
+
+How far `next()` and `previous()` move is set by the `nextStep`, `previousStep` and `escapable` preferences (see [Preferences](Preferences.md#navigation)).
+
 ### Example Usage
 
 ```typescript

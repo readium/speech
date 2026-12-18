@@ -8,9 +8,11 @@ All notable changes to this project are documented here. Format follows [Keep a 
 
 - `nextStep` and `previousStep` preferences: `"utterance"` (default) or `"block"`, how far `next()` and `previous()` move. `"block"` moves by utterance in `loadContent()` content.
 - `escapable` preference, from the new `escapableRoles` (`aside`, `figure`, `list`, `panelGroup`, `table`), empty by default: `next()` and `previous()` move over each listed element whole: from inside, to what follows or precedes it, and into it, at its start.
+- `jumpTo()` takes the queue's length while not playing: the position after the last utterance, from which `previous()` moves back into the content.
 
 ### Changed
 
+- **Breaking:** `next()`, `previous()` and `jumpTo()` before `play()` only move the position, as while paused, and `play()` speaks from there. `forcePlay` still speaks.
 - `@readium/shared` is `~2.12.0-beta.1`, `@readium/guided-navigation` `~1.7.1-beta.1` and `@readium/decorator` `~1.4.7-beta.1`.
 
 ## [0.27.0] - 2026-12-10

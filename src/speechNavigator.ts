@@ -105,6 +105,8 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
 
   // Index to speak() on the next play() when autoPause has stopped playback between utterances.
   private pendingAutoPauseIndex: number | null = null;
+  // Set by jumpTo() the queue's length: previous() moves back into the content from after its last utterance.
+  private afterEnd = false;
 
   private voiceSelection: VoiceSelection;
   private reportedLanguageFallbacks: Set<string> = new Set();
@@ -335,6 +337,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
 
     this.loadedQueue = Array.isArray(content) ? [...content] : [content];
     this.contentQueue = null;
+    this.afterEnd = false;
     this.pendingResumeIndex = resumeIndex;
     this.pendingResumeState = resumeState;
 
@@ -482,6 +485,14 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
 
   // Playback Control - Navigator coordinates engine operations
   play(): void {
+    if (this.afterEnd) {
+      // After the last utterance, as once the content has been read through.
+      this.afterEnd = false;
+      this.pendingAutoPauseIndex = null;
+      this.setNavigatorState("playing");
+      this.engine.speak(0);
+      return;
+    }
     if (this.navigatorState === "paused") {
       this.setNavigatorState("playing");
       if (this.pendingAutoPauseIndex !== null) {
@@ -494,7 +505,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
         this.engine.resume();
       }
     } else if (this.navigatorState === "ready" || this.navigatorState === "idle") {
-      // Start playing from beginning
+      // From the start, or where next(), previous() or jumpTo() moved to.
       this.setNavigatorState("playing");
       this.engine.speak();
     } else if (this.navigatorState === "playing") {
@@ -530,6 +541,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
   stop(): void {
     this.clearPendingAdvance();
     this.pendingAutoPauseIndex = null;
+    this.afterEnd = false;
     this.setNavigatorState("idle");
     this.engine.stop();  // Reset engine index first
     this.emitEvent({ type: "stop" });  // Then emit event for UI update
@@ -543,7 +555,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
   }
 
   private skipToPosition(targetIndex: number, forcePlay: boolean = false): boolean {
-    const currentIndex = this.getCurrentUtteranceIndex();
+    const currentIndex = this.navigationIndex();
 
     // Check if the target index is valid
     if (!isIndexInRange(targetIndex, this.contentQueue?.length ?? 0)) {
@@ -556,10 +568,11 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
     }
 
     this.clearPendingAdvance();
+    this.afterEnd = false;
 
-    if (this.navigatorState === "paused" && !forcePlay) {
+    if (this.movesSilently() && !forcePlay) {
       if (this.pendingAutoPauseIndex !== null) this.pendingAutoPauseIndex = targetIndex;
-      // For paused state, just update the index without speaking
+      // Not playing: only the position moves
       this.engine.setCurrentUtteranceIndex(targetIndex, (success) => {
         if (success) {
           const utterance = this.getCurrentContent();
@@ -582,7 +595,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
   // Navigation - Navigator coordinates with proper state management
   // Moves by `nextStep`, out of the nearest `escapable` structure it's in.
   next(forcePlay: boolean = false): boolean {
-    const currentIndex = this.getCurrentUtteranceIndex();
+    const currentIndex = this.navigationIndex();
     const escaped = this.nearestStructure(currentIndex);
     const target = escaped ? escaped.end + 1 : this.stepAfter(currentIndex);
     return this.skipToPosition(this.enteredAt(target, currentIndex), forcePlay);
@@ -590,7 +603,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
 
   // Moves by `previousStep`, out of the nearest `escapable` structure it's in.
   previous(forcePlay: boolean = false): boolean {
-    const currentIndex = this.getCurrentUtteranceIndex();
+    const currentIndex = this.navigationIndex();
     const escaped = this.nearestStructure(currentIndex);
     const target = this.stepBefore(escaped ? escaped.start : currentIndex);
     return this.skipToPosition(this.enteredAt(target, currentIndex), forcePlay);
@@ -640,8 +653,24 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
     return entered ? entered.start : target;
   }
 
+  // Moves without speaking unless playing or `forcePlay`. The queue's length is after its last utterance, only then.
   jumpTo(utteranceIndex: number, forcePlay: boolean = false): boolean {
+    const length = this.contentQueue?.length ?? 0;
+    if (utteranceIndex === length && length > 0 && !forcePlay && this.movesSilently()) {
+      this.clearPendingAdvance();
+      this.pendingAutoPauseIndex = null;
+      this.afterEnd = true;
+      return true;
+    }
     return this.skipToPosition(utteranceIndex, forcePlay);
+  }
+
+  private movesSilently(): boolean {
+    return this.navigatorState === "paused" || this.navigatorState === "ready" || this.navigatorState === "idle";
+  }
+
+  private navigationIndex(): number {
+    return this.afterEnd ? this.contentQueue?.length ?? 0 : this.getCurrentUtteranceIndex();
   }
 
   // State - Navigator is the single source of truth
