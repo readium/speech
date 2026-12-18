@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); this project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- `nextStep` and `previousStep` preferences: `"utterance"` (default) or `"block"`, how far `next()` and `previous()` move. `"block"` moves by utterance in `loadContent()` content.
+- `escapable` preference, from the new `escapableRoles` (`aside`, `figure`, `list`, `panelGroup`, `table`), empty by default: `next()` and `previous()` move over each listed element whole: from inside, to what follows or precedes it, and into it, at its start.
+
+### Changed
+
+- `@readium/shared` is `~2.12.0-beta.1`, `@readium/guided-navigation` `~1.7.1-beta.1` and `@readium/decorator` `~1.4.7-beta.1`.
+
 ## [0.27.0] - 2026-12-10
 
 ### Added

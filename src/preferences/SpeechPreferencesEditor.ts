@@ -3,6 +3,7 @@ import {
   autoPauseScopes,
   extractionFormats,
   languageModes,
+  navigationSteps,
   pauseDurationRangeConfig,
   pitchRangeConfig,
   rateRangeConfig,
@@ -12,7 +13,7 @@ import {
 } from "./constraints.js";
 import type { IPreferencesEditor } from "./PreferencesEditor.js";
 import { BooleanPreference, EnumPreference, Preference, RangePreference, StringArrayPreference } from "./Preference.js";
-import { SpeechPreferences, VerbosityPreset, AutoPauseScope, VoicePreference } from "./SpeechPreferences.js";
+import { SpeechPreferences, VerbosityPreset, AutoPauseScope, NavigationStep, VoicePreference } from "./SpeechPreferences.js";
 import { SpeechSettings } from "./SpeechSettings.js";
 import type { ExtractionFormat, Interruption, LanguageMode, Segmentation } from "../utterances/types.js";
 
@@ -45,6 +46,9 @@ export class SpeechPreferencesEditor implements IPreferencesEditor {
       voice: null,
       pauseDuration: null,
       autoPause: null,
+      nextStep: null,
+      previousStep: null,
+      escapable: null,
       rate: null,
       pitch: null,
       volume: null,
@@ -167,6 +171,35 @@ export class SpeechPreferencesEditor implements IPreferencesEditor {
       isEffective: this.preferences.autoPause != null,
       onChange: (value) => this.updatePreference("autoPause", value ?? null),
       supportedValues: autoPauseScopes,
+    });
+  }
+
+  get nextStep(): EnumPreference<NavigationStep> {
+    return new EnumPreference<NavigationStep>({
+      initialValue: this.preferences.nextStep,
+      effectiveValue: this.settings.nextStep,
+      isEffective: this.preferences.nextStep != null,
+      onChange: (value) => this.updatePreference("nextStep", value ?? null),
+      supportedValues: navigationSteps,
+    });
+  }
+
+  get previousStep(): EnumPreference<NavigationStep> {
+    return new EnumPreference<NavigationStep>({
+      initialValue: this.preferences.previousStep,
+      effectiveValue: this.settings.previousStep,
+      isEffective: this.preferences.previousStep != null,
+      onChange: (value) => this.updatePreference("previousStep", value ?? null),
+      supportedValues: navigationSteps,
+    });
+  }
+
+  get escapable(): StringArrayPreference {
+    return new StringArrayPreference({
+      initialValue: this.preferences.escapable,
+      effectiveValue: this.settings.escapable,
+      isEffective: this.preferences.escapable != null,
+      onChange: (value) => this.updatePreference("escapable", (value ?? null) as GndRole[] | null),
     });
   }
 

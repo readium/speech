@@ -9,8 +9,10 @@ import { attachLocate } from "./locate.js";
 import { applySubstitutions } from "./applySubstitutions.js";
 import { sentenceContinuations } from "./sentenceContinuations.js";
 import type { Piece } from "./piece.js";
+import { escapableStructures, type EscapableStructure } from "./structures.js";
 
 export type { SourceTrace } from "./walkContext.js";
+export type { EscapableStructure } from "./structures.js";
 
 /**
  * Extracts an ordered list of read-aloud utterances from a Guided
@@ -30,12 +32,13 @@ export async function extractUtterances(
 /**
  * Same as `extractUtterances()`, plus `sources[i]`: the node that produced `utterances[i]`,
  * `blockStarts[i]`: whether `utterances[i]` begins a new block-level element,
- * and `continuations[i]`: whether `utterances[i]` continues the sentence of `utterances[i - 1]`.
+ * `continuations[i]`: whether `utterances[i]` continues the sentence of `utterances[i - 1]`,
+ * and `structures`: the utterances each element with one of `escapableRoles` holds.
  */
 export async function extractUtterancesWithSources(
   nodes: GuidedNavigationObject[],
   options: ExtractUtterancesOptions = {},
-): Promise<{ utterances: ReadiumSpeechUtterance[]; sources: SourceTrace; blockStarts: boolean[]; continuations: boolean[] }> {
+): Promise<{ utterances: ReadiumSpeechUtterance[]; sources: SourceTrace; blockStarts: boolean[]; continuations: boolean[]; structures: EscapableStructure[] }> {
   const pieces: Piece[] = [];
   const ctx = await makeWalkContext(nodes, options);
   walk(nodes, pieces, ctx, false);
@@ -47,5 +50,6 @@ export async function extractUtterancesWithSources(
     sources: split.map((piece) => piece.source),
     blockStarts: split.map((piece) => !!piece.blockStart),
     continuations,
+    structures: escapableStructures(split, ctx),
   };
 }

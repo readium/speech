@@ -1,4 +1,6 @@
+import "../domSetup.js";
 import test from "ava";
+import { parseMarkup } from "@readium/guided-navigation";
 import { GuidedNavigationObject, TABLE_ROWSPAN } from "@readium/shared";
 import { FallbackSpeechEngine, ReadiumSpeechNavigator, ReadiumSpeechVoice, SpeechPreferences } from "../../build/index.js";
 import { MockEngine, settled } from "./mockEngine.js";
@@ -1774,4 +1776,136 @@ test("pause() while waiting for content to load tells \"pause\"", async (t) => {
 
   engine.emit({ type: "ready" });
   t.is(navigator.getState(), "paused");
+});
+
+// 0 Intro. | 1–3 table: A. B. C. | 4–7 aside: Aside start., list 5–6: One. Two., Aside end. | 8–9 Outro one. Outro two.
+const structuresTree = gnd([
+  { role: ["paragraph"], text: { language: "en", plain: "Intro." } },
+  {
+    role: ["table"],
+    children: [
+      { role: ["row"], children: [{ role: ["cell"], text: { language: "en", plain: "A." } }, { role: ["cell"], text: { language: "en", plain: "B." } }] },
+      { role: ["row"], children: [{ role: ["cell"], text: { language: "en", plain: "C." } }] },
+    ],
+  },
+  {
+    role: ["aside"],
+    children: [
+      { role: ["paragraph"], text: { language: "en", plain: "Aside start." } },
+      {
+        role: ["list"],
+        children: [
+          { role: ["listItem"], text: { language: "en", plain: "One." } },
+          { role: ["listItem"], text: { language: "en", plain: "Two." } },
+        ],
+      },
+      { role: ["paragraph"], text: { language: "en", plain: "Aside end." } },
+    ],
+  },
+  { role: ["paragraph"], text: { language: "en", plain: "Outro one. Outro two." } },
+]);
+
+const structuresNavigator = async (preferences: ConstructorParameters<typeof SpeechPreferences>[0] = {}) => {
+  const engine = new MockEngine();
+  const navigator = new ReadiumSpeechNavigator(engine);
+  await navigator.submitPreferences(new SpeechPreferences({ verbosity: "custom", skip: [], contextualize: [], segmentation: "sentence", ...preferences }));
+  await navigator.loadGndContent(structuresTree);
+  engine.emit({ type: "ready" });
+  // Where next() or previous() lands from `from`, or null when it doesn't move.
+  const move = (direction: "next" | "previous", from: number): number | null => {
+    navigator.jumpTo(from);
+    return navigator[direction]() ? engine.getCurrentUtteranceIndex() : null;
+  };
+  return { navigator, move };
+};
+
+test("next() and previous() move by utterance and enter no structure by default", async (t) => {
+  const { navigator, move } = await structuresNavigator();
+  t.is(navigator.getContentQueue().length, 10);
+  t.deepEqual(navigator.settings.escapable, []);
+  t.is(navigator.settings.nextStep, "utterance");
+  t.is(navigator.settings.previousStep, "utterance");
+  t.is(move("next", 2), 3);
+  t.is(move("previous", 4), 3);
+  t.is(move("next", 5), 6);
+  t.is(move("previous", 9), 8);
+});
+
+test("next() and previous() leave an escapable structure whole, and enter it at its start", async (t) => {
+  const { move } = await structuresNavigator({ escapable: ["table"] });
+  t.is(move("next", 0), 1);
+  t.is(move("next", 1), 4);
+  t.is(move("next", 2), 4);
+  t.is(move("previous", 3), 0);
+  t.is(move("previous", 2), 0);
+  t.is(move("previous", 1), 0);
+  t.is(move("previous", 4), 1);
+});
+
+test("nested escapable structures are left from the nearest, and entered at the outermost's start", async (t) => {
+  const { move } = await structuresNavigator({ escapable: ["aside", "list"] });
+  t.is(move("next", 5), 7);
+  t.is(move("next", 4), 8);
+  t.is(move("next", 7), 8);
+  t.is(move("previous", 6), 4);
+  t.is(move("previous", 5), 4);
+  t.is(move("previous", 8), 4);
+  t.is(move("previous", 4), 3);
+});
+
+test("the 'block' step moves to the next block, or back to the start of the current or previous one", async (t) => {
+  const { move } = await structuresNavigator({ nextStep: "block", previousStep: "block" });
+  t.is(move("next", 8), null);
+  t.is(move("next", 7), 8);
+  t.is(move("previous", 9), 8);
+  t.is(move("previous", 8), 7);
+  t.is(move("previous", 0), null);
+});
+
+test("the 'block' step leaves an escapable structure for the block before or after it", async (t) => {
+  const { move } = await structuresNavigator({ nextStep: "block", previousStep: "block", escapable: ["table"] });
+  t.is(move("previous", 2), 0);
+  t.is(move("next", 2), 4);
+  t.is(move("previous", 4), 1);
+});
+
+test("each direction has its own step", async (t) => {
+  const { move } = await structuresNavigator({ previousStep: "block" });
+  t.is(move("next", 8), 9);
+  t.is(move("previous", 9), 8);
+});
+
+test("the 'block' step moves by utterance in loadContent() content", async (t) => {
+  const engine = new MockEngine();
+  const navigator = new ReadiumSpeechNavigator(engine);
+  await navigator.submitPreferences(new SpeechPreferences({ nextStep: "block", previousStep: "block", escapable: ["table"] }));
+  navigator.loadContent([
+    { plain: "First.", language: "en" },
+    { plain: "Second.", language: "en" },
+    { plain: "Third.", language: "en" },
+  ]);
+  await settled();
+  engine.emit({ type: "ready" });
+  navigator.jumpTo(1);
+  navigator.next();
+  t.is(engine.getCurrentUtteranceIndex(), 2);
+  navigator.previous();
+  t.is(engine.getCurrentUtteranceIndex(), 1);
+});
+
+test("a footnote read in a table cell is part of the table, and an escapable aside of its own", async (t) => {
+  const engine = new MockEngine();
+  const navigator = new ReadiumSpeechNavigator(engine);
+  await navigator.submitPreferences(new SpeechPreferences({ verbosity: "custom", skip: [], contextualize: [], escapable: ["table", "aside"] }));
+  await navigator.loadGndContent(parseMarkup(
+    '<p>Before.</p><table><tr><td>Cell with a note<a epub:type="noteref" href="#n1">1</a>.</td><td>Other cell.</td></tr></table>' +
+    '<p>Middle.</p><aside epub:type="footnote" id="n1"><p>The note.</p></aside>',
+  ));
+  engine.emit({ type: "ready" });
+  t.deepEqual(navigator.getContentQueue().map((utterance) => utterance.plain), ["Before.", "Cell with a note.", "The note.", "Other cell.", "Middle."]);
+  navigator.jumpTo(2);
+  navigator.next();
+  t.is(engine.getCurrentUtteranceIndex(), 3);
+  navigator.next();
+  t.is(engine.getCurrentUtteranceIndex(), 4);
 });

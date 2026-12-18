@@ -4,6 +4,7 @@ import {
   extractionFormats,
   interruptionValues,
   languageModes,
+  navigationSteps,
   pauseDurationRangeConfig,
   pitchRangeConfig,
   rateRangeConfig,
@@ -12,7 +13,7 @@ import {
   volumeRangeConfig,
 } from "./constraints.js";
 import { ensureBoolean, ensureEnumRecord, ensureEnumValue, ensureStringArray, ensureStringOrStringRecord, ensureStringRecord, ensureValueInRange } from "./guards.js";
-import type { AutoPauseScope, VerbosityPreset, VoicePreference } from "./SpeechPreferences.js";
+import type { AutoPauseScope, NavigationStep, VerbosityPreset, VoicePreference } from "./SpeechPreferences.js";
 import type { ExtractionFormat, Interruption, LanguageMode, Segmentation } from "../utterances/types.js";
 
 // Guarded like ISpeechPreferences — an invalid value here falls back to the literal default below.
@@ -29,6 +30,9 @@ export interface ISpeechDefaults {
   voice?: VoicePreference | null;
   pauseDuration?: number | null;
   autoPause?: AutoPauseScope | null;
+  nextStep?: NavigationStep | null;
+  previousStep?: NavigationStep | null;
+  escapable?: GndRole[] | null;
   rate?: number | null;
   pitch?: number | null;
   volume?: number | null;
@@ -47,6 +51,9 @@ export class SpeechDefaults {
   public readonly voice: VoicePreference | null;
   public readonly pauseDuration: number;
   public readonly autoPause: AutoPauseScope;
+  public readonly nextStep: NavigationStep;
+  public readonly previousStep: NavigationStep;
+  public readonly escapable: GndRole[];
   public readonly rate: number;
   public readonly pitch: number;
   public readonly volume: number;
@@ -64,6 +71,9 @@ export class SpeechDefaults {
     this.voice = ensureStringOrStringRecord(defaults.voice) ?? null;
     this.pauseDuration = ensureValueInRange(defaults.pauseDuration, pauseDurationRangeConfig.range) ?? 300;
     this.autoPause = ensureEnumValue(defaults.autoPause, autoPauseScopes) ?? "none";
+    this.nextStep = ensureEnumValue(defaults.nextStep, navigationSteps) ?? "utterance";
+    this.previousStep = ensureEnumValue(defaults.previousStep, navigationSteps) ?? "utterance";
+    this.escapable = ensureStringArray(defaults.escapable) ?? [];
     this.rate = ensureValueInRange(defaults.rate, rateRangeConfig.range) ?? 1.0;
     this.pitch = ensureValueInRange(defaults.pitch, pitchRangeConfig.range) ?? 1.0;
     this.volume = ensureValueInRange(defaults.volume, volumeRangeConfig.range) ?? 1.0;

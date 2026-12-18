@@ -3,14 +3,14 @@ import type { GuidedNavigationObject } from "@readium/shared";
 import { ReadiumSpeechContentOptions, ReadiumSpeechNavigatorContract, ReadiumSpeechNavigatorEvent, ReadiumSpeechPlaybackState } from "./navigator.js";
 import { extractionPreferenceKeys } from "./preferences/constraints.js";
 import { ISpeechDefaults, SpeechDefaults } from "./preferences/SpeechDefaults.js";
-import { ISpeechPreferences, SpeechPreferences, VoicePreference } from "./preferences/SpeechPreferences.js";
+import { ISpeechPreferences, NavigationStep, SpeechPreferences, VoicePreference } from "./preferences/SpeechPreferences.js";
 import { SpeechPreferencesEditor } from "./preferences/SpeechPreferencesEditor.js";
 import { SpeechSettings } from "./preferences/SpeechSettings.js";
 import { ContextualizationShapeOverrides, resolveContextualizationShapes } from "./preferences/verbosityTables.js";
 import { ReadiumSpeechUtterance } from "./utterance.js";
 import { resolveBoundaryLocate } from "./utterances/boundaryLocate.js";
 import { resolveUtteranceLocate } from "./utterances/utteranceLocate.js";
-import { extractUtterancesWithSources, type SourceTrace } from "./utterances/extractUtterances.js";
+import { extractUtterancesWithSources, type EscapableStructure, type SourceTrace } from "./utterances/extractUtterances.js";
 import { Contextualizations, SubstitutionTable } from "./utterances/types.js";
 import { overriddenLanguage } from "./utterances/language.js";
 import type { SentenceSegmenter } from "./utterances/sentenceSegmenter.js";
@@ -95,6 +95,8 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
   private contentBlockStarts: boolean[] = [];
   // Whether each utterance continues the sentence of the one before it.
   private contentContinuations: boolean[] = [];
+  // Every element with one of `escapableRoles`, whichever `escapable` lists. None in loadContent() content.
+  private contentStructures: EscapableStructure[] = [];
 
   // Set by setContentQueue() when a reload should resume mid-queue rather
   // than at the start; consumed once by the engine's "ready" handler.
@@ -398,7 +400,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
     const oldSources = this.contentSources;
     const oldBlockStarts = this.contentBlockStarts;
 
-    const { utterances, sources, blockStarts, continuations } = await extractUtterancesWithSources(this.source, {
+    const { utterances, sources, blockStarts, continuations, structures } = await extractUtterancesWithSources(this.source, {
       format: this._settings.format,
       interruptions: this._settings.interruptions,
       skip: this._settings.skip,
@@ -422,6 +424,7 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
     this.contentSources = sources;
     this.contentBlockStarts = blockStarts;
     this.contentContinuations = continuations;
+    this.contentStructures = structures;
 
     const resumeIndex = resumeState && oldIndex !== null ? this.resolveResumeIndex(oldSources, oldBlockStarts, oldIndex, sources, blockStarts) : null;
     await this.setContentQueue(utterances, resumeIndex, resumeState);
@@ -577,14 +580,64 @@ export class ReadiumSpeechNavigator implements ReadiumSpeechNavigatorContract {
   }
 
   // Navigation - Navigator coordinates with proper state management
+  // Moves by `nextStep`, out of the nearest `escapable` structure it's in.
   next(forcePlay: boolean = false): boolean {
     const currentIndex = this.getCurrentUtteranceIndex();
-    return this.skipToPosition(currentIndex + 1, forcePlay);
+    const escaped = this.nearestStructure(currentIndex);
+    const target = escaped ? escaped.end + 1 : this.stepAfter(currentIndex);
+    return this.skipToPosition(this.enteredAt(target, currentIndex), forcePlay);
   }
 
+  // Moves by `previousStep`, out of the nearest `escapable` structure it's in.
   previous(forcePlay: boolean = false): boolean {
     const currentIndex = this.getCurrentUtteranceIndex();
-    return this.skipToPosition(currentIndex - 1, forcePlay);
+    const escaped = this.nearestStructure(currentIndex);
+    const target = this.stepBefore(escaped ? escaped.start : currentIndex);
+    return this.skipToPosition(this.enteredAt(target, currentIndex), forcePlay);
+  }
+
+  // loadContent() content has no blocks, so "block" moves by utterance there.
+  private movesByBlock(step: NavigationStep): boolean {
+    return step === "block" && this.contentBlockStarts.length > 0;
+  }
+
+  private stepAfter(index: number): number {
+    if (!this.movesByBlock(this._settings.nextStep)) return index + 1;
+    const next = this.contentBlockStarts.findIndex((starts, i) => i > index && starts);
+    return next < 0 ? this.contentBlockStarts.length : next;
+  }
+
+  // The start of the block it's in, or of the previous block when already there.
+  private stepBefore(index: number): number {
+    if (!this.movesByBlock(this._settings.previousStep)) return index - 1;
+    const blockStart = this.blockStartAtOrBefore(index);
+    return blockStart < index ? blockStart : index > 0 ? this.blockStartAtOrBefore(index - 1) : -1;
+  }
+
+  private blockStartAtOrBefore(index: number): number {
+    for (let i = index; i > 0; i--) if (this.contentBlockStarts[i]) return i;
+    return 0;
+  }
+
+  private escapableStructuresAt(index: number): EscapableStructure[] {
+    return this.contentStructures.filter((structure) =>
+      structure.start <= index && index <= structure.end && this._settings.escapable.includes(structure.role)
+    );
+  }
+
+  // Nested structures hold fewer utterances than the ones around them.
+  private nearestStructure(index: number): EscapableStructure | undefined {
+    return this.escapableStructuresAt(index).reduce<EscapableStructure | undefined>((nearest, structure) =>
+      !nearest || structure.end - structure.start <= nearest.end - nearest.start ? structure : nearest, undefined);
+  }
+
+  // A structure is entered at its start, in either direction: the outermost one `target` is in and `from` isn't.
+  private enteredAt(target: number, from: number): number {
+    const entered = this.escapableStructuresAt(target)
+      .filter((structure) => from < structure.start || from > structure.end)
+      .reduce<EscapableStructure | undefined>((outermost, structure) =>
+        !outermost || structure.end - structure.start > outermost.end - outermost.start ? structure : outermost, undefined);
+    return entered ? entered.start : target;
   }
 
   jumpTo(utteranceIndex: number, forcePlay: boolean = false): boolean {

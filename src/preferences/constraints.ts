@@ -1,5 +1,5 @@
 import type { ExtractionFormat, Interruption, LanguageMode, Segmentation } from "../utterances/types.js";
-import type { AutoPauseScope, ISpeechPreferences, VerbosityPreset } from "./SpeechPreferences.js";
+import type { AutoPauseScope, ISpeechPreferences, NavigationStep, VerbosityPreset } from "./SpeechPreferences.js";
 
 export interface RangeConfig {
   readonly range: readonly [number, number];
@@ -19,6 +19,7 @@ export const verbosityPresets: readonly VerbosityPreset[] = Object.freeze(["none
 export const languageModes: readonly LanguageMode[] = Object.freeze(["none", "block-level", "always"]);
 export const extractionFormats: readonly ExtractionFormat[] = Object.freeze(["plain", "ssml"]);
 export const autoPauseScopes: readonly AutoPauseScope[] = Object.freeze(["none", "utterance", "block"]);
+export const navigationSteps: readonly NavigationStep[] = Object.freeze(["utterance", "block"]);
 export const segmentationModes: readonly Segmentation[] = Object.freeze(["structure", "sentence"]);
 export const interruptionValues: readonly Interruption[] = Object.freeze(["never", "inline", "after"]);
 

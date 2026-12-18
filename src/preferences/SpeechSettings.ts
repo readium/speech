@@ -1,7 +1,7 @@
 import type { GndRole } from "@readium/guided-navigation";
 import type { ConfigurableSettings } from "./Configurable.js";
 import { SpeechDefaults } from "./SpeechDefaults.js";
-import type { AutoPauseScope, SpeechPreferences, VerbosityPreset, VoicePreference } from "./SpeechPreferences.js";
+import type { AutoPauseScope, NavigationStep, SpeechPreferences, VerbosityPreset, VoicePreference } from "./SpeechPreferences.js";
 import { contextualizedAtVerbosity, skippedAtVerbosity } from "./verbosityTables.js";
 import type { ExtractionFormat, Interruption, LanguageMode, Segmentation } from "../utterances/types.js";
 import { normalizeLanguageCode } from "../voices/languageCode.js";
@@ -33,6 +33,9 @@ export class SpeechSettings implements ConfigurableSettings {
   public readonly voice: VoicePreference | null;
   public readonly pauseDuration: number;
   public readonly autoPause: AutoPauseScope;
+  public readonly nextStep: NavigationStep;
+  public readonly previousStep: NavigationStep;
+  public readonly escapable: GndRole[];
   public readonly rate: number;
   public readonly pitch: number;
   public readonly volume: number;
@@ -59,6 +62,9 @@ export class SpeechSettings implements ConfigurableSettings {
     this.voice = mergedVoice(preferences.voice, defaults.voice);
     this.pauseDuration = preferences.pauseDuration ?? defaults.pauseDuration;
     this.autoPause = preferences.autoPause ?? defaults.autoPause;
+    this.nextStep = preferences.nextStep ?? defaults.nextStep;
+    this.previousStep = preferences.previousStep ?? defaults.previousStep;
+    this.escapable = preferences.escapable ?? defaults.escapable;
     this.rate = preferences.rate ?? defaults.rate;
     this.pitch = preferences.pitch ?? defaults.pitch;
     this.volume = preferences.volume ?? defaults.volume;

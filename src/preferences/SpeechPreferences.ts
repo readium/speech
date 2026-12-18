@@ -6,6 +6,7 @@ import {
   extractionFormats,
   interruptionValues,
   languageModes,
+  navigationSteps,
   pauseDurationRangeConfig,
   pitchRangeConfig,
   rateRangeConfig,
@@ -18,6 +19,9 @@ import { ensureBoolean, ensureEnumRecord, ensureEnumValue, ensureStringArray, en
 export type VerbosityPreset = "none" | "few" | "some" | "most" | "custom";
 
 export type AutoPauseScope = "none" | "utterance" | "block";
+
+// How far next() and previous() move: to the next utterance, or to the next block-level element.
+export type NavigationStep = "utterance" | "block";
 
 // A voice id (a voice's `voiceURI`, or `identifier` for a server voice) for all content, or one per language.
 export type VoicePreference = string | Record<string, string>;
@@ -44,6 +48,11 @@ export interface ISpeechPreferences {
   // Prosody group — consumed by ReadiumSpeechNavigator's playback sequencing.
   pauseDuration?: number | null; // ms, default 300, delays every automatic continuation to the next utterance
   autoPause?: AutoPauseScope | null; // "none" (default) | "utterance" | "block" — fully pauses playback instead of continuing automatically, until play() is called
+
+  // Navigation group — consumed by next() and previous().
+  nextStep?: NavigationStep | null; // "utterance" (default) | "block", "block" moves by utterance in loadContent() content
+  previousStep?: NavigationStep | null; // "utterance" (default) | "block"
+  escapable?: GndRole[] | null; // default [], from `escapableRoles`: structures next() and previous() move over whole
   rate?: number | null; // default 1.0, engine range [0.1, 10]
   pitch?: number | null; // default 1.0, engine range [0, 2]
   volume?: number | null; // default 1.0, engine range [0, 1]
@@ -62,6 +71,9 @@ export class SpeechPreferences implements ISpeechPreferences, ConfigurablePrefer
   public voice: VoicePreference | null | undefined;
   public pauseDuration: number | null | undefined;
   public autoPause: AutoPauseScope | null | undefined;
+  public nextStep: NavigationStep | null | undefined;
+  public previousStep: NavigationStep | null | undefined;
+  public escapable: GndRole[] | null | undefined;
   public rate: number | null | undefined;
   public pitch: number | null | undefined;
   public volume: number | null | undefined;
@@ -79,6 +91,9 @@ export class SpeechPreferences implements ISpeechPreferences, ConfigurablePrefer
     this.voice = ensureStringOrStringRecord(preferences.voice);
     this.pauseDuration = ensureValueInRange(preferences.pauseDuration, pauseDurationRangeConfig.range);
     this.autoPause = ensureEnumValue(preferences.autoPause, autoPauseScopes);
+    this.nextStep = ensureEnumValue(preferences.nextStep, navigationSteps);
+    this.previousStep = ensureEnumValue(preferences.previousStep, navigationSteps);
+    this.escapable = ensureStringArray(preferences.escapable);
     this.rate = ensureValueInRange(preferences.rate, rateRangeConfig.range);
     this.pitch = ensureValueInRange(preferences.pitch, pitchRangeConfig.range);
     this.volume = ensureValueInRange(preferences.volume, volumeRangeConfig.range);

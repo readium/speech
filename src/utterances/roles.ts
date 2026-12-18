@@ -120,6 +120,10 @@ export const roleDropOverrides: Partial<Record<GndRole, { drops: GndRole[] | "*"
   description: { drops: "*" },
 };
 
+// https://github.com/readium/guided-navigation/blob/main/roles.md#list-of-escapable-roles
+// Structures `escapable` lets next() and previous() move over whole; their nested roles are parts of them.
+export const escapableRoles: GndRole[] = ["aside", "figure", "list", "panelGroup", "table"];
+
 // Placeholder roles `interruptions` can speak mid-sentence, after, or not at all;
 // every other placeholder role always stays inline.
 export const interruptionRoles: GndRole[] = ["abbreviation", "biblioref", "glossref", "noteref", "pagebreak"];

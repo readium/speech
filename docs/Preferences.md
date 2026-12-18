@@ -12,7 +12,7 @@ editor.pauseDuration.value = 500;
 await navigator.submitPreferences(editor.preferences);
 ```
 
-`submitPreferences()` always resolves `navigator.settings`. Prosody (`pauseDuration`, `autoPause`, `rate`, `pitch`, `volume`) applies regardless of how content was loaded, except that `autoPause: "block"` only has block boundaries to work with on content loaded via `loadGndContent()` — content loaded via `loadContent()` has none, so it never triggers there. The extraction group (`format`, `interruptions`, `verbosity`, `skip`, `contextualize`, `language`, `languageOverrides`, `segmentation`, `reconstruct`) only takes effect on content loaded via `loadGndContent()` — see [Playback](Playback.md) — and only reloads the queue when one of those fields actually changes value. A reload during playback resumes at the same content rather than restarting, falling back to the nearest earlier point still present if that exact content got skipped by the new settings.
+`submitPreferences()` always resolves `navigator.settings`. Prosody (`pauseDuration`, `autoPause`, `rate`, `pitch`, `volume`) and navigation (`nextStep`, `previousStep`, `escapable`) apply regardless of how content was loaded, except that `autoPause: "block"` only has block boundaries to work with on content loaded via `loadGndContent()` — content loaded via `loadContent()` has none, so it never triggers there, and navigation moves by utterance there. The extraction group (`format`, `interruptions`, `verbosity`, `skip`, `contextualize`, `language`, `languageOverrides`, `segmentation`, `reconstruct`) only takes effect on content loaded via `loadGndContent()` — see [Playback](Playback.md) — and only reloads the queue when one of those fields actually changes value. A reload during playback resumes at the same content rather than restarting, falling back to the nearest earlier point still present if that exact content got skipped by the new settings.
 
 ## Editor
 
@@ -41,10 +41,10 @@ interface IRangePreference<T> extends IPreference<T> {
 
 | Handle | Fields |
 | --- | --- |
-| `EnumPreference` | `format`, `verbosity`, `language`, `segmentation`, `autoPause` |
+| `EnumPreference` | `format`, `verbosity`, `language`, `segmentation`, `autoPause`, `nextStep`, `previousStep` |
 | `RangePreference` | `pauseDuration`, `rate`, `pitch`, `volume` |
 | `BooleanPreference` | `reconstruct` |
-| `StringArrayPreference` | `skip`, `contextualize` |
+| `StringArrayPreference` | `skip`, `contextualize`, `escapable` |
 | `Preference` | `interruptions`, `languageOverrides`, `voice` |
 
 Assigning an unsupported enum value, an out-of-range number, or a wrong type throws; `Preference` handles don't check. `increment()`/`decrement()` do nothing while `value` is unset. `reconstruct.isEffective` is `false` unless `segmentation` is `"sentence"`, `skip`/`contextualize.isEffective` unless `verbosity` is `"custom"`. `editor.clear()` stages `null` for every field.
@@ -111,6 +111,29 @@ volume?: number;                                 // default 1.0, range [0, 1]
 
 `reconstruct` (`boolean`, default `false`) is [`segmentation.reconstruct`](UtteranceExtraction.md#segmentation): with `segmentation: "sentence"`, it joins a sentence split across blocks, e.g. fixed-layout text fragments. A live preference, so an app can offer it where extraction splits sentences badly on a page or publication.
 
+## Navigation
+
+```typescript
+nextStep?: "utterance" | "block";      // how far next() moves, default "utterance"
+previousStep?: "utterance" | "block";  // how far previous() moves, default "utterance"
+escapable?: GndRole[];                 // structures moved over whole, from escapableRoles, default []
+```
+
+With `"utterance"`, `next()` and `previous()` move to the next or previous utterance. With `"block"`, `next()` moves to the next utterance starting a block (see `blockLevelRoles` in [Role sets](UtteranceExtraction.md#role-sets)), and `previous()` to the start of the current block, or of the previous one when already there.
+
+`escapable` lists elements, from `escapableRoles` (`aside`, `figure`, `list`, `panelGroup`, `table`), that `next()` and `previous()` treat as one unit. Their parts, such as a table's rows and cells or a list's items, are never units of their own:
+
+- inside one, `next()` moves to what follows it, and `previous()` to what precedes it;
+- moving into one, in either direction, lands on its start;
+- nested in another listed element, it's left first, and the outermost one is entered.
+
+```typescript
+await navigator.submitPreferences(new SpeechPreferences({ escapable: ["table", "list"] }));
+navigator.next(); // from a table cell, to what follows the table
+```
+
+A footnote read at its reference, inside a table, is part of the table, and with `aside` listed, an element of its own: `next()` leaves the note and goes on with the cell.
+
 ## Voice
 
 ```typescript
@@ -148,6 +171,7 @@ verbosityPresets;   // ["none", "few", "some", "most", "custom"]
 languageModes;      // ["none", "block-level", "always"]
 segmentationModes;  // ["structure", "sentence"]
 autoPauseScopes;    // ["none", "utterance", "block"]
+navigationSteps;    // ["utterance", "block"]
 extractionFormats;  // ["plain", "ssml"]
 interruptionValues; // ["never", "inline", "after"]
 
